@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T19:45:43.759670+00:00",
+  "generated_at": "2026-11-29T21:20:33.107926+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,9 +20,9 @@
     "configured": 19,
     "attempted_recently": 19,
     "collection_states": {
-      "discovery-incomplete": 3,
+      "partial": 15,
       "unconfigured": 32,
-      "partial": 14,
+      "discovery-incomplete": 2,
       "collected": 2
     },
     "qualified_collection_states": {
@@ -376,9 +376,8 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
-        "unconfigured": 4,
-        "partial": 3
+        "partial": 4,
+        "unconfigured": 4
       },
       "company_ids": [
         "bcn",
@@ -552,15 +551,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:59.703049+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-11-29T21:15:31.293442+00:00",
+      "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/internship-campus-recruitment-employer-branding-dutch-speaker-29000-en-us.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stage-charge-e-de-formation-projets-rh-janvier-2027-h-f-29216-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'Explicit workplace country outside scope or missing'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
         }
       ]
     },
@@ -632,7 +631,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:32.841354+00:00",
+      "last_attempt_at": "2026-11-29T21:15:24.421254+00:00",
       "public_job_records": 67,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -782,7 +781,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:50.744174+00:00",
+      "last_attempt_at": "2026-11-29T21:15:54.777662+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -861,8 +860,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:41:02.638031+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-11-29T21:15:30.923613+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -939,10 +938,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:57.233217+00:00",
+      "last_attempt_at": "2026-11-29T21:16:21.000119+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-leusden",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-lopik",
@@ -1188,7 +1192,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:41:03.236801+00:00",
+      "last_attempt_at": "2026-11-29T21:14:39.335714+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1300,7 +1304,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:52.485671+00:00",
+      "last_attempt_at": "2026-11-29T21:14:40.734180+00:00",
       "public_job_records": 26,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1388,7 +1392,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:57.233217+00:00",
+      "last_attempt_at": "2026-11-29T21:16:21.000119+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1537,7 +1541,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:46.309692+00:00",
+      "last_attempt_at": "2026-11-29T21:15:33.437310+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1579,7 +1583,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:56.690718+00:00",
+      "last_attempt_at": "2026-11-29T21:15:20.860065+00:00",
       "public_job_records": 14,
       "verified_hr_internship_ids": [
         "feeafd529fbb03b9a107"
@@ -1618,7 +1622,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:56.690718+00:00",
+      "last_attempt_at": "2026-11-29T21:15:20.860065+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1655,7 +1659,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:52.485671+00:00",
+      "last_attempt_at": "2026-11-29T21:14:40.734180+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1695,8 +1699,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:41:02.638031+00:00",
-      "public_job_records": 14,
+      "last_attempt_at": "2026-11-29T21:15:30.923613+00:00",
+      "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1772,13 +1776,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:50.744174+00:00",
+      "last_attempt_at": "2026-11-29T21:15:54.777662+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-crm-marketing-feb-26', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-crm-marketing-feb-26', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}]"
         }
       ]
     },
@@ -1814,7 +1818,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:47.332908+00:00",
+      "last_attempt_at": "2026-11-29T21:15:56.877335+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1857,7 +1861,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:39.978617+00:00",
+      "last_attempt_at": "2026-11-29T21:14:13.925311+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1936,13 +1940,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:39.978617+00:00",
+      "last_attempt_at": "2026-11-29T21:14:13.925311+00:00",
       "public_job_records": 116,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-berenschot",
-          "message": "[{'url': 'https://www.berenschot.nl/human-capital/search/vacatures/lid-raad-commissarissen-l-escaut', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/manager-vastgoed-bij-oost-west-wonen', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/vacatures/cooerdinator-assessment-support-berenschot', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://www.berenschot.nl/vacatures/cooerdinator-assessment-support-berenschot', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/lid-raad-commissarissen-l-escaut', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/manager-vastgoed-bij-oost-west-wonen', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -2119,7 +2123,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:31.804925+00:00",
+      "last_attempt_at": "2026-11-29T21:15:30.644310+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2315,7 +2319,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T19:40:32.841354+00:00",
+      "last_attempt_at": "2026-11-29T21:15:24.421254+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
