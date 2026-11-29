@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T07:40:40.031849+00:00",
+  "generated_at": "2026-11-29T08:39:49.159664+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,13 +21,14 @@
     "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
+      "collected": 1,
       "partial": 5,
-      "discovery-incomplete": 2
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "partial": 5,
-      "discovery-incomplete": 1
+      "collected": 1,
+      "partial": 5
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 1
@@ -67,7 +68,8 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "partial": 4
+        "collected": 1,
+        "partial": 3
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -211,7 +213,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "discovery-incomplete": 1
+        "partial": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -413,19 +415,14 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T07:24:35.944829+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-11-29T08:34:03.103239+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
       ],
-      "errors": [
-        {
-          "source_id": "auto-hanos",
-          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "ikea-ingka-group",
@@ -459,7 +456,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T07:24:16.244078+00:00",
+      "last_attempt_at": "2026-11-29T08:33:40.000634+00:00",
       "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -501,7 +498,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T07:24:18.502587+00:00",
+      "last_attempt_at": "2026-11-29T08:34:39.229954+00:00",
       "public_job_records": 21,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -626,8 +623,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T07:24:04.280274+00:00",
-      "public_job_records": 38,
+      "last_attempt_at": "2026-11-29T08:34:48.093298+00:00",
+      "public_job_records": 24,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -975,10 +972,10 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T07:24:39.105216+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-11-29T08:33:35.727298+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1049,10 +1046,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T07:24:19.192958+00:00",
+      "last_attempt_at": "2026-11-29T08:34:14.317536+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-royal-bodewes",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "royal-avebe",
@@ -1419,10 +1421,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T07:24:35.390044+00:00",
+      "last_attempt_at": "2026-11-29T08:34:17.193668+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-mobacc-group",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-pekela",
