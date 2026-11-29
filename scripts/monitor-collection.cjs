@@ -28,7 +28,12 @@ function collectionLines(before, after, previousCoverage, coverage) {
     return checked > Date.parse(previousCoverage.generated_at) &&
       checked <= Date.parse(coverage.generated_at);
   });
-  const eures = current.find(report => report.id === 'public-eu-eures');
+  const euresId = 'public-eu-eures';
+  const previousEures = previous.get(euresId);
+  // An independent EURES snapshot is usually older than the regular cycle.
+  const eures = coverage.sources.find(report => report.id === euresId &&
+    (!previousEures || Date.parse(report.checked_at) > Date.parse(previousEures.checked_at)) &&
+    Date.parse(report.checked_at) <= Date.parse(coverage.generated_at));
   if (eures?.status === 'failed') lines.push('EURES collection failed (result count unavailable).');
   else if (eures?.collected === 0) lines.push('EURES returned 0 postings.');
 

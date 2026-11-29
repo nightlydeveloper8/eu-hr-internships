@@ -474,7 +474,8 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     from .public_sources import PUBLIC_API_ADAPTERS, SECONDARY_PUBLIC_ADAPTERS, merge_public_duplicates
     jobs,public_duplicates=merge_public_duplicates(jobs,[s['id'] for s in registry if s.get('adapter') in PUBLIC_API_ADAPTERS],
         [s['id'] for s in registry if s.get('adapter') in SECONDARY_PUBLIC_ADAPTERS])
-    explicitly_closed={canonical_url(url) for p in parts for url in p['report'].get('verified_closed_urls',[])}
+    explicitly_closed={canonical_url(url):p['report']['checked_at'] for p in parts
+                       for url in p['report'].get('verified_closed_urls',[])}
     ineligible_italian_urls={canonical_url(url) for p in parts for url in p['report'].get('ineligible_italian_urls',[])}
     ineligible_student_urls={canonical_url(url) for p in parts for url in p['report'].get('ineligible_student_urls',[])}
     from .classify import excluded_german_title, excluded_placement_title
@@ -490,7 +491,14 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
         if len(job['countries'])==1 and canonical_url(job['url']) in ineligible_student_urls:
             job['student_eligibility']='excluded'
         if canonical_url(job['url']) in explicitly_closed:
-            job['status']='closed';job['closure_reason']='Official recruiting page explicitly disables applications';job['verification']=dict(state='closed',checked_at=stamp,policy_version=2,reason=job['closure_reason'])
+            if job.get('source_type')=='eures-search':
+                reason='EURES vacancy lookup returned HTTP 404'
+                checked_at=explicitly_closed[canonical_url(job['url'])]
+            else:
+                reason='Official recruiting page explicitly disables applications'
+                checked_at=stamp
+            job.update(status='closed',closure_reason=reason,
+                       verification=dict(state='closed',checked_at=checked_at,policy_version=2,reason=reason))
     from .company_registry import company_name_index,region_codes_for_job
     companies=company_name_index(read(ROOT/'data/companies.json',[]))
     for job in jobs:job['region_codes']=region_codes_for_job(job,companies)
@@ -511,7 +519,14 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
                                              reason='Personio static-form verification withdrawn'))
         try:
             if expired(job.get('valid_through'),stamp):
-                job.update(status='closed',closure_reason='Published application deadline has passed',verification=dict(state='closed',checked_at=stamp,policy_version=2,reason='Published application deadline has passed'))
+                reason='Published application deadline has passed'
+                if job.get('source_type')=='eures-search':
+                    if job['status']=='open':
+                        job.update(status='unverified',link_status='expired-deadline',
+                                   verification=dict(state='incomplete',checked_at=stamp,policy_version=2,reason=reason))
+                else:
+                    job.update(status='closed',closure_reason=reason,
+                               verification=dict(state='closed',checked_at=stamp,policy_version=2,reason=reason))
         except (ValueError,TypeError):
             job.update(status='unverified',link_status='invalid-deadline',verification=dict(state='incomplete',checked_at=stamp,policy_version=2,reason='Invalid application deadline'))
         # Historical HEAD checks cannot satisfy the stronger evidence policy.

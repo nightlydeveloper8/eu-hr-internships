@@ -4,7 +4,7 @@ from pathlib import Path
 
 from collector.classify import (CATEGORIES, LANGUAGES, VOCABULARY, classify_role, vocabulary_pattern,
                                 vocabulary_categories, fold)
-from collector.public_sources import EURES_QUERIES, JOBTECH_QUERIES
+from collector.public_sources import EURES_PAIR_QUERIES, JOBTECH_QUERIES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,9 +67,8 @@ class ClassificationTests(unittest.TestCase):
 
 class QueryGenerationTests(unittest.TestCase):
     def test_queries_cover_national_languages(self):
-        self.assertEqual(len(EURES_QUERIES), 22)
-        self.assertTrue(any('tirocinio' in q and 'paghe' in q for q in EURES_QUERIES))
-        self.assertTrue(any('staż' in q and 'kadry' in q for q in EURES_QUERIES))
+        self.assertTrue(any('tirocinio' in q and 'paghe' in q for q in EURES_PAIR_QUERIES))
+        self.assertTrue(any('staż' in q and 'kadry' in q for q in EURES_PAIR_QUERIES))
         self.assertIn('+praktik +rekrytering', JOBTECH_QUERIES)
 
 

@@ -190,7 +190,7 @@ class FakeEuresClient:
 def eures_source(**extra):
     value = dict(id='public-eu-eures', employer='EURES – European Job Mobility Portal (ELA)', adapter='eures-search',
                  enabled=True, source_kind='public-employment-service', allowed_hosts=['europa.eu'],
-                 target_countries=['BE', 'GR'], queries=['HR intern'], combined_queries=[])
+                 target_countries=['BE', 'GR'], queries=['HR intern'])
     value.update(extra)
     return value
 
@@ -361,7 +361,7 @@ class EuresBudgetTests(unittest.TestCase):
         self.assertEqual(rows.stats['budget_stopped_at'], 'second')
         self.assertIn('third', rows.stats['truncated_queries'])
         self.assertEqual(len(rows), 4)
-        self.assertEqual(client.gets, [])  # no per-vacancy checks after the budget ran out
+        self.assertEqual(len(client.gets), 1)  # the lookup runs before search consumes the budget
 
     def test_priority_details_survive_search_budget_and_keep_exact_id(self):
         from collector.runtime import CollectionBudgetExceeded
@@ -377,7 +377,7 @@ class EuresBudgetTests(unittest.TestCase):
         known = ['https://europa.eu/eures/portal/jv-se/jv-details/' + key + '?lang=en'
                  for key in ('SAME', 'WRONG', 'MISSING', 'OTHER')]
         source = eures_source(known_job_urls=known, priority_recheck_urls=known,
-                              max_known_checks=3, active_listing_api=True)
+                              max_requests=6, active_listing_api=True)
         part = process_source(source, client, '2026-11-21T09:00:00+00:00')
         self.assertEqual(len(client.gets), 3)
         self.assertEqual(len(client.posts), 1)
@@ -425,6 +425,38 @@ class EuresBudgetTests(unittest.TestCase):
         self.assertIn('tirocinio paghe', EURES_PAIR_QUERIES)
         self.assertIn('praktikum personalentwicklung', EURES_PAIR_QUERIES)
         self.assertEqual(len({fold(q) for q in EURES_PAIR_QUERIES}), len(EURES_PAIR_QUERIES))
+
+    def test_lookup_budget_precedes_facet_and_ranked_pairs(self):
+        events = []
+
+        class Ordered(FakeEuresClient):
+            def json(self, url):
+                events.append('lookup')
+                return super().json(url)
+
+            def post_json(self, url, payload):
+                events.append(payload['keywords'][0]['keyword'] if payload['keywords'] else 'internship')
+                return super().post_json(url, payload)
+
+        known = ['https://europa.eu/eures/portal/jv-se/jv-details/' + str(i) for i in range(15)]
+        rows = collect(eures_source(
+            priority_recheck_urls=known, max_requests=16,
+            queries=['stage HR', 'werkstudent recruiting', 'HR trainee', 'intern payroll'],
+            collection_stamp='2026-11-29T04:17:00Z',
+            query_yield_history=[
+                dict(checked_at='2026-11-21T04:17:00Z', queries={'stage HR': [1, 99]}),
+                dict(checked_at='2026-11-28T04:17:00Z', queries={'intern payroll': [4, 2]}),
+            ],
+        ), Ordered())
+        self.assertEqual(events, ['lookup'] * 8 + ['internship', 'intern payroll', 'stage HR'])
+        self.assertEqual(rows.stats['verified_closed_urls'], known[:8])
+        self.assertEqual(set(rows.stats['lookup_checked_at']), set(known[:8]))
+        self.assertEqual(len(rows.stats['query_yield_history']), 2)
+
+    def test_default_eures_queries_omit_excluded_placements(self):
+        from collector.public_sources import EURES_PAIR_QUERIES
+        for query in EURES_PAIR_QUERIES:
+            self.assertNotRegex(query.lower(), r'werkstudent|trainee|graduate|alternance|ausbildung')
 
 
 class EuresCrawledAdTests(unittest.TestCase):
