@@ -474,7 +474,7 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     from .public_sources import PUBLIC_API_ADAPTERS, SECONDARY_PUBLIC_ADAPTERS, merge_public_duplicates
     jobs,public_duplicates=merge_public_duplicates(jobs,[s['id'] for s in registry if s.get('adapter') in PUBLIC_API_ADAPTERS],
         [s['id'] for s in registry if s.get('adapter') in SECONDARY_PUBLIC_ADAPTERS])
-    explicitly_closed={canonical_url(url):p['report']['checked_at'] for p in parts
+    explicitly_closed={canonical_url(url):p['report'].get('lookup_checked_at', {}).get(url, p['report']['checked_at']) for p in parts
                        for url in p['report'].get('verified_closed_urls',[])}
     ineligible_italian_urls={canonical_url(url) for p in parts for url in p['report'].get('ineligible_italian_urls',[])}
     ineligible_student_urls={canonical_url(url) for p in parts for url in p['report'].get('ineligible_student_urls',[])}

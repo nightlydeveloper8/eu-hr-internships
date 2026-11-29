@@ -88,7 +88,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run list --workflow collect.yml --branch main --status success --limit 3 \
+          gh run list --workflow collect.yml --branch main --status completed --limit 1 \
             --json startedAt,updatedAt > "$RUNNER_TEMP/collection-baselines.json"
           baseline=$(python - "$RUNNER_TEMP/collection-baselines.json" <<'PY'
           from datetime import datetime

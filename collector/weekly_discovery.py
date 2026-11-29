@@ -342,7 +342,12 @@ def job_ids(catalog):
     return {job['id'] for job in catalog['jobs']}
 
 
-def gate(observation, approved_elsewhere, terms_cleared, used, estimate, replay=None, *, migration=False):
+def weekly_limit(measured_seconds):
+    return 40 if measured_seconds < 20 * 60 else WEEKLY_LIMIT
+
+
+def gate(observation, approved_elsewhere, terms_cleared, used, estimate, replay=None, *,
+         migration=False, limit=WEEKLY_LIMIT):
     if not migration and not terms_cleared:
         return 'Termini da rivedere con il maintainer'
     if (not observation.get('robots') or observation.get('robots_denied') or observation.get('access_stop')
@@ -350,8 +355,8 @@ def gate(observation, approved_elsewhere, terms_cleared, used, estimate, replay=
         return 'Robots o sitemap non verificati'
     if not approved_elsewhere:
         return 'Manca un esito positivo su un altro sito della piattaforma'
-    if used >= WEEKLY_LIMIT:
-        return 'Raggiunto il tetto settimanale di 20'
+    if used >= limit:
+        return f'Raggiunto il tetto settimanale di {limit}'
     if estimate >= 35 * 60:
         return 'Stima della raccolta pari o superiore a 35 minuti'
     if replay and (replay['lost'] or replay['excluded'] or not replay['budget']):
@@ -489,6 +494,7 @@ def legacy_migration_source(source):
 
 def stage(sources, catalog, state, stamp, baseline, observations=None, replay_cache=None):
     week = week_for(stamp)
+    limit = weekly_limit(baseline)
     entries = state.get(week, {})
     rolled_back = {sid for records in state.values() for sid, item in records.items() if item.get('rollback')}
     held_companies = {company['id'] for company in read(ROOT / 'data/companies.json', [])
@@ -583,7 +589,7 @@ def stage(sources, catalog, state, stamp, baseline, observations=None, replay_ca
         if not migration:
             has_proof = bool(adapter_platform and proof[adapter_platform] - {host, None})
         reason = gate(observed, has_proof, True, len(entries), estimate + source['collection_seconds'],
-                      migration=migration)
+                      migration=migration, limit=limit)
         if not has_proof and adapter_platform:
             observed['reason'] = 'Piattaforma senza prova richiesta · ' + adapter_platform
             if (adapter_platform, source['adapter']) not in production:
@@ -605,7 +611,7 @@ def stage(sources, catalog, state, stamp, baseline, observations=None, replay_ca
         for host, observed, source, previous, migration, replay_key in pending:
             next_estimate = estimate + source['collection_seconds']
             params = (observed, True, True, len(entries), next_estimate)
-            reason = gate(*params, migration=migration)
+            reason = gate(*params, migration=migration, limit=limit)
             if not reason:
                 try:
                     replay_args = (futures[host].result(),) if host in futures else ()
@@ -614,7 +620,7 @@ def stage(sources, catalog, state, stamp, baseline, observations=None, replay_ca
                     observed['reason'] = 'Replay del catalogo fallito'
                     continue
                 observed['replay'] = replay
-                reason = gate(*params, replay, migration=migration)
+                reason = gate(*params, replay, migration=migration, limit=limit)
                 if replay_key and reason and replay['budget'] and not replay['lost']:
                     replay_cache[host] = dict(key=replay_key, reason=reason, replay=replay)
             if reason:

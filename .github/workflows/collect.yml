@@ -124,7 +124,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          run_id=$(gh run list --workflow eures.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          run_id=$(gh run list --workflow eures.yml --branch main --status success --limit 20 --json databaseId,updatedAt --jq 'max_by(.updatedAt) | .databaseId // empty')
           if [ -n "$run_id" ]; then
             gh run download "$run_id" --name eures-state --dir .staging/eures
           fi
@@ -178,12 +178,18 @@ jobs:
           script: |
             const fs = require('fs');
             if (!fs.existsSync('.staging/metrics/cycle-finalized')) return;
-            const {collectionLines, upsertAlert} = require('./scripts/monitor-collection.cjs');
+            const {collectionLines, euresCoverage, upsertAlert} = require('./scripts/monitor-collection.cjs');
             const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
             const lines = collectionLines(
               read('.staging/metrics/catalog.json'), read('data/catalog.json'),
               read('.staging/metrics/coverage.json'), read('data/coverage.json')
             );
+            const eures = euresCoverage(read('data/coverage.json'));
+            if (eures) {
+              await core.summary.addRaw(eures.summary, true).write();
+              await upsertAlert(github, context, '[monitor] EURES recheck coverage', eures.lines,
+                'Inspect the latest EURES run and the oldest vacancies in its recheck queue.');
+            }
             await upsertAlert(github, context, '[monitor] Collection regressions', lines,
               'Inspect the catalog diff and per-source coverage in this run before retrying.');
       - name: Report source health or workflow failure
