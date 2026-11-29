@@ -9,14 +9,14 @@ from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 from .adapters import AGENT
-from .classify import COUNTRIES, CATEGORIES, INTERNSHIP, classify_role, POLISH_PLACEMENT, canonical_url, fold, plain
+from .classify import COUNTRIES, CATEGORIES, INTERNSHIP, CONTEXTUAL_NORWEGIAN_PLACEMENT, classify_role, POLISH_PLACEMENT, canonical_url, fold, plain
 from .employer_pages import decompress_sitemap, slug_title
 
 JOB_PATH = re.compile(r'/(?:[\w-]+/)?job/(?P<slug>[^/]+)/(?P<id>\d+)(?:-[a-z]{2}_[a-z]{2})?/?', re.I)
 FORBIDDEN_PREFIX = {'applybutton','talentcommunity','mobile','services','preapply',
                     'emailsubscribe','email','error','unsubscribe','reset'}
 VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
-STAGE = re.compile(INTERNSHIP + '|' + POLISH_PLACEMENT + r'|\b(?:pflichtpraktikum|becari|stagiaire)\b')
+STAGE = re.compile(INTERNSHIP + '|' + CONTEXTUAL_NORWEGIAN_PLACEMENT + '|' + POLISH_PLACEMENT + r'|\b(?:pflichtpraktikum|becari|stagiaire)\b')
 NON_STAGE = re.compile(r'\b(?:werkstudent\w*|working student|trainee\w*|alternance|apprentissage|alternant\w*)\b')
 HR = re.compile('|'.join(regex for _, regex in CATEGORIES.values()) +
                 r'|\b(?:personal(?:betreuung|entwicklung|management|marketing|bereich|auswahl\w*|abteilung)'

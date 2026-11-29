@@ -1,4 +1,4 @@
-"""Per-country success metric for the coverage plan (29 rows: EU-27 + CH + GB).
+"""Per-country success metric for the coverage plan (30 rows: EU-27 + CH + GB + NO).
 
     python scripts/country_metric.py                       # markdown table to stdout
     python scripts/country_metric.py --json out.json       # also write JSON
@@ -23,7 +23,7 @@ EXTRA = {'CH': 'Switzerland', 'GB': 'United Kingdom'}
 # Official languages (src/logic.js NATIONAL_LANGUAGES): local-language vs English ads.
 LOCAL = {'AT': 'de', 'BE': 'nl fr de', 'BG': 'bg', 'HR': 'hr', 'CY': 'el tr', 'CZ': 'cs', 'DK': 'da', 'EE': 'et', 'FI': 'fi sv',
          'FR': 'fr', 'DE': 'de', 'GR': 'el', 'HU': 'hu', 'IE': 'ga', 'IT': 'it', 'LV': 'lv', 'LT': 'lt', 'LU': 'lb fr de', 'MT': 'mt',
-         'NL': 'nl', 'PL': 'pl', 'PT': 'pt', 'RO': 'ro', 'SK': 'sk', 'SI': 'sl', 'ES': 'es ca eu gl', 'SE': 'sv', 'CH': 'de fr it rm', 'GB': ''}
+         'NL': 'nl', 'PL': 'pl', 'PT': 'pt', 'RO': 'ro', 'SK': 'sk', 'SI': 'sl', 'ES': 'es ca eu gl', 'SE': 'sv', 'CH': 'de fr it rm', 'GB': '', 'NO': 'no nb nn'}
 
 
 def read(path, default):

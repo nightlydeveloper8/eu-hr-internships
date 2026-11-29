@@ -224,13 +224,13 @@ EURES_OFFERING_MAX_PAGES = 30
 # portal ranks vacancies matching more terms first). A query is paged while it
 # keeps producing new HR internships. Recall aids only: classification and an
 # explicit country still decide inclusion.
-EURES_LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl', 'pt', 'pl', 'sv', 'da', 'fi', 'cs', 'sk', 'sl', 'hr',
+EURES_LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl', 'pt', 'pl', 'sv', 'da', 'no', 'fi', 'cs', 'sk', 'sl', 'hr',
                    'hu', 'ro', 'bg', 'el', 'et', 'lv', 'lt')
 EURES_EMPTY_PAGES = 2  # stop after this many consecutive pages without new HR internships
 
 
 EURES_EXCLUDED_SEARCH_TERMS = re.compile(
-    r'werk\s*student|working\s*student|trainee|graduate|alternance|ausbildung|pripravnik'
+    r'werk\s*student|working\s*student|studentermedhj(?:æ|ae)lper|trainee|graduate|alternance|ausbildung|pripravnik'
 )
 
 
@@ -312,7 +312,8 @@ def eures_language(hint, title, text):
     reading = advertisement_language(text or title)
     if reading['code'] in ('bilingual', 'multilingual'):
         return None
-    if reading['code'] and codes and reading['code'] not in codes:
+    comparison = ['no' if code in ('nb', 'nn') else code for code in codes]
+    if reading['code'] and codes and reading['code'] not in comparison:
         return None
     return codes[0] if len(codes) == 1 else None
 

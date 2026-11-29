@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 29 novembre 2026 — Danimarca e Norvegia
+Su main `5ef3d98`, DK ha 6 stage correnti in danese presso JKS e 0 in inglese. NO mancava dal perimetro.
+Il [dossier DK/NO](danimarca-norvegia-2026-11.md) documenta 60 richieste EURES in staging, 53/277 ID unici e 0 ammessi come stage HR per DK/NO.
+Aggiornati perimetro NO, filtri, conteggi delle lingue e vocabolario. Replay 1.321 → 1.321 ID, zero persi e zero nuovi. Nessuna fonte attivata.
+Python 3.12: 654 test. Node 22: 59 test. Valutazione 177 casi senza errori, coverage, build e provisioning idempotente.
+Prossimo passo: revisione della PR. Dopo un eventuale merge autorizzato, verificare i primi risultati del ciclo ordinario e gli annunci in inglese.
+
 ## 29 novembre 2026 — Cadenza e copertura EURES
 
 [PR #154](https://github.com/nightlydeveloper8/eu-hr-internships/pull/154) integrata con squash `8adc681` dopo CI verde con Python 3.12. Due finestre EURES alle 16:17 e 04:17 UTC, budget di 45 minuti e timeout di 60. La seconda usa lo snapshot precedente per proseguire dai ricontrolli più vecchi. Collect importa l'ultimo snapshot completato.

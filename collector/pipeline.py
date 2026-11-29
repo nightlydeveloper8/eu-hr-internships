@@ -333,6 +333,16 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     if text_observation.get('kind')!='cache':
                         ineligible_italian_urls.add(allowed_url(record['url'],source))
                     continue
+            elif 'NO' in countries:
+                norwegian_eligibility=student_eligibility_for_country('NO',record['title'],record['text'],record.get('employment',''))
+                if norwegian_eligibility=='excluded':
+                    countries.remove('NO')
+                    if not countries:
+                        filter_reasons['student-eligibility-excluded']+=1
+                        ineligible_student_urls.add(allowed_url(record['url'],source))
+                        continue
+                elif countries==['NO']:
+                    eligibility=norwegian_eligibility
             elif len(countries)==1 and source.get('agency_slug_country')==countries[0]:
                 eligibility=student_eligibility_for_country(countries[0],record['title'],record['text'],record.get('employment',''))
                 if eligibility=='excluded':

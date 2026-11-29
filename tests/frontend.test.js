@@ -406,3 +406,20 @@ test('corporate listings expose only original posting metadata',()=>{
  assert.equal(corporateListingMetadata(job,{staffing_agency:true}),null);
  assert.equal(corporateListingMetadata({...job,link_status:'public-api-listed'}),null);
 });
+
+test('Norway is mapped and filters English and Norwegian advertisements separately', async () => {
+ const {EU_SHAPES} = await import('../src/eu-map.js');
+ assert.match(EU_SHAPES.NO.d, /^M/);
+ assert.ok(EU_SHAPES.NO.cy < EU_SHAPES.DK.cy);
+ const jobs = ['en','no','nb','nn'].map(code => ({
+  ...base, id:code, countries:['NO'], advertisement_language:{code},
+ }));
+ const dk = {...base, id:'dk', countries:['DK'], advertisement_language:{code:'da'}};
+ const counts = countryLanguageCounts([...jobs, dk]);
+ assert.deepEqual(languageBreakdown('NO', counts.NO).map(({kind}) => kind), ['english','local','local','local']);
+ assert.equal(languageBreakdown('DK', counts.DK)[0].kind, 'local');
+ assert.deepEqual([...jobs, dk].filter(job => matches(job, {...f, country:'NO', ad:'en'})).map(job => job.id), ['en']);
+ const params = shareableFilterParams({...f, country:'NO', ad:'nb'}, f);
+ assert.equal(readFilterParams(params, f).country, 'NO');
+ assert.equal(readFilterParams(params, f).ad, 'nb');
+});
