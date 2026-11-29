@@ -6,7 +6,7 @@
 
 EURES parte alle 04:17 UTC con budget di 480 richieste e timeout di 90 minuti. Usa fino a metà budget per i lookup dei noti dal meno recente, poi il filtro internship e le query a coppie ordinate per resa negli ultimi sette giorni. Un lookup HTTP 404 prova la chiusura. Collect può importare una volta lo snapshot completato da meno di 48 ore.
 
-[Dispatch EURES 46242982753](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46242982753) avviato. Prossimo passo: importare lo snapshot nel dispatch di collect e verificare gli aperti EURES, gli ID conservati e le durate.
+[Dispatch EURES 46242982753](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46242982753) riuscito in 1h20m47s, con 480 richieste, 239 lookup su 381 ID noti e 64 risposte 404. [Dispatch collect 46249533121](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46249533121) riuscito in 8m11s. Snapshot importato. Aperti EURES 98 → 333, aperti complessivi 413 → 647, ID catalogo 1266 → 1321, 0 persi. Prossimo controllo nel ciclo pianificato sulla rotazione dei lookup e sulla copertura entro 48 ore.
 
 ## 26 novembre 2026 — Gate distinti per la scoperta e le migrazioni
 
