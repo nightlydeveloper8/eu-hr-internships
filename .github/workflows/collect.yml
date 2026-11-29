@@ -118,13 +118,23 @@ jobs:
           if [ -n "$run_id" ]; then
             gh run download "$run_id" --name slow-hosts-state --dir .staging/slow-hosts
           fi
+      - name: Retrieve completed EURES state if available
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --workflow eures.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --name eures-state --dir .staging/eures
+          fi
       - name: Record per-country metric before this run
         run: python scripts/country_metric.py --json .staging/metrics/country-metric-before.json > /dev/null
       - name: Snapshot published inputs for cycle monitoring
         run: cp data/{catalog,coverage}.json .staging/metrics/
       - name: Require regular shards, merge and validate
         run: |
-          python -m collector.daily merge --shards 16 --slow-state .staging/slow-hosts/state.json
+          python -m collector.daily merge --shards 16 --slow-state .staging/slow-hosts/state.json --eures-state .staging/eures/state.json
           touch .staging/metrics/cycle-finalized
           python scripts/company_coverage.py
           python -m collector.pipeline --validate

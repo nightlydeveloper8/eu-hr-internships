@@ -13,6 +13,7 @@ record shape as the employer adapters, with three differences:
   copied: free text is scrubbed before classification.
 """
 import re
+from datetime import timedelta
 from urllib.parse import urlencode, urlsplit
 from .classify import canonical_url, fold, plain
 
@@ -217,7 +218,6 @@ def jobtech_records(source, client):
 
 EURES_API = 'https://europa.eu/eures/api/jv-searchengine/public'
 EURES_PAGE = 50  # the portal accepts 10, 25 or 50
-EURES_MAX_PAGES = 8
 EURES_OFFERING_MAX_PAGES = 30
 # Title queries are generated from data/hr-vocabulary.json: per language, one
 # relevance-ranked query combining the placement terms and the HR terms (the
@@ -229,32 +229,27 @@ EURES_LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl', 'pt', 'pl', 'sv', 'da', '
 EURES_EMPTY_PAGES = 2  # stop after this many consecutive pages without new HR internships
 
 
+EURES_EXCLUDED_SEARCH_TERMS = re.compile(
+    r'werk\s*student|working\s*student|trainee|graduate|alternance|ausbildung|pripravnik'
+)
+
+
 def eures_pair_queries():
-    """One placement term + one HR term per query (measured 18/11/2026: ~18% more
-    HR internships than one combined query per language)."""
-    from .classify import fold
+    """One student placement term and one HR term per query."""
     pairs = []
     for language in EURES_LANGUAGES:
         placements, hr_terms = vocabulary_search_terms(language)
-        pairs += [p + ' ' + h for p in placements for h in hr_terms]
+        pairs.extend(p + ' ' + h for p in placements for h in hr_terms)
     unique = {}
     for query in pairs:
-        unique.setdefault(fold(query), query)
+        key = fold(query)
+        if not EURES_EXCLUDED_SEARCH_TERMS.search(key):
+            unique.setdefault(key, query)
     return tuple(unique.values())
-
-
-def eures_queries():
-    queries = []
-    for language in EURES_LANGUAGES:
-        placements, hr_terms = vocabulary_search_terms(language)
-        if placements and hr_terms:
-            queries.append(' '.join(dict.fromkeys(placements + hr_terms)))
-    return tuple(queries)
 
 
 EURES_PAIR_QUERIES = eures_pair_queries()
 EURES_PAIR_PAGES = 3
-EURES_QUERIES = eures_queries()
 EURES_COUNTRY_ALIASES = {'EL': 'GR', 'UK': 'GB'}
 # Some services (e.g. the Dutch UWV) do not transmit the employer's name.
 EURES_UNDISCLOSED_EMPLOYER = 'Employer not disclosed (see EURES advertisement)'
@@ -386,13 +381,31 @@ def eures_detail_summary(detail, identifier):
                 availableLanguages=[detail['preferredLanguage']] if detail.get('preferredLanguage') else [])
 
 
-# Keep discovery the primary use of the existing request budget.
-EURES_PRIORITY_RECHECK_LIMIT = 5
+def eures_query_history(history, stamp):
+    cutoff = _instant(stamp) - timedelta(days=7)
+    return [entry for entry in history if cutoff <= _instant(entry['checked_at']) <= _instant(stamp)]
+
+
+def rank_eures_queries(queries, history):
+    pages, new = {}, {}
+    for entry in history:
+        for query, (pages_read, matches) in entry['queries'].items():
+            pages[query] = pages.get(query, 0) + pages_read
+            new[query] = new.get(query, 0) + matches
+    return sorted(queries, key=lambda q: (-new.get(q, 0) / (pages.get(q) or 1), pages.get(q, 0)))
 
 
 def eures_records(source, client):
     from .classify import classify_role
     records, requests, truncated, errors = {}, 0, [], []
+    stamp = source.get('collection_stamp')
+    history = eures_query_history(source.get('query_yield_history', []), stamp) if stamp else []
+    query_yield = {}
+    known_urls = set(source.get('historical_job_urls', source.get('known_job_urls', [])))
+    priority_urls = list(dict.fromkeys(source.get('priority_recheck_urls', source.get('known_job_urls', []))))
+    seen_urls = known_urls.union(priority_urls)
+    previous_lookups = source.get('lookup_checked_at', {})
+    lookup_checked_at = {url: previous_lookups[url] for url in priority_urls if url in previous_lookups}
 
     def read(criteria):
         nonlocal requests
@@ -406,8 +419,11 @@ def eures_records(source, client):
             record = eures_record(source, jv)
             if not record:
                 continue
-            if record['external_id'] not in records and classify_role(record['title'], record['text'], record['employment']):
-                matches += 1
+            if record['url'] not in seen_urls:
+                seen_urls.add(record['url'])
+                role = classify_role(record['title'], record['text'], record['employment'])
+                if role and role['internship_type'] == 'internship':
+                    matches += 1
             records.setdefault(record['external_id'], record)
         return jvs, matches
 
@@ -422,6 +438,10 @@ def eures_records(source, client):
                     raise
                 errors.append(dict(query=label, page=page, error=str(exc)[:160]))
                 return
+            if stop_without_matches:
+                counts = query_yield.setdefault(label, [0, 0])
+                counts[0] += 1
+                counts[1] += matches
             empty = 0 if matches else empty + 1
             if len(jvs) < EURES_PAGE or (stop_without_matches and empty >= EURES_EMPTY_PAGES):
                 return
@@ -443,16 +463,14 @@ def eures_records(source, client):
             budget_stop.append(label)
             truncated.append(label)
 
-    # Check a small oldest-first slice before query pagination can consume
-    # the request budget. Prefer search summaries when a posting appears in both.
     closed, rechecked, detail_errors = [], {}, []
-    known_urls = source.get('known_job_urls', [])
-    max_known = source.get('max_known_checks', 40)
-    priority_urls = list(dict.fromkeys(source.get('priority_recheck_urls', [])))
-    priority_urls = priority_urls[:min(EURES_PRIORITY_RECHECK_LIMIT, max_known)]
+    max_lookups = source.get('max_requests', 480) // 2
+    initial_requests = getattr(client, 'requests', 0)
+    lookup_attempts = 0
 
     def lookup(url):
         nonlocal requests
+        requests += 1
         identifier = urlsplit(url).path.rstrip('/').split('/')[-1]
         try:
             jv = client.json(EURES_API + '/jv/id/' + identifier + '?requestLang=en&preferredLang=en')
@@ -460,14 +478,22 @@ def eures_records(source, client):
             if getattr(exc, 'code', None) != 404:
                 raise
             closed.append(url)
+            if stamp:
+                lookup_checked_at[url] = stamp
             return None
-        requests += 1
-        if jv.get('id') and str(jv['id']) != identifier:
+        if str(jv.get('id')) != identifier:
             detail_errors.append(dict(url=url, error='EURES detail returned a different vacancy identifier'))
             return None
+        if stamp:
+            lookup_checked_at[url] = stamp
         return eures_record(source, eures_detail_summary(jv, identifier))
 
-    for url in priority_urls:
+    for index, url in enumerate(priority_urls):
+        # Reserve at most half the request budget for lookups, including robots.
+        used = getattr(client, 'requests', initial_requests + index) - initial_requests
+        if max(index, used) + (2 if index == 0 else 1) > max_lookups:
+            break
+        lookup_attempts += 1
         try:
             record = lookup(url)
         except Exception as exc:
@@ -483,25 +509,16 @@ def eures_records(source, client):
 
     guarded('positionOffering=internship', lambda page: eures_criteria(offering=['internship'], page=page),
             EURES_OFFERING_MAX_PAGES, False)
-    # 2. Pair queries (placement term + HR term), highest-volume languages first.
-    for query in source.get('queries', EURES_PAIR_QUERIES):
+    queries = [q for q in source.get('queries', EURES_PAIR_QUERIES)
+               if not EURES_EXCLUDED_SEARCH_TERMS.search(fold(q))]
+    for query in rank_eures_queries(queries, history):
         guarded(query, lambda page, q=query: eures_criteria(keywords=[q], page=page), EURES_PAIR_PAGES, True)
-    # 3. Combined per-language queries add a few extra matches when time remains.
-    for query in source.get('combined_queries', EURES_QUERIES):
-        guarded(query, lambda page, q=query: eures_criteria(keywords=[q], page=page), EURES_MAX_PAGES, True)
     closed = [url for url in closed if urlsplit(url).path.rstrip('/').split('/')[-1] not in records]
     for identifier, record in rechecked.items():
         records.setdefault(identifier, record)
-    # Known vacancies outside today's result windows: explicit status only.
-    tail = [url for url in known_urls if url not in priority_urls][:max_known-len(priority_urls)]
-    for url in ([] if budget_stop else tail):
-        identifier = urlsplit(url).path.rstrip('/').split('/')[-1]
-        if identifier in records:
-            continue
-        record = lookup(url)
-        if record:
-            records[record['external_id']] = record
-    if errors and not records:
+    if stamp and query_yield:
+        history.append(dict(checked_at=stamp, queries=query_yield))
+    if errors and not records and not closed:
         raise ValueError('EURES search unavailable: ' + errors[0]['error'])
     # The same vacancy is sometimes republished under a new id (a repost, or a
     # second language version). Keep the most recent copy only.
@@ -516,6 +533,8 @@ def eures_records(source, client):
         **({'detail_errors': detail_errors[:20]} if detail_errors else {}),
         budget_stopped_at=budget_stop[0] if budget_stop else None,
         complete=False, closure_complete=False, queries=requests, truncated_queries=truncated,
+        lookup_checked_at=lookup_checked_at, query_yield_history=history,
+        lookup_attempts=lookup_attempts, lookup_queue_size=len(priority_urls),
         published_records=len(records), verified_closed_urls=closed, snapshot_kind='public-api-query-inventory',
         discovery_scope=source.get('discovery_scope')))
 

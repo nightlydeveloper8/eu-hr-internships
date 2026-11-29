@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from collector.classify import stable_id
-from collector.daily import fingerprint, merge, provision, split_collection_sources
+from collector.daily import eures_rechecks, eures_sources, fingerprint, merge, provision, split_collection_sources
 from collector.pipeline import ROOT, read, write
 
 
@@ -17,7 +17,8 @@ class SlowHostStateTests(unittest.TestCase):
         self.snapshot_time = '2026-11-25T03:17:00+00:00'
         sources = read(ROOT/'data/sources.json', [])
         self.slow = next(s for s in sources if s.get('slow_collection_lane'))
-        self.regular = next(s for s in sources if s['id'] == 'public-eu-eures')
+        self.regular = next(s for s in sources if s['id'] == 'public-se-jobtech')
+        self.eures = next(s for s in sources if s['id'] == 'public-eu-eures')
         self.sources = [self.slow, self.regular]
         url = 'https://www.gigroup.it/offerte-lavoro-dettaglio/milano-stage-risorse-umane/123'
         self.prior = dict(id=stable_id(self.slow['id'],url),external_id=url,
@@ -26,7 +27,7 @@ class SlowHostStateTests(unittest.TestCase):
                           category='hr-generalist',categories=['hr-generalist'],
                           internship_type='internship',internship_confidence='confirmed',
                           workplace_languages=[],status='open',missing_count=2,
-                          last_seen_at=self.stamp,last_verified_at=self.stamp,
+                          last_seen_at=self.stamp,last_verified_at=self.stamp,first_discovered_at=self.stamp,
                           verification=dict(state='verified',policy_version=2))
         write(self.root/'catalog.json', {'jobs': [self.prior]})
         self.inputs = self.root/'results'
@@ -70,6 +71,44 @@ class SlowHostStateTests(unittest.TestCase):
         write(self.root/'catalog.json', {'jobs': [dict(jobs[0],missing_count=1)]})
         jobs,_ = self.merge_state()
         self.assertEqual(jobs[0]['missing_count'],1)
+
+    def test_eures_lane_merges_independently_and_keeps_prior_ids(self):
+        self.sources.append(self.eures)
+        regular, slow = split_collection_sources(self.sources)
+        self.assertEqual(regular, [self.regular])
+        self.assertEqual(slow, [self.slow])
+        self.assertEqual(eures_sources(self.sources), [self.eures])
+        url = 'https://europa.eu/eures/portal/jv-se/jv-details/ABC'
+        prior = dict(self.prior, id=stable_id(self.eures['id'], 'ABC'), external_id='ABC',
+                     source_id=self.eures['id'], source_type='eures-search', url=url, apply_url=url,
+                     employer='Sample EURES Employer',
+                     valid_through='2026-11-24')
+        write(self.root/'catalog.json', {'jobs': [self.prior, prior]})
+        state = self.root/'eures.json'
+        boundary = self.stamp.replace('25T', '23T')
+        write(state, self.payload(self.eures, boundary))
+        with patch('collector.daily.now', return_value=self.stamp), patch(
+                'collector.daily.provision_files', return_value=([],self.sources)):
+            result, coverage, _ = merge(self.inputs,1,self.root,'test',eures_state=state)
+            self.assertNotIn(self.eures['id'], {row['id'] for row in coverage['sources']})
+            previous = next(job for job in result['jobs'] if job['id']==prior['id'])
+            self.assertEqual((previous['status'], previous['missing_count']), ('unverified', 2))
+            payload = self.payload(self.eures, self.snapshot_time)
+            payload['parts'][0]['report']['verified_closed_urls'] = [url]
+            write(state, payload)
+            result, coverage, _ = merge(self.inputs,1,self.root,'test',eures_state=state)
+        closed = next(job for job in result['jobs'] if job['id']==prior['id'])
+        self.assertEqual(closed['status'], 'closed')
+        self.assertIn('404', closed['closure_reason'])
+        self.assertEqual({job['id'] for job in result['jobs']}, {self.prior['id'], prior['id']})
+
+    def test_rechecks_sort_oldest_first_and_omit_closed(self):
+        def job(url, seen, status='open'):
+            return dict(source_id=self.eures['id'], url=url, last_seen_at=seen, status=status)
+        jobs = [job('open', self.stamp), job('unverified', self.snapshot_time, 'unverified'),
+                job('checked', self.snapshot_time), job('closed', self.snapshot_time, 'closed')]
+        self.assertEqual(eures_rechecks(jobs, self.eures['id'], {'checked': self.stamp}),
+                         ['unverified', 'checked', 'open'])
 
     def test_provisioning_does_not_create_a_duplicate_slow_host_crawler(self):
         companies = read(ROOT/'data/companies.json', [])

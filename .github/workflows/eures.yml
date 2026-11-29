@@ -1,0 +1,32 @@
+name: EURES collection
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eures-collection
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      COLLECTOR_RUN_ID: ${{ github.run_id }}/${{ github.run_attempt }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recheck known vacancies and discover HR internships
+        run: python -m collector.daily collect --shards 1 --workers 1 --eures-lane --output .staging/eures/state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eures-state
+          path: .staging/eures/state.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 3

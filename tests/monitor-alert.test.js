@@ -184,7 +184,7 @@ test('One missing ID alerts even when total records increase', () => {
 
 test('Open internship alert excludes an exact 15% drop', () => {
   const close = count => ({jobs: openCatalog.jobs.map((job, i) =>
-    i < count ? {...job, status: 'closed'} : job)});
+    i < count ? {...job, status: 'unverified'} : job)});
   assert.deepEqual(compare(close(3)), []);
   assert.match(compare(close(4))[0], /20 → 16/);
 });
@@ -194,7 +194,10 @@ test('EURES alerts on failure or zero postings, independently of HR matches', ()
   assert.deepEqual(compare(openCatalog, [], [{...eures, collected: 1}]), []);
   assert.match(compare(openCatalog, [], [{...eures, collected: 0}])[0], /0 postings/);
   assert.match(compare(openCatalog, [], [{...eures, status: 'failed'}])[0], /failed/);
-  assert.deepEqual(compare(openCatalog, [], [{...eures, checked_at: cycleStart, collected: 0}]), []);
+  const old = {...eures, checked_at: '2026-11-20T05:00:00Z', collected: 0};
+  const imported = {...old, checked_at: '2026-11-21T05:00:00Z'};
+  assert.match(compare(openCatalog, [old], [imported])[0], /0 postings/);
+  assert.deepEqual(compare(openCatalog, [imported], [imported]), []);
 });
 
 test('Source failures alert strictly above 20% among recent successes attempted again', () => {

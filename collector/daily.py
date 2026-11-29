@@ -16,7 +16,6 @@ from .runtime import BudgetClient,PageCache
 LOG=logging.getLogger(__name__)
 MAX_SHARD_AGE=timedelta(hours=24)
 MAX_SLOW_STATE_AGE=timedelta(hours=48)
-EURES_RECHECK_AGE=timedelta(hours=24)
 CLOCK_SKEW=timedelta(minutes=5)
 
 def collection_run_id(shards,run_id=None):
@@ -103,7 +102,7 @@ def source_shard(source, shards, shared_hosts):
 def fingerprint(sources):return hashlib.sha256(json.dumps(sources,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 def split_collection_sources(sources):
-    enabled=[source for source in sources if source.get('enabled')]
+    enabled=[source for source in sources if source.get('enabled') and source['adapter']!='eures-search']
     slow_hosts={host for source in enabled if source.get('slow_collection_lane')
                 for host in source['allowed_hosts']}
     regular, slow = [], []
@@ -113,12 +112,32 @@ def split_collection_sources(sources):
     return regular, slow
 
 
-def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False):
+def eures_sources(sources):
+    return [source for source in sources if source.get('enabled') and source['adapter']=='eures-search']
+
+
+def eures_rechecks(jobs, source_id, lookups):
+    candidates = []
+    for job in jobs:
+        if job['source_id'] != source_id or job['status'] not in ('open', 'unverified'):
+            continue
+        observed = lookups.get(job['url']) or job.get('last_seen_at')
+        try:
+            checked = collection_time(observed)
+        except ValueError:
+            checked = datetime.min.replace(tzinfo=timezone.utc)
+        candidates.append((checked, job['url']))
+    return list(dict.fromkeys(url for _, url in sorted(candidates)))
+
+
+def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False):
     if shards<1 or not 0<=shard<shards:raise ValueError('Invalid shard')
     run_id=collection_run_id(shards,run_id)
     companies,sources=provision_files()
     regular,slow=split_collection_sources(sources)
-    enabled=slow if slow_lane else regular
+    if slow_lane and eures_lane:
+        raise ValueError('Select one independent collection lane')
+    enabled=eures_sources(sources) if eures_lane else slow if slow_lane else regular
     if source_ids and set(source_ids)-{s['id'] for s in enabled}:raise ValueError('Unknown or disabled source IDs in collection lane: '+str(sorted(set(source_ids)-{s['id'] for s in enabled})))
     shared_hosts=shared_collection_hosts(enabled)
     selected=[s for s in enabled if source_shard(s,shards,shared_hosts)==shard and (not source_ids or s['id'] in source_ids)]
@@ -127,22 +146,16 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     identity_reviews=[r for r in read(ROOT/'data/employer-identity-reviews.json',[])
                       if r.get('source_id') in selected_ids]
     validate_reviews(identity_reviews,selected)
-    counts={r['id']:r.get('collected',0) for r in read(ROOT/'data/coverage.json',{}).get('sources',[])}
+    previous={r['id']:r for r in read(ROOT/'data/coverage.json',{}).get('sources',[])}
+    counts={sid:r.get('collected',0) for sid,r in previous.items()}
     known={}
     known_titles={}
-    eures_rechecks=[]
-    stamp=now();cutoff=collection_time(stamp)-EURES_RECHECK_AGE
-    for job in read(ROOT/'data/catalog.json',{}).get('jobs',[]):
+    stamp=now()
+    jobs=read(ROOT/'data/catalog.json',{}).get('jobs',[])
+    for job in jobs:
         if job.get('status')!='closed':
             known.setdefault(job['source_id'],[]).append(job['url'])
             known_titles.setdefault(job['source_id'],{})[job['url']]=job['title']
-            if job['source_id']=='public-eu-eures' and job.get('last_verified_at'):
-                try:
-                    last_seen=collection_time(job['last_seen_at'])
-                except (KeyError, TypeError, ValueError):
-                    continue
-                if last_seen <= cutoff:
-                    eures_rechecks.append((last_seen, job['url']))
     regional={}
     for company in companies:
         research=[company[key] for key in ('friesland_research','groningen_research','drenthe_research','utrecht_research','flevoland_research') if company.get(key)]
@@ -162,8 +175,13 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     def work(source):
         source=dict(reviewed_source(source,identity_reviews),known_job_urls=known.get(source['id'],[]),
                     known_job_titles=known_titles.get(source['id'],{}))
-        if source['id']=='public-eu-eures':
-            source['priority_recheck_urls']=[url for _,url in sorted(eures_rechecks)]
+        if eures_lane:
+            prior=previous.get(source['id'],{})
+            lookups=prior.get('lookup_checked_at',{})
+            source.update(priority_recheck_urls=eures_rechecks(jobs,source['id'],lookups),
+                          historical_job_urls=[job['url'] for job in jobs if job['source_id']==source['id']],
+                          lookup_checked_at=lookups, query_yield_history=prior.get('query_yield_history',[]),
+                          collection_stamp=stamp)
         started=time.monotonic();client=BudgetClient(seconds=seconds or source.get('collection_seconds',180 if source['adapter'] in ('employer-sitemap','employer-index') else 120),max_requests=source.get('max_requests',180),delay=source.get('collection_delay',.5))
         client.reuse_last_get=bool(source.get('slow_collection_lane'))
         if source.get('retry_transient_reads'):
@@ -182,6 +200,9 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         # They are local early exits, not successful HTTP reads or new vacancies.
         if client.retry_hosts or client.retry_outcomes:report['retry_outcomes']=dict(client.retry_outcomes)
         if client.rate_limited_skips:report['rate_limited_skips']=client.rate_limited_skips
+        if eures_lane and report['status']=='failed':
+            report.update(lookup_checked_at=source['lookup_checked_at'],
+                          query_yield_history=source['query_yield_history'])
         return part
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures={pool.submit(work,s):s for s in selected}
@@ -214,7 +235,7 @@ def employer_report(companies,sources,parts,stamp,catalog_jobs=None):
     countries=[dict(code=code,name=name,companies_identified=sum(code in r['candidate_countries'] for r in rows),states=dict(Counter(r['state'] for r in rows if code in r['candidate_countries']))) for code,name in COUNTRIES.items()]
     return dict(generated_at=stamp,exhaustive=False,summary=summary,country_counting='Candidate country membership; multi-country employers counted once per country. Actual job locations require published evidence.',countries=countries,employers=rows)
 
-def load_slow_parts(path,sources,prior_report,clock):
+def load_slow_parts(path,sources,prior_report,clock,*,lane='slow-host',max_duration=timedelta(0)):
     """Consume an independent snapshot at most once, without gating publish."""
     if path is None or not path.is_file():
         return []
@@ -224,12 +245,14 @@ def load_slow_parts(path,sources,prior_report,clock):
         payload=read(path,{})
         if (payload['schema_version']!=1 or payload['shards']!=1 or payload['shard']!=0
                 or not payload['complete'] or payload['registry_fingerprint']!=fingerprint(sources)):
-            raise ValueError('Wrong schema, incomplete state or changed slow source registry')
-        validate_shard_times(payload,clock,MAX_SLOW_STATE_AGE)
+            raise ValueError('Wrong schema, incomplete state or changed source registry')
+        finished = validate_shard_times(payload,clock,MAX_SLOW_STATE_AGE+max_duration)
+        if clock-finished >= MAX_SLOW_STATE_AGE:
+            raise ValueError('Snapshot is at least 48 hours old')
         parts=payload['parts']
         ids=[part['report']['id'] for part in parts]
         if len(ids)!=len(expected) or set(ids)!=expected:
-            raise ValueError('Slow source assignments do not match')
+            raise ValueError('Independent source assignments do not match')
         accepted=[]
         for part in parts:
             report=part['report']
@@ -237,18 +260,18 @@ def load_slow_parts(path,sources,prior_report,clock):
             if last and collection_time(report['checked_at'])<=collection_time(last):
                 continue
             if any(job['source_id']!=report['id'] for job in part['jobs']):
-                raise ValueError('Unexpected source in slow vacancy')
+                raise ValueError('Unexpected source in independent vacancy')
             validate_catalog(dict(schema_version=1,countries=COUNTRIES,jobs=part['jobs']))
             # Independent snapshots provide positive observations and explicit
             # closures. Regular absence accounting uses synchronous inventories.
             accepted.append(dict(part,closure_eligible=[]))
         return accepted
     except (OSError,ValueError,KeyError,TypeError,AttributeError,AssertionError) as exc:
-        LOG.warning('Ignoring unavailable slow-host state: %s',exc)
+        LOG.warning('Ignoring unavailable %s state: %s',lane,exc)
         return []
 
 
-def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None):
+def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_state=None):
     if shards<1:raise ValueError('Invalid shard count')
     run_id=collection_run_id(shards,run_id);clock=collection_time(now());finished_times=[]
     companies,sources=provision_files()
@@ -270,16 +293,19 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None):
     stamp=max(finished_times).isoformat()
     prior_report=read(output/'coverage.json',{})
     parts.extend(load_slow_parts(slow_state,slow,prior_report,collection_time(stamp)))
-    result,coverage=finalize(sources,enabled+slow,read(output/'catalog.json',{'jobs':[]}),prior_report,parts,stamp,output)
+    eures=eures_sources(sources)
+    parts.extend(load_slow_parts(eures_state,eures,prior_report,collection_time(stamp),lane='EURES',max_duration=timedelta(minutes=90)))
+    result,coverage=finalize(sources,enabled+slow+eures,read(output/'catalog.json',{'jobs':[]}),prior_report,parts,stamp,output)
     employers=employer_report(companies,sources,parts,stamp,result['jobs'])
     write(output/'employer-collection.json',employers)
     LOG.info('All-employer collection: %s',employers['summary']);return result,coverage,employers
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('command',choices=['provision','collect','merge']);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=8);p.add_argument('--workers',type=int,default=6);p.add_argument('--output',type=Path);p.add_argument('--inputs',type=Path,default=ROOT/'.staging/results');p.add_argument('--sources',nargs='+');p.add_argument('--seconds',type=int);p.add_argument('--slow-lane',action='store_true',help='Collect only independently scheduled slow hosts');p.add_argument('--slow-state',type=Path,help='Optional independent snapshot to merge');p.add_argument('--run-id',help='Shared ID for this collection run; defaults to COLLECTOR_RUN_ID');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('command',choices=['provision','collect','merge']);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=8);p.add_argument('--workers',type=int,default=6);p.add_argument('--output',type=Path);p.add_argument('--inputs',type=Path,default=ROOT/'.staging/results');p.add_argument('--sources',nargs='+');p.add_argument('--seconds',type=int);p.add_argument('--slow-lane',action='store_true',help='Collect only independently scheduled slow hosts');p.add_argument('--slow-state',type=Path,help='Optional independent snapshot to merge');p.add_argument('--run-id',help='Shared ID for this collection run; defaults to COLLECTOR_RUN_ID')
+    p.add_argument('--eures-lane',action='store_true');p.add_argument('--eures-state',type=Path);a=p.parse_args()
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
     if a.command=='provision':
         c,s=provision_files();print(len(c),'employers;',sum(x.get('enabled',False) for x in s),'active collectors')
-    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane)
-    else:merge(a.inputs,a.shards,a.output or ROOT/'data',a.run_id,slow_state=a.slow_state)
+    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane,eures_lane=a.eures_lane)
+    else:merge(a.inputs,a.shards,a.output or ROOT/'data',a.run_id,slow_state=a.slow_state,eures_state=a.eures_state)
 if __name__=='__main__':main()
