@@ -9,9 +9,10 @@ Prossimo passo: revisione della PR. Dopo un eventuale merge autorizzato, verific
 
 ## 29 novembre 2026 — Cadenza e copertura EURES
 
-[PR #154](https://github.com/nightlydeveloper8/eu-hr-internships/pull/154) integrata con squash `8adc681` dopo CI verde con Python 3.12. Due finestre EURES alle 16:17 e 04:17 UTC, budget di 45 minuti e timeout di 60. La seconda usa lo snapshot precedente per proseguire dai ricontrolli più vecchi. Collect importa l'ultimo snapshot completato.
-Il monitor misura copertura a 24 e 48 ore, età, arretrato e capacità. La scoperta sale a 40 attivazioni o migrazioni sotto 20 minuti misurati e torna a 20 da quella soglia.
-Baseline [EURES 46242982753](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46242982753) con 480 richieste e 333 aperti dopo collect. Primo [dispatch EURES 46301944563](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46301944563) avviato. Restano le misure dei due dispatch e di collect, con confronto degli ID.
+[PR #154](https://github.com/nightlydeveloper8/eu-hr-internships/pull/154) integrata con squash `8adc681` e CI verde con Python 3.12. EURES alle 16:17 e 04:17 UTC, budget 45 minuti e timeout 60.
+Due dispatch EURES in [45m14s](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46301944563) e [47m22s](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46306253669). 353/353 ID entro 24 h e 353/353 entro 48 h, ricontrollo più vecchio 1.37 h, 0 mai ricontrollati.
+[collect 8m50s](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46310774592) ha importato il secondo snapshot. 1321 → 1321 ID, 0 persi. Aperti totali 645. Richieste EURES per giro 480 → 270 / 270. Aperti EURES 333 → 330.
+Monitor a 36 ore e soglia di capacità 0,6 volte gli ID noti. Discovery a 40 sotto 20 minuti, a 20 dalla soglia. Prossimo controllo sul ciclo ordinario a 12 ore.
 
 ## 29 novembre 2026 — Corsia EURES indipendente
 
