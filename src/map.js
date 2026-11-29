@@ -34,7 +34,7 @@ export function countryFacts(c = {verified:0, unverified:0, applicationConfirmed
   return rows;
 }
 
-// Draws the EU-27 + CH + GB map into `svg`. Returns {select(code), zoom(step), reset()} for the app to keep in sync.
+// Draws the EU-27 + CH + GB + NO map into `svg`. Returns {select(code), zoom(step), reset()} for the app to keep in sync.
 export function drawMap({svg, tooltip, wrap, benelux, counts, names, onSelect, languages = () => ''}) {
   svg.setAttribute('viewBox', MAP_VIEWBOX);
   svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');

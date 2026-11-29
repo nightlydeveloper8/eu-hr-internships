@@ -1,4 +1,4 @@
-// Regenerates src/eu-map.js (EU-27 + Switzerland + United Kingdom map paths) from Natural Earth 1:50m via world-atlas (public domain).
+// Regenerates src/eu-map.js (EU-27 + Norway + Switzerland + United Kingdom map paths) from Natural Earth 1:50m via world-atlas (public domain).
 // Dev-only, not needed for the daily build:
 //   npm install --no-save world-atlas@2 topojson-client d3-geo && node scripts/generate_eu_map.mjs src/eu-map.js
 import {readFileSync, writeFileSync} from 'node:fs';
@@ -9,7 +9,7 @@ const out = process.argv[2];
 const topo = JSON.parse(readFileSync(new URL('../node_modules/world-atlas/countries-50m.json', import.meta.url)));
 const all = feature(topo, topo.objects.countries).features;
 
-const EU = {AT:'040',BE:'056',BG:'100',HR:'191',CY:'196',CZ:'203',DK:'208',EE:'233',FI:'246',FR:'250',DE:'276',GR:'300',HU:'348',IE:'372',IT:'380',LV:'428',LT:'440',LU:'442',MT:'470',NL:'528',PL:'616',PT:'620',RO:'642',SK:'703',SI:'705',ES:'724',SE:'752',CH:'756',GB:'826'};
+const EU = {AT:'040',BE:'056',BG:'100',HR:'191',CY:'196',CZ:'203',DK:'208',EE:'233',FI:'246',FR:'250',DE:'276',GR:'300',HU:'348',IE:'372',IT:'380',LV:'428',LT:'440',LU:'442',MT:'470',NL:'528',PL:'616',PT:'620',RO:'642',SK:'703',SI:'705',ES:'724',SE:'752',CH:'756',GB:'826',NO:'578'};
 const byNum = Object.fromEntries(Object.entries(EU).map(([a, n]) => [n, a]));
 
 // Keep only the European parts of each country (drops overseas territories, Canaries, Azores, Madeira).
@@ -36,7 +36,7 @@ for (const f of eu) {
   countries[code] = {d: path(f), cx: +cx.toFixed(1), cy: +cy.toFixed(1), small: Math.max(x1 - x0, y1 - y0) < 22};
 }
 // Visual label anchors for countries whose geometric centroid falls awkwardly.
-const nudge = {FR: [2, 46.6], SE: [15.5, 62.5], FI: [26, 63], IT: [12.6, 42.8], HR: [16.2, 45.3], DK: [9.2, 56], GR: [22, 39.5], PT: [-8, 39.8]};
+const nudge = {FR: [2, 46.6], SE: [15.5, 62.5], FI: [26, 63], IT: [12.6, 42.8], HR: [16.2, 45.3], DK: [9.2, 56], NO: [9.2, 61.2], GR: [22, 39.5], PT: [-8, 39.8]};
 for (const [code, ll] of Object.entries(nudge)) { const [x, y] = projection(ll); countries[code].cx = +x.toFixed(1); countries[code].cy = +y.toFixed(1); }
 
 const context = all.filter(f => !byNum[f.id] && f.geometry)

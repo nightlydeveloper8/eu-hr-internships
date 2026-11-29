@@ -137,7 +137,15 @@ class PublicDuplicateTests(unittest.TestCase):
 
 
 class CountryMetricTests(unittest.TestCase):
-    def test_metric_has_29_rows_and_compares_before_after(self):
+    def test_scandinavian_search_pairs(self):
+        from collector.public_sources import EURES_PAIR_QUERIES
+        self.assertIn('praktikplads hr', EURES_PAIR_QUERIES)
+        self.assertIn('praksis rekruttering', EURES_PAIR_QUERIES)
+        self.assertIn('sommerinternship hr', EURES_PAIR_QUERIES)
+        self.assertEqual(EURES_PAIR_QUERIES.count('internship hr'), 1)
+        self.assertFalse(any('trainee' in q for q in EURES_PAIR_QUERIES))
+
+    def test_metric_has_30_rows_and_compares_before_after(self):
         catalog = dict(updated_at='2026-11-17', jobs=[
             dict(countries=['SE'], status='open', internship_type='internship', advertisement_language={'code': 'sv'}),
             dict(countries=['SE'], status='open', internship_type='working-student', advertisement_language={'code': 'en'}),
@@ -146,7 +154,7 @@ class CountryMetricTests(unittest.TestCase):
         coverage = dict(sources=[dict(id='s1', status='ok'), dict(id='s2', status='partial', records_inspected=0)])
         sources = [dict(id='s1', enabled=True, target_countries=['SE']), dict(id='s2', enabled=True, target_countries=['SE'])]
         result = country_metric.metric(catalog, coverage, sources)
-        self.assertEqual(len(result['rows']), 29)
+        self.assertEqual(len(result['rows']), 30)
         se = next(r for r in result['rows'] if r['code'] == 'SE')
         self.assertEqual((se['verified_open'], se['to_verify'], se['sources_functioning'], se['sources_enabled']), (2, 1, 1, 2))
         self.assertEqual((se['verified_internships'], se['verified_english'], se['verified_local']), (1, 1, 1))
@@ -224,6 +232,21 @@ class EuresAdapterTests(unittest.TestCase):
         self.assertEqual(titles, [('HR Intern', ('GR',)), ('HR Praktikum', ('CH',)), ('Internship HR', ('BE',))])
         self.assertEqual(next(j for j in part['jobs'] if j['countries'] == ['CH'])['city'], 'Zürich')
         self.assertTrue(all(j['link_status'] == 'public-api-listed' and j['status'] == 'unverified' for j in part['jobs']))
+
+    def test_norwegian_search_to_pipeline(self):
+        good = dict(EURES_PAGE['jvs'][0], title='Sommerinternship – HR', locationMap={'NO': ['NO08']},
+                    availableLanguages=['nb'], description='Hos oss får du erfaring med HR. Vi ønsker deg velkommen til å søke på stillingen.')
+        trainee = dict(good, id='NO-TRAINEE', title='HR Trainee', description='A curricular placement during your studies.')
+
+        class NorwegianClient(FakeEuresClient):
+            def post_json(self, url, payload):
+                return {'jvs': [good, trainee]}
+
+        part = process_source(eures_source(target_countries=['NO']), NorwegianClient(), '2026-11-17T08:00:00+00:00')
+        job, = part['jobs']
+        self.assertEqual((job['title'], job['countries']), (good['title'], ['NO']))
+        self.assertEqual(job['advertisement_language']['code'], 'nb')
+        self.assertEqual(job['status'], 'unverified')
 
     def test_eures_copy_yields_to_employer_and_national_listings(self):
         own = dict(id='a', source_id='greenhouse-x', employer='Splendor Plant AB', title='HR Intern', countries=['SE'],

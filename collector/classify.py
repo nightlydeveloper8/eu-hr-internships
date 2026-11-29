@@ -6,10 +6,9 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode, quote
 
 COUNTRIES = dict(AT='Austria', BE='Belgium', BG='Bulgaria', HR='Croatia', CY='Cyprus', CZ='Czechia', DK='Denmark', EE='Estonia', FI='Finland', FR='France', DE='Germany', GR='Greece', HU='Hungary', IE='Ireland', IT='Italy', LV='Latvia', LT='Lithuania', LU='Luxembourg', MT='Malta', NL='Netherlands', PL='Poland', PT='Portugal', RO='Romania', SK='Slovakia', SI='Slovenia', ES='Spain', SE='Sweden')
 EU27 = dict(COUNTRIES)
-# Non-EU countries in scope (Phase 4): internships there need a permit or visa for most students.
-NON_EU = dict(CH='Switzerland', GB='United Kingdom')
+NON_EU = dict(CH='Switzerland', GB='United Kingdom', NO='Norway')
 COUNTRIES.update(NON_EU)
-LANGUAGES = dict(en='English', nl='Dutch', fr='French', de='German', es='Spanish', it='Italian', pt='Portuguese', pl='Polish', sv='Swedish', da='Danish', fi='Finnish', el='Greek', cs='Czech', ro='Romanian', hu='Hungarian', bg='Bulgarian', hr='Croatian', sk='Slovak', sl='Slovenian', et='Estonian', lv='Latvian', lt='Lithuanian', mt='Maltese', ga='Irish', uk='Ukrainian')
+LANGUAGES = dict(en='English', nl='Dutch', fr='French', de='German', es='Spanish', it='Italian', pt='Portuguese', pl='Polish', sv='Swedish', da='Danish', no='Norwegian', nb='Norwegian Bokmål', nn='Norwegian Nynorsk', fi='Finnish', el='Greek', cs='Czech', ro='Romanian', hu='Hungarian', bg='Bulgarian', hr='Croatian', sk='Slovak', sl='Slovenian', et='Estonian', lv='Latvian', lt='Lithuanian', mt='Maltese', ga='Irish', uk='Ukrainian')
 CATEGORIES = {
  'talent-acquisition': ('Talent acquisition & recruitment', r'talent acquisition|recruit(?:ment|ing|er)?|recrutement|recrutamento|reclutamiento|reclutamento|werving|rekrut|rekryter|personalgewinnung|(?:talent|candidate) sourc(?:ing|er)'),
  'people-operations': ('People operations & culture', r'people (?:operations|ops|and culture|& culture|& organisation|& organization|process)|personalkultur'),
@@ -26,8 +25,11 @@ CATEGORIES = {
 }
 PLACEMENT_TITLE = r'\bintern\b|\binternship|\bstag(?:e|es|iair|iaire|ista|io)\b|praktik|placement|tirocin|estagi|practicas|stagiu|meewerkstage|afstudeer'
 STUDENT_PLACEMENT = r'curricular|currently (?:enrolled|pursuing|studying)|enrolled (?:in|at|as)|still (?:a )?student|during your stud|as part of your (?:studies|degree|programme|program)|ingeschreven|studerende|nel corso degli studi|iscritt[oaie] (?:a|al|ad|presso)|convention de stage|pflichtpraktikum|learning agreement|stageovereenkomst|internship agreement|university placement|placement year|sandwich year|in het kader van je (?:studie|opleiding)|im rahmen (?:deines|ihres) studiums'
-STUDENT_JOB = r'werk[ -]?stud(?:ent|ierende)\w*|working.students?|student(?:ische)? (?:assistant|hilfskraft|aushilfe|job)|studentisch(?:e(?:[:*_-]r)?|er|en|em|es)[ -]+(?:mitarbeiter(?:[:*_-]?in(?:nen)?)?|hilfskraft|hilfskrafte)|studentenjob|studentermedhjaelper'
-INTERNSHIP = r'\b(?:meewerk|afstudeer)stage\b|\bintern(?:ship|ships|s)?\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel'
+STUDENT_JOB = r'werk[ -]?stud(?:ent|ierende)\w*|working.students?|student(?:ische)? (?:assistant|hilfskraft|aushilfe|job)|studentisch(?:e(?:[:*_-]r)?|er|en|em|es)[ -]+(?:mitarbeiter(?:[:*_-]?in(?:nen)?)?|hilfskraft|hilfskrafte)|studentenjob|studentermedhj(?:æ|ae)lper\w*'
+INTERNSHIP = r'\b(?:meewerk|afstudeer)stage\b|\b(?:intern(?:ship|ships|s)?|sommerinternship)\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel'
+# These terms can also mean work experience or ordinary summer employment.
+NORWEGIAN_STUDENT_PLACEMENT = r'\b(?:(?:som (?:en )?del av|inngar (?:som (?:en )?del av|i)) (?:studiet|utdanning\w*)|gir studiepoeng)\b'
+CONTEXTUAL_NORWEGIAN_PLACEMENT = r'\b(?:praksisplass|sommerjobb)\b|^praksis\b|\bhr[- ]praksis\b'
 # Placement nouns are distinct from Polish 'staz pracy' (work experience).
 POLISH_PLACEMENT = r'\bstaz(?:ysta|ystka|ysci|ystki)\b|(?:^|[|:–—-]\s*)(?:(?:p[łl]atny|letni|wakacyjny|studencki)\s+)?staz\b(?!\s+pracy\b)'
 
@@ -36,6 +38,7 @@ CITY_COUNTRIES = {
  'DE':'berlin|munich|munchen|hamburg|frankfurt|cologne|koln|dusseldorf|stuttgart|leipzig|karlsruhe|walldorf|heidelberg', 'FR':'paris|rueil.malmaison|neuilly|nanterre|saint.ouen|saint.denis|lyon|marseille|bordeaux|lille|toulouse|nantes|boulogne|issy|clichy',
  'BE':'brussels|bruxelles|brussel|antwerp|antwerpen|ghent|gent|leuven|vorst', 'PT':'lisbon|lisboa|porto|braga', 'ES':'madrid|barcelona|valencia|malaga|sevilla', 'IT':'milan|milano|roma|rome|torino|turin|bologna',
  'PL':'warsaw|warszawa|krakow|kraków|wroclaw|wrocław|poznan|poznán|gdansk|gdańsk', 'AT':'vienna|wien|salzburg|graz|linz', 'IE':'dublin|cork|galway', 'SE':'stockholm|gothenburg|goteborg|malmo', 'DK':'copenhagen|kobenhavn|aarhus', 'FI':'helsinki|espoo|tampere', 'GR':'athens|thessaloniki', 'HU':'budapest', 'CZ':'prague|praha|brno', 'RO':'bucharest|bucuresti|cluj', 'BG':'sofia|varna', 'HR':'zagreb|split', 'CY':'limassol|nicosia', 'EE':'tallinn|tartu', 'LV':'riga', 'LT':'vilnius|kaunas', 'LU':'luxembourg', 'MT':'valletta|sliema|st julian', 'SK':'bratislava|kosice', 'SI':'ljubljana|maribor',
+ 'NO':'oslo|trondheim|stavanger|tromsø',
  'CH':'zurich|zürich|geneva|geneve|genève|genf|basel|lausanne|bern|lugano|zug|winterthur|st. gallen', 'GB':'london|manchester|edinburgh|birmingham|glasgow|bristol|leeds|cardiff|belfast'
 }
 
@@ -57,9 +60,9 @@ def canonical_url(url):
     return urlunsplit(('https',p.netloc.lower(),quote(p.path.rstrip('/'),safe="/%:@!$&'()*+,;=-._~"),urlencode(query),''))
 
 def country_codes(location, explicit=None):
-    iso3 = dict(zip('AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE CHE GBR'.split(),COUNTRIES))
+    iso3 = dict(zip('AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE CHE GBR NOR'.split(),COUNTRIES))
     if explicit:
-        explicit={'nederland':'NL','deutschland':'DE','osterreich':'AT','schweiz':'CH','suisse':'CH','svizzera':'CH','uk':'GB','great britain':'GB','england':'GB','scotland':'GB','wales':'GB'}.get(fold(explicit),explicit)
+        explicit={'norge':'NO','noreg':'NO','danmark':'DK','nederland':'NL','deutschland':'DE','osterreich':'AT','schweiz':'CH','suisse':'CH','svizzera':'CH','uk':'GB','great britain':'GB','england':'GB','scotland':'GB','wales':'GB'}.get(fold(explicit),explicit)
         explicit = iso3.get(explicit.upper(),next((c for c,n in COUNTRIES.items() if fold(n)==fold(explicit)),explicit))
     if explicit and explicit.upper() in COUNTRIES:
         return [explicit.upper()]
@@ -70,6 +73,8 @@ def country_codes(location, explicit=None):
     if codes: return codes
     if re.search(r'\bdeutschland(?:weit)?\b',value):return ['DE']
     if re.search(r'\bnederland\b',value):return ['NL']
+    if re.search(r'\b(?:norge|noreg)\b',value):return ['NO']
+    if re.search(r'\bdanmark\b',value):return ['DK']
     if re.search(r'\b(?:schweiz|suisse|svizzera)\b',value):return ['CH']
     if re.search(r'\b(?:uk|england|scotland|wales|northern ireland|great britain)\b',value):return ['GB']
     # Reject known out-of-scope locations before city matching (e.g. Paris, Texas; London, Ontario).
@@ -172,6 +177,20 @@ def excluded_placement_title(title):
     return any(marker in part and placements-{index} for index,part in enumerate(parts))
 
 
+def placement_signal(title, text, employment):
+    """Return whether folded posting fields describe an internship or placement."""
+    title_and_employment = title + ' ' + employment
+    return bool(
+        re.search(INTERNSHIP, re.sub(STUDENT_JOB, ' ', title_and_employment))
+        or re.search(r'^practicas\b', title)
+        or re.search(r'^practicas\b', employment)
+        or re.search(POLISH_PLACEMENT, title)
+        or re.search(POLISH_PLACEMENT, employment)
+        or ((re.search(CONTEXTUAL_NORWEGIAN_PLACEMENT, title) or employment == 'praksis')
+            and re.search(STUDENT_PLACEMENT + '|' + NORWEGIAN_STUDENT_PLACEMENT, text))
+    )
+
+
 def classify_role(title, text='', employment=''):
     title, text, employment = map(fold,(plain(title),plain(text),plain(employment)))
     if excluded_german_title(title) or excluded_placement_title(title):return None
@@ -198,13 +217,7 @@ def classify_role(title, text='', employment=''):
     # student/placement evidence when the surrounding text is Dutch.
     if re.search(r'\bintern\b',title) and re.search(r'\b(?:jij|jouw|werkervaring|salarisverwerking|medewerkers)\b',text):
         if not re.search(r'\bstag(?:e|iair|iaire|iairs|iaires)|\binternship|\bstudent|\bmeewerk|\bafstudeer|\binschrev',title+' '+text):return None
-    # Internal, international and interview must never count as 'intern'.
-    signal = re.search(INTERNSHIP,re.sub(STUDENT_JOB,' ',title+' '+employment))
-    # Spanish placement titles use 'Prácticas'. A phrase about good practices
-    # inside a permanent HR title/description is not a placement signal.
-    signal = signal or re.search(r'^practicas\b',title) or re.search(r'^practicas\b',employment)
-    signal = signal or re.search(POLISH_PLACEMENT,title) or re.search(POLISH_PLACEMENT,employment)
-    if not signal: return None
+    if not placement_signal(title, text, employment): return None
     # Traineeships are usually graduate jobs, out of scope (owner decision 18/11/2026).
     # A trainee title counts only when the text documents a student placement.
     if re.search(r'trainee',title) and not re.search(PLACEMENT_TITLE,title) and not re.search(STUDENT_PLACEMENT,fold(plain(text))):return None
@@ -240,6 +253,8 @@ def italian_student_eligibility(title, text=''):
 
 
 LOCAL_STUDENT_RULES = {
+    'NO': (r"\b(?:trainee\w*|graduate (?:program\w*|scheme)|nyutdannede)\b",
+           NORWEGIAN_STUDENT_PLACEMENT),
     'ES': (
         r"\b(?:contrato (?:formativo (?:para (?:la )?obtencion de )?|en )practicas\b.{0,95}\b(?:titulad\w*|graduad\w*|licenciad\w*)|(?:reservad\w*|exclusivament\w*)\b.{0,55}\b(?:titulad\w*|graduad\w*)|practicas para (?:recien )?(?:graduad\w*|titulad\w*))\b",
         r"\b(?:(?:si )?eres estudiant\w*|estudiant\w* o recien titulad\w*|estudiant\w* (?:matriculad\w*|inscrit\w*)|matriculad\w* en|matricula (?:vigente|activa)|convenio (?:de (?:practicas|cooperacion educativa)|con (?:una |tu |la )?universidad)|conveni (?:de practiques|amb (?:la |una )?universitat)|cursant (?:un |una )?(?:grau|estudis|master)|cursando (?:actualmente |un )?(?:estudios|grado|master))\b",
@@ -301,6 +316,7 @@ def classify_spanish_agency_role(title, text='', employment=''):
     return classify_role(title,description,employment)
 
 LANG_ALIASES = {
+ 'no':r'norwegian|norsk',
  'en':r'english|anglais(?:e)?|englisch(?:kenntnisse)?|engels(?:e)?|inglese|ingles|angielski|angielska', 'nl':r'dutch|nederlands(?:e)?|neerlandais|ollandese', 'fr':r'french|francais(?:e)?|franzosisch|frans|francese', 'de':r'german|deutsch(?:e[nrs]?|kenntnisse)?|allemand|duits|tedesco|aleman', 'es':r'spanish|espanol|espagnol|spanisch|spaans', 'it':r'italian|italian[oa]|italien|italiaans', 'pt':r'portuguese|portugues|portugais', 'pl':r'polish|polski|polonais', 'sv':r'swedish|svenska', 'da':r'danish|dansk', 'fi':r'finnish|suomi', 'el':r'greek|ελληνικ', 'cs':r'czech|cestina', 'ro':r'romanian|romana', 'hu':r'hungarian|magyar', 'bg':r'bulgarian|български', 'hr':r'croatian|hrvatski', 'sk':r'slovak|slovencina', 'sl':r'slovenian|slovenscina', 'et':r'estonian|eesti', 'lv':r'latvian|latviesu', 'lt':r'lithuanian|lietuviu', 'mt':r'maltese|malti', 'ga':r'irish|gaeilge', 'uk':r'ukrainian|українськ'
 }
 
@@ -392,7 +408,7 @@ def language_summary(text, languages=None):
                 english_support='documented' if english else 'unknown',english_sufficiency='documented' if only else 'unknown',english_sufficiency_evidence=source_text[sufficiency.start():sufficiency.end()] if only else None)
 
 
-AD_CLUES = {code: set(words.split()) for code, words in {'en':'the and you your with will our are have','nl':'het een je jouw wij voor van zijn','fr':'les des vous votre nous pour une avec','de':'und sie wir mit fur der die das','es':'los las una para con nuestro tu como','it':'gli della il per con che una tuo','pt':'voce uma para com nosso que dos pelo','pl':'oraz jest sie dla twoje przez','sv':'och att med som din vara','da':'og med til dig vores den','fi':'ja on olet kanssa sinulla','ro':'si pentru este echipa care','hu':'es hogy vagy egy','cs':'se pro na nas'}.items()}
+AD_CLUES = {code: set(words.split()) for code, words in {'en':'the and you your with will our are have','nl':'het een je jouw wij voor van zijn','fr':'les des vous votre nous pour une avec','de':'und sie wir mit fur der die das','es':'los las una para con nuestro tu como','it':'gli della il per con che una tuo','pt':'voce uma para com nosso que dos pelo','pl':'oraz jest sie dla twoje przez','sv':'och att med som din vara','da':'og med til dig vores den bliver mulighed','no':'deg hos oss ønsker også ikke stillingen søknad','fi':'ja on olet kanssa sinulla','ro':'si pentru este echipa care','hu':'es hogy vagy egy','cs':'se pro na nas'}.items()}
 
 
 def language_codes(hint):

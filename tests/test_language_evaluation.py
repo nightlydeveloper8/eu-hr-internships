@@ -17,6 +17,12 @@ class LanguageEvaluation(unittest.TestCase):
                 self.assertEqual(summary['english_support']=='documented',row['english_supported'])
                 self.assertEqual(summary['english_sufficiency']=='documented',row['english_alone'])
 
+    def test_labelled_advertisement_cases(self):
+        for row in json.loads(DATA.read_text())['advertisement_cases']:
+            with self.subTest(text=row['text'], hint=row.get('hint')):
+                result = advertisement_language(row['text'], hint=row.get('hint'))
+                self.assertEqual(result['code'], row['code'])
+
     def test_sample_identity_quota_and_evidence(self):
         rows = json.loads(DATA.read_text())['open_listings']
         counts = Counter(row['country'] for row in rows)
