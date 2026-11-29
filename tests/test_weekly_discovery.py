@@ -31,6 +31,15 @@ class WeeklyDiscoveryTests(unittest.TestCase):
             with self.subTest(args=args):
                 self.assertTrue(discovery.gate(*args))
 
+    def test_weekly_limit_tracks_measured_duration(self):
+        for seconds, limit in [(1199, 40), (1200, 20), (1201, 20)]:
+            with self.subTest(seconds=seconds):
+                self.assertEqual(discovery.weekly_limit(seconds), limit)
+                self.assertFalse(discovery.gate(OBSERVATION, True, True, limit - 1, 1400,
+                                                REPLAY, migration=True, limit=limit))
+                self.assertTrue(discovery.gate(OBSERVATION, True, True, limit, 1400,
+                                               REPLAY, migration=True, limit=limit))
+
     def test_migration_keeps_id_and_weekly_rerun_is_idempotent(self):
         previous = {'id': 'auto-employer', 'company_id': 'employer', 'adapter': 'universal-employer',
                     'enabled': True, 'career_url': 'https://example.com/'}

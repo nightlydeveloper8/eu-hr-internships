@@ -121,7 +121,7 @@ def eures_rechecks(jobs, source_id, lookups):
     for job in jobs:
         if job['source_id'] != source_id or job['status'] not in ('open', 'unverified'):
             continue
-        observed = lookups.get(job['url']) or job.get('last_seen_at')
+        observed = lookups.get(job['url']) or job.get('first_discovered_at') or job.get('last_seen_at')
         try:
             checked = collection_time(observed)
         except ValueError:
@@ -130,7 +130,55 @@ def eures_rechecks(jobs, source_id, lookups):
     return list(dict.fromkeys(url for _, url in sorted(candidates)))
 
 
-def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False):
+EURES_MAX_DURATION = timedelta(minutes=60)
+
+
+def carry_eures_evidence(part, previous, stamp):
+    """Keep unimported observations from the preceding lane run."""
+    report = part['report']
+    older = previous['report']
+    cutoff = collection_time(stamp) - MAX_SLOW_STATE_AGE
+    fresh = {job['url']: job for job in part['jobs']}
+    closed = set(report.get('verified_closed_urls', []))
+    for job in previous['jobs']:
+        if job['url'] not in closed and collection_time(job['last_seen_at']) > cutoff:
+            fresh.setdefault(job['url'], job)
+    old_closures = {
+        url for url in older.get('verified_closed_urls', [])
+        if url not in fresh and collection_time(
+            older.get('lookup_checked_at', {}).get(url, older['checked_at'])) > cutoff
+    }
+    part['jobs'] = list(fresh.values())
+    report['verified_closed_urls'] = sorted(closed | old_closures)
+
+
+def eures_recheck_metrics(jobs, report, stamp):
+    clock = collection_time(stamp)
+    known = [job for job in jobs if job['source_id'] == report['id']
+             and job['status'] in ('open', 'unverified')]
+    lookups = report.get('lookup_checked_at', {})
+    ages, overdue = [], 0
+    for job in known:
+        lookup = lookups.get(job['url'])
+        age = (clock - collection_time(lookup)).total_seconds() if lookup else None
+        if age is not None and age >= 0:
+            ages.append(age)
+        # An ID never looked up becomes overdue 36 hours after discovery.
+        reference = age if age is not None else (
+            clock - collection_time(job.get('first_discovered_at') or job['last_seen_at'])).total_seconds()
+        overdue += job['status'] == 'open' and reference > 36 * 3600
+    capacity = 2 * report.get('successful_rechecks', 0)
+    if (clock - collection_time(report['checked_at'])) >= timedelta(hours=24):
+        capacity = 0
+    return dict(known=len(known), rechecked_24h=sum(age <= 86400 for age in ages),
+                rechecked_48h=sum(age <= 172800 for age in ages),
+                never_rechecked=len(known) - len(ages),
+                oldest_hours=round(max(ages) / 3600, 2) if ages else None,
+                overdue_open=overdue, estimated_daily_capacity=capacity,
+                minimum_daily_capacity=len(known) * 0.6)
+
+
+def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False,eures_state=None):
     if shards<1 or not 0<=shard<shards:raise ValueError('Invalid shard')
     run_id=collection_run_id(shards,run_id)
     companies,sources=provision_files()
@@ -152,6 +200,11 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     known_titles={}
     stamp=now()
     jobs=read(ROOT/'data/catalog.json',{}).get('jobs',[])
+    pending = {}
+    if eures_lane:
+        pending = {part['report']['id']: part for part in load_slow_parts(
+            eures_state, enabled, {'sources': list(previous.values())}, collection_time(stamp),
+            lane='EURES', max_duration=EURES_MAX_DURATION)}
     for job in jobs:
         if job.get('status')!='closed':
             known.setdefault(job['source_id'],[]).append(job['url'])
@@ -177,9 +230,15 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
                     known_job_titles=known_titles.get(source['id'],{}))
         if eures_lane:
             prior=previous.get(source['id'],{})
-            lookups=prior.get('lookup_checked_at',{})
-            source.update(priority_recheck_urls=eures_rechecks(jobs,source['id'],lookups),
-                          historical_job_urls=[job['url'] for job in jobs if job['source_id']==source['id']],
+            pending_part = pending.get(source['id'], {})
+            prior = pending_part.get('report', prior)
+            lookups = prior.get('lookup_checked_at', {})
+            queue = {job['url']: job for job in jobs if job['source_id'] == source['id']}
+            queue.update({job['url']: job for job in pending_part.get('jobs', [])})
+            closed_urls = set(prior.get('verified_closed_urls', []))
+            source.update(priority_recheck_urls=eures_rechecks(
+                              [job for url, job in queue.items() if url not in closed_urls], source['id'], lookups),
+                          historical_job_urls=list(queue),
                           lookup_checked_at=lookups, query_yield_history=prior.get('query_yield_history',[]),
                           collection_stamp=stamp)
         started=time.monotonic();client=BudgetClient(seconds=seconds or source.get('collection_seconds',180 if source['adapter'] in ('employer-sitemap','employer-index') else 120),max_requests=source.get('max_requests',180),delay=source.get('collection_delay',.5))
@@ -203,6 +262,15 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         if eures_lane and report['status']=='failed':
             report.update(lookup_checked_at=source['lookup_checked_at'],
                           query_yield_history=source['query_yield_history'])
+        if eures_lane:
+            report['open_observations'] = sum(job['status'] == 'open' for job in part['jobs'])
+            if source['id'] in pending:
+                carry_eures_evidence(part, pending[source['id']], stamp)
+            observed = dict(queue)
+            observed.update({job['url']: job for job in part['jobs']})
+            for url in report.get('verified_closed_urls', []):
+                observed.pop(url, None)
+            report['recheck_coverage'] = eures_recheck_metrics(observed.values(), report, now())
         return part
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures={pool.submit(work,s):s for s in selected}
@@ -294,8 +362,14 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
     prior_report=read(output/'coverage.json',{})
     parts.extend(load_slow_parts(slow_state,slow,prior_report,collection_time(stamp)))
     eures=eures_sources(sources)
-    parts.extend(load_slow_parts(eures_state,eures,prior_report,collection_time(stamp),lane='EURES',max_duration=timedelta(minutes=90)))
+    parts.extend(load_slow_parts(eures_state,eures,prior_report,collection_time(stamp),lane='EURES',max_duration=EURES_MAX_DURATION))
     result,coverage=finalize(sources,enabled+slow+eures,read(output/'catalog.json',{'jobs':[]}),prior_report,parts,stamp,output)
+    eures_ids = {source['id'] for source in eures}
+    if eures_ids:
+        for report in coverage['sources']:
+            if report['id'] in eures_ids:
+                report['recheck_coverage'] = eures_recheck_metrics(result['jobs'], report, stamp)
+        write(output/'coverage.json', coverage)
     employers=employer_report(companies,sources,parts,stamp,result['jobs'])
     write(output/'employer-collection.json',employers)
     LOG.info('All-employer collection: %s',employers['summary']);return result,coverage,employers
@@ -306,6 +380,6 @@ def main():
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
     if a.command=='provision':
         c,s=provision_files();print(len(c),'employers;',sum(x.get('enabled',False) for x in s),'active collectors')
-    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane,eures_lane=a.eures_lane)
+    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane,eures_lane=a.eures_lane,eures_state=a.eures_state)
     else:merge(a.inputs,a.shards,a.output or ROOT/'data',a.run_id,slow_state=a.slow_state,eures_state=a.eures_state)
 if __name__=='__main__':main()

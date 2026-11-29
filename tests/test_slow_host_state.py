@@ -4,7 +4,10 @@ import unittest
 from unittest.mock import patch
 
 from collector.classify import stable_id
-from collector.daily import eures_rechecks, eures_sources, fingerprint, merge, provision, split_collection_sources
+from collector.daily import (
+    carry_eures_evidence, collect_shard, eures_recheck_metrics, eures_rechecks,
+    eures_sources, fingerprint, merge, provision, split_collection_sources,
+)
 from collector.pipeline import ROOT, read, write
 
 
@@ -109,6 +112,62 @@ class SlowHostStateTests(unittest.TestCase):
                 job('checked', self.snapshot_time), job('closed', self.snapshot_time, 'closed')]
         self.assertEqual(eures_rechecks(jobs, self.eures['id'], {'checked': self.stamp}),
                          ['unverified', 'checked', 'open'])
+
+    def test_consecutive_eures_runs_carry_unimported_observations(self):
+        older = {
+            'report': {'checked_at': self.snapshot_time, 'verified_closed_urls': ['404', 'reappeared']},
+            'jobs': [
+                {'url': 'first-run', 'last_seen_at': self.snapshot_time},
+                {'url': 'closed-next', 'last_seen_at': self.snapshot_time},
+                {'url': 'expired', 'last_seen_at': '2026-11-22T03:17:00+00:00'},
+            ],
+        }
+        newer = {'report': {'verified_closed_urls': ['closed-next']},
+                 'jobs': [{'url': 'reappeared', 'last_seen_at': self.stamp}]}
+        carry_eures_evidence(newer, older, self.stamp)
+        self.assertEqual({job['url'] for job in newer['jobs']}, {'first-run', 'reappeared'})
+        self.assertEqual(newer['report']['verified_closed_urls'], ['404', 'closed-next'])
+
+    def test_second_lane_run_uses_first_run_lookup_state_before_publish(self):
+        jobs = [dict(self.prior, id=stable_id(self.eures['id'], url), url=url, source_id=self.eures['id'],
+                     first_discovered_at='2026-11-24T03:17:00+00:00', last_seen_at='2026-11-24T03:17:00+00:00')
+                for url in ('https://europa.eu/1', 'https://europa.eu/2')]
+        first, second = jobs
+        write(self.root/'data/catalog.json', {'jobs': jobs})
+        payload = self.payload(self.eures, self.snapshot_time, [first])
+        payload['parts'][0]['report']['lookup_checked_at'] = {first['url']: self.snapshot_time}
+        write(self.state, payload)
+
+        def process(source, client, stamp, count, cache):
+            self.assertEqual(source['priority_recheck_urls'], [second['url'], first['url']])
+            report = dict(id=source['id'], status='ok', checked_at=stamp, successful_rechecks=1,
+                          lookup_checked_at={**source['lookup_checked_at'], second['url']: stamp})
+            return dict(report=report, jobs=[dict(second, last_seen_at=stamp)], closure_eligible=[])
+
+        with (patch('collector.daily.ROOT', self.root),
+              patch('collector.daily.now', return_value=self.stamp),
+              patch('collector.daily.provision_files', return_value=([], [self.eures])),
+              patch('collector.daily.process_source', side_effect=process)):
+            latest = collect_shard(shards=1, workers=1, eures_lane=True, eures_state=self.state)
+        part = latest['parts'][0]
+        self.assertEqual({job['id'] for job in part['jobs']}, {first['id'], second['id']}, part['report'])
+        self.assertEqual(part['report']['recheck_coverage']['rechecked_24h'], 2)
+
+    def test_eures_coverage_windows_and_alert_inputs(self):
+        report = {'id': self.eures['id'], 'checked_at': self.stamp, 'successful_rechecks': 1,
+                  'lookup_checked_at': {
+                      '24h': '2026-11-24T06:30:00+00:00',
+                      '37h': '2026-11-23T17:30:00+00:00',
+                      '49h': '2026-11-23T05:30:00+00:00',
+                  }}
+        jobs = [dict(source_id=report['id'], url=url, status=status,
+                     last_seen_at='2026-11-23T05:30:00+00:00')
+                for url, status in [('24h', 'open'), ('37h', 'open'), ('49h', 'unverified'),
+                                    ('never', 'open'), ('404', 'closed')]]
+        metrics = eures_recheck_metrics(jobs, report, self.stamp)
+        self.assertEqual(metrics, dict(known=4, rechecked_24h=1, rechecked_48h=2,
+                                      never_rechecked=1, oldest_hours=49, overdue_open=2,
+                                      estimated_daily_capacity=2, minimum_daily_capacity=2.4))
 
     def test_provisioning_does_not_create_a_duplicate_slow_host_crawler(self):
         companies = read(ROOT/'data/companies.json', [])

@@ -65,8 +65,10 @@ People Placement (https://people-placement-eu.pages.dev/) è un sito statico, se
 
 ### Autorizzazione permanente alla scoperta settimanale
 
-Il maintainer autorizza `discovery.yml` a migrare o attivare fino a 20 fonti per settimana ISO
-(ora Europe/Amsterdam), con durata stimata di `collect.yml` sotto 35 minuti. L’host deve
+Il maintainer autorizza `discovery.yml` a migrare o attivare fino a 40 fonti per settimana ISO
+(ora Europe/Amsterdam) se l’ultimo `collect.yml` completato è durato meno di 20 minuti.
+Il tetto torna a 20 da 20 minuti in su o in assenza di una misura. La durata stimata
+di `collect.yml` deve restare sotto 35 minuti. L’host deve
 servire un robots.txt leggibile che consenta i percorsi usati. Sono esclusi host e gruppi
 con restrizioni registrate e percorsi vietati dai termini.
 

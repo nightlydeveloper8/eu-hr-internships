@@ -13,7 +13,7 @@ record shape as the employer adapters, with three differences:
   copied: free text is scrubbed before classification.
 """
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, urlsplit
 from .classify import canonical_url, fold, plain
 
@@ -405,7 +405,10 @@ def eures_records(source, client):
     priority_urls = list(dict.fromkeys(source.get('priority_recheck_urls', source.get('known_job_urls', []))))
     seen_urls = known_urls.union(priority_urls)
     previous_lookups = source.get('lookup_checked_at', {})
-    lookup_checked_at = {url: previous_lookups[url] for url in priority_urls if url in previous_lookups}
+    lookup_checked_at = {
+        url: checked for url, checked in previous_lookups.items()
+        if url in seen_urls
+    }
 
     def read(criteria):
         nonlocal requests
@@ -464,9 +467,15 @@ def eures_records(source, client):
             truncated.append(label)
 
     closed, rechecked, detail_errors = [], {}, []
-    max_lookups = source.get('max_requests', 480) // 2
+    max_lookups = source.get('priority_recheck_limit', source.get('max_requests', 480) // 2)
     initial_requests = getattr(client, 'requests', 0)
-    lookup_attempts = 0
+    lookup_attempts = successful_rechecks = 0
+
+    def record_lookup(url):
+        nonlocal successful_rechecks
+        successful_rechecks += 1
+        if stamp:
+            lookup_checked_at[url] = datetime.now(timezone.utc).isoformat()
 
     def lookup(url):
         nonlocal requests
@@ -478,18 +487,16 @@ def eures_records(source, client):
             if getattr(exc, 'code', None) != 404:
                 raise
             closed.append(url)
-            if stamp:
-                lookup_checked_at[url] = stamp
+            record_lookup(url)
             return None
         if str(jv.get('id')) != identifier:
             detail_errors.append(dict(url=url, error='EURES detail returned a different vacancy identifier'))
             return None
-        if stamp:
-            lookup_checked_at[url] = stamp
+        record_lookup(url)
         return eures_record(source, eures_detail_summary(jv, identifier))
 
     for index, url in enumerate(priority_urls):
-        # Reserve at most half the request budget for lookups, including robots.
+        # Preserve the configured discovery reserve, including the robots read.
         used = getattr(client, 'requests', initial_requests + index) - initial_requests
         if max(index, used) + (2 if index == 0 else 1) > max_lookups:
             break
@@ -534,7 +541,7 @@ def eures_records(source, client):
         budget_stopped_at=budget_stop[0] if budget_stop else None,
         complete=False, closure_complete=False, queries=requests, truncated_queries=truncated,
         lookup_checked_at=lookup_checked_at, query_yield_history=history,
-        lookup_attempts=lookup_attempts, lookup_queue_size=len(priority_urls),
+        lookup_attempts=lookup_attempts, successful_rechecks=successful_rechecks, lookup_queue_size=len(priority_urls),
         published_records=len(records), verified_closed_urls=closed, snapshot_kind='public-api-query-inventory',
         discovery_scope=source.get('discovery_scope')))
 
