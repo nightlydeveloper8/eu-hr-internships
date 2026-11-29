@@ -365,10 +365,10 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
     parts.extend(load_slow_parts(eures_state,eures,prior_report,collection_time(stamp),lane='EURES',max_duration=EURES_MAX_DURATION))
     result,coverage=finalize(sources,enabled+slow+eures,read(output/'catalog.json',{'jobs':[]}),prior_report,parts,stamp,output)
     eures_ids = {source['id'] for source in eures}
-    for report in coverage['sources']:
-        if report['id'] in eures_ids:
-            report['recheck_coverage'] = eures_recheck_metrics(result['jobs'], report, stamp)
     if eures_ids:
+        for report in coverage['sources']:
+            if report['id'] in eures_ids:
+                report['recheck_coverage'] = eures_recheck_metrics(result['jobs'], report, stamp)
         write(output/'coverage.json', coverage)
     employers=employer_report(companies,sources,parts,stamp,result['jobs'])
     write(output/'employer-collection.json',employers)
