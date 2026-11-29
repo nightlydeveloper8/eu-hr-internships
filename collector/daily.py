@@ -102,7 +102,7 @@ def source_shard(source, shards, shared_hosts):
 def fingerprint(sources):return hashlib.sha256(json.dumps(sources,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 def split_collection_sources(sources):
-    enabled=[source for source in sources if source.get('enabled') and source['adapter']!='eures-search']
+    enabled=[source for source in sources if source.get('enabled') and source.get('adapter')!='eures-search']
     slow_hosts={host for source in enabled if source.get('slow_collection_lane')
                 for host in source['allowed_hosts']}
     regular, slow = [], []
@@ -113,7 +113,7 @@ def split_collection_sources(sources):
 
 
 def eures_sources(sources):
-    return [source for source in sources if source.get('enabled') and source['adapter']=='eures-search']
+    return [source for source in sources if source.get('enabled') and source.get('adapter')=='eures-search']
 
 
 def eures_rechecks(jobs, source_id, lookups):
