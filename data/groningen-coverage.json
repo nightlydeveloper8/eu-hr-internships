@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T10:00:35.227789+00:00",
+  "generated_at": "2026-11-29T19:45:43.634306+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -23,7 +23,8 @@
       "unconfigured": 24,
       "collected": 1,
       "partial": 3,
-      "discovery-incomplete": 3
+      "discovery-incomplete": 2,
+      "blocked-or-failed": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
@@ -194,7 +195,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "discovery-incomplete": 1
+        "blocked-or-failed": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -419,7 +420,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T09:55:47.539398+00:00",
+      "last_attempt_at": "2026-11-29T19:40:32.841354+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
@@ -458,7 +459,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T09:55:42.172554+00:00",
+      "last_attempt_at": "2026-11-29T19:40:59.703049+00:00",
       "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -500,7 +501,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T09:55:44.951444+00:00",
+      "last_attempt_at": "2026-11-29T19:40:56.690718+00:00",
       "public_job_records": 21,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -625,15 +626,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T09:55:44.813072+00:00",
+      "last_attempt_at": "2026-11-29T19:41:08.984896+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-belsimpel-gomibo-group",
-          "message": "[{'url': 'https://jobs.werkenbijbelsimpel.nl/vacature-traineeship-management-teamleider-operations-fulltime', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://jobs.werkenbijbelsimpel.nl/vacature-traineeship-management-teamleider-operations-fulltime/nl', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "veiligheidsregio-groningen",
@@ -981,10 +977,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T09:55:45.156515+00:00",
+      "last_attempt_at": "2026-11-29T19:40:39.978617+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-de-zijlen",
+          "message": "[{'url': 'https://dezijlen.nl/werken-bij/vacatures/zorgcoach-hamsterborg-fraamborg', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "stichting-vredewold",
@@ -1053,7 +1054,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T09:56:07.435352+00:00",
+      "last_attempt_at": "2026-11-29T19:40:31.804925+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1426,12 +1427,17 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "discovery-incomplete",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T09:56:06.654979+00:00",
+      "last_attempt_at": "2026-11-29T19:40:47.332908+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-mobacc-group",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-pekela",
