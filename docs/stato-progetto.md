@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 29 novembre 2026 — Cadenza e copertura EURES
+
+[PR #154](https://github.com/nightlydeveloper8/eu-hr-internships/pull/154) integrata con squash `8adc681` dopo CI verde con Python 3.12. Due finestre EURES alle 16:17 e 04:17 UTC, budget di 45 minuti e timeout di 60. La seconda usa lo snapshot precedente per proseguire dai ricontrolli più vecchi. Collect importa l'ultimo snapshot completato.
+Il monitor misura copertura a 24 e 48 ore, età, arretrato e capacità. La scoperta sale a 40 attivazioni o migrazioni sotto 20 minuti misurati e torna a 20 da quella soglia.
+Baseline [EURES 46242982753](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46242982753) con 480 richieste e 333 aperti dopo collect. Primo [dispatch EURES 46301944563](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46301944563) avviato. Restano le misure dei due dispatch e di collect, con confronto degli ID.
+
 ## 29 novembre 2026 — Corsia EURES indipendente
 
 [PR #153](https://github.com/nightlydeveloper8/eu-hr-internships/pull/153) integrata con squash `fe78a9d` dopo CI verde con Python 3.12. Il monitor [#151](https://github.com/nightlydeveloper8/eu-hr-internships/issues/151) ha rilevato 662 → 438 stage aperti. Il campione riproducibile di 30 fra 219 ID EURES diventati unverified il 26 novembre contiene 28 annunci ancora pubblicati e 2 HTTP 404, verificati con intervalli di almeno 10 s.
