@@ -1,5 +1,13 @@
 # Stato di ripresa — People Placement
 
+## 29 novembre 2026 — Corsia EURES indipendente
+
+[PR #153](https://github.com/nightlydeveloper8/eu-hr-internships/pull/153) integrata con squash `fe78a9d` dopo CI verde con Python 3.12. Il monitor [#151](https://github.com/nightlydeveloper8/eu-hr-internships/issues/151) ha rilevato 662 → 438 stage aperti. Il campione riproducibile di 30 fra 219 ID EURES diventati unverified il 26 novembre contiene 28 annunci ancora pubblicati e 2 HTTP 404, verificati con intervalli di almeno 10 s.
+
+EURES parte alle 04:17 UTC con budget di 480 richieste e timeout di 90 minuti. Usa fino a metà budget per i lookup dei noti dal meno recente, poi il filtro internship e le query a coppie ordinate per resa negli ultimi sette giorni. Un lookup HTTP 404 prova la chiusura. Collect può importare una volta lo snapshot completato da meno di 48 ore.
+
+[Dispatch EURES 46242982753](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/46242982753) avviato. Prossimo passo: importare lo snapshot nel dispatch di collect e verificare gli aperti EURES, gli ID conservati e le durate.
+
 ## 26 novembre 2026 — Gate distinti per la scoperta e le migrazioni
 
 Le migrazioni mantengono ID, alias e stato di attivazione e non richiedono slug o current listing. Nuove fonti soggette ai gate di accesso, idoneità e prova. Tetto condiviso di 20 e stima sotto 35 minuti.
