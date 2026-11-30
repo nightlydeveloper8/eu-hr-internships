@@ -1,5 +1,7 @@
 # Stage HR con metodo Personio distinto e ammissione dei neolaureati
 
+> Aggiornamento 30 novembre 2026: il gate che accettava submit disabilitato è ritirato; vedi [revisione del form attivo](personio-form-attivo-2026-11-30.md). La descrizione seguente è storica.
+
 Proposta del 22 novembre 2026 su `main` `f606443`. Le PR #112 e #113 restano indipendenti. Nove datori e nove fonti predisposti con `enabled: false` sulla fonte e hold su datore e fonte. Il provisioning mantiene 1.923 collector attivi. Nessuna variazione del catalogo pubblicato.
 
 ## Verifica in staging

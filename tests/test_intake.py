@@ -8,7 +8,7 @@ import unittest
 
 from collector.intake import extract_intake
 from collector.pipeline import ROOT, finalize, process_source, read
-from collector.verification import PERSONIO_STATIC_FORM
+from collector.verification import PERSONIO_STATIC_FORM, PERSONIO_ENABLED_FORM
 from collector.verification import verified_job
 
 STAMP = '2026-11-08T12:00:00+00:00'
@@ -185,6 +185,9 @@ class IntakeTests(unittest.TestCase):
             for field in ('status', 'source_id', 'employer', 'first_discovered_at', 'intake',
                           'ownership', 'region_codes', 'review_note'):
                 expected = old.get(field)
+                if (field == 'status' and old.get('status') == 'open' and
+                        old.get('application_verification', {}).get('method') == PERSONIO_STATIC_FORM):
+                    expected = 'unverified'
                 # The Amac registry supplies a verified workplace for the existing EURES listing.
                 if field == 'region_codes' and old['id'] == '556f17c88258233a2fa1':
                     expected = ['NL35']
@@ -205,8 +208,25 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(replayed['id'], job['id'])
         self.assertEqual(replayed['status'], 'unverified')
         self.assertEqual(replayed['verification']['reason'],
-                         'Personio static-form verification withdrawn')
+                         'Personio application proof requires enabled submit')
         self.assertNotIn('application_verification', replayed)
+
+    def test_legacy_personio_proof_is_withdrawn_even_when_source_authorized(self):
+        prior = read(ROOT/'data/catalog.json', {})
+        job = next(job for job in prior['jobs'] if job.get('status') == 'open'
+                   and job.get('application_verification', {}).get('method') == PERSONIO_STATIC_FORM)
+        prior['jobs'] = [job]
+        registry = read(ROOT/'data/sources.json', [])
+        with TemporaryDirectory() as directory:
+            legacy, _ = finalize(registry, [], deepcopy(prior), {}, [], prior['last_attempt_at'], Path(directory)/'legacy')
+            fresh = deepcopy(prior)
+            fresh['jobs'][0]['application_verification']['method'] = PERSONIO_ENABLED_FORM
+            enabled, _ = finalize(registry, [], fresh, {}, [], prior['last_attempt_at'], Path(directory)/'enabled')
+        self.assertEqual(legacy['jobs'][0]['id'], job['id'])
+        self.assertEqual(legacy['jobs'][0]['status'], 'unverified')
+        self.assertNotIn('application_verification', legacy['jobs'][0])
+        self.assertEqual(enabled['jobs'][0]['status'], 'open')
+        self.assertEqual(enabled['jobs'][0]['application_verification']['method'], PERSONIO_ENABLED_FORM)
 
     def test_growing_catalog_preserves_existing_and_new_records(self):
         prior = read(ROOT/'data/catalog.json', {})

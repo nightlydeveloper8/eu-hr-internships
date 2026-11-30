@@ -132,6 +132,7 @@ def disabled_submit_applicant_form(body):
 
 
 PERSONIO_STATIC_FORM = 'personio-feed-same-id-static-form'
+PERSONIO_ENABLED_FORM = 'personio-feed-same-id-enabled-form'
 
 
 def personio_static_application(record, source, client, vacancy, stamp):
@@ -185,9 +186,9 @@ def personio_static_application(record, source, client, vacancy, stamp):
                   if f.get('type') != 'hidden'}
         required = {('first_name', 'text'), ('last_name', 'text'),
                     ('email', 'email'), ('documents.cv', 'file')}
-        if required <= fields and (form['submit'] or form['disabled_submits']):
-            return dict(url=target, method=PERSONIO_STATIC_FORM)
-    raise ValueError('Visible Personio candidate fields and submit control required')
+        if required <= fields and form['submit']:
+            return dict(url=target, method=PERSONIO_ENABLED_FORM)
+    raise ValueError('Visible Personio candidate fields and enabled submit required')
 
 
 

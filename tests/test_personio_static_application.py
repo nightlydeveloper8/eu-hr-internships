@@ -2,7 +2,7 @@ import unittest
 
 from collector.classify import also_open_to_recent_graduates
 from collector.pipeline import process_source, reconcile
-from collector.verification import PERSONIO_STATIC_FORM, verify_vacancy
+from collector.verification import PERSONIO_STATIC_FORM, PERSONIO_ENABLED_FORM, verify_vacancy
 from test_disabled_submit_diagnostic import APPLY, Pages, STAMP, URL, form
 
 FEED = 'https://example.jobs.personio.de/xml'
@@ -23,22 +23,33 @@ VACANCY = '<h1>HR Intern</h1><a href="/job/2540621/apply">Apply</a>'
 
 def pages(position=POSITION, vacancy=VACANCY, application=None):
     if application is None:
-        application = '<h1>HR Intern</h1>' + form()
+        application = '<h1>HR Intern</h1>' + form('')
     return Pages({FEED: '<workzag-jobs>' + position + '</workzag-jobs>',
                   URL: vacancy, APPLY: application})
 
 
 class PersonioStaticApplicationTests(unittest.TestCase):
-    def test_live_feed_and_visible_same_id_form_accept_disabled_submit(self):
+    def test_live_feed_and_visible_same_id_form_accept_enabled_submit(self):
         client = pages()
         result = process_source(SOURCE, client, STAMP)
         job, = result['jobs']
         self.assertEqual(client.calls, [FEED, URL, APPLY])
         self.assertEqual(job['status'], 'open')
-        self.assertEqual(job['application_verification']['method'], PERSONIO_STATIC_FORM)
+        self.assertEqual(job['application_verification']['method'], PERSONIO_ENABLED_FORM)
         self.assertEqual(job['application_verification']['vacancy_match'], 'personio-posting-id')
         self.assertTrue(job['also_open_to_recent_graduates'])
         self.assertFalse(result['closure_eligible'])
+
+    def test_disabled_submit_does_not_confirm_application_or_close_listing(self):
+        for disabled in ('disabled', 'aria-disabled="true"', 'class="disabled"'):
+            with self.subTest(disabled=disabled):
+                client = pages(application='<h1>HR Intern</h1>' + form(disabled))
+                result = process_source(SOURCE, client, STAMP)
+                job, = result['jobs']
+                self.assertEqual(client.calls, [FEED, URL, APPLY])
+                self.assertEqual(job['status'], 'unverified')
+                self.assertNotIn('application_verification', job)
+                self.assertIn('enabled submit required', job['verification']['reason'])
 
     def test_absent_from_feed_does_not_probe_vacancy(self):
         client = pages(position='')
@@ -109,7 +120,7 @@ class PersonioStaticApplicationTests(unittest.TestCase):
         self.assertEqual(merged['id'], 'existing-id')
         self.assertEqual(merged['source_id'], SOURCE['id'])
         self.assertIn(public_url, merged['identity_aliases'])
-        self.assertEqual(merged['application_verification']['method'], PERSONIO_STATIC_FORM)
+        self.assertEqual(merged['application_verification']['method'], PERSONIO_ENABLED_FORM)
 
     def test_reviewed_recruitee_mirror_precedes_same_cycle_public_copy(self):
         public_url = 'https://europa.eu/eures/portal/jv-se/jv-details/example?lang=en'

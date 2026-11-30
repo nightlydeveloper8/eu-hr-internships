@@ -423,3 +423,11 @@ test('Norway is mapped and filters English and Norwegian advertisements separate
  assert.equal(readFilterParams(params, f).country, 'NO');
  assert.equal(readFilterParams(params, f).ad, 'nb');
 });
+
+
+test('legacy Personio evidence is not a direct application proof',()=>{
+ const clock=Date.parse('2026-11-06T12:00:00Z');
+ const job={...base,last_verified_at:'2026-11-06T10:00:00Z',application_verification:{method:'personio-feed-same-id-static-form',url:'https://example.org/job/123/apply'}};
+ assert.equal(applicationConfirmed(job,clock),false);
+ assert.equal(applicationConfirmed({...job,application_verification:{...job.application_verification,method:'personio-feed-same-id-enabled-form'}},clock),true);
+});

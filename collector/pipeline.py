@@ -179,10 +179,10 @@ def align_observations(previous,current):
                 # Membership was already established by the complete component.
                 preferred=None
                 if rows is fresh:
-                    from .verification import PERSONIO_STATIC_FORM
+                    from .verification import PERSONIO_ENABLED_FORM
                     public_urls={canonical_url(j['url']) for j in rows
                                  if j.get('verification',{}).get('policy')=='public-api-active-listing'}
-                    reviewed_direct_methods={PERSONIO_STATIC_FORM, 'official-recruitee-same-posting-visible-form'}
+                    reviewed_direct_methods={PERSONIO_ENABLED_FORM, 'official-recruitee-same-posting-visible-form'}
                     direct_matches=[j for j in rows if j.get('status')=='open'
                                     and j.get('application_verification',{}).get('method') in reviewed_direct_methods
                                     and public_urls.intersection(j.get('identity_aliases',()))]
@@ -520,16 +520,17 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     for j in jobs:
         if not j.get('last_verified_at') and j['id'] in old: j['last_verified_at']=old[j['id']].get('last_verified_at')
     result={'schema_version':1,'updated_at':stamp if successful else prior.get('updated_at'),'last_attempt_at':stamp,'update_status':'ok' if len(successful)==len(selected) and selected and not partial_sources else 'partial' if successful else 'failed','countries':COUNTRIES,'languages':LANGUAGES,'categories':{k:v[0] for k,v in CATEGORIES.items()},'jobs':jobs}
-    from .verification import expired, PERSONIO_STATIC_FORM
+    from .verification import expired, PERSONIO_STATIC_FORM, PERSONIO_ENABLED_FORM
     static_form_sources={s['id'] for s in registry if s.get('application_check')==PERSONIO_STATIC_FORM}
     for job in jobs:
-        if (job.get('application_verification',{}).get('method')==PERSONIO_STATIC_FORM
-                and job['source_id'] not in static_form_sources):
+        if (job.get('application_verification',{}).get('method') == PERSONIO_STATIC_FORM
+                or (job.get('application_verification',{}).get('method') == PERSONIO_ENABLED_FORM
+                    and job['source_id'] not in static_form_sources)):
             job.pop('application_verification')
             if job['status']=='open':
                 job.update(status='unverified',link_status='review-required',
                            verification=dict(state='incomplete',checked_at=stamp,policy_version=2,
-                                             reason='Personio static-form verification withdrawn'))
+                                             reason='Personio application proof requires enabled submit'))
         try:
             if expired(job.get('valid_through'),stamp):
                 reason='Published application deadline has passed'
