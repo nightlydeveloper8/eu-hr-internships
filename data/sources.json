@@ -52142,7 +52142,7 @@
     "id": "employer-bat",
     "employer": "BAT (British American Tobacco)",
     "adapter": "employer-sitemap",
-    "enabled": true,
+    "enabled": false,
     "career_url": "https://careers.bat.com",
     "sitemaps": [
       "https://careers.bat.com/sitemap.xml"
@@ -52189,8 +52189,10 @@
     ],
     "collection_seconds": 420,
     "max_requests": 200,
-    "reviewed_on": "2026-11-18",
-    "permission_basis": "Official employer career site (Radancy); robots.txt allows job pages and lists the sitemap; only schema.org JobPosting data is read; robots checked every run",
+    "status": "disabled-terms-review",
+    "review_notes": "BAT career site terms restrict republication via scraping or crawling; do not collect pending review.",
+    "reviewed_on": "2026-11-30",
+    "permission_basis": "Not currently admissible: BAT career site terms restrict republication via scraping or crawling.",
     "discovery_scope": "Phase 3 (JobPosting only): every job URL in the reviewed sitemap is listed, but only pages whose URL title already names an HR internship are read; each page is then classified on its JobPosting title and description. Internships whose URL title lacks the HR or placement term are a coverage gap. Sitemap absence never closes a posting."
   },
   {
