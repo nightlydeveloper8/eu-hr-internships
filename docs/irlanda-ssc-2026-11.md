@@ -1,0 +1,30 @@
+# Irlanda e centri servizi — verifica parziale 30 novembre 2026
+
+Questa è una ricognizione incompleta, non una prova di staging o di disponibilità attuale. Le pagine indicizzate possono essere obsolete. Nessuna candidatura inviata. Non sono state aggiunte fonti né attivate raccolte.
+
+| Datore / careers ufficiale | Piattaforma dimostrata | Verdetto accesso | Staging |
+|---|---|---|---|
+| [Fidelity](https://jobs.fidelity.com/ie/jobs/2136467/human-resources-internship/) | Workday dal CSV | Robots tenant 200; termini del [sito careers](https://jobs.fidelity.com/media/5knbhrn3/fidelity-careers-sites-terms-of-use24944153.pdf) vietano crawl automatico del sito; applicabilità al tenant distinta, non dimostrata | Non eseguito; ID 2136467 presente nel campione |
+| [Regeneron](https://careers.regeneron.com/en/jobs/r52961/intern-hr-technology-and-analytics/) | Workday dal CSV, target non verificato | Robots careers 200; [termini corporate](https://www.regeneron.com/terms) restrittivi, applicabilità ai singoli host non dimostrata | Non eseguito; R52961 nel campione |
+| [Lilly](https://lilly.wd115.myworkdayjobs.com/cmp/job/ireland-kinsale/intern--hr_r-110234-1) | Workday | Robots 200, sitemap CMP dichiarata; [termini careers USA](https://www.lilly.com/terms-of-use) limitano il riuso; applicabilità al tenant irlandese non dimostrata | Non eseguito; R-110234 nel campione |
+| [Logitech](https://logitech.wd5.myworkdayjobs.com/fr-FR/Logitech/job/Early-Careers-Program-Intern_147590) | Workday | Robots 200; [termini corporate](https://www.logitech.com/en-gb/tos/terms) vietano automazione sul sito; applicabilità al tenant non dimostrata | Non eseguito; 147590 nel campione |
+| [BAT Bucharest](https://careers.bat.com/en/romania-bucharest) | Non dimostrata dall’URL | Robots 200; [termini careers](https://careers.bat.com/en/terms) limitano la ripubblicazione tramite scraping. Fonte `employer-bat` già attiva su main: disabilitazione prudenziale in questa branch, non ancora in produzione. Adattatore `employer-sitemap` esistente | Non eseguito; [HR Intern](https://careers.bat.com/en/job/bucharest/hr-intern/1045/46198641856) indicizzato, attualità non dimostrata |
+| [SLB Bucharest](https://careers.slb.com/job-listing) | Non dimostrata | Robots 200 vieta `/search*`; termini per careers e adattatore compatibile non dimostrati | Non eseguito; [Recruiting Intern](https://careers.slb.com/jobdescription.aspx?id=EF21976-en_US+1) indicizzato, attualità non dimostrata |
+| [Hitachi Energy Kraków](https://www.hitachienergy.com/careers/open-jobs) | Non dimostrata dall’URL | Robots `careers.hitachi.com` 200; termini del percorso e adattatore non dimostrati | Non eseguito |
+| [Ferring Lisbon](https://ferring.wd3.myworkdayjobs.com/en-US/Ferring) | Workday | Robots 200 e sitemap dichiarata; termini applicabili non dimostrati; adattatore `workday` esistente, compatibilità del tenant non provata | Non eseguito |
+| [Airbus GBS Lisbon](https://www.airbus.com/en/careers/life-at-airbus/working-here/working-at-airbus-in-portugal) | Workday: tenant `ag.wd3.myworkdayjobs.com/Airbus` nel registro staging precedente | Robots 200 e sitemap dichiarata; termini applicabili non dimostrati; adattatore `workday` esistente, replay del tenant non effettuato | Non eseguito |
+| [Syngenta Budapest](https://jobs.syngenta.com/) | [SmartRecruiters](https://jobs.smartrecruiters.com/syngentagroup/744000163828387) | Bloccato: SmartRecruiters disabilitato secondo AGENTS.md; robots del sito vanity 200 non autorizza il percorso ATS | Non eseguito |
+| [Siemens GBS Portugal](https://jobs.siemens.com/careers) | Non dimostrata | Robots non leggibile: errore TLS; termini e adattatore non dimostrati | Non eseguito |
+| [Galderma Kraków](https://galderma.wd3.myworkdayjobs.com/en-US/broadbean_external) | Workday | Robots 200 e sitemap dichiarata; termini applicabili non dimostrati; adattatore `workday` esistente, compatibilità del tenant non provata | Non eseguito |
+
+I robots sopra sono stati letti direttamente con user agent identificato; il solo HTTP 200 non dimostra l'ammissibilità completa. Undici risposte robots 200 e un errore TLS, 12 richieste iniziali; durata e byte complessivi non dimostrati. Ricerche via indice separate, non conteggiate. Novartis esclusa permanentemente, come gli altri gruppi esclusi in AGENTS.md.
+
+## Lilly e classificatore
+
+Su main `auto-eli-lilly` è un crawler generico disabilitato dopo 14 cicli vuoti, con pagina italiana `www.lilly.com/it/chi-siamo/lilly-in-italia`, solo host `www.lilly.com` e solo paese IT. Il datore `eli-lilly` è anch'esso limitato a IT e in hold. La fonte configurata non comprende il tenant Workday né IE. Il test locale `classify_role("Intern - HR")` restituisce `hr-generalist` e `internship`: il titolo campione, isolato, non viene respinto dal classificatore. Non è stato osservato l'intero percorso di acquisizione della vacancy: la causa effettiva oltre ai limiti della configurazione non è dimostrata. `Early Careers Program Intern` da solo non viene classificato; il ruolo richiede analisi del testo, non inferenza dal titolo.
+
+## Baseline e lavori ancora necessari
+
+Catalogo di main `a0a01db`, timestamp `2026-11-30T18:12:08.846656+00:00`, 1.332 ID. A quell'orologio, status open, verifica v2 entro 48 ore e tipo internship: IE 0 (0 inglese), PL 12 (3), CZ 1 (1), PT 3 (3), HU 5 (3), RO 0 (0). I quattro identificatori campione non sono presenti nel catalogo; recall prima 0/4. Un dopo simulato, i percorsi v2, la conservazione degli ID nel replay e l'attualità degli annunci sono **non dimostrati**. La disabilitazione locale non modifica il catalogo storico; non equivale a una simulazione di raccolta.
+
+Prossimo passo: verificare termini applicabili ai singoli tenant, formato pubblico e discovery entro robots; solo per fonti ammesse preparare datore e fonte in hold, eseguire staging misurato e replay prima/dopo con policy v2 e zero ID persi. La priorità di attivazione non è ancora dimostrata. Non riabilitare BAT senza risolvere la restrizione.
