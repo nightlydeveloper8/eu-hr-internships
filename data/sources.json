@@ -56551,8 +56551,9 @@
     "collection_delay": 2,
     "reviewed_on": "2026-11-25",
     "permission_basis": "Exact-host robots declares and allows the sitemap and public JobPosting routes. JKS site notices reviewed.",
-    "review_notes": "Same-host public JobPosting only. Hjorring 155081 omitted because the newer spring 2027 posting overlaps its location and intake.",
-    "status": "reviewed-active"
+    "review_notes": "Same-host public JobPosting only. Hjorring 155081 omitted because the newer spring 2027 posting overlaps its location and intake. JKS branch-only internship slugs are read; HR duties are required in the job description.",
+    "status": "reviewed-active",
+    "jks_intern_slug_triage": true
   },
   {
     "id": "paesi-piccoli-girteka-lt",
@@ -56583,5 +56584,79 @@
       "https://www.girteka.eu/candidate-policies/"
     ],
     "status": "reviewed-active"
+  },
+  {
+    "id": "held-dk-maersk-workday",
+    "employer": "Maersk",
+    "adapter": "workday",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Careers",
+    "allowed_hosts": [
+      "maersk.wd3.myworkdayjobs.com"
+    ],
+    "target_countries": [
+      "DK"
+    ],
+    "workday_site": "Maersk_Careers",
+    "collection_seconds": 95,
+    "collection_delay": 2,
+    "max_requests": 262,
+    "access_review": "uncertain",
+    "reviewed_on": "2026-11-30",
+    "permission_basis": "Robots permits the Maersk_Careers site and advertises its sitemap; applicable employer terms require review.",
+    "review_notes": "R199126 absent from the 2026-11-30 sitemap. Held pending terms and reproducible staging."
+  },
+  {
+    "id": "held-dk-johnson-controls-workday",
+    "employer": "Johnson Controls",
+    "adapter": "workday",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://jci.wd5.myworkdayjobs.com/JCI",
+    "allowed_hosts": [
+      "jci.wd5.myworkdayjobs.com"
+    ],
+    "target_countries": [
+      "DK"
+    ],
+    "workday_site": "JCI",
+    "collection_seconds": 95,
+    "collection_delay": 2,
+    "max_requests": 262,
+    "access_review": "uncertain",
+    "reviewed_on": "2026-11-30",
+    "permission_basis": "Workday robots advertises the JCI sitemap; applicability of Johnson Controls site terms to this tenant must be resolved.",
+    "review_notes": "WD30285398 found in public sitemap; corporate terms section 5 prohibit automated access. Do not collect or activate pending scope review."
+  },
+  {
+    "id": "held-dk-relesys-teamtailor",
+    "employer": "Relesys",
+    "adapter": "employer-sitemap",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://career.relesys.ai/jobs",
+    "allowed_hosts": [
+      "career.relesys.ai"
+    ],
+    "sitemaps": [
+      "https://career.relesys.ai/sitemap.xml"
+    ],
+    "target_countries": [
+      "DK"
+    ],
+    "employer_tokens": [
+      "relesys"
+    ],
+    "published_listing_platform": "teamtailor",
+    "job_url_pattern": "^https://career\\.relesys\\.ai/jobs/\\d+-[^/?]+/?$",
+    "url_slug_prefilter": true,
+    "max_requests": 12,
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "access_review": "uncertain",
+    "reviewed_on": "2026-11-30",
+    "permission_basis": "Public Teamtailor sitemap and job routes permitted by exact-host robots; applicable terms need final review.",
+    "review_notes": "2026-11-30 People & Talent job 8359245 returned HTTP 410 and is absent from the live sitemap. Hold pending current-job replay and terms."
   }
 ]

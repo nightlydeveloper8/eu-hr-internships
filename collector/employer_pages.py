@@ -140,7 +140,11 @@ def sitemap_records(source,client):
     country=source.get('agency_slug_country')
     matches_slug = {'ES': spanish_agency_slug_candidate, 'NL': dutch_agency_slug_candidate,
                     'DE': german_hr_stage_slug_candidate, 'PL': polish_agency_slug_candidate}.get(country)
-    if matches_slug is None:
+    if source.get('jks_intern_slug_triage'):
+        def matches_slug(url):
+            title = slug_title(url).casefold()
+            return bool(re.fullmatch(r'jobs praktikant til jks [a-zæøå]+', title)) or slug_prefilter(url)
+    elif matches_slug is None:
         matches_slug = italian_agency_slug_candidate if source.get('italian_agency_slug_triage') else slug_prefilter
     agency_triage=(source.get('italian_agency_slug_triage') or source.get('agency_slug_country'))
     lastmods={}

@@ -8,7 +8,8 @@ class ClassificationTests(unittest.TestCase):
         rows=json.loads((Path(__file__).resolve().parents[1]/'data/evaluation.json').read_text())
         for row in rows:
             with self.subTest(row=row['title']):
-                actual=classify_role(row['title'],row.get('text',''),row.get('employment',''))
+                classifier=classify_jks_role if row.get('classifier')=='jks' else classify_role
+                actual=classifier(row['title'],row.get('text',''),row.get('employment',''))
                 eligibility=None
                 if 'student_eligibility' in row:
                     eligibility=student_eligibility_for_country(row.get('student_country','IT'),row['title'],row.get('text',''),row.get('employment',''))
