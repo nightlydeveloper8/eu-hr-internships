@@ -225,6 +225,19 @@ def classify_role(title, text='', employment=''):
     return {'categories':cats,'category':cats[0], 'internship_type':kind,'internship_confidence':'confirmed'}
 
 
+def classify_jks_role(title, text='', employment=''):
+    """Resolve JKS branch-only internship titles only with explicit HR duties."""
+    result = classify_role(title, text, employment)
+    if result:
+        return result
+    normalized = fold(plain(title))
+    description = fold(plain(text))
+    if (re.fullmatch(r'praktikant til jks [a-zæøå -]+', normalized)
+            and re.search(r'\b(?:hr|rekruttering)\b', description)):
+        return classify_role(title + ' HR', text, employment)
+    return None
+
+
 def italian_student_eligibility(title, text=''):
     """Classify Italian student eligibility after identifying an HR internship."""
     title, text = (fold(plain(value)) for value in (title,text))

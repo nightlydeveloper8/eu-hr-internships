@@ -310,6 +310,9 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                         page_errors.append(dict(url=record['url'],error=str(exc)[:180]));continue
             inspected.append(record)
             role_classifier=classify_spanish_agency_role if source.get('agency_slug_country')=='ES' else classify_role
+            if source.get('jks_intern_slug_triage'):
+                from .classify import classify_jks_role
+                role_classifier=classify_jks_role
             if live_sitemap_detail:
                 from .sf_rmk import role_for_posting
                 role_classifier=role_for_posting

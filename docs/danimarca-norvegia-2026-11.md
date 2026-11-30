@@ -92,3 +92,31 @@ Il controllo carica i 1.321 ID pubblicati come base, passa i record osservati ag
 Le prove di staging descrivono il campione e l’assenza di aggiunte osservate. Al primo ciclo dopo un eventuale merge autorizzato, un artefatto EURES con fingerprint della vecchia lista paesi può essere scartato fino alla produzione del primo snapshot compatibile. Il catalogo storico viene mantenuto e il ciclo ordinario continua a far valere le scadenze della policy v2.
 
 La build è stata verificata in Chromium a 375, 768 e 1.440 px con selezione da tastiera, filtro paese e assenza di overflow. Una fixture sintetica ha verificato che il pannello NO conti separatamente inglese, bokmål e nynorsk, e che i filtri mostrino l’annuncio atteso. I test delle lingue verificano anche i testi senza indizi sufficienti e la separazione tra lingua dell’annuncio e requisiti di lavoro. Controlli locali in copia isolata con Python 3.12.12 e Node 22.23.5: 654 unittest, 59 test Node, 177 esempi di classificazione a zero errori, `company_coverage.py` e build riusciti. I due passaggi di provisioning hanno prodotto gli stessi hash di partenza per aziende e fonti.
+
+## Riesame danese del 30 novembre 2026
+
+Base `a9eb838`, fotografia catalogo del 30 novembre. I due CSV contengono 14 righe DK distinte e 6 NO; il denominatore sottostante comprende tutte le 14 righe DK, anche PriceShape, ILVA e il vecchio Hjørring. Corrispondenza per URL esatto, soltanto record `open`: una vacancy diversa nella stessa città non sostituisce l’ID del campione. I CSV attestano un controllo manuale del 29 novembre, non la disponibilità attuale. Le singole righe e i risultati del confronto sono in [danimarca-campione-20261130.json](staging/danimarca-campione-20261130.json).
+
+| Campione DK | Prima | Dopo replay parziale |
+| --- | ---: | ---: |
+| URL del campione negli stage aperti | 4 / 14 | 5 / 14 |
+| Stage DK aperti | 6 | 7 |
+| Annunci aperti in inglese | 0 | 0 |
+| Inglese sufficiente documentato | 0 | 0 |
+| Candidature dirette verificate / lead | 0 / 0 | 0 / 0 |
+| ID complessivi / ID persi | 1.321 | 1.322 / 0 |
+
+Il replay applica `process_source` e `finalize` al solo Fredericia letto live e alla sitemap esistente, come inventario parziale senza chiusure per assenza. La verifica del listing non prova la candidatura diretta. Le tre fonti nuove restano disabilitate e con hold, non vengono attivate nella simulazione. Non rappresenta un ciclo completo né una stima del mercato.
+
+| Fonte | Diagnosi e prova |
+| --- | --- |
+| JKS | La sitemap contiene `160824` Fredericia. Il filtro sul titolo non leggeva lo slug senza HR e il classificatore richiedeva HR nel titolo anche quando il testo lo prova. Il triage e la classificazione speciali sono limitati alla fonte JKS e richiedono un ruolo HR nella descrizione; esempi positivi e negativi sono nel set di valutazione. Su Frederikshavn `160539` il filtro originale passa, ma la sitemap attuale non lo elenca e il GET reindirizza a posizione scaduta; la causa al 29 novembre è **non dimostrato**. La fonte usa sitemap, non la paginazione della lista. Il vecchio Hjørring `155081` rimane escluso intenzionalmente per sovrapposizione con `160962`, e non conta come match esatto. |
+| Maersk | [robots](https://maersk.wd3.myworkdayjobs.com/robots.txt) espone la sitemap `Maersk_Careers`; il 30 novembre `R199126` non compare nella sitemap completa letta. Lo [snapshot pubblico indicizzato](https://maersk.wd3.myworkdayjobs.com/en-US/Maersk_Careers/job/Talent-Acquisition-Intern---Early-Careers-_R199126) è storico e non prova disponibilità. Fonte Workday in hold; reperimento attuale della vacancy e termini del datore **non dimostrato**. |
+| Johnson Controls | La sitemap `JCI` dichiarata nel [robots Workday](https://jci.wd5.myworkdayjobs.com/robots.txt) contiene `WD30285398`, associato alla sede Hoejbjerg; questo riscontro non dimostra da solo il modulo di candidatura. La fonte è in hold con accesso incerto: i [termini Johnson Controls §5](https://www.johnsoncontrols.com/legal/terms) vietano robot e accesso automatico ai siti aziendali; l’applicabilità al tenant Workday deve essere risolta prima della raccolta. |
+| Randstad DK | Italia, Paesi Bassi e Polonia usano `employer-sitemap` con JobPosting; compatibilità della sitemap DK **non dimostrato**. Il [robots DK](https://www.randstad.dk/robots.txt) consente percorsi generici con esclusioni puntuali per ricerche e candidature; il dettaglio `14269` restituisce 410. I [termini globali §3.2–3.3](https://www.randstad.com/terms-and-conditions/) limitano uso e ricerche automatizzate, ma l’applicabilità al dominio danese è **non dimostrato**. Nessuna fonte preparata. |
+| Relesys | Teamtailor è già supportato da `employer-sitemap` e dal controllo del listing pubblicato. [robots](https://career.relesys.ai/robots.txt) consente sitemap e offerte pubbliche; la fonte è disabilitata e in hold. Il 30 novembre la sitemap non contiene `8359245`, e il dettaglio restituisce HTTP 410: staging del campione come opportunità corrente **non dimostrato**. I termini applicabili richiedono review. |
+| NAKED | La [pagina ufficiale](https://nakedcph.com/pages/career) usa Shopify e pubblica il ruolo HR nel corpo HTML; nessun `JobPosting` rilevato. Nessuna fonte preparata. |
+| The Hub | **Escluso** per raccolta/ripubblicazione senza consenso: [robots](https://thehub.io/robots.txt) consente i percorsi generici salvo `/startups/joblistwidget/`, ma [termini §7](https://thehub.io/terms/) limitano visione e stampa all’uso personale non commerciale e vietano altre copie o riproduzioni senza consenso scritto. |
+| JobTeaser | **Incerto**: [robots](https://www.jobteaser.com/robots.txt) consente `/*/job-search/*` ma vieta query string e altri percorsi; il [preambolo dei termini 11/2026](https://d1guu6n8gz71j.cloudfront.net/system/legal_files/383/original.pdf?1794566157=) vieta download automatico della totalità o parte quantitativamente sostanziale, senza definire qui la soglia applicabile. |
+
+Lo staging mirato registrato ha eseguito 15 chiamate GET iniziali e almeno 16 GET inclusa una redirezione, letto 6.115.116 byte e impiegato 11,958 secondi nelle richieste, escluse le pause; i corpi delle risposte di errore non sono stati letti. Le precedenti esplorazioni non sono incluse: il costo complessivo della ricerca è **non dimostrato**. I file live restano in `.staging/`.
