@@ -43,6 +43,11 @@
         </figcaption>
       </figure>
 
+      <div class="map-strip" id="top-section">
+        <p class="panel-label">Most openings</p>
+        <div class="top-countries" id="top-countries" aria-label="Countries with the most current openings"></div>
+      </div>
+
       <aside class="explorer-panel" aria-label="Country details">
         <div class="country-panel" id="country-panel" aria-live="polite"><p class="panel-empty">Choose a country on the map.</p></div>
         <div class="explorer-actions">
@@ -55,14 +60,10 @@
             <div class="chip-row" id="language-totals"></div>
           </details>
         </div>
-        <div class="panel-section" id="top-section">
-          <p class="panel-label">Most openings</p>
-          <div class="top-countries" id="top-countries" aria-label="Countries with the most current openings"></div>
-        </div>
       </aside>
     </section>
 
-    <section id="opportunities" class="finder" aria-labelledby="finder-title">
+    <section id="opportunities" class="finder" aria-labelledby="finder-title" hidden>
       <div class="finder-head">
         <div>
           <p class="eyebrow small">Find your fit</p>

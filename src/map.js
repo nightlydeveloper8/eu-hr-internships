@@ -12,6 +12,10 @@ function node(tag, attrs = {}, parent) {
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BENELUX = ['NL', 'BE', 'LU'];
+// When Benelux count badges would overlap, they are stacked in the North Sea (map units, then a fixed on-screen
+// spacing) and joined to their country by a leader line.
+const CALLOUT_ANCHOR = [364, 404];
+const CALLOUT_ROW = {NL: 0, BE: 1, LU: 2};
 
 // "3 in English · 31 in Italian" for the current ads of one country.
 export function describeLanguages(breakdown = [], languageNames = {}) {
@@ -172,16 +176,25 @@ export function drawMap({svg, tooltip, wrap, benelux, counts, names, onSelect, l
     const separate = nearby.some((a, i) => nearby.slice(i + 1).some(b =>
       Math.abs(a.cx - b.cx) < ((badgeWidth(a) + badgeWidth(b)) / 2 + 4) * baseUnit
       && Math.abs(a.cy - b.cy) < 24 * baseUnit));
-    benelux.hidden = !separate;
+    // Every count stays on the map: crowded Benelux badges move to a callout position with a leader line.
+    benelux.hidden = true;
     badges.replaceChildren();
     for (const d of badgeData) {
-      if (separate && beneluxButtons.has(d.code)) continue;
-      const width = badgeWidth(d) * u, height = 20 * u;
-      const b = node('g', {class:`badge${d.direct ? ' has-direct' : ''}${d.code === selected ? ' is-selected' : ''}`, 'data-code':d.code}, badges);
-      node('rect', {x:d.cx - width / 2, y:d.cy - height / 2, width, height, rx:height / 2}, b);
-      const t = node('text', {x:d.cx, y:d.cy, dy:'0.36em', 'text-anchor':'middle', 'font-size':(11.5 * u).toFixed(2)}, b);
-      t.textContent = d.label;
-      if (d.direct) node('circle', {cx:d.cx + width / 2 - u, cy:d.cy - height / 2 + u, r:4.2 * u, class:'direct-dot', 'stroke-width':1.6 * u}, b);
+      const callout = separate && d.code in CALLOUT_ROW;
+      const x = callout ? CALLOUT_ANCHOR[0] : d.cx, y = callout ? CALLOUT_ANCHOR[1] + CALLOUT_ROW[d.code] * 25 * u : d.cy;
+      const text = callout ? `${d.code} ${d.label}` : d.label;
+      const width = (14 + text.length * 7.2) * u, height = 20 * u;
+      const b = node('g', {class:`badge${d.direct ? ' has-direct' : ''}${callout ? ' is-callout' : ''}${d.code === selected ? ' is-selected' : ''}`, 'data-code':d.code}, badges);
+      if (callout) {
+        node('line', {x1:d.cx, y1:d.cy, x2:x, y2:y, class:'leader'}, b);
+        node('circle', {cx:d.cx, cy:d.cy, r:2.6 * u, class:'leader-dot'}, b);
+        b.addEventListener('click', () => onSelect(d.code));
+        const title = node('title', {}, b); title.textContent = `${names[d.code] || d.code}: ${d.label}`;
+      }
+      node('rect', {x:x - width / 2, y:y - height / 2, width, height, rx:height / 2}, b);
+      const t = node('text', {x, y, dy:'0.36em', 'text-anchor':'middle', 'font-size':(11.5 * u).toFixed(2)}, b);
+      t.textContent = text;
+      if (d.direct) node('circle', {cx:x + width / 2 - u, cy:y - height / 2 + u, r:4.2 * u, class:'direct-dot', 'stroke-width':1.6 * u}, b);
     }
   }
 
