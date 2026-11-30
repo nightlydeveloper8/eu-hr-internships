@@ -130,7 +130,7 @@ main { max-width: 1520px; margin: 0 auto; padding: 0 var(--gutter); }
 /* ---------- Map explorer (hero) ---------- */
 .explorer {
   display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-  grid-template-areas: "intro map" "panel map"; grid-template-rows: auto 1fr;
+  grid-template-areas: "intro map" "panel map" "panel strip"; grid-template-rows: auto 1fr auto;
   gap: 22px 36px; padding: 28px 0 44px; align-items: start;
 }
 .explorer-intro { grid-area: intro; padding-top: 8px; }
@@ -237,6 +237,9 @@ main { max-width: 1520px; margin: 0 auto; padding: 0 var(--gutter); }
 .swatch.b0 { background: #19232f; }
 .swatch.b-leads { background: repeating-linear-gradient(45deg, #19232f 0 3px, #34618a 3px 4.6px); }
 
+.map-strip { grid-area: strip; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.map-strip .panel-label { margin: 0; }
+.map-strip .top-countries { display: flex; flex-wrap: wrap; gap: 8px; }
 .explorer-panel { grid-area: panel; display: grid; gap: 18px; align-content: start; }
 .country-panel { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(29, 41, 56, .55), rgba(18, 26, 37, .6)); box-shadow: var(--shadow); transition: border-color .25s; }
 .country-panel.has-country { border-color: rgba(213, 233, 250, .2); }
@@ -526,7 +529,7 @@ tbody th { color: var(--text); font-weight: 500; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1099px) {
-  .explorer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "map" "panel"; gap: 20px; padding-top: 22px; }
+  .explorer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "map" "strip" "panel"; gap: 20px; padding-top: 22px; }
   .explorer-intro { padding-top: 0; }
   .explorer h1 em { display: inline; }
   .lede { max-width: none; }

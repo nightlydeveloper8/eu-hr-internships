@@ -214,7 +214,7 @@ function updatePanel() {
   languageSection.hidden = Boolean(code) || !languageSection.querySelector('.ad-language-summary');
   if (!code) {
     panel.classList.remove('has-country');
-    panel.append(el('p','panel-label','Start exploring'), el('p','panel-empty','Hover a country to preview it. Select it to see its internships — or start with a leader below.'));
+    panel.append(el('p','panel-label','Start exploring'), el('p','panel-empty','Hover a country to preview it. Select it to see its internships — or pick one of the countries with most openings.'));
     return;
   }
   panel.classList.add('has-country');
