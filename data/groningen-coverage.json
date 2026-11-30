@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T21:20:32.924416+00:00",
+  "generated_at": "2026-11-30T07:52:59.786957+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -22,15 +22,13 @@
     "collection_states": {
       "unconfigured": 24,
       "collected": 1,
-      "partial": 4,
-      "discovery-incomplete": 1,
-      "blocked-or-failed": 1
+      "partial": 5,
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
       "collected": 1,
-      "partial": 4,
-      "discovery-incomplete": 1
+      "partial": 5
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 1
@@ -194,7 +192,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -215,7 +213,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "discovery-incomplete": 1
+        "partial": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -419,7 +417,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T21:15:24.421254+00:00",
+      "last_attempt_at": "2026-11-30T07:47:41.218672+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
@@ -458,7 +456,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T21:15:31.293442+00:00",
+      "last_attempt_at": "2026-11-30T07:47:30.137443+00:00",
       "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -500,13 +498,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T21:15:20.860065+00:00",
-      "public_job_records": 21,
+      "last_attempt_at": "2026-11-30T07:47:36.871325+00:00",
+      "public_job_records": 17,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-fotofabriek",
-          "message": "[{'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/operator-sign-263', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/continuous-improvement-engineer-212', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/tijdelijke-productietopper-282', 'error': 'Reviewed Odoo vacancy title/description missing'}]"
+          "message": "[{'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/operator-sign-263', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/continuous-improvement-engineer-212', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/schoonmaakmedewerker-284', 'error': 'Reviewed Odoo vacancy title/description missing'}]"
         }
       ]
     },
@@ -625,7 +623,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T21:15:31.335739+00:00",
+      "last_attempt_at": "2026-11-30T07:48:00.754319+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -974,12 +972,17 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T21:14:13.925311+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-11-30T07:48:03.700884+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-de-zijlen",
+          "message": "[{'url': 'https://dezijlen.nl/vrijwilliger-gezocht-tennismaatje-in-groningen', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "stichting-vredewold",
@@ -1048,7 +1051,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T21:15:30.644310+00:00",
+      "last_attempt_at": "2026-11-30T07:47:47.270595+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1421,17 +1424,12 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-11-29T21:15:56.877335+00:00",
+      "last_attempt_at": "2026-11-30T07:47:35.593821+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",
