@@ -1,5 +1,16 @@
 # Personio: form attivo e prove storiche — 30 novembre 2026
 
+
+## Verifica dinamica richiesta: bloccata
+
+Il 30/11 è stato avviato Playwright su Watson Farley & Williams con robots del tenant letto e `/job/2634127/apply` consentito. Il form usa script e stili da `assets.cdn.personio.de`; il [robots del CDN](https://assets.cdn.personio.de/robots.txt) risponde 200 e vieta `/` salvo `/calendar/ical/*`, quindi i percorsi degli script sono vietati. Le richieste CDN sono state bloccate; anche POST, altri metodi non GET e invii di form sono stati bloccati. Nessun dato è stato compilato o inviato.
+
+Senza gli script la pagina non è idratata: lo stato del submit dopo la compilazione è **non dimostrato** per questo form e per gli altri quattro. Gli altri quattro form e il controllo Personio attivo non sono stati aperti: il primo tentativo ha identificato un blocco condiviso, non un risultato per loro. Non si allegano screenshot del markup non interattivo come prova del comportamento reale. Resta da ottenere una prova conforme alle regole di accesso; non è autorizzato aggirare robots.
+
+Costi della prova: 5 GET robots dei tenant, 1 GET robots CDN, 1 navigazione al form Watson e 1 richiesta di risorsa dallo stesso host; le richieste a script e stili CDN sono state bloccate prima dell'invio. I cinque robots tenant valgono 115 byte e quello CDN 50 byte; byte complessivi e durata browser **non dimostrato** perché non misurati durante la prima ispezione. Non è stato inviato alcun modulo. Nessuna conclusione sulla transizione del submit può basarsi sul replay statico successivo.
+
+Il replay riportato sotto resta la simulazione della regola statica proposta, non una misura del comportamento dopo compilazione. La PR resta in bozza finché la distinzione richiesta non è dimostrata.
+
 ## Regola precedente in cinque passaggi
 
 1. Il lettore Personio associa il posting al feed XML pubblico dello stesso tenant e conserva l’ID.
