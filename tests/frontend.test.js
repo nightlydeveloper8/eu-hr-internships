@@ -377,7 +377,7 @@ test('advertisement language composes with the IHRM start window and duration th
 
 test('the internship card retains the IHRM fallback for an unstated start', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
-  assert.ok(app.includes("meta.push(start ? `Start: ${start}` : 'Start date not stated – ask the employer');"));
+  assert.ok(app.includes("facts.append(start ? chip('calendar',`Start: ${start}`) : chip('calendar','Start date not stated – ask the employer','muted'));"));
 });
 
 test('agency label requires an explicitly undisclosed client and names the agency', () => {

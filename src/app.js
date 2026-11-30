@@ -25,6 +25,22 @@ function displayMode(mode) { return {'hybrid':'Hybrid','on-site':'On-site','remo
 function fillRegions() { const select=$('region');select.replaceChildren();option(select,'','All regions / unknown');for(const u of geography.units.filter(u=>u.level===2&&!u.extra_region&&(!filters.country||u.country===filters.country)).sort((a,b)=>a.name.localeCompare(b.name)))option(select,u.code,filters.country?u.name:`${u.name} · ${catalog.countries[u.country]}`); }
 function syncControls() { fillRegions(); for (const [id,key] of Object.entries(bindings)) { if ($(id).type === 'checkbox') $(id).checked = filters[key]; else $(id).value = filters[key]; } for (const input of document.querySelectorAll('[name="mode"]')) input.checked = input.value === filters.mode; }
 function updateSaved() { $('saved-count').textContent = saved.size; $('saved-nav').setAttribute('aria-pressed',String(filters.saved)); }
+const SVGNS = 'http://www.w3.org/2000/svg';
+const ICONS = {
+  pin:'M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  area:'M4 7h16M4 12h10M4 17h7',
+  calendar:'M5 6h14v14H5zM5 10h14M9 3v5M15 3v5',
+  clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  flag:'M6 21V4m0 1h11l-2 4 2 4H6',
+  home:'M4 11l8-6 8 6v9H4zM10 20v-5h4v5',
+  globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9c-2.5-2.6-3.5-5.6-3.5-9s1-6.4 3.5-9Z',
+  building:'M5 21V5l7-2v18M12 9h7v12M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1',
+};
+function icon(name) { const s = document.createElementNS(SVGNS,'svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true'); s.classList.add('icon'); const p = document.createElementNS(SVGNS,'path'); p.setAttribute('d',ICONS[name]); s.append(p); return s; }
+function chip(name, text, cls = '') { const c = el('span',`fact-chip${cls ? ' '+cls : ''}`); c.append(icon(name), el('span','',text)); return c; }
+// Stable, readable hue per employer so the monogram gives each card its own identity.
+function employerHue(name = '') { let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) % 360; return h; }
+const recentlyFound = job => { const t = Date.parse(job.first_discovered_at || ''); return Number.isFinite(t) && Date.now() - t < 7 * 864e5; };
 function heart(on) { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true'); const p = document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z'); s.append(p); s.classList.toggle('filled', on); return s; }
 function save(id, button, title) {
   if (saved.has(id)) saved.delete(id); else saved.add(id);
@@ -53,6 +69,7 @@ function card(job) {
   const article = el('article','job-card'); article.dataset.evidence = level;
   const heading = el('div','card-heading');
   const monogram = el('div','company-monogram',(publisher || '?').trim()[0]?.toUpperCase() || '?');
+  monogram.style.setProperty('--hue', String(employerHue(publisher || '')));
   monogram.setAttribute('aria-hidden', 'true'); heading.append(monogram);
   const org = el('div','card-org');
   const company = el('p','company-line',publisher);
@@ -67,7 +84,7 @@ function card(job) {
   const eligibilityLabel = studentEligibilityLabel(job);
   if (!corporate && eligibilityLabel) org.append(el('p','job-employer-note',eligibilityLabel));
   const where = [job.city, ...(job.countries || []).map(c => catalog.countries[c] || c)].filter(Boolean);
-  org.append(el('p','job-location',[...new Set(where)].join(' · ')));
+  const location = el('p','job-location'); location.append(icon('pin'), el('span','',[...new Set(where)].join(' · ') || 'Location not stated')); org.append(location);
   heading.append(org);
   const on = saved.has(job.id);
   const bookmark = el('button','save-button'); bookmark.type='button'; bookmark.append(heart(on));
@@ -75,44 +92,46 @@ function card(job) {
   bookmark.addEventListener('click',()=>save(job.id,bookmark,job.title));
   heading.append(bookmark); article.append(heading);
 
-  const h3 = el('h3','job-title'); const titleLink = el('a','',job.title); titleLink.href = (corporate ? corporate.url : safeUrl(job.url)) || '#'; titleLink.target = '_blank'; titleLink.rel = 'noopener noreferrer'; h3.append(titleLink); article.append(h3);
-  article.append(el('p','card-language',languageCardSummary(job, catalog.languages)));
+  const h3 = el('h3','job-title'); const titleLink = el('a','',job.title); titleLink.href = (corporate ? corporate.url : safeUrl(job.url)) || '#'; titleLink.target = '_blank'; titleLink.rel = 'noopener noreferrer'; h3.append(titleLink);
+  if (recentlyFound(job)) h3.append(el('span','new-flag','New'));
+  article.append(h3);
+  const language = el('p','card-language'); language.append(icon('globe'), el('span','',languageCardSummary(job, catalog.languages))); article.append(language);
 
   if (corporate) {
+    // Corporate career sites: only original posting metadata is shown (decision of 25/11/2026, PR #144).
     const posted = shortDate(corporate.publishedAt);
-    article.append(el('p','posted',posted ? `Posted ${posted}` : 'Publication date not stated'));
+    const facts = el('div','card-facts'); facts.append(chip('building','Employer careers site')); article.append(facts);
+    const bottom = el('div','card-bottom');
+    bottom.append(el('p','posted',posted ? `Posted ${posted}` : 'Publication date not stated'));
+    const open = el('a','apply-link'); open.append(el('span','','View on employer site'),el('span','arrow','↗'));
+    open.href = corporate.url || '#'; open.target = '_blank'; open.rel = 'noopener noreferrer';
+    open.setAttribute('aria-label',`View on employer site: ${job.title}, ${job.employer}`);
+    bottom.append(open); article.append(bottom);
     return article;
   }
 
-  const meta = [catalog.categories[job.category]];
   const start = publishedStart(job);
   const deadline = applicationDeadline(job);
-  meta.push(start ? `Start: ${start}` : 'Start date not stated – ask the employer');
-  if (job.duration) meta.push(job.duration);
-  if (durationCompatibility(job) === 'unknown') meta.push('Confirm duration and hours with the employer');
-  if (deadline) meta.push(`Apply by ${date(deadline)}`);
-  if (job.work_mode && job.work_mode !== 'unspecified') meta.push(displayMode(job.work_mode));
-  article.append(el('p','card-meta',meta.filter(Boolean).join(' · ')));
+  const facts = el('div','card-facts');
+  if (catalog.categories[job.category]) facts.append(chip('area',catalog.categories[job.category]));
+  facts.append(start ? chip('calendar',`Start: ${start}`) : chip('calendar','Start date not stated – ask the employer','muted'));
+  if (job.duration) facts.append(chip('clock',job.duration));
+  else if (durationCompatibility(job) === 'unknown') facts.append(chip('clock','Confirm duration and hours with the employer','muted'));
+  if (deadline) facts.append(chip('flag',`Apply by ${date(deadline)}`,'deadline'));
+  if (job.work_mode && job.work_mode !== 'unspecified') facts.append(chip('home',displayMode(job.work_mode)));
+  article.append(facts);
 
-  const tags = el('div','job-tags');
-  tags.append(el('span',`evidence-badge ${level}`, level === 'lead' && job.verification?.state === 'blocked' ? 'Source blocked · lead' : EVIDENCE[level].label));
   const info = languageInfo(job);
   const langs = job.workplace_languages || [];
-  const languageTags = [];
-  if (info.english_support === 'documented') languageTags.push(['tag lang english','English: documented']);
-  for (const code of [...new Set(langs.map(l=>l.code))].filter(c=>c!=='en')) languageTags.push(['tag lang',`${catalog.languages[code] || code} · ${requirementLabel(langs.find(l=>l.code===code)?.requirement)}`]);
-  for (const [cls, text] of languageTags.slice(0,3)) tags.append(el('span',cls,text));
-  if (languageTags.length > 3) tags.append(el('span','tag lang',`+${languageTags.length - 3}`));
-  if (info.requirements_status === 'unknown' && !languageTags.length) tags.append(el('span','tag muted','Language not specified'));
-  if (job.also_open_to_recent_graduates === true) tags.append(el('span','tag','Also open to recent graduates'));
-  article.append(tags);
-
+  const evidenceBadge = el('span',`evidence-badge ${level}`, level === 'lead' && job.verification?.state === 'blocked' ? 'Source blocked · lead' : EVIDENCE[level].label);
+  if (job.also_open_to_recent_graduates === true) { const tags = el('div','job-tags'); tags.append(el('span','tag','Also open to recent graduates')); article.append(tags); }
   article.append(el('p',`verification-explanation${level === 'lead' ? ' warn' : ''}`,evidenceSummary(job)));
   for (const code of new Set(job.countries||[])) if (PERMIT_NOTES[code]) article.append(permitNote(code));
 
   const bottom = el('div','card-bottom');
   const posted = shortDate(job.published_at);
-  bottom.append(el('p','posted',posted ? `Posted ${posted}` : `Found ${shortDate(job.first_discovered_at) || 'recently'} · post date unknown`));
+  const status = el('div','card-status'); status.append(evidenceBadge, el('p','posted',posted ? `Posted ${posted}` : `Found ${shortDate(job.first_discovered_at) || 'recently'} · post date unknown`));
+  bottom.append(status);
   const destination = isPublic ? job.url : confirmed ? job.application_verification.url : job.apply_url;
   const apply = el('a',`apply-link ${level}`); apply.append(el('span','',EVIDENCE[level].cta),el('span','arrow','↗'));
   apply.href = safeUrl(destination) || safeUrl(job.url) || '#'; apply.target = '_blank'; apply.rel = 'noopener noreferrer';
@@ -146,7 +165,13 @@ function permitNote(code) {
   const note = PERMIT_NOTES[code], p = el('p','permit-note',note.text+' ');
   const a = el('a','',`Source: ${note.source} ↗`); a.href = note.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.append(a); return p;
 }
-function scrollToResults() { $('opportunities').scrollIntoView({behavior: motion(), block: 'start'}); }
+// The home page opens on the map: the list of internships appears only when the student asks for it.
+function openResults() {
+  if (!$('opportunities').hidden) return;
+  $('opportunities').hidden = false;
+  document.body.classList.add('results-open');
+}
+function scrollToResults() { openResults(); $('opportunities').scrollIntoView({behavior: motion(), block: 'start'}); }
 function selectCountry(code, scroll = true) {
   filters.country = code; filters.region = ''; limit = 20;
   syncControls(); render();
@@ -382,6 +407,8 @@ async function init(){try {
   if(!['eu','nl'].includes(filters.mode))filters.mode='nl';
   syncControls();
   for(const [id,key]of Object.entries(bindings))$(id).addEventListener(id==='search'?'input':'change',()=>{filters[key]=$(id).type==='checkbox'?$(id).checked:$(id).value;if(key==='country'){filters.region='';fillRegions();}if(key==='unverified')filters.applicationConfirmed=false;limit=20;render();});
+  for (const link of document.querySelectorAll('a[href="#opportunities"]')) link.addEventListener('click', e => { e.preventDefault(); scrollToResults(); });
+  if (location.hash === '#opportunities' || [...params.keys()].some(key => key !== 'view')) openResults();
   $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('jobs').scrollIntoView({behavior:motion(),block:'start'});}});
   for (const id of ['verified-view','application-view','unverified-view']) $(id).addEventListener('click',()=>{filters.unverified = id === 'unverified-view'; filters.applicationConfirmed = id === 'application-view'; limit=20; syncControls(); render();});
   for(const radio of document.querySelectorAll('[name="mode"]'))radio.addEventListener('change',()=>{filters.mode=radio.value;render();});
