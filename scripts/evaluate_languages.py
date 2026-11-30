@@ -1,4 +1,8 @@
-"""Replay the labelled ad languages against the published reference catalog."""
+"""Report the manually labelled language sample and the fixed catalog snapshot.
+
+Stored before/after requirement predictions were made on the retrieved text. Raw
+job descriptions are not retained; ad-language replay uses masked stopwords.
+"""
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
@@ -6,64 +10,77 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-
 from collector.classify import advertisement_language
 from collector.public_sources import eures_language
 
-
-def metrics(rows, predictions):
-    scores = Counter()
-    for row, result in zip(rows, predictions, strict=True):
-        code = result.get('code')
-        predicted = result.get('codes') or ([code] if code else [])
-        scores['classified'] += bool(predicted)
-        scores['matching'] += predicted == row['advertisement_languages']
-        scores['confirmed'] += result.get('confidence') == 'confirmed'
-    return dict(scores)
+LOCAL = {'AT':{'de'}, 'BE':{'nl','fr','de'}, 'CH':{'de','fr','it'}, 'CZ':{'cs'},
+         'DE':{'de'}, 'DK':{'da'}, 'ES':{'es','ca'}, 'FI':{'fi','sv'}, 'FR':{'fr'},
+         'GB':{'en'}, 'HU':{'hu'}, 'IT':{'it'}, 'LT':{'lt'}, 'LU':{'fr','de'},
+         'NL':{'nl'}, 'NO':{'no','nb','nn'}, 'PL':{'pl'}, 'PT':{'pt'}, 'SE':{'sv'}}
 
 
-def per_country(rows, predictions, countries_for):
-    result = defaultdict(Counter)
-    for row, ad in zip(rows, predictions, strict=True):
-        for country in countries_for(row):
-            result[country][ad.get('code') or 'unknown'] += 1
-    return dict(sorted(result.items()))
+def kind(code, country):
+    if not code: return 'unknown'
+    if code == 'en': return 'english'
+    if code in ('bilingual', 'multilingual'): return code
+    return 'local' if code in LOCAL.get(country, set()) else 'other'
+
+
+def measure(rows, side):
+    out = Counter()
+    for row in rows:
+        prediction = row[side]
+        ad = prediction['advertisement_language']
+        codes = ad.get('codes') or ([ad['code']] if ad.get('code') else [])
+        out['ad_classified'] += bool(codes)
+        out['ad_correct'] += codes == row['advertisement_languages']
+        out['ad_confirmed'] += ad.get('confidence') == 'confirmed'
+        truth = {(code, req['level']) for req in row['requirements'] for code in req['codes']}
+        predicted = {(lang['code'], lang['requirement']) for lang in prediction['workplace_languages']}
+        truth_codes, predicted_codes = {c for c, _ in truth}, {c for c, _ in predicted}
+        out['language_gold'] += len(truth_codes)
+        out['language_predicted'] += len(predicted_codes)
+        out['language_correct'] += len(truth_codes & predicted_codes)
+        concrete = {(code, level) for code, level in predicted if level in ('required', 'preferred')}
+        out['level_gold'] += len(truth)
+        out['level_predicted'] += len(concrete)
+        out['level_correct'] += len(truth & concrete)
+        out['level_ambiguous'] += sum(level == 'required-or-working' for _, level in predicted)
+        positive = row['english_alone_documented']
+        detected = prediction['english_sufficiency'] == 'documented'
+        out['sufficiency_manual'] += positive
+        out['sufficiency_detected'] += detected
+        out['sufficiency_true_positive'] += positive and detected
+    return dict(out)
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'data/catalog.json'
-    jobs = [job for job in json.loads(path.read_text())['jobs'] if job['status'] == 'open']
-    by_id = {job['id']: job for job in jobs}
-    rows = json.loads((ROOT / 'data/language-evaluation.json').read_text())['open_listings']
-    before = [by_id[row['id']]['advertisement_language'] for row in rows]
-    after = []
+    data = json.loads((ROOT / 'data/language-evaluation.json').read_text())
+    rows = data['open_listings']
+    replay_mismatches = []
     for row in rows:
         body = row['body_tokens']
-        metadata = eures_language(row['source_metadata'], row['title'], body)
-        after.append(advertisement_language(body, metadata))
-    snapshot_ads = [job['advertisement_language'] for job in jobs]
-    summary = {
-        'open': len(jobs),
-        'codes': Counter(ad.get('code') or 'unknown' for ad in snapshot_ads),
-        'confidence': Counter(ad['confidence'] for ad in snapshot_ads),
-        'method': Counter(ad['method'] for ad in snapshot_ads),
-        'confidence_method': Counter(ad['confidence'] + ' / ' + ad['method'] for ad in snapshot_ads),
-        'named_requirement_evidence': sum(any(l.get('evidence') for l in job.get('workplace_languages', [])) for job in jobs),
-        'explicit_status_with_named_excerpt': sum(
-            job.get('language_requirements', {}).get('requirements_status') == 'explicit'
-            and any(l.get('evidence') for l in job.get('workplace_languages', []))
-            for job in jobs
-        ),
-        'english_support': sum(job.get('language_requirements', {}).get('english_support') == 'documented' for job in jobs),
-        'english_sufficiency': sum(job.get('language_requirements', {}).get('english_sufficiency') == 'documented' for job in jobs),
-        'snapshot_per_country': per_country(jobs, snapshot_ads, lambda job: job['countries']),
-        'sample_size': len(rows),
-        'sample_before': metrics(rows, before),
-        'sample_after': metrics(rows, after),
-        'sample_per_country_before': per_country(rows, before, lambda row: by_id[row['id']]['countries']),
-        'sample_per_country_after': per_country(rows, after, lambda row: by_id[row['id']]['countries']),
-    }
-    print(json.dumps(summary, indent=2, ensure_ascii=False))
+        hint = (eures_language(row['source_metadata'], row['title'], body)
+                if row['source_type'] == 'eures-search' else row['source_metadata'])
+        result = advertisement_language(body, hint, page_hint=row.get('page_metadata'))
+        if result != row['after']['advertisement_language']:
+            replay_mismatches.append(row['id'])
+    jobs = [j for j in json.loads((ROOT / 'data/catalog.json').read_text())['jobs'] if j['status'] == 'open']
+    mixes = defaultdict(lambda: defaultdict(Counter))
+    for row in rows:
+        for side in ('before', 'after'):
+            ad = row[side]['advertisement_language']
+            mixes[row['country']][side][kind(ad.get('code'), row['country'])] += 1
+    snapshot = defaultdict(Counter)
+    for job in jobs:
+        for country in set(job['countries']):
+            snapshot[country][kind((job.get('advertisement_language') or {}).get('code'), country)] += 1
+    result = {'sample_size':len(rows), 'sample_by_country':dict(Counter(r['country'] for r in rows)),
+              'before':measure(rows, 'before'), 'after':measure(rows, 'after'),
+              'ad_replay_mismatches':replay_mismatches,
+              'sample_by_country_and_kind':mixes, 'snapshot_by_country_and_kind':snapshot}
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if replay_mismatches: raise SystemExit(1)
 
 
 if __name__ == '__main__':

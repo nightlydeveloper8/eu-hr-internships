@@ -292,6 +292,14 @@ def page_record(record,source,client,clock=None,defer_expiry=False):
     if data and data.get('inLanguage'):
         result['language']=data['inLanguage']
     result['page_language']=parser.language
+    if source.get('id') == 'paesi-piccoli-jks-dk':
+        from .classify import reviewed_jks_language_text
+        from .public_sources import scrub
+        language_text = reviewed_jks_language_text(body.decode('utf-8', 'replace'))
+        # Contact paragraphs cannot become public language excerpts.
+        language_text = '. '.join(part for part in re.split(r'(?<=[.!?])\s+', language_text)
+                                  if not re.search(r'(?i)\b(?:kontakt|spørgsmål|sporgsmal)\b|@', part))
+        if language_text: result['language_text'] = scrub(language_text)
     if not result['title'] or not result['text']:raise ValueError('Missing structured title/description')
     # Job page is the official application entry point. Never invent an apply URL.
     result['url']=approved(final,source);result['apply_url']=result['url'];result['needs_page']=False

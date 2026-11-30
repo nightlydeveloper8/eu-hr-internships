@@ -1,13 +1,13 @@
-import { corporateListingMetadata, agencyClientLabel, studentEligibilityLabel, adLanguageLabel, adLanguageName, START_WINDOW, LONG_ENOUGH, STUDENT_PLACEMENT, durationCompatibility, showDurationFilter, readFilterParams, publishedStart, applicationDeadline, evidenceSummary, matches, rankJobs, stale, safeUrl, languageInfo, verifiedJob, verificationMessage, applicationConfirmed, publicEmploymentListing, evidenceLevel, opportunityCounts, unverifiedFallback, shareableFilterParams, countryCounts, countryLanguageCounts, catalogueAdLanguages, languageBreakdown, PERMIT_NOTES } from './logic.js';
+import { corporateListingMetadata, agencyClientLabel, studentEligibilityLabel, adLanguageLabel, adLanguageName, languageCardSummary, START_WINDOW, LONG_ENOUGH, STUDENT_PLACEMENT, durationCompatibility, showDurationFilter, readFilterParams, publishedStart, applicationDeadline, evidenceSummary, matches, rankJobs, stale, safeUrl, languageInfo, verifiedJob, verificationMessage, applicationConfirmed, publicEmploymentListing, evidenceLevel, opportunityCounts, unverifiedFallback, shareableFilterParams, countryCounts, countryLanguageCounts, catalogueAdLanguages, languageBreakdown, PERMIT_NOTES } from './logic.js';
 import { drawMap, describeCountry, describeLanguages, countryFacts } from './map.js';
 
 const $ = id => document.getElementById(id);
-const defaults = {q:'',country:'',region:'',category:'',workplace:'',english:false,englishOnly:false,ad:'',type:'',workMode:'',start:'',duration:'',hideUnknownTiming:false,unverified:false,applicationConfirmed:false,saved:false,mode:'nl',sort:'relevance'};
-const advancedKeys = ['region','type','workMode','ad','english','englishOnly','unverified'];
+const defaults = {q:'',country:'',region:'',category:'',workplace:'',english:false,ad:'',type:'',workMode:'',start:'',duration:'',hideUnknownTiming:false,unverified:false,applicationConfirmed:false,saved:false,mode:'nl',sort:'relevance'};
+const advancedKeys = ['region','type','workMode','ad','english','unverified'];
 const filters = {...defaults};
 let catalog, coverage, registry, geography, sourceRegistry, limit = 20, saved = new Set(), persistent = true, mapView, counts = {}, languageCounts = {};
 try { const stored = JSON.parse(localStorage.getItem('people-placement:saved') || '[]'); if (Array.isArray(stored)) saved = new Set(stored.filter(x => typeof x === 'string')); } catch { persistent = false; }
-const bindings = {'search':'q','country':'country','region':'region','category':'category','workplace-language':'workplace','english':'english','english-only':'englishOnly','ad-language':'ad','type':'type','work-mode':'workMode','start-window':'start','duration':'duration','hide-unknown-timing':'hideUnknownTiming','include-unverified':'unverified','sort':'sort'};
+const bindings = {'search':'q','country':'country','region':'region','category':'category','workplace-language':'workplace','english':'english','ad-language':'ad','type':'type','work-mode':'workMode','start-window':'start','duration':'duration','hide-unknown-timing':'hideUnknownTiming','include-unverified':'unverified','sort':'sort'};
 const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 function el(tag, cls, text) { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; }
@@ -35,7 +35,7 @@ function save(id, button, title) {
 }
 function reset() { Object.assign(filters,defaults); limit=20; syncControls(); render(); }
 
-const requirementLabel = requirement => ({preferred:'preferred',alternative:'alternative',working:'working language','required-or-working':'required',required:'required'}[requirement] || 'mentioned');
+const requirementLabel = requirement => ({preferred:'preferred',alternative:'alternative',working:'working language','required-or-working':'required or working language',required:'required'}[requirement] || 'mentioned');
 const EVIDENCE = {
   direct: {label:'Direct application verified', cta:'Apply on employer site'},
   public: {label:'Public employment service', cta:'View official listing'},
@@ -76,6 +76,7 @@ function card(job) {
   heading.append(bookmark); article.append(heading);
 
   const h3 = el('h3','job-title'); const titleLink = el('a','',job.title); titleLink.href = (corporate ? corporate.url : safeUrl(job.url)) || '#'; titleLink.target = '_blank'; titleLink.rel = 'noopener noreferrer'; h3.append(titleLink); article.append(h3);
+  article.append(el('p','card-language',languageCardSummary(job, catalog.languages)));
 
   if (corporate) {
     const posted = shortDate(corporate.publishedAt);
@@ -98,8 +99,7 @@ function card(job) {
   const info = languageInfo(job);
   const langs = job.workplace_languages || [];
   const languageTags = [];
-  if (info.english_sufficiency === 'documented') languageTags.push(['tag lang english','English alone: documented']);
-  else if (info.english_support === 'documented') languageTags.push(['tag lang english','English: documented']);
+  if (info.english_support === 'documented') languageTags.push(['tag lang english','English: documented']);
   for (const code of [...new Set(langs.map(l=>l.code))].filter(c=>c!=='en')) languageTags.push(['tag lang',`${catalog.languages[code] || code} · ${requirementLabel(langs.find(l=>l.code===code)?.requirement)}`]);
   for (const [cls, text] of languageTags.slice(0,3)) tags.append(el('span',cls,text));
   if (languageTags.length > 3) tags.append(el('span','tag lang',`+${languageTags.length - 3}`));
@@ -128,7 +128,6 @@ function card(job) {
   for (const lang of langs) row(catalog.languages[lang.code],`“${lang.evidence}” · ${requirementLabel(lang.requirement)}`,'evidence');
   for (const excerpt of info.unnamed_language_evidence || []) row('Other language requirements', `“${excerpt}”`, 'evidence');
   if (!langs.length) row('Workplace language','No explicit statement extracted. Check the original posting.');
-  row('English alone',info.english_sufficiency==='documented' ? 'Explicitly documented' : 'Unknown; English evidence does not establish sufficiency');
   row('Student enrolment',job.enrollment || 'Unspecified. Check the employer’s requirements.');
   row('Source',`${job.source_name} · ${job.source_type}`);
   row('Last seen on board',date(job.last_seen_at));
@@ -278,7 +277,7 @@ function render() {
   $('show-all').textContent=`Show all ${jobs.length}`;
   $('result-pagination').textContent=jobs.length ? `Showing ${Math.min(jobs.length,limit)} of ${jobs.length} matching internships` : '';
   $('active-filters').replaceChildren();
-  const labels = {q:v=>`“${v}”`,country:v=>catalog.countries[v],region:v=>geography.units.find(u=>u.code===v)?.name,category:v=>catalog.categories[v],workplace:v=>v==='unknown'?'Language requirements unknown':`Works in ${catalog.languages[v]}`,ad:v=>`Advertisement language: ${adLanguageName(v, catalog.languages)}`,english:()=>'English evidence',englishOnly:()=>'English alone documented',saved:()=>'Saved only',unverified:()=>'Including leads',applicationConfirmed:()=>'Direct application verified',type:v=>String(v).replaceAll('-',' '),workMode:v=>displayMode(v),start:()=>STUDENT_PLACEMENT.startLabel,duration:()=>STUDENT_PLACEMENT.durationLabel,hideUnknownTiming:()=>'Hide unclear timing'};
+  const labels = {q:v=>`“${v}”`,country:v=>catalog.countries[v],region:v=>geography.units.find(u=>u.code===v)?.name,category:v=>catalog.categories[v],workplace:v=>v==='unknown'?'Language requirements unknown':`Works in ${catalog.languages[v]}`,ad:v=>`Advertisement language: ${adLanguageName(v, catalog.languages)}`,english:()=>'English evidence',saved:()=>'Saved only',unverified:()=>'Including leads',applicationConfirmed:()=>'Direct application verified',type:v=>String(v).replaceAll('-',' '),workMode:v=>displayMode(v),start:()=>STUDENT_PLACEMENT.startLabel,duration:()=>STUDENT_PLACEMENT.durationLabel,hideUnknownTiming:()=>'Hide unclear timing'};
   let active = 0;
   for (const [key,value] of Object.entries(filters)) {
     if (value===defaults[key]||['mode','sort'].includes(key)) continue;

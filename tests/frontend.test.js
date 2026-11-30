@@ -1,10 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {corporateListingMetadata,agencyClientLabel,catalogueAdLanguages, START_WINDOW, LONG_ENOUGH, readFilterParams, startCompatibility, durationCompatibility, showDurationFilter, STUDENT_PLACEMENT, publishedStart, applicationDeadline} from '../src/logic.js';
+import {corporateListingMetadata,agencyClientLabel,catalogueAdLanguages,languageCardSummary, START_WINDOW, LONG_ENOUGH, readFilterParams, startCompatibility, durationCompatibility, showDurationFilter, STUDENT_PLACEMENT, publishedStart, applicationDeadline} from '../src/logic.js';
 import {completeRecentInventory,matches,rankJobs,stale,safeUrl,verifiedJob,applicationConfirmed,languageInfo,verificationMessage,opportunityCounts,provincialJobs,unverifiedFallback,shareableFilterParams,countryCounts,countBucket,countryLanguageCounts,languageBreakdown,NATIONAL_LANGUAGES} from '../src/logic.js';
 const base={id:'1',title:'Talent Acquisition Intern',employer:'Example',city:'Amsterdam',countries:['NL'],categories:['talent-acquisition'],workplace_languages:[{code:'en',confidence:'confirmed',requirement:'required-or-working'},{code:'nl',confidence:'confirmed',requirement:'required-or-working'}],advertisement_language:{code:'en'},internship_type:'internship',work_mode:'hybrid',status:'open',verification:{state:'verified',policy_version:2},last_verified_at:new Date().toISOString(),published_at:'2026-10-20T12:00:00Z',first_discovered_at:'2026-11-01T00:00:00Z'};
 const f={q:'',country:'',category:'',workplace:'',english:false,ad:'',type:'',workMode:'',unverified:false,saved:false,mode:'nl',sort:'relevance'};
+test('language card keeps advertisement, preference and sufficiency distinct',()=>{
+ const names={en:'English',da:'Danish',nl:'Dutch'};
+ const job={advertisement_language:{code:'en'},workplace_languages:[{code:'da',confidence:'confirmed',requirement:'required'}]};
+ assert.equal(languageCardSummary(job,names),'Posted in English · Danish required; English not mentioned');
+ assert.equal(languageCardSummary({...job,workplace_languages:[]},names),'Posted in English · No language requirement stated');
+ assert.equal(languageCardSummary({...job,workplace_languages:[{code:'en',confidence:'confirmed',requirement:'preferred'}]},names),'Posted in English · English preferred');
+ assert.equal(languageCardSummary({...job,workplace_languages:[{code:'en',confidence:'confirmed',requirement:'preferred'},{code:'en',confidence:'confirmed',requirement:'required'}]},names),'Posted in English · English requirements vary; check the posting');
+ assert.equal(languageCardSummary({...job,workplace_languages:[],language_requirements:{english_sufficiency:'documented'}},names),'Posted in English · No language requirement stated');
+});
 test('all independent filters compose',()=>{assert.ok(matches(base,{...f,q:'talent Amsterdam',country:'NL',category:'talent-acquisition',workplace:'nl',english:true,ad:'en',type:'internship',workMode:'hybrid'}));assert.equal(matches(base,{...f,country:'MT'}),false);assert.equal(matches(base,{...f,q:'payroll'}),false);});
 test('English ad alone never matches English workplace filter',()=>{assert.equal(matches({...base,workplace_languages:[]},{...f,english:true}),false);});
 test('closed always hidden and unverified optional',()=>{assert.equal(matches({...base,status:'closed'},{...f,unverified:true}),false);assert.equal(matches({...base,status:'unverified'},f),false);assert.ok(matches({...base,status:'unverified'},{...f,unverified:true}));});
@@ -41,8 +50,6 @@ test('preferred English does not prove work support; alternatives are explicit c
   assert.equal(matches(job,{...f,english:true}),requirement==='alternative');
   assert.equal(matches(job,{...f,workplace:'en'}),false);
  }
- assert.equal(matches(base,{...f,englishOnly:true}),false);
- assert.ok(matches({...base,language_requirements:{english_sufficiency:'documented'}},{...f,englishOnly:true}));
 });
 test('legacy, future and stale verification never appears as verified',()=>{
  const clock=Date.parse('2026-11-06T12:00:00Z');
@@ -93,7 +100,6 @@ test('English advertisement alone proves neither workplace English nor sufficien
  assert.equal(languageInfo(job).english_support,'unknown');
  assert.equal(languageInfo(job).english_sufficiency,'unknown');
  assert.equal(matches(job,{...f,english:true}),false);
- assert.equal(matches(job,{...f,englishOnly:true}),false);
  assert.ok(matches(job,f));
 });
 test('complete recent employer inventories differ from configured collection',()=>{
@@ -422,4 +428,11 @@ test('Norway is mapped and filters English and Norwegian advertisements separate
  const params = shareableFilterParams({...f, country:'NO', ad:'nb'}, f);
  assert.equal(readFilterParams(params, f).country, 'NO');
  assert.equal(readFilterParams(params, f).ad, 'nb');
+});
+
+test('language card summary never contradicts an explicit requirement', async () => {
+  const { languageCardSummary } = await import('../src/logic.js');
+  const job = {advertisement_language:{code:'en',confidence:'confirmed'},workplace_languages:[],language_requirements:{requirements_status:'explicit'}};
+  const text = languageCardSummary(job,{en:'English'});
+  assert.ok(!text.includes('No language requirement stated'), text);
 });

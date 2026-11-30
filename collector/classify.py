@@ -2,13 +2,14 @@ import hashlib
 import html
 import re
 import unicodedata
+from html.parser import HTMLParser
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode, quote
 
 COUNTRIES = dict(AT='Austria', BE='Belgium', BG='Bulgaria', HR='Croatia', CY='Cyprus', CZ='Czechia', DK='Denmark', EE='Estonia', FI='Finland', FR='France', DE='Germany', GR='Greece', HU='Hungary', IE='Ireland', IT='Italy', LV='Latvia', LT='Lithuania', LU='Luxembourg', MT='Malta', NL='Netherlands', PL='Poland', PT='Portugal', RO='Romania', SK='Slovakia', SI='Slovenia', ES='Spain', SE='Sweden')
 EU27 = dict(COUNTRIES)
 NON_EU = dict(CH='Switzerland', GB='United Kingdom', NO='Norway')
 COUNTRIES.update(NON_EU)
-LANGUAGES = dict(en='English', nl='Dutch', fr='French', de='German', es='Spanish', it='Italian', pt='Portuguese', pl='Polish', sv='Swedish', da='Danish', no='Norwegian', nb='Norwegian Bokmål', nn='Norwegian Nynorsk', fi='Finnish', el='Greek', cs='Czech', ro='Romanian', hu='Hungarian', bg='Bulgarian', hr='Croatian', sk='Slovak', sl='Slovenian', et='Estonian', lv='Latvian', lt='Lithuanian', mt='Maltese', ga='Irish', uk='Ukrainian')
+LANGUAGES = dict(ca='Catalan', en='English', nl='Dutch', fr='French', de='German', es='Spanish', it='Italian', pt='Portuguese', pl='Polish', sv='Swedish', da='Danish', no='Norwegian', nb='Norwegian Bokmål', nn='Norwegian Nynorsk', fi='Finnish', el='Greek', cs='Czech', ro='Romanian', hu='Hungarian', bg='Bulgarian', hr='Croatian', sk='Slovak', sl='Slovenian', et='Estonian', lv='Latvian', lt='Lithuanian', mt='Maltese', ga='Irish', uk='Ukrainian')
 CATEGORIES = {
  'talent-acquisition': ('Talent acquisition & recruitment', r'talent acquisition|recruit(?:ment|ing|er)?|recrutement|recrutamento|reclutamiento|reclutamento|werving|rekrut|rekryter|personalgewinnung|(?:talent|candidate) sourc(?:ing|er)'),
  'people-operations': ('People operations & culture', r'people (?:operations|ops|and culture|& culture|& organisation|& organization|process)|personalkultur'),
@@ -328,22 +329,57 @@ def classify_spanish_agency_role(title, text='', employment=''):
         title += ' seleccion de personal'
     return classify_role(title,description,employment)
 
+class _LanguageBodyParser(HTMLParser):
+    """Capture the reviewed JKS vacancy body only for language analysis."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.matches = 0
+        self.parts = []
+        self.ignored = 0
+
+    def handle_starttag(self, tag, attrs):
+        classes = dict(attrs).get('class', '').split()
+        if not self.depth and tag == 'div' and 'job-details__details__sections-wrapper__content' in classes:
+            self.depth = 1
+            self.matches += 1
+        elif self.depth:
+            if tag == 'div': self.depth += 1
+            if tag in ('script', 'style'): self.ignored += 1
+            if tag in ('p', 'li', 'br'): self.parts.append('. ')
+
+    def handle_endtag(self, tag):
+        if self.depth:
+            if tag in ('script', 'style') and self.ignored: self.ignored -= 1
+            if tag in ('p', 'li'): self.parts.append('. ')
+            if tag == 'div': self.depth -= 1
+
+    def handle_data(self, data):
+        if self.depth and not self.ignored: self.parts.append(data)
+
+
+def reviewed_jks_language_text(markup):
+    parser = _LanguageBodyParser()
+    parser.feed(markup)
+    return plain(' '.join(parser.parts)) if parser.matches == 1 and parser.depth == 0 else ''
+
+
 LANG_ALIASES = {
- 'no':r'norwegian|norsk',
- 'en':r'english|anglais(?:e)?|englisch(?:kenntnisse)?|engels(?:e)?|inglese|ingles|angielski|angielska', 'nl':r'dutch|nederlands(?:e)?|neerlandais|ollandese', 'fr':r'french|francais(?:e)?|franzosisch|frans|francese', 'de':r'german|deutsch(?:e[nrs]?|kenntnisse)?|allemand|duits|tedesco|aleman', 'es':r'spanish|espanol|espagnol|spanisch|spaans', 'it':r'italian|italian[oa]|italien|italiaans', 'pt':r'portuguese|portugues|portugais', 'pl':r'polish|polski|polonais', 'sv':r'swedish|svenska', 'da':r'danish|dansk', 'fi':r'finnish|suomi', 'el':r'greek|ελληνικ', 'cs':r'czech|cestina', 'ro':r'romanian|romana', 'hu':r'hungarian|magyar', 'bg':r'bulgarian|български', 'hr':r'croatian|hrvatski', 'sk':r'slovak|slovencina', 'sl':r'slovenian|slovenscina', 'et':r'estonian|eesti', 'lv':r'latvian|latviesu', 'lt':r'lithuanian|lietuviu', 'mt':r'maltese|malti', 'ga':r'irish|gaeilge', 'uk':r'ukrainian|українськ'
+ 'no':r'norwegian|norsk(?:a)?',
+ 'en':r'english|anglais(?:e)?|englisch(?:kenntnisse)?|engels(?:e)?|engelsk(?:a)?|inglese|ingles|angielski|angielska', 'nl':r'dutch|nederlands(?:e)?|neerlandais|ollandese', 'fr':r'french|francais(?:e)?|franzosisch|frans|francese', 'de':r'german|deutsch(?:e[nrs]?|kenntnisse)?|allemand|duits|tedesco|aleman', 'es':r'spanish|espanol|espagnol|spanisch|spaans', 'it':r'italian|italian[oa]|italien|italiaans', 'pt':r'portuguese|portugues|portugais', 'pl':r'polish|polski|polonais', 'sv':r'swedish|svenska', 'da':r'danish|dansk', 'fi':r'finnish|suomi', 'el':r'greek|ελληνικ', 'cs':r'czech|cestina', 'ro':r'romanian|romana', 'hu':r'hungarian|magyar', 'bg':r'bulgarian|български', 'hr':r'croatian|hrvatski', 'sk':r'slovak|slovencina', 'sl':r'slovenian|slovenscina', 'et':r'estonian|eesti', 'lv':r'latvian|latviesu', 'lt':r'lithuanian|lietuviu', 'mt':r'maltese|malti', 'ga':r'irish|gaeilge', 'uk':r'ukrainian|українськ'
 }
 
 LANGUAGE_NAMES = '|'.join(LANG_ALIASES.values())
 LANGUAGE_MENTION = re.compile(r'\b(?:' + LANGUAGE_NAMES + r')\b')
-GENERIC_LANGUAGE_CUE = r'required|mandatory|essential|must|requis|obligatoire|verplicht|vereist|niveau|livello|nivel|advantage'
+GENERIC_LANGUAGE_CUE = r'required|mandatory|essential|must|requis|obligatoire|verplicht|vereist|erforderlich|krav|niveau|livello|nivel|advantage'
 SPECIFIC_LANGUAGE_CUE = re.compile(
-    r'arbeitssprache|langue de travail|voertaal|lingua di lavoro|'
+    r'arbeitssprache|arbejdssprog|arbeidssprak|arbetssprak|idioma de trabajo|langue de travail|voertaal|lingua di lavoro|'
     r'preferred|preferably|nice.to.have|a plus|von vorteil|'
     r'parl(?:ez|er)|couramment|\bfluen|proficien|command of|(?:official|corporate|company|business|main|working) language|working (?:proficiency|in)|work in|'
     r'communication(?: and \w+)? skills|communicat\w* (?:in|skills)|spea[kc]|'
     r'written and (?:verbal|spoken)|oral and written|'
     r'writ\w* strong|comfortable.{0,30}english|maitrise|courant|biling|kenntnisse|beherrschen|vloeiend|beheers|conoscenza|dominio|competencia|'
-    r'communiceer\w*(?: \w+){0,2} in|\bspreek\w*|\bsprachen:|talar och skriver|'
+    r'communiceer\w*(?: \w+){0,2} in|\buitdrukken in\b|\bschrijf\w*(?:\s+\w+){0,5}\s+nederlands\b|\bspreek\w*|\bsprachen:|talar och skriver|\b(?:taler|tale|skrive|behersker|kommunikere|kommunisere|kommunicera)(?:\s+(?:og|at|skrive|pa|flydende))*\s+(?:dansk|engelska?|norska?|svenska?)\b|\b(?:gerne|gjerne|garna)\s+(?:dansk|engelska?|norska?|svenska?)\b|'
     r'stilsicher|\bkenntnis\w*|\bkennis van|\bin wort und schrift|\ba l.oral|\bbonnes connaissances|\b(?:bonne|une) connaissance|\b[abc][12]\b|'
     r'spreken en schrijven|taalvaardigheid|grundkenntnisse'
 )
@@ -353,6 +389,7 @@ LANGUAGE_CUE = re.compile(SPECIFIC_LANGUAGE_CUE.pattern + r'|\b(?:' + GENERIC_LA
 def workplace_languages(text):
     evidence = []
     source_text = re.sub(r'(?<=[a-zà-ÿ])(?=Additional Information:|Qualifications:)', '. ', plain(text))
+    source_text = re.sub(r'(?<=[.!?;])(?=[A-ZÀ-Þ])', ' ', source_text)
     for sentence in re.split(r'(?<=[.!?;])\s+|[\n•]', source_text):
         s = fold(sentence)
         # Application language / language classes / marketing are not workplace evidence.
@@ -372,7 +409,7 @@ def workplace_languages(text):
             local = s[max(start+1,m.start()-45):m.end()+65]
             following=re.search(r',|\b(?:but|maar|mais|aber)\b',s[m.end():])
             if following:local=s[max(start+1,m.start()-45):m.end()+following.start()]
-            if re.search(r'not (?:required|necessary|essential|mandatory)|(?:do not|don.t) (?:need|require)|no need to (?:speak|know)|no .{0,20}(?:required|necessary)|nicht erforderlich|niet vereist|pas (?:requis|necessaire)|no (?:se )?(?:requiere|exige)|no (?:es )?(?:necesario|obligatorio|requerido|imprescindible)',local): continue
+            if re.search(r'not (?:required|necessary|essential|mandatory)|(?:do not|don.t) (?:need|require)|no need to (?:speak|know)|ikke (?:et )?krav|no .{0,20}(?:required|necessary)|nicht erforderlich|niet vereist|n[\'’]est pas requis(?:e)?|pas (?:requis|necessaire)|no (?:se )?(?:requiere|exige)|no (?:es )?(?:necesario|obligatorio|requerido|imprescindible)',local): continue
             explicit_list = language_list and language_list.start(1) <= m.start() < language_list.end(1)
             if re.match(r'\s+(?:office|university|market|nationality|company|branch|passport)\b', s[m.end():]):
                 continue
@@ -384,27 +421,28 @@ def workplace_languages(text):
                 local))
             if not SPECIFIC_LANGUAGE_CUE.search(local) and not explicit_list and not optional_pair:
                 alias = r'(?:' + pattern + r')'
-                stated = (rf'\b{alias}\b\s*(?:language|skills?|taal)?\s*(?:is |are |est |e |ist )?(?:the only )?(?:an? )?(?:{GENERIC_LANGUAGE_CUE})\b'
+                stated = (rf'\b{alias}\b\s*(?:language|skills?|taal)?\s*(?:is |are |est |e |ist |er (?:et )?)?(?:the only )?(?:an? )?(?:{GENERIC_LANGUAGE_CUE})\b'
                           rf'|\b{alias}\b\s+(?:and|or|en|et|und|oder)\s+(?:{LANGUAGE_NAMES})\s+(?:are |is )?(?:{GENERIC_LANGUAGE_CUE})\b'
                           rf'|\b(?:{GENERIC_LANGUAGE_CUE})\s+(?:in |en |di |de )?{alias}\b'
                           rf'|\b(?:{GENERIC_LANGUAGE_CUE})\s+\w+\s+(?:in|en|di|de)\s+{alias}\b')
                 if not re.search(stated, local):
                     continue
             tail = local[local.find(m.group(0))+len(m.group(0)):]
-            tail = re.split(r'\b(?:additional languages|other languages|plus\s*:|'+LANGUAGE_NAMES+r')\b',tail,maxsplit=1)[0]
-            optional = optional_pair or bool(re.search(r'plus|advantage|bonus|preferred|nice.to.have|appreciated|souhait|apprecie|atout|von vorteil|deseable|valorable|preferible',tail))
+            tail = re.split(r'\b(?:additional languages|other languages|'+LANGUAGE_NAMES+r')\b|\bplus\s*:',tail,maxsplit=1)[0]
+            optional = optional_pair or bool(re.search(r'plus|\bpre\b|advantage|bonus|preferred|nice.to.have|appreciated|souhait|apprecie|atout|von vorteil|deseable|valorable|preferible',tail))
             optional = optional or bool(re.match(r'preferred languages?(?: are)?\s*:',s) or re.match(r'preferred languages? are\b',s))
-            optional = optional or bool(re.search(r'(?:preferred|preferably|nice.to.have|ideally)\s+(?:\w+\s+){0,2}$',s[max(start+1,m.start()-35):m.start()]))
+            optional = optional or bool(re.search(r'(?:preferred|preferably|nice.to.have|ideally|gerne|gjerne|garna)\s+(?:\w+\s+){0,2}$',s[max(start+1,m.start()-35):m.start()]))
             optional = optional or bool(re.search(r'(?:deseable|valorable|preferible)\s*:?\s*(?:\w+\s+){0,5}$',s[max(start+1,m.start()-65):m.start()]))
             alternative=any(re.fullmatch(r'\s+(?:or|and\s*/\s*or|oder|of|en\s*/\s*of|ou|oppure)\s+',s[a[1]:b[0]]) and m.start() in (a[0],b[0]) for a,b in zip(mentions,mentions[1:]))
-            working=bool(re.search(r'arbeitssprache|langue de travail|voertaal|lingua di lavoro|(?:working|corporate|company|business|official|main) language|work in',local))
+            working=bool(re.search(r'arbeitssprache|arbejdssprog|arbeidssprak|arbetssprak|idioma de trabajo|langue de travail|voertaal|lingua di lavoro|(?:working|corporate|company|business|official|main) language|work in',local))
             if re.search(r'\b(?:required|mandatory|must|verplicht|vereist|requis)\b',s[m.end():m.end()+35]):working=False
             excerpt = sentence[max(0,m.start()-65):m.end()+85].strip()
-            item = {'code':code, 'confidence':'confirmed','requirement':'preferred' if optional else 'alternative' if alternative else 'working' if working else 'required-or-working','method':'explicit-language-pattern','evidence':excerpt}
+            required_cue = bool(re.search(r'\b(?:required|must|mandatory|essential|verplicht|vereist|erforderlich|voraussetzung|notwendig|obligatoire|krav)\b', local))
+            item = {'code':code, 'confidence':'confirmed','requirement':'preferred' if optional else 'alternative' if alternative else 'working' if working else 'required' if required_cue else 'required-or-working','method':'explicit-language-pattern','evidence':excerpt}
             if not any(e['code']==code and e['requirement']==item['requirement'] for e in evidence): evidence.append(item)
     return evidence
 
-def language_summary(text, languages=None):
+def language_summary(text, languages=None, country=None):
     languages=workplace_languages(text) if languages is None else languages
     supported=[l for l in languages if l['requirement'] in ('required-or-working','required','working')]
     required=sorted({l['code'] for l in supported if l['requirement']!='working'})
@@ -413,15 +451,34 @@ def language_summary(text, languages=None):
     unnamed = [match.group(0) for match in re.finditer(
         r'bonne connaissance de deux langues officielles|gute kenntnisse zweier amtssprachen',
         source_text, re.I)]
-    sufficiency=re.search(r'english is the only (?:required|working) language|no (?:other|additional) languages? (?:is |are )?required',source_text,re.I)
-    only=english and not unnamed and not any(l['code'] != 'en' and l['requirement'] != 'preferred' for l in languages) and bool(sufficiency)
+    sufficiency=re.search(
+        r'english is the only (?:required|working) language|english (?:alone )?is (?:enough|sufficient)|'
+        r'no (?:other|additional) languages? (?:is |are )?required|\b(?:the )?working language is english\b|'
+        r'\barbeitssprache\s*(?::|ist)?\s*englisch\b|\bvoertaal\s*(?::|is)?\s*engels\b|'
+        r'\blangue de travail\s*(?::|est)?\s*(?:l[’\']?)?anglais\b|'
+        r'\b(?:arbejdssproget|arbeidsspråket|arbetsspråket)\s*(?::|er|är)?\s*engelsk(?:a)?\b|'
+        r'\bidioma de trabajo\s*(?::|es)?\s*ingl[eé]s\b|'
+        r'\blingua di lavoro\s*(?::|è)?\s*(?:l[’\']?)?inglese\b', source_text, re.I)
+    # A local-language exemption is meaningful only for a known single-language country.
+    exemption_patterns = {
+        'NL': r'\b(?:no dutch (?:is )?(?:required|necessary)|dutch (?:is )?not (?:required|necessary))\b',
+        'DE': r'\b(?:no german (?:is )?(?:required|necessary)|german (?:is )?not (?:required|necessary)|deutschkenntnisse (?:sind )?nicht erforderlich)\b',
+        'FR': r'\b(?:no french (?:is )?(?:required|necessary)|french (?:is )?not (?:required|necessary)|la connaissance du fran[çc]ais n[’\']est pas requise)\b',
+        'DK': r'\b(?:no danish (?:is )?(?:required|necessary)|danish (?:is )?not (?:required|necessary)|dansk er ikke et krav)\b',
+        'SE': r'\b(?:no swedish (?:is )?(?:required|necessary)|swedish (?:is )?not (?:required|necessary))\b',
+        'NO': r'\b(?:no norwegian (?:is )?(?:required|necessary)|norwegian (?:is )?not (?:required|necessary))\b',
+    }
+    if not sufficiency and country in exemption_patterns:
+        sufficiency = re.search(exemption_patterns[country], source_text, re.I)
+    english_required=any(l['code']=='en' and l['requirement'] in ('required','required-or-working','working') for l in languages)
+    only=english_required and not unnamed and not any(l['code'] != 'en' and l['requirement'] != 'preferred' for l in languages) and bool(sufficiency)
     return dict(requirements_status='explicit' if languages or unnamed else 'unknown',required_languages=required,
                 unnamed_language_evidence=unnamed,
                 alternative_languages=sorted({l['code'] for l in languages if l['requirement']=='alternative'}),
                 english_support='documented' if english else 'unknown',english_sufficiency='documented' if only else 'unknown',english_sufficiency_evidence=source_text[sufficiency.start():sufficiency.end()] if only else None)
 
 
-AD_CLUES = {code: set(words.split()) for code, words in {'en':'the and you your with will our are have','nl':'het een je jouw wij voor van zijn','fr':'les des vous votre nous pour une avec','de':'und sie wir mit fur der die das','es':'los las una para con nuestro tu como','it':'gli della il per con che una tuo','pt':'voce uma para com nosso que dos pelo','pl':'oraz jest sie dla twoje przez','sv':'och att med som din vara','da':'og med til dig vores den bliver mulighed','no':'deg hos oss ønsker også ikke stillingen søknad','fi':'ja on olet kanssa sinulla','ro':'si pentru este echipa care','hu':'es hogy vagy egy','cs':'se pro na nas'}.items()}
+AD_CLUES = {code: set(words.split()) for code, words in {'en':'the and you your with will our are have','nl':'het een je jouw wij voor van zijn','fr':'les des vous votre nous pour une avec','de':'und sie wir mit fur der die das','es':'los las una para con nuestro tu como','ca':'amb les per una que nostra teva els les teves nosaltres','it':'gli della il per con che una tuo','pt':'voce uma para com nosso que dos pelo','pl':'oraz jest sie dla twoje przez','sv':'och att med som din vara','da':'og med til dig vores den bliver mulighed','no':'deg hos oss ønsker også ikke stillingen søknad','fi':'ja on olet kanssa sinulla','ro':'si pentru este echipa care','hu':'es hogy vagy egy','cs':'se pro na nas'}.items()}
 
 
 def language_codes(hint):
