@@ -44,6 +44,23 @@ class EmployerPageTests(unittest.TestCase):
         result=page_record(record,s,c,datetime(2026,11,5,tzinfo=timezone.utc));self.assertEqual(result['country'],'NL');self.assertEqual(result['apply_url'],url)
         with self.assertRaises(ValueError):page_record(record,s,c,datetime(2026,12,1,tzinfo=timezone.utc))
 
+    def test_jks_visible_text_is_used_only_for_languages(self):
+        s = dict(source(), id='paesi-piccoli-jks-dk')
+        url = 'https://careers.example.com/jobs/hr-intern'
+        data = {'@type':'JobPosting', 'title':'HR Intern', 'description':'An HR internship.',
+                'hiringOrganization':{'name':'Example'}}
+        body = ('<script type="application/ld+json">' + json.dumps(data) + '</script>'
+                '<div class="job-details__details__sections-wrapper__content">'
+                '<p>Kan kommunikere på dansk og gerne engelsk.</p>'
+                '<p>Kontakt Alice at alice@example.com.</p></div>')
+        result = page_record({'url':url}, s, FakeClient({url:body}))
+        self.assertEqual(result['text'], 'An HR internship.')
+        self.assertNotIn('Alice', result['language_text'])
+        self.assertEqual({x['code']:x['requirement'] for x in workplace_languages(result['language_text'])},
+                         {'da':'required-or-working', 'en':'preferred'})
+        other = page_record({'url':url}, source(), FakeClient({url:body}))
+        self.assertNotIn('language_text', other)
+
     def test_slug_cannot_override_actual_role(self):
         s=source();url='https://careers.example.com/jobs/hr-intern'
         data={'@type':'JobPosting','title':'Software Engineer','description':'A permanent role.'}

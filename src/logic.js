@@ -151,7 +151,6 @@ export function matches(job, filters, saved = new Set()) {
   if (filters.workplace === 'unknown' && info.requirements_status !== 'unknown') return false;
   if (filters.workplace && filters.workplace !== 'unknown' && !job.workplace_languages.some(l => l.code === filters.workplace && l.confidence === 'confirmed' && ['required','required-or-working','working'].includes(l.requirement))) return false;
   if (filters.english && info.english_support !== 'documented') return false;
-  if (filters.englishOnly && info.english_sufficiency !== 'documented') return false;
   if (filters.ad && (job.advertisement_language?.code || 'unknown') !== filters.ad) return false;
   if (filters.type && job.internship_type !== filters.type) return false;
   if (filters.workMode && job.work_mode !== filters.workMode) return false;
@@ -366,4 +365,18 @@ export function adLanguageLabel(language, names) {
   const codes = language?.codes || [];
   const details = codes.length ? ' (' + codes.map(code => adLanguageName(code, names)).join(' / ') + ')' : '';
   return name + details + (language?.confidence === 'uncertain' ? ' · estimated' : '');
+}
+
+export function languageCardSummary(job, names) {
+  const posted = adLanguageLabel(job.advertisement_language, names);
+  const langs = (job.workplace_languages || []).filter(l => l.confidence === 'confirmed');
+  const labels = {required:'required', 'required-or-working':'required or working language', working:'working language', preferred:'preferred', alternative:'alternative'};
+  const codes = [...new Set(langs.filter(l => labels[l.requirement]).map(l => l.code))];
+  const requirements = codes.map(code => {
+    const levels = [...new Set(langs.filter(l => l.code === code && labels[l.requirement]).map(l => l.requirement))];
+    return levels.length === 1 ? `${adLanguageName(code, names)} ${labels[levels[0]]}` : `${adLanguageName(code, names)} requirements vary; check the posting`;
+  });
+  if (!langs.some(l => l.code === 'en' && labels[l.requirement])) requirements.push(languageInfo(job).english_support === 'documented' ? 'English stated; level unclear' : 'English not stated in extracted text');
+  if (!langs.length && languageInfo(job).requirements_status === 'explicit') requirements.push('Other language requirements stated; check the posting');
+  return `Posted in ${posted} · ${requirements.join('; ')}`;
 }
