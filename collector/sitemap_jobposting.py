@@ -16,6 +16,7 @@ from .ownership import employer_matches
 from .sf_rmk import HR, NON_STAGE, STAGE, PostingMarkup, path_match, rmk_date
 from .universal import Document, Inventory, job_from_json
 from .verification import same_requisition, shares_identifier
+from . import workday
 
 ADAPTERS = ('sitemap-jobposting', 'workday')
 MAX_DISCOVERY_REQUESTS = 12
@@ -83,8 +84,7 @@ def posting_id(url, source):
     parsed = urlsplit(url)
     path = unquote(parsed.path).rstrip('/')
     if source['adapter'] == 'workday':
-        match = WORKDAY.fullmatch(path)
-        return match['id'] if match and match['site'] == source['workday_site'] else None
+        return workday.posting_id(url, source['workday_site'])
     ids = parse_qs(parsed.query)
     for key in ('jobId', 'jobid', 'requisitionId', 'id'):
         values = ids.get(key, [])
@@ -116,6 +116,9 @@ class Scan:
         self.host = urlsplit(source['career_url']).hostname
         if self.host not in source['allowed_hosts'] or source.get('access_review') != 'allowed':
             raise ValueError('Exact career host requires a documented access review')
+        self.workday_site = source['workday_site'] if source['adapter'] == 'workday' else None
+        if self.workday_site is not None and not workday.reviewed_board(self.host, self.workday_site):
+            raise ValueError('Workday requires a tenant host and board')
         self.rules = []
         self.requests = 0
         self.blocked = False
@@ -136,6 +139,13 @@ class Scan:
 
     def permitted(self, url):
         return self.scoped(url) and robots_allows(self.rules, url) and robots_allows(self.rules, canonical_url(url))
+
+    def sitemap_permitted(self, url):
+        if not self.permitted(url):
+            return False
+        if self.workday_site is not None:
+            return workday.sitemap_path(url, self.workday_site)
+        return True
 
     def get(self, url, *, robots=False, follow_redirects=True):
         try:
@@ -159,9 +169,9 @@ class Scan:
             new_rmk = path_match(target) if old_rmk else None
             reviewed_rmk_redirect = bool(new_rmk and fold(old_rmk['slug']) == fold(new_rmk['slug']))
             sitemap_redirect = (self.discovering and self.requests < MAX_DISCOVERY_REQUESTS
-                                and re.search(r'(?:sitemap[^/]*|[^/]+)\.xml(?:\.gz)?$',
-                                              urlsplit(target).path, re.I))
-            if not robots and sitemap_redirect and self.permitted(target):
+                                and self.sitemap_permitted(target))
+            if (not robots and sitemap_redirect and re.search(
+                    r'[^/]+\.xml(?:\.gz)?$', urlsplit(target).path, re.I)):
                 return self._get_once(target, robots=False)
             if (not robots and not self.discovering
                     and original_id and self.permitted(target)
@@ -221,7 +231,9 @@ class Scan:
         self.client.host_delays[self.host] = max(delay, self.client.host_delays.get(self.host, 0))
         if self.source['adapter'] == 'workday' and not maps:
             raise ValueError('Workday requires a robots-advertised sitemap')
-        return maps or [f'https://{self.host}/sitemap.xml']
+        if self.workday_site is not None:
+            maps = [url for url in maps if workday.sitemap_path(url, self.workday_site)]
+        return maps if self.workday_site is not None else maps or [f'https://{self.host}/sitemap.xml']
 
 
 def locations(root, child):
@@ -259,7 +271,7 @@ def collect_records(source, client):
     seen, records = set(), {}
     url_filter = re.compile(source.get('job_url_pattern', ''))
     preferred = tuple(source.get('preferred_sitemap_paths', ()))
-    pending = {url for url in pending if scan.permitted(url)}
+    pending = {url for url in pending if scan.sitemap_permitted(url)}
     if not pending:
         raise ValueError('No permitted same-host sitemap')
     errors = []
@@ -272,7 +284,7 @@ def collect_records(source, client):
     while pending and scan.requests < MAX_DISCOVERY_REQUESTS and not scan.blocked:
         sitemap = min(pending, key=priority)
         pending.remove(sitemap)
-        if sitemap in seen or not scan.permitted(sitemap):
+        if sitemap in seen or not scan.sitemap_permitted(sitemap):
             continue
         seen.add(sitemap)
         try:
@@ -286,7 +298,13 @@ def collect_records(source, client):
         maps_parsed += 1
         kind = root.tag.rsplit('}', 1)[-1]
         if kind == 'sitemapindex':
-            pending.update(set(locations(root, 'sitemap')) - seen)
+            child_maps = set(locations(root, 'sitemap')) - seen
+            if scan.workday_site is not None:
+                blocked_maps = {url for url in child_maps if not scan.sitemap_permitted(url)}
+                errors.extend(dict(url=url, error='Sitemap page outside Workday board or robots scope')
+                              for url in sorted(blocked_maps))
+                child_maps -= blocked_maps
+            pending.update(child_maps)
             continue
         if kind != 'urlset':
             errors.append(dict(url=sitemap, error='Unsupported sitemap root'))
@@ -297,14 +315,19 @@ def collect_records(source, client):
             path = urlsplit(url).path.rstrip('/')
             if APPLICATION_ROUTE.search(unquote(path)) or not url_filter.search(path):
                 continue
-            parts = path.strip('/').split('/')
-            while len(parts)>1 and re.fullmatch(r'[A-Za-z]{0,8}\d+(?:[-_][a-z]{2}[-_][a-z]{2})?', parts[-1], re.I):
-                parts.pop()
-            slug = re.sub(r'\.(?:s?html?|aspx?)$', '', parts[-1], flags=re.I)
-            title = slug_title('/' + slug.replace('_', '-'))
             identifier = posting_id(url, source)
-            if not candidate(title) or (source['adapter'] == 'workday' and not identifier):
-                continue
+            if scan.workday_site is not None:
+                title = workday.candidate_title(url, scan.workday_site)
+                if not title:
+                    continue
+            else:
+                parts = path.strip('/').split('/')
+                while len(parts)>1 and re.fullmatch(r'[A-Za-z]{0,8}\d+(?:[-_][a-z]{2}[-_][a-z]{2})?', parts[-1], re.I):
+                    parts.pop()
+                slug = re.sub(r'\.(?:s?html?|aspx?)$', '', parts[-1], flags=re.I)
+                title = slug_title('/' + slug.replace('_', '-'))
+                if not candidate(title):
+                    continue
             key = identifier or canonical_url(url)
             records.setdefault(key, dict(source_id=source['id'], external_id=key, title=title,
                                          employer=source['employer'], url=url, apply_url=url, needs_page=True))
@@ -534,6 +557,10 @@ def job_record(record, source, client):
         post = next_workday
     if not post:
         raise ValueError('No unique JobPosting')
+    if scan.workday_site is not None:
+        if not stable or stable != record['external_id']:
+            raise ValueError('Workday detail does not match the listed posting')
+        workday.check_identifier(post, stable)
     workflow_cta = False
     if layout == 'vacancy-workflow':
         post, workflow_cta = workflow_posting(post, doc, scan, stable)
@@ -555,7 +582,7 @@ def job_record(record, source, client):
         if not result:
             raise ValueError('JobPosting missing a usable title or description')
         raise ValueError('Explicit workplace country outside scope or missing')
-    if not candidate(result['title']):
+    if scan.workday_site is None and not candidate(result['title']):
         raise ValueError('Structured title is outside HR internship scope')
     # Reject malformed or contradictory dates at detail scope, not host scope.
     dates = {}
@@ -567,10 +594,18 @@ def job_record(record, source, client):
             dates[key] = datetime.fromisoformat(value.strip().replace('Z', '+00:00')).date()
     if dates.get('datePosted') and dates.get('validThrough') and dates['validThrough'] < dates['datePosted']:
         raise ValueError('JobPosting deadline precedes publication')
-    identifier = result.get('posting_identifier') or stable
+    structured = result.get('posting_identifier')
+    identifier = stable if scan.workday_site is not None else structured or stable
     result.update(external_id=identifier or canonical_url(url), posting_identifier=identifier,
                   valid_through=(post.get('validThrough') or '').strip() or None,
                   published_at=dates['datePosted'].isoformat() if 'datePosted' in dates else None)
+    if identifier:
+        result['identity_aliases'] = [f'posting:{previous}:{identifier}'
+                                      for previous in source.get('replaces_source_ids', [])]
+    if scan.workday_site is not None:
+        target = workday.application_entry(doc, scan, stable)
+        result.update(sitemap_jobposting_cta=bool(target), workday_application_entry=target)
+        return result
     result['sitemap_jobposting_cta'] = any(
         scan.scoped(target) and (same_requisition(url, target) or shares_identifier(result, target))
         for href, label, _ in doc.links
@@ -593,9 +628,6 @@ def job_record(record, source, client):
     if source.get('reviewed_listing_layout') == 'bosch' and scan.host in BOSCH_HOSTS:
         result['sitemap_jobposting_cta'] = bosch_listing(doc, body, post, stable)
         result.update(employer_subsidiary=result['employer'], employer=source['employer'])
-    sources_for_alias = source.get('replaces_source_ids', [])
-    if identifier:
-        result['identity_aliases'] = [f'posting:{previous}:{identifier}' for previous in sources_for_alias]
     if source.get('reviewed_phenom_application_hosts'):
         result['sitemap_jobposting_cta'] |= phenom_listing(body, result, source['reviewed_phenom_application_hosts'])
     if danone:

@@ -100,17 +100,20 @@ class SitemapJobPostingTest(unittest.TestCase):
                          [200, 307, 200])
 
     def test_workday_selects_its_site_and_deduplicates_locale_variants(self):
-        jobs = HOST + '/jobs.xml'
-        english = HOST + '/en-US/Example/job/Rome/HR-Intern_JR000123'
-        italian = HOST + '/it-IT/Example/job/Roma/Tirocinio-HR_JR000123'
+        host = 'https://example.wd3.myworkdayjobs.com'
+        jobs = host + '/Example/siteMap.xml'
+        english = host + '/en-US/Example/job/Rome/HR-Intern_JR000123'
+        italian = host + '/it-IT/Example/job/Roma/Tirocinio-HR_JR000123'
         other = english.replace('/Example/', '/Other/')
         client = FixtureClient({
-            HOST + '/robots.txt': f'User-agent: *\nSitemap: {jobs}'.encode(),
+            host + '/robots.txt': f'User-agent: *\nSitemap: {jobs}'.encode(),
             jobs: sitemap('urlset', 'url', [other, english, italian]),
         })
-        result = collect_records(source(adapter='workday', workday_site='Example'), client)
+        cfg = source(career_url=host + '/Example', allowed_hosts=['example.wd3.myworkdayjobs.com'],
+                     adapter='workday', workday_site='Example')
+        result = collect_records(cfg, client)
         self.assertEqual([row['external_id'] for row in result], ['JR000123'])
-        self.assertEqual(client.requests, [HOST + '/robots.txt', jobs])
+        self.assertEqual(client.requests, [host + '/robots.txt', jobs])
 
     def test_mercedes_current_listing_uses_published_button_without_fetching_it(self):
         host = 'https://jobs.mercedes-benz.com'
@@ -138,11 +141,11 @@ class SitemapJobPostingTest(unittest.TestCase):
                 self.assertEqual(client.requests, [host + '/robots.txt', host + '/sitemap.xml', url])
 
     def test_workday_backoff_honors_retry_after_and_counts_both_gets(self):
-        host = 'workday-backoff.test'
+        host = 'workday-backoff.wd3.myworkdayjobs.com'
         root = 'https://' + host
         robots = root + '/robots.txt'
-        jobs = root + '/jobs.xml'
-        cfg = source(career_url=root, allowed_hosts=[host], adapter='workday', workday_site='Example')
+        jobs = root + '/Example/siteMap.xml'
+        cfg = source(career_url=root + '/Example', allowed_hosts=[host], adapter='workday', workday_site='Example')
         requests = []
 
         def response(_client, url, **_kwargs):
