@@ -50,7 +50,7 @@ Baseline di `main` `ccf4973`, catalogo del `2026-12-01T08:40:58.430290Z`. Conteg
 
 ## Candidati alla migrazione dal registro
 
-Passaggio statico su tutti i 1.808 `universal-employer` del commit base e controllo mirato di pagine ufficiali indicizzate a partire dalle evidenze del repository. Nessun crawler di migrazione lanciato. Per le righe con link sono state consultate al massimo due pagine pubbliche per datore, senza eseguire il crawler né sondare CXS. Copertura dei redirect e dei link sugli altri domini **non dimostrata**.
+Passaggio statico su tutti i 1.808 `universal-employer` del commit base. L’inventario Workday Common Crawl dei tre crawl documentati nel [rapporto ATS](ats-enterprise-2026-11.md) ha selezionato 25 fonti per corrispondenza esatta con datore o dominio. Le pagine ufficiali e le destinazioni dei link sono state consultate nell’indice anche a partire dalle evidenze del repository. Zero GET diretti per datore nella ricerca delle migrazioni. Copertura dei redirect e dei link sugli altri domini **non dimostrata**.
 
 | ID fonte | Stato nel registro | Segnale Workday nella `career_url` |
 |---|---|---|
@@ -60,8 +60,12 @@ Passaggio statico su tutti i 1.808 `universal-employer` del commit base e contro
 | `auto-damen` | Attiva | Link al board `Damen_Careers` sulla [pagina registrata](https://www.damen.com/companies/naval/career) |
 | `auto-airbus-defence-and-space-gmbh` | Disabilitata | Link al board `Airbus` sulla [pagina registrata](https://www.airbus.com/en/careers) |
 | `auto-air-liquide` | Disabilitata | Link al board `AirLiquideExternalCareer` sulla [pagina registrata](https://www.airliquide.com/fr) |
+| `auto-arianegroup-gmbh` | Disabilitata | Link al board `EXTERNALALL` sulla [pagina registrata](https://www.ariane.group/de/karriere/) |
+| `auto-essity-italy` | Disabilitata | Link al board `Job_opportunities` nella [pagina olandese registrata](https://www.essity.nl/werken-bij-essity-in-nederland/vacatures/?country=NLD). Va confermato lo scope del datore. |
 
-Costo di discovery dei sei candidati espressi come tetto, non come misura, fino a 12 GET sui percorsi registrati (solo robots e pagina, acquisendo `Location` senza seguire il redirect, oppure href). Nella raccolta settimanale futura, robots e sitemap costano fino a due GET di preflight per board e il replay può usare fino a 12 GET per fonte secondo AGENTS.md. Byte, durata in produzione, risparmio rispetto al crawler generico e numero degli altri candidati sono **non dimostrati**. I due record Damen convergono sul board di gruppo e richiedono controllo dello scope e deduplica delle letture. Nessuna migrazione o attivazione in questa PR.
+Altri quattro collegamenti portano a funzioni per i candidati. Il board pubblico nei percorsi registrati resta **non dimostrato** per [Accenture](https://www.accenture.com/de-de/careers) (`auto-accenture-dienstleistungen-gmbh`, attiva), [Infobip](https://www.infobip.com/careers) (`auto-infobip`, disabilitata), [Vanderlande](https://careers.vanderlande.com) (`auto-vanderlande-industries`, disabilitata) e [Miele](https://career.miele.nl/) (`auto-miele-nederland-b-v`, disabilitata).
+
+Per gli otto candidati il tetto di discovery è 16 GET sui percorsi registrati (robots e pagina, acquisendo `Location` senza seguire il redirect, oppure href). Nella raccolta settimanale futura, robots e sitemap costano fino a due GET di preflight per board e il replay può usare fino a 12 GET per fonte secondo AGENTS.md. Byte, durata in produzione, risparmio rispetto al crawler generico e numero degli altri candidati sono **non dimostrati**. I due record Damen convergono sul board di gruppo e richiedono controllo dello scope e deduplica delle letture. Nessuna migrazione o attivazione in questa PR.
 
 ## Proposta per il maintainer
 
