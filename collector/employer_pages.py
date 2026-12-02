@@ -96,6 +96,15 @@ def dutch_agency_slug_candidate(url):
     return bool(DUTCH_AGENCY_STAGE.search(title) and DUTCH_AGENCY_HR.search(title))
 
 
+BELGIAN_AGENCY_STAGE = re.compile(r'\b(?:stage|stagiai?r\w*|intern(?:ship)?)\b')
+BELGIAN_AGENCY_HR = re.compile(r'\b(?:hr|rh|human resources|ressources humaines|recruit\w*|recrut\w*|personeel\w*|talent acquisition)\b')
+
+
+def belgian_agency_slug_candidate(url):
+    title = slug_title('/' + urlsplit(url).path.rstrip('/').rsplit('/', 1)[-1]).casefold()
+    return bool(BELGIAN_AGENCY_STAGE.search(title) and BELGIAN_AGENCY_HR.search(title))
+
+
 GERMAN_STAGE = re.compile(r'\b(?:pflichtpraktikum|praktikum|praktikant\w*|intern|internship)\b')
 GERMAN_HR = re.compile(
     r'\b(?:hr|human resources|personal\w*|recruit\w*|talent acquisition|people|payroll|entgeltabrechnung)\b'
@@ -139,7 +148,8 @@ def sitemap_records(source,client):
     prefilter=source.get('url_slug_prefilter')==True;listed=0
     country=source.get('agency_slug_country')
     matches_slug = {'ES': spanish_agency_slug_candidate, 'NL': dutch_agency_slug_candidate,
-                    'DE': german_hr_stage_slug_candidate, 'PL': polish_agency_slug_candidate}.get(country)
+                    'DE': german_hr_stage_slug_candidate, 'PL': polish_agency_slug_candidate,
+                    'BE': belgian_agency_slug_candidate}.get(country)
     if source.get('jks_intern_slug_triage'):
         def matches_slug(url):
             title = slug_title(url).casefold()

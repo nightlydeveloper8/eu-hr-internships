@@ -57805,5 +57805,40 @@
     "reviewed_on": "2026-12-02",
     "permission_basis": "Public robots allows same-host sitemap and job paths; no applicable restrictive clause found in the career footer. https://jobs.atos.net/robots.txt",
     "review_notes": "Public sitemap accessible but not declared by robots. 2 Dec staging: 727 sitemap jobs, zero HR internship title candidates; partial title filter. 2 GET, 138531 bytes, 2.28 seconds. Atos Group terms https://www.atosgroup.com/en/terms-and-conditions define atosgroup.com and do not establish applicability to jobs.atos.net. Hold pending review and rollout approval."
+  },
+  {
+    "id": "held-randstad-be-jobposting",
+    "company_id": "randstad-belgium-be",
+    "employer": "Randstad Belgium",
+    "employer_tokens": [
+      "randstad"
+    ],
+    "adapter": "employer-sitemap",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "collection_lot": "AGENZIE-BE",
+    "staffing_agency": true,
+    "target_countries": [
+      "BE"
+    ],
+    "allowed_hosts": [
+      "www.randstad.be"
+    ],
+    "career_url": "https://www.randstad.be/werknemers/jobs/",
+    "sitemaps": [
+      "https://www.randstad.be/sitemaps/jobs/nl/sitemap-jobdetails.xml",
+      "https://www.randstad.be/sitemaps/jobs/nl/sitemap-jobdetails-internal.xml"
+    ],
+    "job_url_pattern": "^https://www\\.randstad\\.be/werknemers/jobs/[^/?]+_[0-9a-f-]{36}/?$",
+    "url_slug_prefilter": true,
+    "agency_slug_country": "BE",
+    "max_sitemaps": 2,
+    "max_requests": 40,
+    "collection_seconds": 180,
+    "collection_delay": 2,
+    "status": "reviewed-hold",
+    "reviewed_on": "2026-12-02",
+    "permission_basis": "Robots permits the declared NL job sitemaps and public job details; no explicit automated access restriction found in reviewed Belgian site terms: https://www.randstad.be/fr/terms-and-conditions-fr/",
+    "review_notes": "Held: NL public and internal job sitemaps only; French and English aliases excluded pending review. Job application paths are robots-disallowed. Title-slug triage is incomplete; replay does not prove a direct application."
   }
 ]
