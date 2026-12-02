@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T08:44:16.937784+00:00",
+  "generated_at": "2026-12-02T17:05:59.088788+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -23,7 +23,8 @@
       "unconfigured": 24,
       "collected": 1,
       "partial": 4,
-      "discovery-incomplete": 2
+      "discovery-incomplete": 1,
+      "blocked-or-failed": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
@@ -193,7 +194,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "discovery-incomplete": 1
+        "blocked-or-failed": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -418,7 +419,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T08:37:14.994588+00:00",
+      "last_attempt_at": "2026-12-02T16:58:17.949165+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
@@ -457,7 +458,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T08:39:19.991939+00:00",
+      "last_attempt_at": "2026-12-02T16:57:50.264087+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -499,13 +500,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T08:36:54.886458+00:00",
-      "public_job_records": 17,
+      "last_attempt_at": "2026-12-02T16:58:22.605600+00:00",
+      "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-fotofabriek",
-          "message": "[{'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/operator-sign-263', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/continuous-improvement-engineer-212', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/schoonmaakmedewerker-284', 'error': 'Reviewed Odoo vacancy title/description missing'}]"
+          "message": "[{'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/operator-sign-263', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/continuous-improvement-engineer-212', 'error': 'Reviewed Odoo vacancy title/description missing'}, {'url': 'https://www.werkenbijfotofabriek.nl/jobs/detail/tijdelijke-productietopper-282', 'error': 'Reviewed Odoo vacancy title/description missing'}]"
         }
       ]
     },
@@ -624,8 +625,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T08:36:53.072273+00:00",
-      "public_job_records": 34,
+      "last_attempt_at": "2026-12-02T17:01:10.721619+00:00",
+      "public_job_records": 24,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -975,7 +976,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T08:36:50.464427+00:00",
+      "last_attempt_at": "2026-12-02T16:58:11.463718+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1047,7 +1048,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T08:37:02.657094+00:00",
+      "last_attempt_at": "2026-12-02T16:58:32.487022+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1420,12 +1421,17 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "discovery-incomplete",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T08:36:51.116478+00:00",
+      "last_attempt_at": "2026-12-02T16:58:18.856558+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-mobacc-group",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-pekela",
