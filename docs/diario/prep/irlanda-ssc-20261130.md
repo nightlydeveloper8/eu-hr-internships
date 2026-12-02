@@ -1,7 +1,6 @@
-## 1 dicembre 2026 — Irlanda e SSC in preparazione
-Quattro fonti Workday irlandesi e rispettivi datori disabilitati e in hold; termini dei tenant incerti.
-Quattro robots 200; fidelity dichiara sitemap cross-host, non supportata dall’adattatore senza revisione.
-Catalogo remoto 1.343 ID; recall campione prima 0/4, staging e replay non dimostrati.
-BAT: disabilitazione gestita separatamente dal maintainer; [dossier](irlanda-ssc-2026-11.md).
-Prossimo: risolvere accesso ai tenant, staging e policy v2; poi SSC e replay per paese.
-Verifiche locali: 661 test Python 3.12, 61 Node, valutazione, provisioning, coverage e build riusciti.
+## 2 dicembre 2026 — Replay Workday Irlanda
+Cinque tenant rivisti. Lilly R-115672 a Kinsale è un lead live; zero candidature v2 dimostrate.
+Solo Lilly resta disabilitata e in hold. Fidelity, Regeneron e Logitech escono dalla preparazione.
+Simulazione IE 0→0 aperti, 0→1 lead, 1.371→1.372 ID, zero persi, stima conservativa 12m07s.
+Python 3.12: 661 test; Node: 61; valutazione, provisioning, catalogo, copertura e build riusciti.
+Prossimo passo: dimostrare la candidatura per R-115672. [Dossier e misure](irlanda-ssc-2026-11.md).

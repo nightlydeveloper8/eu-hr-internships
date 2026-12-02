@@ -8,7 +8,7 @@ from collector.daily import provision
 from collector.sitemap_jobposting import Scan
 
 ROOT = Path(__file__).resolve().parents[1]
-IDS = ('fidelity-investments-ie', 'regeneron-ie', 'eli-lilly', 'logitech-ie')
+IDS = ('eli-lilly',)
 
 
 class IrelandHeldSourcesTest(unittest.TestCase):
@@ -30,9 +30,11 @@ class IrelandHeldSourcesTest(unittest.TestCase):
             self.assertEqual(source['company_id'], company_id)
             self.assertFalse(source['enabled'])
             self.assertTrue(source['collection_activation_hold'])
-            self.assertEqual(source['access_review'], 'uncertain')
-            with self.assertRaisesRegex(ValueError, 'documented access review'):
-                Scan(source, object())
+            self.assertEqual(source['access_review'], 'allowed')
+            self.assertEqual(Scan(source, object()).host, 'lilly.wd115.myworkdayjobs.com')
+        for company_id in ('fidelity-investments-ie', 'regeneron-ie', 'logitech-ie'):
+            self.assertNotIn(company_id, by_company)
+            self.assertNotIn('held-ie-' + company_id + '-workday', by_source)
         after_companies, after_sources = provision(companies, sources)
         self.assertEqual(before_companies, json.dumps(after_companies, sort_keys=True))
         self.assertEqual(before_sources, json.dumps(after_sources, sort_keys=True))
