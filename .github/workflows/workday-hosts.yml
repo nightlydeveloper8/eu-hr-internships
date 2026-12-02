@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 125
     env:
       COLLECTOR_RUN_ID: ${{ github.run_id }}/${{ github.run_attempt }}
-      WORKDAY_REQUEST_DELAY: '10'
+      WORKDAY_REQUEST_DELAY: '20'
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4

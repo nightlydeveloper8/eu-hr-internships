@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 2 dicembre 2026 — Prima tranche Workday attiva ed esclusione BAT
+Su autorizzazione del maintainer: 15 tenant Workday attivi nella corsia lenta (pausa 20 s), scelti tra quelli senza 429 nel replay: Lilly (IE), KION, Sanofi (PL), Zebra, FNZ (CZ), Airbus, Air Liquide (PT), Valeo (HU), Covestro, Adient (SK), Infobip (HR), IQVIA, Pfizer (GR), Aalto (FI), Telia (SE/FI/LT). Philips resta in hold: il datore ha già una fonte attiva.
+BAT esclusa in modo permanente per divieto di scraping nei termini; `employer-bat` disattivata, `careers.bat.com` tra gli host esclusi della scoperta, l'unico annuncio aperto chiuso con motivo dichiarato (ID conservato).
+Verifiche: 677 test Python, test Node, build e provisioning idempotente. Prossimo passo: controllare i 429 nei run reali per una settimana, poi la seconda tranche.
+
 ## 2 dicembre 2026 — Corsia lenta Workday
 Corsia separata alle 02:47 UTC, coda unica con 10 s di pausa; stima del lotto 19m17s al giorno.
 53 replay, 137 GET, 10.607.869 byte, 46 risposte 429 e 7 lead; nessuna prova di candidatura v2.

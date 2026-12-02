@@ -52142,7 +52142,7 @@
     "id": "employer-bat",
     "employer": "BAT (British American Tobacco)",
     "adapter": "employer-sitemap",
-    "enabled": true,
+    "enabled": false,
     "career_url": "https://careers.bat.com",
     "sitemaps": [
       "https://careers.bat.com/sitemap.xml"
@@ -52189,9 +52189,14 @@
     ],
     "collection_seconds": 420,
     "max_requests": 200,
-    "reviewed_on": "2026-11-18",
-    "permission_basis": "Official employer career site (Radancy); robots.txt allows job pages and lists the sitemap; only schema.org JobPosting data is read; robots checked every run",
-    "discovery_scope": "Phase 3 (JobPosting only): every job URL in the reviewed sitemap is listed, but only pages whose URL title already names an HR internship are read; each page is then classified on its JobPosting title and description. Internships whose URL title lacks the HR or placement term are a coverage gap. Sitemap absence never closes a posting."
+    "reviewed_on": "2026-12-02",
+    "permission_basis": "Excluded: BAT careers terms (General Provisions, item 3) forbid making any part of the site available on another website by scraping or crawling without written authorisation.",
+    "discovery_scope": "Phase 3 (JobPosting only): every job URL in the reviewed sitemap is listed, but only pages whose URL title already names an HR internship are read; each page is then classified on its JobPosting title and description. Internships whose URL title lacks the HR or placement term are a coverage gap. Sitemap absence never closes a posting.",
+    "status": "excluded-terms",
+    "review_notes": "Permanent exclusion decided by the maintainer on 2026-12-02. Do not re-enable.",
+    "review_urls": [
+      "https://careers.bat.com/en/terms"
+    ]
   },
   {
     "id": "employer-sanofi",
@@ -56692,8 +56697,7 @@
     "company_id": "eli-lilly",
     "employer": "Eli Lilly",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://lilly.wd115.myworkdayjobs.com/CMP",
     "allowed_hosts": [
       "lilly.wd115.myworkdayjobs.com"
@@ -56708,8 +56712,8 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
-    "status": "held-workday-monitoring",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
+    "status": "active-workday-monitoring",
     "review_urls": [
       "https://lilly.wd115.myworkdayjobs.com/robots.txt",
       "https://lilly.wd115.myworkdayjobs.com/CMP/siteMap.xml",
@@ -56756,8 +56760,7 @@
     "company_id": "kion-group",
     "employer": "KION Group",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://kiongroup.wd3.myworkdayjobs.com/KIONGroup",
     "allowed_hosts": [
       "kiongroup.wd3.myworkdayjobs.com"
@@ -56772,22 +56775,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://kiongroup.wd3.myworkdayjobs.com/robots.txt",
       "https://kiongroup.wd3.myworkdayjobs.com/KIONGroup/siteMap.xml",
       "https://www.kiongroup.com/de/Karriere/FAQs/",
       "https://www.kiongroup.com/en/Service/Terms-of-Use/"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-sanofi",
     "company_id": "sanofi",
     "employer": "Sanofi",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://sanofi.wd3.myworkdayjobs.com/SanofiCareers",
     "allowed_hosts": [
       "sanofi.wd3.myworkdayjobs.com"
@@ -56802,14 +56804,14 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://sanofi.wd3.myworkdayjobs.com/robots.txt",
       "https://sanofi.wd3.myworkdayjobs.com/SanofiCareers/siteMap.xml",
       "https://jobs.sanofi.com/en/global-terms-and-conditions",
       "https://www.sanofi.com/en/legal-notice"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-giorgiglobal",
@@ -56940,8 +56942,7 @@
     "company_id": "zebra",
     "employer": "Zebra Technologies",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://zebra.wd501.myworkdayjobs.com/Zebra_careers",
     "allowed_hosts": [
       "zebra.wd501.myworkdayjobs.com"
@@ -56956,22 +56957,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://zebra.wd501.myworkdayjobs.com/robots.txt",
       "https://zebra.wd501.myworkdayjobs.com/Zebra_careers/siteMap.xml",
       "https://www.zebra.com/us/en/about-zebra/careers.html",
       "https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-fnz",
     "company_id": "fnz",
     "employer": "FNZ",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://fnz.wd3.myworkdayjobs.com/fnz_careers",
     "allowed_hosts": [
       "fnz.wd3.myworkdayjobs.com"
@@ -56986,14 +56986,14 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://fnz.wd3.myworkdayjobs.com/robots.txt",
       "https://fnz.wd3.myworkdayjobs.com/fnz_careers/siteMap.xml",
       "https://www.fnz.com/careers",
       "https://www.fnz.com/website-terms-and-conditions-of-use"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-hitachi",
@@ -57030,8 +57030,7 @@
     "company_id": "airbus",
     "employer": "Airbus",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://ag.wd3.myworkdayjobs.com/Airbus",
     "allowed_hosts": [
       "ag.wd3.myworkdayjobs.com"
@@ -57046,7 +57045,7 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://ag.wd3.myworkdayjobs.com/robots.txt",
       "https://ag.wd3.myworkdayjobs.com/Airbus/siteMap.xml",
@@ -57054,7 +57053,7 @@
       "https://www.airbus.com/en/legal-notice",
       "https://www.ach.airbus.com/en/terms-of-use"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-borgwarner",
@@ -57091,8 +57090,7 @@
     "company_id": "air-liquide",
     "employer": "Air Liquide",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://airliquidehr.wd3.myworkdayjobs.com/AirLiquideExternalCareer",
     "allowed_hosts": [
       "airliquidehr.wd3.myworkdayjobs.com"
@@ -57107,22 +57105,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://airliquidehr.wd3.myworkdayjobs.com/robots.txt",
       "https://airliquidehr.wd3.myworkdayjobs.com/AirLiquideExternalCareer/siteMap.xml",
       "https://www.airliquide.com/join-us/careers-air-liquide",
       "https://www.airliquide.com/legal-notice"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-valeo",
     "company_id": "valeo",
     "employer": "Valeo",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs",
     "allowed_hosts": [
       "valeo.wd3.myworkdayjobs.com"
@@ -57137,14 +57134,14 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://valeo.wd3.myworkdayjobs.com/robots.txt",
       "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/siteMap.xml",
       "https://www.valeo.com/en/careers/",
       "https://www.valeo.com/en/legal-notices/"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-ing",
@@ -57283,8 +57280,7 @@
     "company_id": "telia-company",
     "employer": "Telia Company",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://teliacompany.wd3.myworkdayjobs.com/Telia_careers",
     "allowed_hosts": [
       "teliacompany.wd3.myworkdayjobs.com"
@@ -57301,14 +57297,14 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://teliacompany.wd3.myworkdayjobs.com/robots.txt",
       "https://teliacompany.wd3.myworkdayjobs.com/Telia_careers/siteMap.xml",
       "https://www.teliacompany.com/en/careers/open-positions",
       "https://www.teliacompany.com/en"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-rockwoolgroup",
@@ -57405,8 +57401,7 @@
     "company_id": "aalto-university",
     "employer": "Aalto University",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://aalto.wd3.myworkdayjobs.com/aalto",
     "allowed_hosts": [
       "aalto.wd3.myworkdayjobs.com"
@@ -57421,22 +57416,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://aalto.wd3.myworkdayjobs.com/robots.txt",
       "https://aalto.wd3.myworkdayjobs.com/aalto/siteMap.xml",
       "https://www.aalto.fi/en/open-positions",
       "https://www.aalto.fi/en/drupal-aaltofi-website"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-iqvia",
     "company_id": "iqvia",
     "employer": "IQVIA",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://iqvia.wd1.myworkdayjobs.com/IQVIA",
     "allowed_hosts": [
       "iqvia.wd1.myworkdayjobs.com"
@@ -57451,22 +57445,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://iqvia.wd1.myworkdayjobs.com/robots.txt",
       "https://iqvia.wd1.myworkdayjobs.com/IQVIA/siteMap.xml",
       "https://jobs.iqvia.com/",
       "https://www.iqvia.com/about-us/terms-of-use"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-pfizer",
     "company_id": "pfizer",
     "employer": "Pfizer",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers",
     "allowed_hosts": [
       "pfizer.wd1.myworkdayjobs.com"
@@ -57481,22 +57474,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://pfizer.wd1.myworkdayjobs.com/robots.txt",
       "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/siteMap.xml",
       "https://www.pfizer.com/general/terms",
       "https://cdn.pfizer.com/pfizercom/english-talent-acquisition-online-user-terms-may-2018.pdf"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-covestro",
     "company_id": "covestro",
     "employer": "Covestro",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://covestro.wd3.myworkdayjobs.com/cov_external",
     "allowed_hosts": [
       "covestro.wd3.myworkdayjobs.com"
@@ -57511,22 +57503,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://covestro.wd3.myworkdayjobs.com/robots.txt",
       "https://covestro.wd3.myworkdayjobs.com/cov_external/siteMap.xml",
       "https://www.covestro.com/en/career",
       "https://www.covestro.com/en/legal/conditions-of-use"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-adient",
     "company_id": "adient",
     "employer": "Adient",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://adient.wd3.myworkdayjobs.com/External",
     "allowed_hosts": [
       "adient.wd3.myworkdayjobs.com"
@@ -57541,22 +57532,21 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://adient.wd3.myworkdayjobs.com/robots.txt",
       "https://adient.wd3.myworkdayjobs.com/External/siteMap.xml",
       "https://www.adient.com/careers/",
       "https://www.adient.com/terms-of-use/"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-infobip",
     "company_id": "infobip",
     "employer": "Infobip",
     "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://infobip.wd3.myworkdayjobs.com/InfobipCareers",
     "allowed_hosts": [
       "infobip.wd3.myworkdayjobs.com"
@@ -57571,14 +57561,14 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-02",
     "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "review_notes": "Activated by the maintainer on 2026-12-02 (first Workday tranche, 15 tenants, 20 s lane pause). Reviewed exact tenant host and board only.",
     "review_urls": [
       "https://infobip.wd3.myworkdayjobs.com/robots.txt",
       "https://infobip.wd3.myworkdayjobs.com/InfobipCareers/siteMap.xml",
       "https://www.infobip.com/careers",
       "https://www.infobip.com/policies/infobip-website-terms-of-use"
     ],
-    "status": "held-workday-monitoring"
+    "status": "active-workday-monitoring"
   },
   {
     "id": "held-workday-pwc",

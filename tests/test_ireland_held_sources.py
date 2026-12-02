@@ -1,4 +1,4 @@
-"""Ireland Workday preparations must not trigger automatic provisioning."""
+"""Ireland Workday source: activated by the maintainer (2026-12-02); provisioning must stay idempotent."""
 import json
 import unittest
 from pathlib import Path
@@ -24,12 +24,12 @@ class IrelandHeldSourcesTest(unittest.TestCase):
         for company_id in IDS:
             company = by_company[company_id]
             source = by_source['held-ie-' + company_id + '-workday']
-            self.assertTrue(company['collection_activation_hold'])
+            self.assertNotIn('collection_activation_hold', company)
             self.assertIn('IE', company['target_countries'])
             self.assertIn(source['id'], company['source_ids'])
             self.assertEqual(source['company_id'], company_id)
-            self.assertFalse(source['enabled'])
-            self.assertTrue(source['collection_activation_hold'])
+            self.assertTrue(source['enabled'])
+            self.assertNotIn('collection_activation_hold', source)
             self.assertEqual(source['access_review'], 'allowed')
             self.assertEqual(Scan(source, object()).host, 'lilly.wd115.myworkdayjobs.com')
         for company_id in ('fidelity-investments-ie', 'regeneron-ie', 'logitech-ie'):

@@ -35,7 +35,7 @@ EXCLUDED = {
     'werkenbijabnamro.nl', 'freseniusmedicalcare.com', 'novartis.com', 'jobs.fuchs.com',
     'michaelpage.pt', 'grafton.cz', 'grafton.sk', 'grafton.com', 'smartrecruiters.com',
     'ashbyhq.com', 'welcometothejungle.com', 'randstad.es', 'manpower.it',
-    'careers.essilorluxottica.com',
+    'careers.essilorluxottica.com', 'careers.bat.com',
 }
 AGENCY_HOSTS = '''
 www.randstad.dk www.randstad.lu www.randstad.at manpower.lu www.manpower.hr
