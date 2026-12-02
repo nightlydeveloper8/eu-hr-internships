@@ -26,6 +26,17 @@ class WeeklyDiscoveryTests(unittest.TestCase):
                         discovery.probe(host, {'maps': set()}, discovery.EXCLUDED)
             client.assert_not_called()
 
+    def test_reviewed_agency_domains_never_reach_probe_transport(self):
+        domains = ('adecco.com', 'synergiejobs.be', 'manpower.be', 'startpeople.be', 'michaelpage.pl')
+        self.assertNotIn('www.adecco.com', discovery.AGENCY_HOSTS)
+        with patch.object(discovery, 'BudgetClient') as client:
+            for domain in domains:
+                for host in (domain, 'www.' + domain, 'jobs.' + domain):
+                    with self.subTest(host=host):
+                        result = discovery.probe(host, {'maps': set()}, discovery.EXCLUDED)
+                        self.assertEqual(result['requests'], 0)
+            client.assert_not_called()
+
     def test_rule_and_independent_rejections(self):
         self.assertEqual(discovery.gate(OBSERVATION, True, True, 19, 2099, REPLAY), '')
         cases = [

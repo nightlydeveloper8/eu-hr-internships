@@ -274,7 +274,7 @@ LOCAL_STUDENT_RULES = {
         r"\b(?:(?:si )?eres estudiant\w*|estudiant\w* o recien titulad\w*|estudiant\w* (?:matriculad\w*|inscrit\w*)|matriculad\w* en|matricula (?:vigente|activa)|convenio (?:de (?:practicas|cooperacion educativa)|con (?:una |tu |la )?universidad)|conveni (?:de practiques|amb (?:la |una )?universitat)|cursant (?:un |una )?(?:grau|estudis|master)|cursando (?:actualmente |un )?(?:estudios|grado|master))\b",
     ),
     'BE': (r"\b(?:job[ -]?etudiant|studentenjob|jobstudent|flexi[ -]?job)\b",
-           r"\b(?:stage curriculaire|convention de stage|student\w* inscrit\w*|etudiant\w* inscrit\w*|ingeschreven|je volgt (?:een |de )?opleiding)\b"),
+           r"\b(?:stage curriculaire|convention de stage|student\w* inscrit\w*|etudiant\w* inscrit\w*|ingeschreven (?:aan|bij|in) (?:een |de )?(?:hogeschool|universiteit|opleiding)|je volgt (?:een |de )?opleiding)\b"),
     'FR': (r"\b(?:alternance|apprentissage|alternant\w*|contrat de professionnalisation)\b",
            r"\b(?:convention de stage|etudiant\w* inscrit\w*|en cours d'etudes)\b"),
     'NL': (r"\b(?:werkstudent\w*|studentenbijbaan|bijbaan|traineeship)\b",
