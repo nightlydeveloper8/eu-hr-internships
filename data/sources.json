@@ -56710,63 +56710,6 @@
     "application_check": "personio-feed-same-id-static-form"
   },
   {
-    "id": "held-ie-fidelity-investments-ie-workday",
-    "company_id": "fidelity-investments-ie",
-    "employer": "Fidelity Investments",
-    "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
-    "career_url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers",
-    "allowed_hosts": [
-      "fmr.wd1.myworkdayjobs.com"
-    ],
-    "target_countries": [
-      "IE"
-    ],
-    "workday_site": "FidelityCareers",
-    "collection_seconds": 95,
-    "collection_delay": 2,
-    "max_requests": 12,
-    "access_review": "uncertain",
-    "reviewed_on": "2026-12-01",
-    "permission_basis": "Public tenant and robots observed; access and reuse terms require review before collection.",
-    "review_notes": "Fidelity careers terms prohibit automated crawling; applicability to Workday tenant needs review. Robots advertises cross-host sitemap; current adapter requires exact host.",
-    "status": "access-review-required",
-    "review_urls": [
-      "https://jobs.fidelity.com/media/5knbhrn3/fidelity-careers-sites-terms-of-use24944153.pdf",
-      "https://fmr.wd1.myworkdayjobs.com/robots.txt"
-    ]
-  },
-  {
-    "id": "held-ie-regeneron-ie-workday",
-    "company_id": "regeneron-ie",
-    "employer": "Regeneron",
-    "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
-    "career_url": "https://regeneron.wd1.myworkdayjobs.com/Careers",
-    "allowed_hosts": [
-      "regeneron.wd1.myworkdayjobs.com"
-    ],
-    "target_countries": [
-      "IE"
-    ],
-    "workday_site": "Careers",
-    "collection_seconds": 95,
-    "collection_delay": 2,
-    "max_requests": 12,
-    "access_review": "uncertain",
-    "reviewed_on": "2026-12-01",
-    "permission_basis": "Public tenant and robots observed; access and reuse terms require review before collection.",
-    "review_notes": "Corporate terms and their scope on Workday tenant require review. Two 429 responses on 2026-11-24; robots preflight returned HTTP 200 on 2026-12-01. Keep slow lane and do not collect pending terms review.",
-    "status": "access-review-required",
-    "slow_collection_lane": true,
-    "review_urls": [
-      "https://www.regeneron.com/terms",
-      "https://regeneron.wd1.myworkdayjobs.com/robots.txt"
-    ]
-  },
-  {
     "id": "held-ie-eli-lilly-workday",
     "company_id": "eli-lilly",
     "employer": "Eli Lilly",
@@ -56783,44 +56726,20 @@
     "workday_site": "CMP",
     "collection_seconds": 95,
     "collection_delay": 2,
-    "max_requests": 12,
-    "access_review": "uncertain",
-    "reviewed_on": "2026-12-01",
-    "permission_basis": "Public tenant and robots observed; access and reuse terms require review before collection.",
-    "review_notes": "Lilly USA terms limit reuse; their application to Irish Workday tenant needs review. Sitemap site CMP and sample path cmp differ in case.",
-    "status": "access-review-required",
+    "max_requests": 28,
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-02",
+    "permission_basis": "Employer career and corporate terms review found no clause banning these automated public reads. Robots permits the advertised CMP sitemap and matching posting detail.",
+    "review_notes": "Live sitemap and same-posting JSON-LD identify R-115672 in Ireland. No same-posting application entry was found by the Workday adapter; explicit hold until v2 application evidence and rollout review.",
+    "status": "held-live-listing-v2-incomplete",
     "review_urls": [
+      "https://careers.lilly.com/us/en/site-map",
       "https://www.lilly.com/terms-of-use",
-      "https://lilly.wd115.myworkdayjobs.com/robots.txt"
-    ]
-  },
-  {
-    "id": "held-ie-logitech-ie-workday",
-    "company_id": "logitech-ie",
-    "employer": "Logitech",
-    "adapter": "workday",
-    "enabled": false,
-    "collection_activation_hold": true,
-    "career_url": "https://logitech.wd5.myworkdayjobs.com/Logitech",
-    "allowed_hosts": [
-      "logitech.wd5.myworkdayjobs.com"
+      "https://lilly.wd115.myworkdayjobs.com/robots.txt",
+      "https://lilly.wd115.myworkdayjobs.com/CMP/job/Ireland-Kinsale/Intern---People-Development_R-115672"
     ],
-    "target_countries": [
-      "IE"
-    ],
-    "workday_site": "Logitech",
-    "collection_seconds": 95,
-    "collection_delay": 2,
-    "max_requests": 12,
-    "access_review": "uncertain",
-    "reviewed_on": "2026-12-01",
-    "permission_basis": "Public tenant and robots observed; access and reuse terms require review before collection.",
-    "review_notes": "Corporate terms restrict automated access; applicability to Workday tenant needs review. Two 429 responses on 2026-11-24; robots preflight returned HTTP 200 on 2026-12-01. Keep slow lane and do not collect pending terms review.",
-    "status": "access-review-required",
-    "slow_collection_lane": true,
-    "review_urls": [
-      "https://www.logitech.com/en-gb/tos/terms",
-      "https://logitech.wd5.myworkdayjobs.com/robots.txt"
+    "employer_aliases": [
+      "450 Eli Lilly Kinsale Limited"
     ]
   }
 ]
