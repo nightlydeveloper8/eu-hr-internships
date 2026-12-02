@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 2 dicembre 2026 — Revisione SF-RMK e termini
+[PR #168](https://github.com/nightlydeveloper8/eu-hr-internships/pull/168) integrata su autorizzazione del maintainer; Nestlé invariata, nessuna clausola trovata nel testo linkato dal footer.
+Sei domini aggiunti alle esclusioni della scoperta su richiesta; ambito e citazioni dei testi in [dossier](sf-rmk-terms-2026-12-02.md).
+I quattro robots rispondono 200 ma non dichiarano sitemap; Metso ha un divieto di riproduzione/archiviazione nel testo linkato.
+Atos in hold: replay 0 candidati su 727 URL, 2 GET / 138.531 byte / 2,28 s; nessuna attivazione o modifica del catalogo.
+Prossimo passo: verificare condizioni e sitemap ufficiali, quindi preparare e misurare solo fonti ammesse.
+
 ## 2 dicembre 2026 — Prima tranche Workday attiva ed esclusione BAT
 Su autorizzazione del maintainer: 15 tenant Workday attivi nella corsia lenta (pausa 20 s), scelti tra quelli senza 429 nel replay: Lilly (IE), KION, Sanofi (PL), Zebra, FNZ (CZ), Airbus, Air Liquide (PT), Valeo (HU), Covestro, Adient (SK), Infobip (HR), IQVIA, Pfizer (GR), Aalto (FI), Telia (SE/FI/LT). Philips resta in hold: il datore ha già una fonte attiva.
 BAT esclusa in modo permanente per divieto di scraping nei termini; `employer-bat` disattivata, `careers.bat.com` tra gli host esclusi della scoperta, l'unico annuncio aperto chiuso con motivo dichiarato (ID conservato).

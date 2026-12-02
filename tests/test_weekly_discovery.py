@@ -16,6 +16,16 @@ REVIEWED = {'id': 'reviewed', 'employer': 'Employer', 'adapter': 'sitemap-jobpos
 
 
 class WeeklyDiscoveryTests(unittest.TestCase):
+    def test_requested_exclusions_never_probe_employer_hosts(self):
+        domains = ('vestas.com', 'umicore.com', 'wartsila.com', 'carlsberg.com',
+                   'neste.com', 'barry-callebaut.com')
+        with patch.object(discovery, 'BudgetClient') as client:
+            for domain in domains:
+                for host in (domain, 'careers.' + domain):
+                    with self.subTest(host=host):
+                        discovery.probe(host, {'maps': set()}, discovery.EXCLUDED)
+            client.assert_not_called()
+
     def test_rule_and_independent_rejections(self):
         self.assertEqual(discovery.gate(OBSERVATION, True, True, 19, 2099, REPLAY), '')
         cases = [

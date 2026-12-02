@@ -36,6 +36,9 @@ EXCLUDED = {
     'michaelpage.pt', 'grafton.cz', 'grafton.sk', 'grafton.com', 'smartrecruiters.com',
     'ashbyhq.com', 'welcometothejungle.com', 'randstad.es', 'manpower.it',
     'careers.essilorluxottica.com', 'careers.bat.com',
+    # Employer exclusions requested after review; see docs/sf-rmk-terms-2026-12-02.md.
+    'vestas.com', 'umicore.com', 'wartsila.com', 'carlsberg.com',
+    'neste.com', 'barry-callebaut.com',
 }
 AGENCY_HOSTS = '''
 www.randstad.dk www.randstad.lu www.randstad.at manpower.lu www.manpower.hr

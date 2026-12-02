@@ -57779,5 +57779,31 @@
       "https://www.ferring.com/terms-of-use/"
     ],
     "status": "held-workday-monitoring"
+  },
+  {
+    "id": "held-sf-rmk-atos",
+    "company_id": "atos",
+    "employer": "Atos",
+    "adapter": "sf-rmk",
+    "allowed_hosts": [
+      "jobs.atos.net"
+    ],
+    "career_url": "https://jobs.atos.net/",
+    "sitemaps": [
+      "https://jobs.atos.net/sitemap.xml"
+    ],
+    "enabled": false,
+    "collection_activation_hold": true,
+    "target_countries": [
+      "FR"
+    ],
+    "collection_delay": 2,
+    "max_requests": 30,
+    "collection_seconds": 120,
+    "status": "reviewed-disabled",
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-02",
+    "permission_basis": "Public robots allows same-host sitemap and job paths; no applicable restrictive clause found in the career footer. https://jobs.atos.net/robots.txt",
+    "review_notes": "Public sitemap accessible but not declared by robots. 2 Dec staging: 727 sitemap jobs, zero HR internship title candidates; partial title filter. 2 GET, 138531 bytes, 2.28 seconds. Atos Group terms https://www.atosgroup.com/en/terms-and-conditions define atosgroup.com and do not establish applicability to jobs.atos.net. Hold pending review and rollout approval."
   }
 ]
