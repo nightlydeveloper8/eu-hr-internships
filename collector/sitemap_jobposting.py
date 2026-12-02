@@ -7,7 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit, parse_qs, quote
 import xml.etree.ElementTree as ET
 
-from .adapters import AGENT, ScopedRedirect
+from .adapters import AGENT, ScopedRedirect, require_workday_host_allowed
 from .applications import ensure_open_document
 from .classify import canonical_url, country_codes, fold, plain
 from .employer_pages import PageParser, decompress_sitemap, slug_title
@@ -117,8 +117,10 @@ class Scan:
         if self.host not in source['allowed_hosts'] or source.get('access_review') != 'allowed':
             raise ValueError('Exact career host requires a documented access review')
         self.workday_site = source['workday_site'] if source['adapter'] == 'workday' else None
-        if self.workday_site is not None and not workday.reviewed_board(self.host, self.workday_site):
-            raise ValueError('Workday requires a tenant host and board')
+        if self.workday_site is not None:
+            if not workday.reviewed_board(self.host, self.workday_site):
+                raise ValueError('Workday requires a tenant host and board')
+            require_workday_host_allowed(source['career_url'])
         self.rules = []
         self.requests = 0
         self.blocked = False

@@ -1,0 +1,35 @@
+name: Slow Workday hosts
+on:
+  schedule:
+    - cron: '47 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: employer-workday-hosts
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    env:
+      COLLECTOR_RUN_ID: ${{ github.run_id }}/${{ github.run_attempt }}
+      WORKDAY_REQUEST_DELAY: '10'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect Workday through one paced request queue
+        run: >-
+          python -m collector.daily collect --shards 1 --workers 12 --workday-lane
+          --workday-delay "$WORKDAY_REQUEST_DELAY" --output .staging/workday-hosts/state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workday-hosts-state
+          path: .staging/workday-hosts/state.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 3

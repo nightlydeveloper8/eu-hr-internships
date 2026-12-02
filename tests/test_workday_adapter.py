@@ -5,7 +5,8 @@ from urllib.parse import urlsplit
 
 from collector.adapters import ScopedRedirect
 from collector.pipeline import process_source, reconcile
-from collector.sitemap_jobposting import Scan, robots_allows
+from collector.sitemap_jobposting import Scan, locations, parse_sitemap, robots_allows
+from collector.workday import candidate_title, excluded_hosts
 from test_sitemap_jobposting import FixtureClient, sitemap, source
 
 FIXTURE = Path(__file__).parent / 'fixtures' / 'workday-2026-12'
@@ -52,6 +53,36 @@ def fixture(links='', post=POST, robots_extra='', index=None):
 
 
 class WorkdayTest(unittest.TestCase):
+    def test_title_triage_on_real_posting_slugs(self):
+        examples = json.loads((FIXTURE / 'title-slugs.json').read_text())
+        self.assertEqual(len(examples['accept']), 20)
+        for label, rows in examples.items():
+            for row in rows:
+                with self.subTest(label=label, url=row['url']):
+                    self.assertEqual(bool(candidate_title(row['url'], row['board'])), label == 'accept')
+
+    def test_localized_title_variants_and_non_placements(self):
+        accepted = ('HR-gyakornok', 'Stażysta-w-dziale-HR', 'Praktykantka-w-dziale-HR',
+                    'Staysta-w-dziale-HR', 'Stážista-v-náboru', 'Stagiar-Resurse-Umane',
+                    'Stagiară-HR', 'People-Operations-Intern', 'Talent-Acquisition-Intern')
+        rejected = ('HR-Working-Student', 'Werkstudent-Human-Resources', 'Graduate-HR-Internship',
+                    'Alternance-Ressources-Humaines', 'Praktykant-w-dziale-IT',
+                    'Stážista-účetnictví', 'Stagiar-Financiar', 'People-Operations-Manager')
+        for label, titles in ((True, accepted), (False, rejected)):
+            for title in titles:
+                with self.subTest(title=title):
+                    self.assertEqual(bool(candidate_title(f'{CAREERS}/job/{title}_R-1', BOARD)), label)
+
+    def test_published_localized_slugs_keep_the_original_title_words(self):
+        published = (
+            'https://www.jenprace.cz/brigada/we6wt/stazista-stazistka-personalniho-oddeleni-a14',
+            'https://www.pracuj.pl/praca/praktykant-praktykantka-w-dziale-hr-krakow-pawia-7%2Coferta%2C1004720073',
+        )
+        for url in published:
+            slug = urlsplit(url).path.rsplit('/',1)[1].split('%2C',1)[0]
+            with self.subTest(slug=slug):
+                self.assertTrue(candidate_title(f'{CAREERS}/job/{slug}_R-1', BOARD))
+
     def test_recorded_robots_for_six_real_tenants(self):
         records = json.loads((FIXTURE / 'robots.json').read_text())
         self.assertEqual(len(records), 6)
@@ -63,6 +94,11 @@ class WorkdayTest(unittest.TestCase):
                 self.assertEqual(len(body), entry['bytes'])
                 cfg = config(root + '/' + entry['site'], entry['site'])
                 client = FixtureClient({robots_url: body})
+                if entry['host'] in excluded_hosts():
+                    with self.assertRaisesRegex(ValueError, 'excluded by recorded'):
+                        Scan(cfg, client)
+                    self.assertEqual(client.requests, [])
+                    continue
                 scan = Scan(cfg, client)
                 same_host = entry['host'] == urlsplit(entry['sitemap']).hostname
                 self.assertEqual(scan.preflight(), [entry['sitemap']] if same_host else [])
@@ -77,16 +113,10 @@ class WorkdayTest(unittest.TestCase):
                 self.assertEqual(held_client.requests, [])
 
     def test_historical_maersk_sitemap_sample(self):
-        records = json.loads((FIXTURE / 'robots.json').read_text())
-        entry = next(item for item in records if item['host'] == 'maersk.wd3.myworkdayjobs.com')
-        root = 'https://' + entry['host']
-        client = FixtureClient({root + '/robots.txt': entry['body'].encode(),
-                                entry['sitemap']: (FIXTURE / 'maersk-sitemap-sample.xml').read_bytes()})
-        part = process_source(config(root + '/' + entry['site'], entry['site']), client, STAMP, staging=True)
-        self.assertEqual(part['report']['sitemap_candidates'], 0)
-        self.assertEqual(part['jobs'], [])
-        self.assertEqual(client.requests, [root + '/robots.txt', entry['sitemap']])
-        self.assertEqual(part['closure_eligible'], [])
+        tree = parse_sitemap((FIXTURE / 'maersk-sitemap-sample.xml').read_bytes())
+        urls = list(locations(tree, 'url'))
+        self.assertTrue(urls)
+        self.assertFalse(any(candidate_title(url, 'Maersk_Careers') for url in urls))
 
     def test_paged_sitemap_classifies_date_place_and_same_id_visible_form(self):
         client = fixture(f'<a href="{APPLY}">Postuler</a>')

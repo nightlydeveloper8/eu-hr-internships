@@ -18,11 +18,20 @@ class ScopedRedirect(ValueError):
         self.status, self.target = status, target
 
 
+def require_workday_host_allowed(url):
+    host = urlsplit(url).hostname or ''
+    if host.endswith('.myworkdayjobs.com'):
+        from .workday import excluded_hosts
+        if host in excluded_hosts():
+            raise ValueError('Workday host excluded by recorded employer terms')
+
+
 class CheckedRedirect(HTTPRedirectHandler):
     def __init__(self, client, robots=True): self.client,self.robots=client,robots
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         from .classify import canonical_url
         canonical_url(newurl)
+        require_workday_host_allowed(newurl)
         # Optional stricter per-client redirect scope. This also applies to
         # robots.txt fetches (robots=False), before any redirect is followed.
         scope = getattr(self.client, "redirect_scope_allowed", None)
@@ -43,6 +52,7 @@ class Client:
     def pause(self,seconds):time.sleep(seconds)
 
     def request(self, url, method='GET', robots=True, timeout=35, attempts=3, accept=None, body=None, content_type=None):
+        require_workday_host_allowed(url)
         host = urlsplit(url).netloc
         # Some career CMSs return an API fragment whenever JSON appears in
         # Accept, even at a lower weight. Document requests must prefer HTML;

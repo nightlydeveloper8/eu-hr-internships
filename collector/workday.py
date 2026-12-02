@@ -1,4 +1,7 @@
 """Identity, title triage and application evidence for Workday career boards."""
+from functools import lru_cache
+import json
+from pathlib import Path
 import re
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -15,8 +18,20 @@ POSTING_PATH = re.compile(r'/' + LOCALE + r'(?P<site>[^/]+)/job/(?:[^/]+/)*'
 SITEMAP_PATH = re.compile(r'/' + LOCALE + r'(?P<site>[^/]+)/(?:[^/]+/)*[^/]+\.xml(?:\.gz)?', re.I)
 APPLY_LABEL = re.compile(r'\b(?:apply|bewerben|postuler|candidati|candidatar|solliciteer|inscribirse|aplicar)\b')
 SEARCH = VOCABULARY.get('search', {})
-PLACEMENT_TERMS = vocabulary_pattern(term for terms in SEARCH.get('placement_terms', {}).values() for term in terms)
-HR_TERMS = vocabulary_pattern(term for terms in SEARCH.get('hr_terms', {}).values() for term in terms)
+PLACEMENT_TERMS = vocabulary_pattern([
+    *(term for terms in SEARCH.get('placement_terms', {}).values() for term in terms),
+    *VOCABULARY.get('workday_placement_terms', []),
+])
+HR_TERMS = vocabulary_pattern([
+    *(term for terms in SEARCH.get('hr_terms', {}).values() for term in terms),
+    *VOCABULARY.get('workday_hr_terms', []),
+])
+
+
+@lru_cache(maxsize=1)
+def excluded_hosts():
+    path = Path(__file__).resolve().parents[1] / 'data' / 'workday-access-exclusions.json'
+    return frozenset(row['host'] for row in json.loads(path.read_text(encoding='utf-8')))
 
 
 def reviewed_board(host, site):
@@ -50,7 +65,8 @@ def candidate_title(url, site):
     if re.search(r'\b(?:graduate|alternance|alternant\w*|apprenticeship)\b', normalized):
         return None
     hr_title = re.sub(r'\bcompensation\b(?!\s+(?:and|&)\s+benefits)', '', normalized)
-    placement = STAGE.search(normalized) or (PLACEMENT_TERMS and PLACEMENT_TERMS.search(normalized))
+    placement = (STAGE.search(normalized) or PLACEMENT_TERMS.search(normalized)
+                 or normalized == 'undergraduate hr')
     hr = HR.search(hr_title) or (HR_TERMS and HR_TERMS.search(hr_title))
     return title if placement and hr else None
 

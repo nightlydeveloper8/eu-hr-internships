@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import gzip,hashlib,json,os,threading,time
 from pathlib import Path
 from email.utils import parsedate_to_datetime
-from collections import Counter
+from collections import Counter, deque
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from .adapters import Client
@@ -15,8 +15,50 @@ _LOCK=threading.Lock();_HOST_LOCKS={};_LAST={};_DELAYS={};_ROBOTS={};_RATE_LIMIT
 def host_lock(host):
     with _LOCK:return _HOST_LOCKS.setdefault(host,threading.RLock())
 
+
+class WorkdayRequestQueue:
+    """One read at a time across Workday hosts, with a pause between reads."""
+
+    def __init__(self, delay=10, *, seconds=None):
+        if not 0 < delay < float('inf'):
+            raise ValueError('Workday request spacing must be positive and finite')
+        self.delay = delay
+        self.condition = threading.Condition()
+        self.pending = deque()
+        self.last_finished = None
+        self.deadline = time.monotonic() + seconds if seconds is not None else float('inf')
+
+    @contextmanager
+    def slot(self, client):
+        ticket = object()
+        with self.condition:
+            self.pending.append(ticket)
+            try:
+                while self.pending[0] is not ticket:
+                    remaining = client.remaining()
+                    if remaining <= .05:
+                        raise CollectionBudgetExceeded('Workday request queue exceeded collection budget')
+                    self.condition.wait(timeout=remaining)
+            except BaseException:
+                self.pending.remove(ticket)
+                self.condition.notify_all()
+                raise
+        try:
+            client.check()
+            if self.last_finished is not None:
+                client.pause(max(0, self.delay - (time.monotonic() - self.last_finished)))
+            try:
+                yield
+            finally:
+                self.last_finished = time.monotonic()
+        finally:
+            with self.condition:
+                self.pending.popleft()
+                self.condition.notify_all()
+
+
 class BudgetClient(Client):
-    def __init__(self,seconds=120,max_requests=100,delay=.5):
+    def __init__(self,seconds=120,max_requests=100,delay=.5,*,workday_queue=None):
         super().__init__(delay);self.deadline=time.monotonic()+seconds;self.max_requests=max_requests;self.requests=0;self.bytes=0
         self.last=_LAST;self.host_delays=_DELAYS;self.robots=_ROBOTS;self.last_response_url=None
         self.rate_limited_skips=0
@@ -25,6 +67,10 @@ class BudgetClient(Client):
         self.last_get=None
         self.preserve_request_url=False
         self.retry_outcomes=Counter()
+        self.workday_queue = workday_queue
+        if workday_queue is not None:
+            self.deadline = min(self.deadline, workday_queue.deadline)
+        self.http_statuses = Counter()
     @staticmethod
     def set_host_delays(delays):
         with _LOCK:
@@ -118,21 +164,36 @@ class BudgetClient(Client):
             if host in _RATE_LIMITED_HOSTS and not retry_rate_limit:
                 self.rate_limited_skips+=1
                 raise HTTPError(url,429,'Host rate-limited earlier in this collection process',None,None)
-            self.requests+=1
-            try:
-                result=super().request(url,method=method,robots=robots,
-                    timeout=max(.05,min(timeout,self.remaining())),attempts=attempts,accept=accept,body=body,content_type=content_type)
-            except HTTPError as exc:
-                if exc.code==429:
-                    # Redirects may reach another approved host; quarantine the
-                    # host that actually returned 429, not its referring host.
-                    limited_host=urlsplit(exc.geturl() or url).netloc or host
-                    with _LOCK:_RATE_LIMITED_HOSTS.add(limited_host)
-                raise
+            queued = self.workday_queue and (urlsplit(url).hostname or '').endswith('.myworkdayjobs.com')
+            if queued:
+                if method != 'GET' or robots or attempts != 1 or body is not None:
+                    raise ValueError('Workday queue requires a single scoped GET from the adapter')
+                # Satisfy a longer robots delay before entering the shared request slot.
+                self.pause(max(0, self.host_delays.get(host,self.delay) -
+                               (time.monotonic() - self.last.get(host,0))))
+                with self.workday_queue.slot(self):
+                    result = self._send(url,method,robots,timeout,attempts,accept,body,content_type)
+            else:
+                result = self._send(url,method,robots,timeout,attempts,accept,body,content_type)
             if retry_rate_limit and result[1] == 200:
                 with _LOCK:_RATE_LIMITED_HOSTS.discard(host)
             self.bytes+=len(result[0]);self.last_response_url=result[2];return result
         finally:lock.release()
+
+    def _send(self,url,method,robots,timeout,attempts,accept,body,content_type):
+        self.requests+=1
+        try:
+            result=super().request(url,method=method,robots=robots,
+                timeout=max(.05,min(timeout,self.remaining())),attempts=attempts,accept=accept,body=body,content_type=content_type)
+        except HTTPError as exc:
+            self.http_statuses[exc.code] += 1
+            if exc.code==429:
+                # Quarantine the actual responding host, including on redirects.
+                limited_host=urlsplit(exc.geturl() or url).netloc or urlsplit(url).netloc
+                with _LOCK:_RATE_LIMITED_HOSTS.add(limited_host)
+            raise
+        self.http_statuses[result[1]] += 1
+        return result
 
 class PageCache:
     """Technical cache only: never copied to the public static dataset."""

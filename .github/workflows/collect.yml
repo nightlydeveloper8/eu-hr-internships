@@ -128,13 +128,23 @@ jobs:
           if [ -n "$run_id" ]; then
             gh run download "$run_id" --name eures-state --dir .staging/eures
           fi
+      - name: Retrieve completed Workday state if available
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --workflow workday-hosts.yml --branch main --status success --limit 20 --json databaseId,updatedAt --jq 'max_by(.updatedAt) | .databaseId // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --name workday-hosts-state --dir .staging/workday-hosts
+          fi
       - name: Record per-country metric before this run
         run: python scripts/country_metric.py --json .staging/metrics/country-metric-before.json > /dev/null
       - name: Snapshot published inputs for cycle monitoring
         run: cp data/{catalog,coverage}.json .staging/metrics/
       - name: Require regular shards, merge and validate
         run: |
-          python -m collector.daily merge --shards 16 --slow-state .staging/slow-hosts/state.json --eures-state .staging/eures/state.json
+          python -m collector.daily merge --shards 16 --slow-state .staging/slow-hosts/state.json --eures-state .staging/eures/state.json --workday-state .staging/workday-hosts/state.json
           touch .staging/metrics/cycle-finalized
           python scripts/company_coverage.py
           python -m collector.pipeline --validate
