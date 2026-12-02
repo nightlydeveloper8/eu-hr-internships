@@ -67,6 +67,11 @@ def posting_url_identity(job):
         identifier=None
     if host=='careers.loreal.com':
         match=re.search(r'/\d+/(\d+)$',p.path);identifier=match.group(1) if match else None
+    elif job.get('source_type') == 'workday' and host.endswith('.myworkdayjobs.com'):
+        from .workday import catalog_identity
+        identifier = catalog_identity(job['url'])
+        if identifier:
+            return f'posting:{job["source_id"]}:workday:{identifier}'
     elif host.endswith('.intervieweb.it'):
         match=re.search(r'/jobs/[^/]*-(\d+)(?:/[a-z]{2})?/?$',p.path);identifier=match.group(1) if match else None
         if not identifier and p.path.endswith('/app.php'):
@@ -373,7 +378,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 verification.update(state='verified' if verified else 'incomplete',reason=reason)
                 if verified:verification['policy']='public-api-active-listing'
             elif verify and live_sitemap_detail:
-                from .verification import expired
+                from .verification import expired, blocked_error
                 deadline=record.get('valid_through')
                 published=record.get('published_at')
                 listing = record.get('sitemap_jobposting_cta' if sitemap_jobposting else 'sf_rmk_listing')
@@ -388,6 +393,19 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     link_status='verified'
                     reason = 'official-sitemap-live-jobposting' if sitemap_jobposting else 'sf-rmk-sitemap-live-jobposting'
                     verification.update(state='verified',reason=reason)
+                    if source['adapter'] == 'workday':
+                        from .workday import verify_application
+                        from .runtime import CollectionBudgetExceeded
+                        try:
+                            application = verify_application(record, client.sitemap_jobposting_scan, stamp)
+                        except (OSError, ValueError, CollectionBudgetExceeded) as exc:
+                            verification['application_reason'] = str(exc)[:200]
+                            page_errors.append(dict(url=record['workday_application_entry'], error=str(exc)[:180]))
+                            if blocked_error(exc):
+                                report['access_state'] = 'blocked'
+                        if application:
+                            apply = allowed_url(application['url'], source)
+                            verification['reason'] = application['method']
                 else:
                     reason = 'Current vacancy evidence incomplete' if sitemap_jobposting else 'SF-RMK current vacancy evidence incomplete'
                     verification.update(reason=reason)

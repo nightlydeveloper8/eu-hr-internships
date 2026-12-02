@@ -5,6 +5,7 @@ from pathlib import Path
 from collector.classify import classify_jks_role, classify_role
 from collector.employer_pages import sitemap_records
 from collector.daily import provision
+from collector.workday import excluded_hosts
 
 ROOT = Path(__file__).resolve().parents[1]
 class DanishSourcesTests(unittest.TestCase):
@@ -22,9 +23,11 @@ class DanishSourcesTests(unittest.TestCase):
         self.assertTrue(classify_jks_role('Praktikant til JKS Fredericia', 'Praktisk erfaring med HR og rekruttering'))
         self.assertIsNone(classify_jks_role('Praktikant til JKS Fredericia', 'Praktisk erfaring med salg'))
 
-    def test_three_sources_are_disabled_and_held(self):
+    def test_danish_holds_and_workday_exclusion(self):
         sources = json.loads((ROOT / 'data/sources.json').read_text())
-        held = [s for s in sources if s['id'] in {'held-dk-maersk-workday', 'held-dk-johnson-controls-workday', 'held-dk-relesys-teamtailor'}]
-        self.assertEqual(len(held), 3)
+        held = [s for s in sources if s['id'] in {'held-dk-johnson-controls-workday', 'held-dk-relesys-teamtailor'}]
+        self.assertEqual(len(held), 2)
         self.assertTrue(all(not s['enabled'] and s['collection_activation_hold'] for s in held))
         self.assertEqual(provision([], held)[1], held)
+        self.assertNotIn('held-dk-maersk-workday', {s['id'] for s in sources})
+        self.assertIn('maersk.wd3.myworkdayjobs.com', excluded_hosts())

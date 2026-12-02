@@ -105,6 +105,28 @@ class SlowHostStateTests(unittest.TestCase):
         self.assertIn('404', closed['closure_reason'])
         self.assertEqual({job['id'] for job in result['jobs']}, {self.prior['id'], prior['id']})
 
+    def test_workday_snapshot_is_independent_and_positive_only(self):
+        source = dict(id='workday-test', employer='Test', adapter='workday', enabled=True,
+                      allowed_hosts=['test.wd3.myworkdayjobs.com'])
+        self.sources.append(source)
+        url = 'https://test.wd3.myworkdayjobs.com/Careers/job/Paris/Stage-HR_R-1'
+        job = dict(self.prior, id=stable_id(source['id'], 'R-1'), source_id=source['id'],
+                   source_type='workday', external_id='R-1', url=url, apply_url=url,
+                   last_seen_at=self.snapshot_time, last_verified_at=self.snapshot_time)
+        write(self.root/'catalog.json', {'jobs': [self.prior, dict(job,missing_count=2)]})
+        workday_state = self.root/'workday.json'
+        write(workday_state, self.payload(source,self.snapshot_time))
+        with (patch('collector.daily.now', return_value=self.stamp),
+              patch('collector.daily.provision_files', return_value=([],self.sources))):
+            result, _, _ = merge(self.inputs,1,self.root,'test',workday_state=workday_state)
+            jobs = {row['id']:row for row in result['jobs']}
+            self.assertEqual(set(jobs), {self.prior['id'],job['id']})
+            self.assertEqual(jobs[job['id']]['missing_count'],2)
+            write(workday_state, self.payload(source,self.stamp,[job]))
+            result, _, _ = merge(self.inputs,1,self.root,'test',workday_state=workday_state)
+        self.assertEqual({row['id'] for row in result['jobs']}, {self.prior['id'],job['id']})
+        self.assertEqual(next(row for row in result['jobs'] if row['id']==job['id'])['missing_count'],0)
+
     def test_rechecks_sort_oldest_first_and_omit_closed(self):
         def job(url, seen, status='open'):
             return dict(source_id=self.eures['id'], url=url, last_seen_at=seen, status=status)

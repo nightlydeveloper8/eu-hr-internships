@@ -81,8 +81,9 @@ def platform(source):
 
 
 def inventory(sources):
+    from .workday import excluded_hosts
     hosts = defaultdict(lambda: {'maps': set(), 'migration': set(), 'templates': {}})
-    exclusions = set(EXCLUDED)
+    exclusions = EXCLUDED | excluded_hosts()
     small = read(STAGING / 'paesi-piccoli-discovery.json', {})
     for host in (*small['part_a'], *small['universities'], *AGENCY_HOSTS):
         hosts[host]['platform_hint'] = small['part_a'].get(host)
@@ -204,6 +205,8 @@ def probe(host, hints, exclusions, cached=None):
             or any(host == domain or host.endswith('.' + domain) for domain in exclusions)
             or re.search(r'(?:^|\.)(?:linkedin|indeed|infojobs|glassdoor)\.[a-z.]+$', host)):
         return {'reason': 'Host escluso o non valido', 'requests': 0}
+    if host.endswith('.myworkdayjobs.com'):
+        return {'platform': 'workday', 'reason': 'Tenant riservato alla corsia Workday', 'requests': 0}
     cached = cached or {}
     routes_key = fingerprint([sorted(hints['maps']), hints.get('platform_hint')])
     if cached.get('routes_key') != routes_key:

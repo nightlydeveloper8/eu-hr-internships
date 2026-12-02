@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from .pipeline import ROOT,read,write,now,process_source,finalize,deduplicate,validate_catalog
 from .classify import COUNTRIES,canonical_url
-from .runtime import BudgetClient,PageCache
+from .runtime import BudgetClient,PageCache,WorkdayRequestQueue
 LOG=logging.getLogger(__name__)
 MAX_SHARD_AGE=timedelta(hours=24)
 MAX_SLOW_STATE_AGE=timedelta(hours=48)
@@ -102,7 +102,7 @@ def source_shard(source, shards, shared_hosts):
 def fingerprint(sources):return hashlib.sha256(json.dumps(sources,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 def split_collection_sources(sources):
-    enabled=[source for source in sources if source.get('enabled') and source.get('adapter')!='eures-search']
+    enabled=[source for source in sources if source.get('enabled') and source.get('adapter') not in ('eures-search','workday')]
     slow_hosts={host for source in enabled if source.get('slow_collection_lane')
                 for host in source['allowed_hosts']}
     regular, slow = [], []
@@ -114,6 +114,10 @@ def split_collection_sources(sources):
 
 def eures_sources(sources):
     return [source for source in sources if source.get('enabled') and source.get('adapter')=='eures-search']
+
+
+def workday_sources(sources):
+    return [source for source in sources if source.get('enabled') and source.get('adapter')=='workday']
 
 
 def eures_rechecks(jobs, source_id, lookups):
@@ -131,6 +135,10 @@ def eures_rechecks(jobs, source_id, lookups):
 
 
 EURES_MAX_DURATION = timedelta(minutes=60)
+WORKDAY_MAX_DURATION = timedelta(minutes=125)
+WORKDAY_RUN_SECONDS = 120 * 60
+WORKDAY_SOURCE_SECONDS = 900
+WORKDAY_REQUEST_LIMIT = 12
 
 
 def carry_eures_evidence(part, previous, stamp):
@@ -178,14 +186,17 @@ def eures_recheck_metrics(jobs, report, stamp):
                 minimum_daily_capacity=len(known) * 0.6)
 
 
-def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False,eures_state=None):
+def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False,eures_state=None,*,workday_lane=False,workday_delay=10):
     if shards<1 or not 0<=shard<shards:raise ValueError('Invalid shard')
     run_id=collection_run_id(shards,run_id)
     companies,sources=provision_files()
     regular,slow=split_collection_sources(sources)
-    if slow_lane and eures_lane:
+    if sum((slow_lane,eures_lane,workday_lane)) > 1:
         raise ValueError('Select one independent collection lane')
-    enabled=eures_sources(sources) if eures_lane else slow if slow_lane else regular
+    if workday_lane and shards != 1:
+        raise ValueError('Workday sources must share a single collection shard')
+    enabled=workday_sources(sources) if workday_lane else eures_sources(sources) if eures_lane else slow if slow_lane else regular
+    workday_queue = WorkdayRequestQueue(workday_delay, seconds=WORKDAY_RUN_SECONDS) if workday_lane else None
     if source_ids and set(source_ids)-{s['id'] for s in enabled}:raise ValueError('Unknown or disabled source IDs in collection lane: '+str(sorted(set(source_ids)-{s['id'] for s in enabled})))
     shared_hosts=shared_collection_hosts(enabled)
     selected=[s for s in enabled if source_shard(s,shards,shared_hosts)==shard and (not source_ids or s['id'] in source_ids)]
@@ -241,7 +252,15 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
                           historical_job_urls=list(queue),
                           lookup_checked_at=lookups, query_yield_history=prior.get('query_yield_history',[]),
                           collection_stamp=stamp)
-        started=time.monotonic();client=BudgetClient(seconds=seconds or source.get('collection_seconds',180 if source['adapter'] in ('employer-sitemap','employer-index') else 120),max_requests=source.get('max_requests',180),delay=source.get('collection_delay',.5))
+        started = time.monotonic()
+        default_seconds = 180 if source['adapter'] in ('employer-sitemap','employer-index') else 120
+        source_seconds = seconds or source.get('collection_seconds', default_seconds)
+        request_limit = source.get('max_requests',180)
+        if workday_queue is not None:
+            source_seconds = seconds or source.get('collection_seconds',WORKDAY_SOURCE_SECONDS)
+            request_limit = min(request_limit, WORKDAY_REQUEST_LIMIT)
+        client = BudgetClient(seconds=source_seconds, max_requests=request_limit,
+                              delay=source.get('collection_delay',.5), workday_queue=workday_queue)
         client.reuse_last_get=bool(source.get('slow_collection_lane'))
         if source.get('retry_transient_reads'):
             client.retry_hosts=frozenset(source['allowed_hosts'])
@@ -259,6 +278,7 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         # They are local early exits, not successful HTTP reads or new vacancies.
         if client.retry_hosts or client.retry_outcomes:report['retry_outcomes']=dict(client.retry_outcomes)
         if client.rate_limited_skips:report['rate_limited_skips']=client.rate_limited_skips
+        if workday_queue is not None:report['http_429']=client.http_statuses[429]
         if eures_lane and report['status']=='failed':
             report.update(lookup_checked_at=source['lookup_checked_at'],
                           query_yield_history=source['query_yield_history'])
@@ -339,7 +359,7 @@ def load_slow_parts(path,sources,prior_report,clock,*,lane='slow-host',max_durat
         return []
 
 
-def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_state=None):
+def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_state=None,*,workday_state=None):
     if shards<1:raise ValueError('Invalid shard count')
     run_id=collection_run_id(shards,run_id);clock=collection_time(now());finished_times=[]
     companies,sources=provision_files()
@@ -363,7 +383,9 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
     parts.extend(load_slow_parts(slow_state,slow,prior_report,collection_time(stamp)))
     eures=eures_sources(sources)
     parts.extend(load_slow_parts(eures_state,eures,prior_report,collection_time(stamp),lane='EURES',max_duration=EURES_MAX_DURATION))
-    result,coverage=finalize(sources,enabled+slow+eures,read(output/'catalog.json',{'jobs':[]}),prior_report,parts,stamp,output)
+    workday=workday_sources(sources)
+    parts.extend(load_slow_parts(workday_state,workday,prior_report,collection_time(stamp),lane='Workday',max_duration=WORKDAY_MAX_DURATION))
+    result,coverage=finalize(sources,enabled+slow+eures+workday,read(output/'catalog.json',{'jobs':[]}),prior_report,parts,stamp,output)
     eures_ids = {source['id'] for source in eures}
     if eures_ids:
         for report in coverage['sources']:
@@ -376,10 +398,12 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['provision','collect','merge']);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=8);p.add_argument('--workers',type=int,default=6);p.add_argument('--output',type=Path);p.add_argument('--inputs',type=Path,default=ROOT/'.staging/results');p.add_argument('--sources',nargs='+');p.add_argument('--seconds',type=int);p.add_argument('--slow-lane',action='store_true',help='Collect only independently scheduled slow hosts');p.add_argument('--slow-state',type=Path,help='Optional independent snapshot to merge');p.add_argument('--run-id',help='Shared ID for this collection run; defaults to COLLECTOR_RUN_ID')
-    p.add_argument('--eures-lane',action='store_true');p.add_argument('--eures-state',type=Path);a=p.parse_args()
+    p.add_argument('--eures-lane',action='store_true');p.add_argument('--eures-state',type=Path)
+    p.add_argument('--workday-lane',action='store_true');p.add_argument('--workday-state',type=Path)
+    p.add_argument('--workday-delay',type=float,default=10);a=p.parse_args()
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
     if a.command=='provision':
         c,s=provision_files();print(len(c),'employers;',sum(x.get('enabled',False) for x in s),'active collectors')
-    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane,eures_lane=a.eures_lane,eures_state=a.eures_state)
-    else:merge(a.inputs,a.shards,a.output or ROOT/'data',a.run_id,slow_state=a.slow_state,eures_state=a.eures_state)
+    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane,eures_lane=a.eures_lane,eures_state=a.eures_state,workday_lane=a.workday_lane,workday_delay=a.workday_delay)
+    else:merge(a.inputs,a.shards,a.output or ROOT/'data',a.run_id,slow_state=a.slow_state,eures_state=a.eures_state,workday_state=a.workday_state)
 if __name__=='__main__':main()

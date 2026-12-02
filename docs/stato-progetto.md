@@ -1,5 +1,33 @@
 # Stato di ripresa — People Placement
 
+## 2 dicembre 2026 — Corsia lenta Workday
+Corsia separata alle 02:47 UTC, coda unica con 10 s di pausa; stima del lotto 19m17s al giorno.
+53 replay, 137 GET, 10.607.869 byte, 46 risposte 429 e 7 lead; nessuna prova di candidatura v2.
+36 fonti disabilitate e in hold, 8 esclusioni registrate; prima tranche proposta di 28 fonti.
+Simulazione 620→620 aperti, 451→458 lead, 1.371→1.378 ID e zero persi.
+Locali verdi: 677 test Python 3.12, 61 Node, valutazione, provisioning, copertura, catalogo e build.
+Prossimo passo: autorizzazione esplicita per la tranche. [Dossier e tabella](workday-slow-lane-2026-12.md).
+
+## 2 dicembre 2026 — Replay dei tenant Workday
+61 tenant distinti, 22 replay, un lead IE (Lilly R-115672), zero candidature v2 dimostrate.
+Lilly disabilitata e in hold nella [PR #164](https://github.com/nightlydeveloper8/eu-hr-internships/pull/164). Replay con #165 applicata localmente.
+Simulazione 624→624 aperti per paese, 1.371→1.372 ID, zero persi, stima conservativa 12m07s.
+Python 3.12: 660 test sul ramo, 9 Workday sul checkout di replay. Superati Node, valutazione, catalogo, provisioning, copertura e build.
+Prossimo passo: prova v2 per Lilly R-115672. [Dossier e tabella](workday-tenant-2026-12.md).
+
+## 2 dicembre 2026 — Replay Workday Irlanda
+Cinque tenant rivisti. Lilly R-115672 a Kinsale è un lead live; zero candidature v2 dimostrate.
+Solo Lilly resta disabilitata e in hold. Fidelity, Regeneron e Logitech escono dalla preparazione.
+Simulazione IE 0→0 aperti, 0→1 lead, 1.371→1.372 ID, zero persi, stima conservativa 12m07s.
+Python 3.12: 661 test; Node: 61; valutazione, provisioning, catalogo, copertura e build riusciti.
+Prossimo passo: dimostrare la candidatura per R-115672. [Dossier e misure](irlanda-ssc-2026-11.md).
+
+## 1° dicembre 2026 — Lettore Workday per board pubblici
+Adattatore sitemap e JobPosting con filtro HR, ID stabile e verifica same-ID in sola lettura. Nessuna attivazione o migrazione.
+[Accesso, misure e candidati](workday-2026-12.md): sei robots HTTP 200, sei tenant in hold per accesso incerto, otto fonti generiche candidate.
+Simulazione con hold: 1.343 → 1.343 ID, zero persi. Resa live e candidature v2 dei tenant non dimostrate.
+Prossimo passo: chiarire i termini dei singoli board e il secondo host di Fidelity prima di un replay live.
+
 ## 30 novembre 2026 — Home con mappa in primo piano e schede ridisegnate
 La home si apre sulla mappa: l'elenco degli annunci compare solo con "Browse all", un paese scelto, un filtro nell'URL o il link Internships.
 I conteggi di Paesi Bassi, Belgio e Lussemburgo restano sulla mappa, impilati nel Mare del Nord con linea guida, invece del riquadro a parte.
