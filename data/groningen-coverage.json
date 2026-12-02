@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T08:41:16.926519+00:00",
+  "generated_at": "2026-12-02T08:44:16.937784+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,12 +21,15 @@
     "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
-      "partial": 6,
-      "discovery-incomplete": 1
+      "collected": 1,
+      "partial": 4,
+      "discovery-incomplete": 2
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "partial": 6
+      "collected": 1,
+      "partial": 4,
+      "discovery-incomplete": 1
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 1
@@ -66,7 +69,8 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "partial": 4
+        "collected": 1,
+        "partial": 3
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -210,7 +214,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "partial": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -412,19 +416,14 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-01T08:36:30.990916+00:00",
+      "last_attempt_at": "2026-12-02T08:37:14.994588+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
       ],
-      "errors": [
-        {
-          "source_id": "auto-hanos",
-          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "ikea-ingka-group",
@@ -458,8 +457,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-01T08:36:12.082523+00:00",
-      "public_job_records": 6,
+      "last_attempt_at": "2026-12-02T08:39:19.991939+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -500,8 +499,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-01T08:36:01.221665+00:00",
-      "public_job_records": 20,
+      "last_attempt_at": "2026-12-02T08:36:54.886458+00:00",
+      "public_job_records": 17,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -625,15 +624,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-01T08:36:19.723623+00:00",
-      "public_job_records": 10,
+      "last_attempt_at": "2026-12-02T08:36:53.072273+00:00",
+      "public_job_records": 34,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-belsimpel-gomibo-group",
-          "message": "[{'url': 'https://jobs.werkenbijbelsimpel.nl/vacature-traineeship-management-teamleider-operations-fulltime', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "veiligheidsregio-groningen",
@@ -979,10 +973,10 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-01T08:36:21.165121+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-02T08:36:50.464427+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1053,10 +1047,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-01T08:36:18.866570+00:00",
+      "last_attempt_at": "2026-12-02T08:37:02.657094+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-royal-bodewes",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "royal-avebe",
@@ -1423,7 +1422,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-01T08:36:32.218555+00:00",
+      "last_attempt_at": "2026-12-02T08:36:51.116478+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
