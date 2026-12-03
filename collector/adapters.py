@@ -13,9 +13,10 @@ LOG = logging.getLogger(__name__)
 AGENT = 'PeoplePlacementBot/1.0 (public HR internship discovery; source: README.md)'
 
 class ScopedRedirect(ValueError):
-    def __init__(self, status, target):
+    def __init__(self, status, target, retry_after=None):
         super().__init__("Redirect outside approved source scope")
         self.status, self.target = status, target
+        self.retry_after = retry_after
 
 
 def require_workday_host_allowed(url):
@@ -29,6 +30,8 @@ def require_workday_host_allowed(url):
 class CheckedRedirect(HTTPRedirectHandler):
     def __init__(self, client, robots=True): self.client,self.robots=client,robots
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if self.client.single_http_attempt:
+            raise ScopedRedirect(code, newurl, headers.get('Retry-After'))
         from .classify import canonical_url
         canonical_url(newurl)
         require_workday_host_allowed(newurl)
@@ -36,7 +39,7 @@ class CheckedRedirect(HTTPRedirectHandler):
         # robots.txt fetches (robots=False), before any redirect is followed.
         scope = getattr(self.client, "redirect_scope_allowed", None)
         if scope is not None and not scope(newurl):
-            raise ScopedRedirect(code, newurl)
+            raise ScopedRedirect(code, newurl, headers.get('Retry-After'))
         # Check destination robots before urllib follows, including same-host redirects.
         if self.robots and not self.client.permitted(newurl):raise ValueError('robots.txt disallows redirect '+newurl)
         host=urlsplit(newurl).netloc
@@ -45,6 +48,8 @@ class CheckedRedirect(HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 class Client:
+    single_http_attempt = False
+
     def __init__(self, delay=0.35):
         self.delay, self.last, self.robots = delay, {}, {}
         self.host_delays = {}
@@ -62,10 +67,13 @@ class Client:
         if body is not None: headers['Content-Type']=content_type or 'application/json'
         if robots and not self.permitted(url): raise ValueError('robots.txt disallows '+url)
         for attempt in range(attempts):
-            self.pause(max(0,self.host_delays.get(host,self.delay)-(time.monotonic()-self.last.get(host,0))))
-            self.last[host]=time.monotonic()
+            if not self.single_http_attempt:
+                self.pause(max(0,self.host_delays.get(host,self.delay)-(time.monotonic()-self.last.get(host,0))))
+                self.last[host]=time.monotonic()
             try:
                 with build_opener(CheckedRedirect(self,robots)).open(Request(url,data=body,headers=headers,method=method),timeout=timeout) as response:
+                    if self.single_http_attempt:
+                        self.single_response = response.url, response.status, response.headers.get('Retry-After')
                     if urlsplit(response.url).scheme != 'https': raise ValueError('Unsafe redirect')
                     if getattr(self, 'conditional_get_headers', None) is not None:
                         self.response_validators = {key: response.headers[key]
@@ -79,7 +87,7 @@ class Client:
                 self.pause(pause)
             except (URLError,TimeoutError) as exc:
                 if any(error in str(exc) for error in ('TLSV1_ALERT_PROTOCOL_VERSION','TLSV1_ALERT_INTERNAL_ERROR')):
-                    if body is not None: raise
+                    if body is not None or self.single_http_attempt: raise
                     from .tls_transport import request as modern_tls_request
                     return modern_tls_request(url,method,headers,timeout,client=self,robots=robots)
                 if attempt==attempts-1: raise

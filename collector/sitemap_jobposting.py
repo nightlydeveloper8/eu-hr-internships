@@ -155,6 +155,7 @@ class Scan:
         except HTTPError as exc:
             retry = getattr(self.client, 'retry_rate_limited_get', None)
             if (exc.code != 429 or self.source['adapter'] != 'workday'
+                    or getattr(self.client, 'workday_queue', None) is not None
                     or self.retried_rate_limit or not callable(retry)
                     or (self.discovering and self.requests >= MAX_DISCOVERY_REQUESTS)
                     or self.observations[-1].get('rate_limited_skip')):
