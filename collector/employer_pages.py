@@ -205,8 +205,16 @@ def walk_json(value):
 
 def jobposting_dates(posting,source):
     """Use the reviewed publisher date format and discard contradictory dates."""
-    posted=posting.get('datePosted')
-    deadline=posting.get('validThrough')
+    def normalize_offset(value):
+        # Reviewed Randstad details use basic ISO offsets such as +0000.
+        # Python 3.9 needs the colon in an otherwise identical timestamp.
+        if isinstance(value, str) and re.fullmatch(
+                r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?[+-]\d{4}', value):
+            return value[:-2] + ':' + value[-2:]
+        return value
+
+    posted=normalize_offset(posting.get('datePosted'))
+    deadline=normalize_offset(posting.get('validThrough'))
     input_format=source.get('jobposting_date_format')
     if input_format and posted:
         try:posted=datetime.strptime(posted.strip(),input_format).date().isoformat()
