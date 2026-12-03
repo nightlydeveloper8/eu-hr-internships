@@ -37,6 +37,17 @@ class WeeklyDiscoveryTests(unittest.TestCase):
                         self.assertEqual(result['requests'], 0)
             client.assert_not_called()
 
+    def test_northeast_agency_exclusions_never_probe(self):
+        domains = ('hays.cz', 'hays-china.cn', 'hays.ro', 'hays.ie', 'hays.nl', 'hays.com.au',
+                   'hays-careers.com', 'tesserogroup.com', 'tesserogroup.dk', 'manpower.ro',
+                   'morganmckinley.com', 'randstad.cz')
+        with patch.object(discovery, 'BudgetClient') as client:
+            for domain in domains:
+                for host in (domain, 'jobs.' + domain):
+                    with self.subTest(host=host):
+                        self.assertEqual(discovery.probe(host, {'maps': set()}, discovery.EXCLUDED)['requests'], 0)
+            client.assert_not_called()
+
     def test_rule_and_independent_rejections(self):
         self.assertEqual(discovery.gate(OBSERVATION, True, True, 19, 2099, REPLAY), '')
         cases = [

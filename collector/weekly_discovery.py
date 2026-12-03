@@ -38,6 +38,9 @@ EXCLUDED = {
     'careers.essilorluxottica.com', 'careers.bat.com',
     # Agency exclusions: see docs/agenzie-be-multipaese-2026-12-02.md.
     'adecco.com', 'synergiejobs.be', 'manpower.be', 'startpeople.be', 'michaelpage.pl',
+    # Reviewed agency terms: see docs/agenzie-nord-est-2026-12-03.md.
+    'hays.com', 'hays-china.cn', 'hays.cz', 'hays.ro', 'hays.ie', 'hays.co.uk', 'hays-careers.com',
+    'tesserogroup.com', 'tesserogroup.dk', 'manpower.ro', 'morganmckinley.com', 'randstad.cz',
     # Employer exclusions requested after review; see docs/sf-rmk-terms-2026-12-02.md.
     'vestas.com', 'umicore.com', 'wartsila.com', 'carlsberg.com',
     'neste.com', 'barry-callebaut.com',
@@ -208,7 +211,7 @@ def robots_failure(cached, week, error):
 def probe(host, hints, exclusions, cached=None):
     if (not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host)
             or any(host == domain or host.endswith('.' + domain) for domain in exclusions)
-            or re.search(r'(?:^|\.)(?:linkedin|indeed|infojobs|glassdoor)\.[a-z.]+$', host)):
+            or re.search(r'(?:^|\.)(?:linkedin|indeed|infojobs|glassdoor|hays|tesserogroup)\.[a-z.]+$', host)):
         return {'reason': 'Host escluso o non valido', 'requests': 0}
     if host.endswith('.myworkdayjobs.com'):
         return {'platform': 'workday', 'reason': 'Tenant riservato alla corsia Workday', 'requests': 0}
