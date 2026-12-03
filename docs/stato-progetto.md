@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 2 dicembre 2026 — agenzie BE e verifica multilingue
+[Dossier](agenzie-be-multipaese-2026-12-02.md): Randstad BE in hold; replay live 1 stage HR, idoneità non dichiarata, nessuna candidatura verificata.
+Discovery esclude Adecco.com, Synergie BE, Manpower BE, Start People e Michael Page PL; clausole nel dossier.
+Regola BE distingue iscrizione universitaria da registrazione come disoccupato; aggiunti esempi e test delle esclusioni.
+Verifiche Python 3.12, Node, valutazione, copertura, build e idempotenza provision; nessun merge o attivazione.
+Prossimo passo: revisione della PR e verifica candidatura e budget Randstad prima di proporre rollout.
+
 ## 3 dicembre 2026 — Rallentamento e arresto della corsia Workday
 Il [run 47038469414](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47038469414) registra 36 GET, 921.120 byte letti, 11m50s e 27 risposte 429 su 14 dei 15 tenant. Lilly ha recuperato dopo un 429. I 12 worker partivano insieme. Le GET del percorso ordinario erano già in coda a 20 s.
 Un worker effettivo, coda unica per tutte le GET, pausa configurabile, crawl-delay e Retry-After. Il primo 429 ferma l’host e il terzo host con 429 ferma la corsia. Log per GET e riepilogo per host nell’artefatto.

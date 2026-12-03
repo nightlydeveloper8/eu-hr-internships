@@ -36,13 +36,15 @@ EXCLUDED = {
     'michaelpage.pt', 'grafton.cz', 'grafton.sk', 'grafton.com', 'smartrecruiters.com',
     'ashbyhq.com', 'welcometothejungle.com', 'randstad.es', 'manpower.it',
     'careers.essilorluxottica.com', 'careers.bat.com',
+    # Agency exclusions: see docs/agenzie-be-multipaese-2026-12-02.md.
+    'adecco.com', 'synergiejobs.be', 'manpower.be', 'startpeople.be', 'michaelpage.pl',
     # Employer exclusions requested after review; see docs/sf-rmk-terms-2026-12-02.md.
     'vestas.com', 'umicore.com', 'wartsila.com', 'carlsberg.com',
     'neste.com', 'barry-callebaut.com',
 }
 AGENCY_HOSTS = '''
 www.randstad.dk www.randstad.lu www.randstad.at manpower.lu www.manpower.hr
-www.manpower.si www.manpower.hu www.adecco.com www.michaelpage.pt www.grafton.cz
+www.manpower.si www.manpower.hu www.michaelpage.pt www.grafton.cz
 www.grafton.sk pl.grafton.com www.staffpoint.fi karriar.uniflex.se
 '''.split()
 GROUPS = ('randstad', 'manpower', 'adecco', 'michaelpage', 'grafton', 'staffpoint',
