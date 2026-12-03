@@ -57840,5 +57840,106 @@
     "reviewed_on": "2026-12-02",
     "permission_basis": "Robots permits the declared NL job sitemaps and public job details; no explicit automated access restriction found in reviewed Belgian site terms: https://www.randstad.be/fr/terms-and-conditions-fr/",
     "review_notes": "Held: NL public and internal job sitemaps only; French and English aliases excluded pending review. Job application paths are robots-disallowed. Title-slug triage is incomplete; replay does not prove a direct application."
+  },
+  {
+    "id": "held-staffpoint-fi",
+    "company_id": "staffpoint-fi",
+    "employer": "StaffPoint Finland",
+    "employer_tokens": [
+      "staffpoint"
+    ],
+    "adapter": "employer-index",
+    "enabled": false,
+    "career_url": "https://www.staffpoint.fi/tyopaikat",
+    "index_urls": [
+      "https://www.staffpoint.fi/tyopaikat"
+    ],
+    "job_url_pattern": "^https://www\\.staffpoint\\.fi/tyopaikat/[^/?]+$",
+    "allowed_hosts": [
+      "www.staffpoint.fi"
+    ],
+    "target_countries": [
+      "FI"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "collection_delay": 2,
+    "report_index_scope": true,
+    "inventory_scope_complete": false,
+    "collection_activation_hold": true,
+    "collection_lot": "AGENZIE-NORD-EST",
+    "status": "reviewed-hold",
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-03",
+    "permission_basis": "Robots permits /tyopaikat and its job details; no explicit automated access clause found in the accessible footer examined. https://www.staffpoint.fi/robots.txt",
+    "review_notes": "Index covers only the first public listing page; the sitemap contains no vacancy detail URLs. Staging 12 GET, 2922275 bytes, 24.19 s, 10 links and 0 HR matches, partial with one 404. No complete vacancy coverage.",
+    "staffing_agency": true
+  },
+  {
+    "id": "held-uniflex-se",
+    "company_id": "uniflex-se",
+    "employer": "Uniflex Sweden",
+    "employer_tokens": [
+      "uniflex"
+    ],
+    "adapter": "employer-sitemap",
+    "enabled": false,
+    "career_url": "https://karriar.uniflex.se/jobs",
+    "sitemaps": [
+      "https://karriar.uniflex.se/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://karriar\\.uniflex\\.se/jobs/\\d+-[^/?]+$",
+    "url_slug_prefilter": true,
+    "published_listing_platform": "teamtailor",
+    "allowed_hosts": [
+      "karriar.uniflex.se"
+    ],
+    "target_countries": [
+      "SE"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "collection_delay": 2,
+    "collection_activation_hold": true,
+    "collection_lot": "AGENZIE-NORD-EST",
+    "status": "reviewed-hold",
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-03",
+    "permission_basis": "Robots permits /jobs and /sitemap.xml; no explicit automated access clause found in the accessible career footer examined. https://karriar.uniflex.se/robots.txt",
+    "review_notes": "Teamtailor public JobPosting; staging slug triage 2 GET, 34426 bytes, 2.17 s, 0 candidates. Slug filtering is incomplete; no empty-market claim.",
+    "staffing_agency": true
+  },
+  {
+    "id": "held-randstad-se",
+    "company_id": "randstad-se",
+    "employer": "Randstad Sweden",
+    "employer_tokens": [
+      "randstad"
+    ],
+    "adapter": "employer-sitemap",
+    "enabled": false,
+    "career_url": "https://www.randstad.se/jobb/",
+    "sitemaps": [
+      "https://www.randstad.se/sitemaps/jobs/sv/sitemap-jobdetails.xml"
+    ],
+    "job_url_pattern": "^https://www\\.randstad\\.se/jobb/[^/?]+_[0-9a-f-]{36}/?$",
+    "url_slug_prefilter": true,
+    "allowed_hosts": [
+      "www.randstad.se"
+    ],
+    "target_countries": [
+      "SE"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "collection_delay": 2,
+    "collection_activation_hold": true,
+    "collection_lot": "AGENZIE-NORD-EST",
+    "status": "reviewed-hold",
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-03",
+    "permission_basis": "Robots permits the Swedish job-details sitemap and /jobb/ details; candidate account terms do not establish an automation restriction on public pages. https://www.randstad.se/robots.txt",
+    "review_notes": "Swedish public job-detail sitemap only; staging slug triage 2 GET, 28332 bytes, 2.49 s, 0 candidates. Incomplete filter; application routes disallowed.",
+    "staffing_agency": true
   }
 ]

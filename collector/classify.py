@@ -27,7 +27,7 @@ CATEGORIES = {
 PLACEMENT_TITLE = r'\bintern\b|\binternship|\bstag(?:e|es|iair|iaire|ista|io)\b|praktik|placement|tirocin|estagi|practicas|stagiu|meewerkstage|afstudeer'
 STUDENT_PLACEMENT = r'curricular|currently (?:enrolled|pursuing|studying)|enrolled (?:in|at|as)|still (?:a )?student|during your stud|as part of your (?:studies|degree|programme|program)|ingeschreven|studerende|nel corso degli studi|iscritt[oaie] (?:a|al|ad|presso)|convention de stage|pflichtpraktikum|learning agreement|stageovereenkomst|internship agreement|university placement|placement year|sandwich year|in het kader van je (?:studie|opleiding)|im rahmen (?:deines|ihres) studiums'
 STUDENT_JOB = r'werk[ -]?stud(?:ent|ierende)\w*|working.students?|student(?:ische)? (?:assistant|hilfskraft|aushilfe|job)|studentisch(?:e(?:[:*_-]r)?|er|en|em|es)[ -]+(?:mitarbeiter(?:[:*_-]?in(?:nen)?)?|hilfskraft|hilfskrafte)|studentenjob|studentermedhj(?:æ|ae)lper\w*'
-INTERNSHIP = r'\b(?:meewerk|afstudeer)stage\b|\b(?:intern(?:ship|ships|s)?|sommerinternship)\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel'
+INTERNSHIP = r'\b(?:meewerk|afstudeer)stage\b|\b(?:intern(?:ship|ships|s)?|sommerinternship)\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bstaz\b(?!\s+pracy\b)|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel'
 # These terms can also mean work experience or ordinary summer employment.
 NORWEGIAN_STUDENT_PLACEMENT = r'\b(?:(?:som (?:en )?del av|inngar (?:som (?:en )?del av|i)) (?:studiet|utdanning\w*)|gir studiepoeng)\b'
 CONTEXTUAL_NORWEGIAN_PLACEMENT = r'\b(?:praksisplass|sommerjobb)\b|^praksis\b|\bhr[- ]praksis\b'
@@ -193,6 +193,7 @@ def placement_signal(title, text, employment):
 
 
 def classify_role(title, text='', employment=''):
+    lia_marker = bool(re.search(r'\bLIA\b', plain(title)))
     title, text, employment = map(fold,(plain(title),plain(text),plain(employment)))
     if excluded_german_title(title) or excluded_placement_title(title):return None
     extra = vocabulary_categories(title, text)
@@ -218,7 +219,7 @@ def classify_role(title, text='', employment=''):
     # student/placement evidence when the surrounding text is Dutch.
     if re.search(r'\bintern\b',title) and re.search(r'\b(?:jij|jouw|werkervaring|salarisverwerking|medewerkers)\b',text):
         if not re.search(r'\bstag(?:e|iair|iaire|iairs|iaires)|\binternship|\bstudent|\bmeewerk|\bafstudeer|\binschrev',title+' '+text):return None
-    if not placement_signal(title, text, employment): return None
+    if not placement_signal(title, text, employment) and not lia_marker: return None
     # Traineeships are usually graduate jobs, out of scope (owner decision 18/11/2026).
     # A trainee title counts only when the text documents a student placement.
     if re.search(r'trainee',title) and not re.search(PLACEMENT_TITLE,title) and not re.search(STUDENT_PLACEMENT,fold(plain(text))):return None
@@ -267,6 +268,11 @@ def italian_student_eligibility(title, text=''):
 
 
 LOCAL_STUDENT_RULES = {
+    'HU': (r"\b(?:diakmunka)\b", r"\b(?:hallgatoi jogviszony)\b"),
+    'FI': (r"\b(?:oppisopimus\w*|kesatyo\w*)\b", r"\b(?:opintoihin kuuluva|opiskelet (?:yliopistossa|ammattikorkeakoulussa))\b"),
+    'SE': (r"\b(?:studentmedarbetare\w*|extrajobb\w*|larling\w*)\b", r"\b(?:studerar vid|inskriven vid)\b"),
+    'CZ': (r"\b(?:brigad\w*)\b", r"\b(?:student\w* (?:vysoke skoly|univerzity)|v ramci studia)\b"),
+    'RO': (r"\b(?:ucenici\w*|ucenicie)\b", r"\b(?:student\w* inscris\w*|practica universitara)\b"),
     'NO': (r"\b(?:trainee\w*|graduate (?:program\w*|scheme)|nyutdannede)\b",
            NORWEGIAN_STUDENT_PLACEMENT),
     'ES': (
