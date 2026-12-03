@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T22:26:38.359510+00:00",
+  "generated_at": "2026-12-03T08:49:12.665234+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,13 +21,15 @@
     "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
-      "partial": 5,
-      "discovery-incomplete": 2
+      "collected": 1,
+      "partial": 3,
+      "discovery-incomplete": 3
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "partial": 5,
-      "discovery-incomplete": 1
+      "collected": 1,
+      "partial": 3,
+      "discovery-incomplete": 2
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 1
@@ -67,7 +69,9 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "partial": 4
+        "collected": 1,
+        "partial": 2,
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -413,19 +417,14 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T22:22:21.179108+00:00",
+      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
       ],
-      "errors": [
-        {
-          "source_id": "auto-hanos",
-          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "ikea-ingka-group",
@@ -459,7 +458,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T22:21:57.773175+00:00",
+      "last_attempt_at": "2026-12-03T08:43:53.190537+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -501,7 +500,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T22:22:04.871148+00:00",
+      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -624,10 +623,10 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T22:21:45.203554+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -977,7 +976,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T22:22:13.560521+00:00",
+      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1049,15 +1048,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T22:22:10.711477+00:00",
+      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1424,7 +1418,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-02T22:22:21.264416+00:00",
+      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
