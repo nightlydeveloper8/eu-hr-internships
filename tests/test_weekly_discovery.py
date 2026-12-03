@@ -26,6 +26,13 @@ class WeeklyDiscoveryTests(unittest.TestCase):
                         discovery.probe(host, {'maps': set()}, discovery.EXCLUDED)
             client.assert_not_called()
 
+    def test_loreal_career_host_is_excluded_before_any_request(self):
+        _, exclusions = discovery.inventory([])
+        with patch.object(discovery, 'BudgetClient') as client:
+            result = discovery.probe('careers.loreal.com', {'maps': set()}, exclusions)
+        self.assertEqual(result['requests'], 0)
+        client.assert_not_called()
+
     def test_reviewed_agency_domains_never_reach_probe_transport(self):
         domains = ('adecco.com', 'synergiejobs.be', 'manpower.be', 'startpeople.be', 'michaelpage.pl')
         self.assertNotIn('www.adecco.com', discovery.AGENCY_HOSTS)

@@ -47,6 +47,17 @@ class ItalianAgencyEvidenceTests(unittest.TestCase):
         job, = self.replay("Tirocinio curriculare.", message="L'annuncio non è più disponibile.")
         self.assertEqual(job["status"], "closed")
 
+    def test_basic_iso_offsets_keep_deadline_and_future_publication_checks(self):
+        for posted, deadline, status in (
+            ('2026-10-05T10:52:08+0000', '2026-12-05T23:00:00+0000', 'open'),
+            ('2026-10-05T10:52:08+0000', '2026-11-23T18:30:00+0100', 'closed'),
+            ('2026-11-24T10:52:08+0000', '2026-12-05T23:00:00+0000', 'unverified'),
+        ):
+            with self.subTest(posted=posted, deadline=deadline):
+                job, = self.replay("Stage HR per laureandi.", deadline=deadline, posted=posted)
+                self.assertEqual(job['status'], status)
+                self.assertNotIn('application_verification', job)
+
     def test_italian_dates_are_unambiguous_and_contradictory_deadlines_are_not_closure(self):
         source=dict(self.source,jobposting_date_format="%d/%m/%Y")
         job,=self.replay("Stage HR per laureandi.", posted="12/11/2026", source=source)

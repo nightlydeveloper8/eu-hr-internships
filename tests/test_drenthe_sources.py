@@ -45,8 +45,15 @@ class DrentheSourceTests(unittest.TestCase):
         page='<h1>HR stage</h1><a href="/solliciteren?vacature=4260">Solliciteren</a>'
         form='<main>Solliciteren voor: HR stage<form data-form-handle="applicationFormOne"><input name="fields[vacancyId]" value="4260"><input name="fields[firstName]"><input name="fields[email]"><button type="submit">Apply</button></form></main>'
         self.assertEqual(verify_application(record,source,Client({url:page,app:form}))['url'],app)
+        stamp = '2026-11-06T12:00:00+00:00'
+        client = Client({url: page, app: form})
+        self.assertEqual(verify_vacancy(record, source, client, stamp)['url'], app)
+        self.assertEqual(client.calls, [url, app])
         for invalid in [form.replace('value="4260"','value="99"'),form.replace('voor: HR stage','voor: Other stage'),form.replace('type="submit"','type="submit" disabled')]:
-            with self.assertRaises(ValueError):verify_application(record,source,Client({url:page,app:invalid}))
+            client = Client({url: page, app: invalid})
+            with self.assertRaises(ValueError):
+                verify_vacancy(record, source, client, stamp)
+            self.assertEqual(client.calls, [url, app])
 
     def test_reviewed_visible_workplace_comes_from_current_text(self):
         url='https://example.org/jobs/hr';source=dict(allowed_hosts=['example.org'],page_format='reviewed-visible',reviewed_workplaces=[dict(pattern=r'Locatie: Assen\b',city='Assen',country='NL')])

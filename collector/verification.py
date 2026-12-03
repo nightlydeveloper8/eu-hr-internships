@@ -28,9 +28,10 @@ def expired(value, stamp):
     value = re.sub(r'^(\d{4})/(\d{2})/(\d{2})', r'\1-\2-\3', str(value).strip())  # some sites publish 2026/12/01
     date = datetime.fromisoformat(value.replace('Z', '+00:00'))
     if date.tzinfo is None: date = date.replace(tzinfo=timezone.utc)
+    clock = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
     # Date-only deadlines are inclusive through that UTC day.
-    if len(str(value)) == 10: return date.date() < datetime.fromisoformat(stamp).date()
-    return date < datetime.fromisoformat(stamp)
+    if len(str(value)) == 10: return date.date() < clock.date()
+    return date < clock
 
 
 def same_title(doc, title):
@@ -209,6 +210,8 @@ def teamtailor_published_listing(body,url,published,stamp):
 
 def _verify_vacancy(record, source, client, stamp, observation=None):
     """No successful HEAD, cached page or JSON-LD alone establishes an opening."""
+    if observation is not None:
+        observation['proof_stage'] = 'vacancy'
     closure=None
     try:body, doc = checked_document(record['url'], source, client)
     except ApplicationClosed as exc:
@@ -235,7 +238,8 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
             raise ApplicationClosed('Published application deadline has passed')
         if (source.get('italian_agency_slug_triage') or source.get('agency_slug_country')) and published:
             try:
-                future=datetime.fromisoformat(published.strip().replace('Z','+00:00')).date()>datetime.fromisoformat(stamp).date()
+                posting_day = datetime.fromisoformat(published.strip().replace('Z', '+00:00')).date()
+                future = posting_day > datetime.fromisoformat(stamp.replace('Z', '+00:00')).date()
             except (AttributeError,ValueError):
                 future=False
             if future:raise ValueError('Structured publication date is in the future')
@@ -261,13 +265,13 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
             observation['current_listing']=dict(method='teamtailor-sitemap-same-job-form-frame')
     if source.get('slow_collection_lane'):
         raise ValueError('Slow lane checks the public listing only')
+    if observation is not None:
+        observation['proof_stage'] = 'application'
     if source.get('application_check') == PERSONIO_STATIC_FORM:
         reviewed = personio_static_application(record, source, client, doc, stamp)
         return dict(reviewed, valid_through=fresh_deadline, vacancy_match='personio-posting-id',
                     inventory=record['inventory_evidence'])
-    reviewed = (verify_application(record,source,client,vacancy_document=(body,doc))
-                if source.get('application_check') in ('publication-linked','official-email','recruitee-linked')
-                else verify_application(record,source,client))
+    reviewed = verify_application(record, source, client, vacancy_document=(body, doc))
     if reviewed:
         return dict(reviewed,valid_through=fresh_deadline, vacancy_match='title', inventory=record.get('inventory_evidence', 'not-established'))
     # An actual form on this same, identified vacancy is direct application evidence.

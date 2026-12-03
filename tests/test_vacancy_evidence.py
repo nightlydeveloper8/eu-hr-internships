@@ -54,6 +54,20 @@ class VacancyEvidenceTests(unittest.TestCase):
                 result=process_source(SOURCE,Pages({URL:body}),STAMP)
                 self.assertEqual(result['jobs'][0]['verification']['state'],state)
                 self.assertEqual(result['jobs'][0]['status'],status)
+    def test_robots_failure_records_which_proof_was_blocked(self):
+        apply = URL + '/apply'
+        for stage, pages in (
+            ('vacancy', {URL: ValueError('robots.txt disallows detail')}),
+            ('application', {URL: '<h1>HR Intern</h1><a href="' + apply + '">Apply</a>',
+                             apply: ValueError('robots.txt disallows application')}),
+        ):
+            with self.subTest(stage=stage), patch('collector.pipeline.collect', return_value=[record()]):
+                job, = process_source(SOURCE, Pages(pages), STAMP)['jobs']
+                self.assertEqual(job['status'], 'unverified')
+                self.assertEqual(job['verification']['state'], 'blocked')
+                self.assertEqual(job['verification']['failure_stage'], stage)
+                self.assertNotIn('application_verification', job)
+
     def test_later_enrichment_failure_keeps_earlier_valid_match(self):
         records=[record(),record(external_id='2',url='https://example.org/jobs/2')]
         with patch('collector.pipeline.collect',return_value=records),patch('collector.pipeline.enrich',side_effect=[records[0],ValueError('Detail unavailable')]):

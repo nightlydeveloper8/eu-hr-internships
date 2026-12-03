@@ -408,7 +408,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                             verification['reason'] = application['method']
                 else:
                     reason = 'Current vacancy evidence incomplete' if sitemap_jobposting else 'SF-RMK current vacancy evidence incomplete'
-                    verification.update(reason=reason)
+                    verification.update(reason=reason, failure_stage='vacancy')
             elif verify:
                 from .verification import verify_vacancy, blocked_error
                 from .applications import ApplicationClosed
@@ -419,6 +419,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     verification.update(state='verified',reason=application['method'])
                 except Exception as exc:
                     closed=isinstance(exc,ApplicationClosed)
+                    if stage := observation.get('proof_stage'):
+                        verification['failure_stage'] = stage
                     listing=observation.get('current_listing')
                     if listing and not closed:
                         verified=stamp;link_status='verified'

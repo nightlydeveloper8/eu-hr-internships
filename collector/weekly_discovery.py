@@ -35,7 +35,7 @@ EXCLUDED = {
     'werkenbijabnamro.nl', 'freseniusmedicalcare.com', 'novartis.com', 'jobs.fuchs.com',
     'michaelpage.pt', 'grafton.cz', 'grafton.sk', 'grafton.com', 'smartrecruiters.com',
     'ashbyhq.com', 'welcometothejungle.com', 'randstad.es', 'manpower.it',
-    'careers.essilorluxottica.com', 'careers.bat.com',
+    'careers.essilorluxottica.com', 'careers.bat.com', 'careers.loreal.com',
     # Agency exclusions: see docs/agenzie-be-multipaese-2026-12-02.md.
     'adecco.com', 'synergiejobs.be', 'manpower.be', 'startpeople.be', 'michaelpage.pl',
     # Reviewed agency terms: see docs/agenzie-nord-est-2026-12-03.md.
