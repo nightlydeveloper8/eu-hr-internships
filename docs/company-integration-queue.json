@@ -20400,6 +20400,20 @@
     "next_action": "Locate official recruiting channel, including externally hosted ATS"
   },
   {
+    "company_id": "quantum-systems-gmbh",
+    "name": "Quantum Systems GmbH",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collection-review-required",
+    "career_url": null,
+    "source_ids": [
+      "auto-quantum-systems-gmbh"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "quobly",
     "name": "Quobly",
     "candidate_countries": [
@@ -20636,6 +20650,22 @@
     ],
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
+    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
+    "company_id": "randstad-belgium-be",
+    "name": "Randstad Belgium",
+    "candidate_countries": [
+      "BE"
+    ],
+    "state": "integration-required",
+    "career_url": "https://www.randstad.be/werknemers/jobs/",
+    "source_ids": [
+      "held-randstad-be-jobposting"
+    ],
+    "access_blocks": [
+      "Held: NL public and internal job sitemaps only; French and English aliases excluded pending review. Job application paths are robots-disallowed. Title-slug triage is incomplete; replay does not prove a direct application."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -30472,20 +30502,6 @@
     "career_url": "https://www.qplix.com/de/career",
     "source_ids": [
       "personio-xml-qplix-gmbh"
-    ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
-    "company_id": "quantum-systems-gmbh",
-    "name": "Quantum Systems GmbH",
-    "candidate_countries": [
-      "DE"
-    ],
-    "state": "collecting",
-    "career_url": null,
-    "source_ids": [
-      "auto-quantum-systems-gmbh"
     ],
     "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"

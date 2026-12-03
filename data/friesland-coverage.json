@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T08:49:12.501404+00:00",
+  "generated_at": "2026-12-03T09:03:00.537062+00:00",
   "province": "Fryslân",
   "region_code": "NL12",
   "exhaustive": false,
@@ -21,16 +21,17 @@
     "attempted_recently": 121,
     "collection_states": {
       "unconfigured": 772,
-      "partial": 77,
+      "partial": 78,
       "collected": 8,
-      "discovery-incomplete": 31,
+      "discovery-incomplete": 30,
       "blocked-or-failed": 5
     },
     "qualified_collection_states": {
       "unconfigured": 115,
-      "partial": 23,
+      "partial": 21,
       "collected": 5,
-      "discovery-incomplete": 3
+      "discovery-incomplete": 4,
+      "blocked-or-failed": 1
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 1
@@ -88,9 +89,9 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "discovery-incomplete": 2,
         "unconfigured": 12,
-        "partial": 3
+        "partial": 2
       },
       "company_ids": [
         "bibliotheken-noord-fryslan",
@@ -155,9 +156,8 @@
       "below_threshold": 2,
       "collection_states": {
         "unconfigured": 90,
-        "partial": 5,
-        "discovery-incomplete": 2,
-        "blocked-or-failed": 1
+        "partial": 6,
+        "discovery-incomplete": 2
       },
       "company_ids": [
         "agiliq-b-v",
@@ -309,9 +309,9 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 85,
-        "partial": 7,
+        "partial": 6,
         "collected": 4,
-        "discovery-incomplete": 5,
+        "discovery-incomplete": 6,
         "blocked-or-failed": 1
       },
       "company_ids": [
@@ -431,9 +431,9 @@
       "below_threshold": 2,
       "collection_states": {
         "unconfigured": 229,
-        "partial": 24,
+        "partial": 26,
         "collected": 1,
-        "discovery-incomplete": 7,
+        "discovery-incomplete": 5,
         "blocked-or-failed": 1
       },
       "company_ids": [
@@ -853,9 +853,9 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "discovery-incomplete": 2,
         "unconfigured": 6,
-        "partial": 2
+        "partial": 1
       },
       "company_ids": [
         "bibliotheken-noord-fryslan",
@@ -979,9 +979,9 @@
       "collection_states": {
         "unconfigured": 102,
         "partial": 12,
-        "discovery-incomplete": 4,
-        "collected": 2,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 3,
+        "blocked-or-failed": 2,
+        "collected": 2
       },
       "company_ids": [
         "aannemersbedrijf-zijsling-en-zonen-bv",
@@ -1118,9 +1118,9 @@
       "size_unknown": 3,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "discovery-incomplete": 2,
         "unconfigured": 14,
-        "partial": 4
+        "partial": 3
       },
       "company_ids": [
         "bibliotheken-noord-fryslan",
@@ -1534,10 +1534,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.156344+00:00",
       "public_job_records": 63,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-ab-texel",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "ab-vakwerk",
@@ -1569,7 +1574,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1678,8 +1683,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:26.729438+00:00",
-      "public_job_records": 12,
+      "last_attempt_at": "2026-12-03T08:57:57.014199+00:00",
+      "public_job_records": 41,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1779,7 +1784,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1815,8 +1820,8 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
-      "public_job_records": 34,
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -2279,8 +2284,8 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:33.608302+00:00",
-      "public_job_records": 45,
+      "last_attempt_at": "2026-12-03T08:57:54.080695+00:00",
+      "public_job_records": 46,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -2554,10 +2559,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.979199+00:00",
+      "last_attempt_at": "2026-12-03T08:58:38.320455+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-anew-flooring",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "anker-stuy-coatings-b-v",
@@ -2655,8 +2665,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:24.146955+00:00",
-      "public_job_records": 25,
+      "last_attempt_at": "2026-12-03T08:57:58.405957+00:00",
+      "public_job_records": 20,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -2794,7 +2804,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.156344+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -3371,7 +3381,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -3406,7 +3416,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:53.190537+00:00",
+      "last_attempt_at": "2026-12-03T08:57:55.280584+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -3545,10 +3555,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.156344+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-balink-glas-en-aluminium",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "bam-infra-wegen-regio-oost",
@@ -3580,13 +3595,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-03T08:58:29.156344+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-bam-infra-wegen-regio-oost",
-          "message": "[{'url': 'https://www.bamcareers.com/nl/nl/job/27902/Meewerkstage-HR-Business-Partner', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.bamcareers.com/uk/en/flexible-working-at-bam', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://www.bamcareers.com/nl/nl/job/27902/Meewerkstage-HR-Business-Partner', 'error': 'HTTP Error 410: Gone'}]"
         }
       ]
     },
@@ -3893,7 +3908,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -3994,15 +4009,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
-      "public_job_records": 34,
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
+      "public_job_records": 41,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-bentacera",
-          "message": "[{'url': 'https://www.werkenbijbentacera.nl/vacatures/stagiair-e-merk-marketing-communicatie-leeuwarden-292', 'error': 'HTTP Error 429: Too Many Requests'}, {'url': 'https://www.werkenbijbentacera.nl/vacatures/salarisadministrateur-leeuwarden-290', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://www.werkenbijbentacera.nl/vacatures/scriptiestagiair-audit-wo-groningen-287', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "berino",
@@ -4302,10 +4312,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.856147+00:00",
+      "last_attempt_at": "2026-12-03T08:58:33.591272+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-bibliotheken-noord-fryslan",
+          "message": "[{'url': 'https://noorderlink.nl/vacature/84962-fondsenwerver-drents-museum', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://noorderlink.nl/vacature/84966-medewerker-parkeren-gemeente-leeuwarden', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://noorderlink.nl/vacature/85057-jurist-sociaal-domein-gemeente-tynaarlo', 'error': 'HTTP Error 410: Gone'}]"
+        }
+      ]
     },
     {
       "company_id": "biddle-b-v",
@@ -4601,7 +4616,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -5367,13 +5382,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
-      "public_job_records": 13,
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
+      "public_job_records": 20,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-brandweer-fryslan",
-          "message": "[{'url': 'https://vru.nl/werkenbij/stages', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://vru.nl/werkenbij/vacatures-brandweer-en-meldkamer/1305754', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://vru.nl/werkenbij/vacatures-stage/1357154', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -5704,13 +5719,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
-      "public_job_records": 21,
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
+      "public_job_records": 14,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-bvng",
-          "message": "[{'url': 'https://bvng.nl/vacatures/intern/recruiter', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://bvng.nl/vacatures/beleid-management/management', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://bvng.nl/vacatures/beleid-management/projecten-programmas', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://bvng.nl/vacatures/intern/recruiter', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://bvng.nl/vacatures/zorg/verpleegkundige', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://bvng.nl/vacatures/beleid-management/management', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -6107,10 +6122,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-cbo-meilan",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "centraal-beheer-achmea",
@@ -6142,8 +6162,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
+      "public_job_records": 14,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -6182,7 +6202,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -6453,13 +6473,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:33.608302+00:00",
+      "last_attempt_at": "2026-12-03T08:57:54.080695+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-cloud86",
-          "message": "[{'url': 'https://app.teamtailor.com/companies/UW575nXIoAA@eu/dashboard', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -6788,10 +6808,10 @@
       "source_ids": [
         "auto-countus-groep"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
+      "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -6896,7 +6916,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -7030,7 +7050,7 @@
       ],
       "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -7400,13 +7420,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.979199+00:00",
+      "last_attempt_at": "2026-12-03T08:58:38.320455+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-de-enk-groen-golf",
-          "message": "[{'url': 'https://www.werkenbijdeenk.nl/vacatures/adviseur-buitenruimte-calculator-2', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -7902,13 +7922,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-de-vries-scheepsbouw-makkum",
-          "message": "[{'url': 'https://www.werkenbijfeadship.nl/vacatures?o=30&r=geo-map', 'error': 'HTTP Error 429: Too Many Requests'}, {'url': 'https://www.werkenbijfeadship.nl/vacatures?o=40&r=geo-map', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://www.werkenbijfeadship.nl/vacatures?o=50', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -8042,7 +8062,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -8148,10 +8168,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-dgmr",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "digidays",
@@ -8181,12 +8206,17 @@
       "source_ids": [
         "auto-digidays"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-digidays",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "dijk-optiek",
@@ -8317,10 +8347,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-dmt-environmental-technology",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "donker-groep",
@@ -8352,8 +8387,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.856147+00:00",
-      "public_job_records": 47,
+      "last_attempt_at": "2026-12-03T08:58:33.591272+00:00",
+      "public_job_records": 195,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -8585,13 +8620,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-driessen-uitzendbureau",
-          "message": "[{'url': 'https://www.driessen.nl/vacatures?Page=16', 'error': 'HTTP Error 403: Forbidden'}, {'url': 'https://www.driessen.nl/vacatures?Page=4', 'error': 'HTTP Error 403: Forbidden'}, {'url': 'https://www.driessen.nl/vacatures?alert=true&Page=17', 'error': 'HTTP Error 403: Forbidden'}]"
+          "message": "[{'url': 'https://www.driessen.nl/vacatures?alert=true&Page=19', 'error': 'Access challenge; no bypass attempted'}, {'url': 'https://www.driessen.nl/vacatures?Page=19', 'error': 'Access challenge; no bypass attempted'}, {'url': 'https://www.driessen.nl/vacature/stuur-een-email/51471', 'error': 'Access challenge; no bypass attempted'}]"
         }
       ]
     },
@@ -8790,7 +8825,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
       "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -8896,10 +8931,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-econvert-water-energy-b-v",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "eekels-tbi",
@@ -9195,13 +9235,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
-      "public_job_records": 36,
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
+      "public_job_records": 96,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-elis-cleanroom",
-          "message": "[{'url': 'https://nl.elis.com/en/sitemap.xml', 'error': 'HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nMoved Permanently'}, {'url': 'https://werkenbijelis.nl/vacatures/stage-ict-support-2', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://werkenbijelis.nl/vacatures/medewerker-technische-dienst', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://werkenbijelis.nl/vacatures/stage-ict-support-2', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://werkenbijelis.nl/vacatures/medewerker-technische-dienst', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://nl.elis.com/en/sitemap.xml', 'error': 'HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\\nThe last 30x error message was:\\nMoved Permanently'}]"
         }
       ]
     },
@@ -9661,15 +9701,15 @@
       "source_ids": [
         "auto-etos"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:33.608302+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-03T08:57:54.080695+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-etos",
-          "message": "[{'url': 'https://werk.etos.nl/vacature/4296/verkoper-573', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -9835,10 +9875,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
-      "public_job_records": 61,
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
+      "public_job_records": 94,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-expert-meijer-groep-b-v",
+          "message": "[{'url': 'https://www.werkenbijexpert.nl/resources/privacy-bij-werkenbijExpert-DEF.pdf', 'error': 'HTTP Error 404: 404 Page Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "eyecare-boddeus",
@@ -10068,13 +10113,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-farmakander",
-          "message": "[{'url': 'https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Alkmaar/Associate-Operator--Warehouse-Operations_R2614063', 'error': 'robots.txt unavailable: 429'}, {'url': 'https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Alkmaar/Teamleider-Productie_R2610385', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Alkmaar/Assistent-Teamleider_R269834', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "message": "[{'url': 'https://myhrabc.wd5.myworkdayjobs.com/Distribution/job/NCEE--Turkey--Gaziantep--52009-Nolu-Cadde-No-16A/Src_R2620648', 'error': 'HTTP Error 429: Too Many Requests'}, {'url': 'https://myhrabc.wd5.myworkdayjobs.com/Distribution/job/Remote-USA/Director--Voice-of-Customer-Health-System-Insights_R2619292', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://myhrabc.wd5.myworkdayjobs.com/Distribution/job/Remote-Pennsylvania/Advisor--Strategy---Business-Development_R2618447', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}]"
         }
       ]
     },
@@ -10448,10 +10493,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-flynth-adviseurs-en-accountants",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "fmi-improvia",
@@ -10844,15 +10894,15 @@
       "source_ids": [
         "auto-fries-trading"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-fries-trading",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://friestrading.nl/wp-content/uploads/2022/03/Vacatures.svg', 'error': 'Rendered read: Locator.inner_text: Timeout 3000ms exceeded.\\nCall log:\\n  - waiting for locator(\"body\")\\n'}]"
         }
       ]
     },
@@ -11120,13 +11170,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:33.608302+00:00",
-      "public_job_records": 28,
+      "last_attempt_at": "2026-12-03T08:57:54.080695+00:00",
+      "public_job_records": 49,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-frisius-mc",
-          "message": "[{'url': 'https://www.werkenbijfrisiusmc.nl/vacatures/058-2861260', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijfrisiusmc.nl/vacatures/telefoonnummer', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijfrisiusmc.nl/vacatures/telefoon', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://www.werkenbijfrisiusmc.nl/vacatures/0513-685-565', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijfrisiusmc.nl/vacatures/telefoonnummer', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijfrisiusmc.nl/vacatures/0513-68%2053%2070', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -12383,10 +12433,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-ggd-fryslan",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gh-o",
@@ -12955,7 +13010,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:53.190537+00:00",
+      "last_attempt_at": "2026-12-03T08:57:55.280584+00:00",
       "public_job_records": 141,
       "verified_hr_internship_ids": [
         "cb88f768bbdcebd1142f"
@@ -13157,7 +13212,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -13404,13 +13459,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-helwa-wafelbakkerij",
-          "message": "[{'url': 'https://www.helwa-wafels.nl/', 'error': 'Access challenge; no bypass attempted'}, {'url': 'https://www.helwa-wafels.nl', 'error': 'Access challenge; no bypass attempted'}, {'url': 'https://www.helwa-wafels.nl/jobs/lijnchef-2/recruitment@helwa.nl', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -13444,7 +13499,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -13616,10 +13671,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-hk",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "hoekstra-brandbeveiliging",
@@ -13684,10 +13744,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-hoekstra-transport",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "hogeschool-van-hall-larenstein",
@@ -13935,7 +14000,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -14141,7 +14206,7 @@
       ],
       "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -14478,13 +14543,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-hytrans-systems-b-v",
-          "message": "[{'url': 'https://hytrans.com/vacancy/hbo-stage-engineering', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -14551,10 +14616,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:53.190537+00:00",
+      "last_attempt_at": "2026-12-03T08:57:55.280584+00:00",
       "public_job_records": 7,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-icit",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "icon-yachts",
@@ -15477,13 +15547,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.856147+00:00",
+      "last_attempt_at": "2026-12-03T08:58:33.591272+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-jde-peet-s",
-          "message": "[{'url': 'https://jobs.smartrecruiters.com/external-referrals/company/JACOBSDOUWEEGBERTS/publication/bb46fda9-c9e5-4880-87c3-57a6583dc9ae?dcr_ci=JACOBSDOUWEEGBERTS', 'error': 'HTTP Error 403: Forbidden'}, {'url': 'https://careers.smartrecruiters.com/JACOBSDOUWEEGBERTS', 'error': 'Feed: robots.txt disallows https://api.smartrecruiters.com/v1/companies/JACOBSDOUWEEGBERTS/postings?limit=100&offset=0'}, {'url': 'https://www.welcometothejungle.com/fr/companies/jacobs-douwe-egberts', 'error': 'HTTP Error 403: Forbidden'}]"
+          "message": "[{'url': 'https://jobs.smartrecruiters.com/external-referrals/company/JACOBSDOUWEEGBERTS/publication/6aa3da19-159b-40f8-8a06-5977376ae2d2?dcr_ci=JACOBSDOUWEEGBERTS', 'error': 'HTTP Error 403: Forbidden'}, {'url': 'https://careers.smartrecruiters.com/JACOBSDOUWEEGBERTS', 'error': 'Feed: robots.txt disallows https://api.smartrecruiters.com/v1/companies/JACOBSDOUWEEGBERTS/postings?limit=100&offset=0'}, {'url': 'https://www.welcometothejungle.com/fr/companies/jacobs-douwe-egberts', 'error': 'HTTP Error 403: Forbidden'}]"
         }
       ]
     },
@@ -15847,10 +15917,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-junction-creative-digital-agency",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "kaaij-kwekerij-b-v",
@@ -16079,7 +16154,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.856147+00:00",
+      "last_attempt_at": "2026-12-03T08:58:33.591272+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -16384,10 +16459,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-km-yachtbuilders",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "know-hr-recruitmentbureau",
@@ -16597,7 +16677,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -16769,10 +16849,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.979199+00:00",
+      "last_attempt_at": "2026-12-03T08:58:38.320455+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-korte-friesland-bv",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "kreas-tandheelkunde",
@@ -17053,10 +17138,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-kwant-controls",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "kwekerij-deinum-bv",
@@ -17224,7 +17314,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -17594,8 +17684,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:33.608302+00:00",
-      "public_job_records": 213,
+      "last_attempt_at": "2026-12-03T08:57:54.080695+00:00",
+      "public_job_records": 215,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -17766,10 +17856,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-ltb-schilders",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "machandel",
@@ -17834,7 +17929,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -18100,8 +18195,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
-      "public_job_records": 14,
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
+      "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -18338,10 +18433,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.856147+00:00",
+      "last_attempt_at": "2026-12-03T08:58:33.591272+00:00",
       "public_job_records": 34,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-mediahuis-nederland",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "medisch-schoonheidssalon-inge",
@@ -18670,7 +18770,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 37,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -19106,7 +19206,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -19444,10 +19544,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
-      "public_job_records": 11,
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
+      "public_job_records": 13,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-neways-leeuwarden",
+          "message": "[{'url': 'https://careers.newayselectronics.com/jobs/senior-hr-advisor-2', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "nhl-stenden-hogeschool",
@@ -19630,7 +19735,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -19665,10 +19770,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:33.608302+00:00",
+      "last_attempt_at": "2026-12-03T08:57:54.080695+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-noardling-b-v",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "noorderbreedte",
@@ -19710,8 +19820,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
-      "public_job_records": 8,
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
+      "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -19943,10 +20053,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-nxtgen",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "oan-tafel",
@@ -20209,13 +20324,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:24.146955+00:00",
+      "last_attempt_at": "2026-12-03T08:57:58.405957+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-omrin",
-          "message": "[{'url': 'https://www.werkenbijomrin.nl/vacatures/page/5?hoursperweek=14-28', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijomrin.nl/vacatures/page/5?hoursperweek=5-ploegendienst', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijomrin.nl/vacatures/page/5?hoursperweek=16-uur', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://www.werkenbijomrin.nl?page_id=2719', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijomrin.nl/vacatures/page/7?hoursperweek=14-28', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijomrin.nl/vacatures/page/7?hoursperweek=5-ploegendienst', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -20348,7 +20463,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -20482,7 +20597,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:24.146955+00:00",
+      "last_attempt_at": "2026-12-03T08:57:58.405957+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -21050,10 +21165,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
       "public_job_records": 83,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-patyna",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "paviljoen-de-potvis",
@@ -21258,7 +21378,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -21430,7 +21550,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.979199+00:00",
+      "last_attempt_at": "2026-12-03T08:58:38.320455+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -21602,10 +21722,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.156344+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-polem-b-v",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "politie",
@@ -21764,10 +21889,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-post-cleaning-schoonmaak",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "post-plaza-hotel-grand-cafe",
@@ -21865,13 +21995,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:24.146955+00:00",
+      "last_attempt_at": "2026-12-03T08:57:58.405957+00:00",
       "public_job_records": 78,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-pranger-rosier-installaties",
-          "message": "[{'url': 'https://www.werkenbijpranger-rosier.nl/home-werken-bij/jouw-collega-s/wesley-sijtsma', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -21905,7 +22035,7 @@
       ],
       "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -22110,7 +22240,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -22255,8 +22385,8 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
-      "public_job_records": 13,
+      "last_attempt_at": "2026-12-03T08:57:58.405957+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -22488,7 +22618,7 @@
       ],
       "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:53.190537+00:00",
+      "last_attempt_at": "2026-12-03T08:57:55.280584+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -22594,7 +22724,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.156344+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -23313,8 +23443,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
-      "public_job_records": 51,
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
+      "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -23518,7 +23648,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:20.038794+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.156344+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -23883,13 +24013,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-schoonmaakbedrijf-landman-b-v",
-          "message": "[{'url': 'https://landmanschoonmaak.nl/vacatures/glazenwasser?export-pdf=3275', 'error': 'Rendered read: Page.goto: Download is starting\\nCall log:\\n  - navigating to \"https://landmanschoonmaak.nl/vacatures/glazenwasser?export-pdf=3275\", waiting until \"domcontentload'}, {'url': 'https://landmanschoonmaak.nl/vacatures/gevelreiniger?export-pdf=3274', 'error': 'Rendered read: Page.goto: Download is starting\\nCall log:\\n  - navigating to \"https://landmanschoonmaak.nl/vacatures/gevelreiniger?export-pdf=3274\", waiting until \"domcontentloa'}, {'url': 'https://landmanschoonmaak.nl/vacatures/servicemonteurriolering?export-pdf=3234', 'error': 'Rendered read: Page.goto: Download is starting\\nCall log:\\n  - navigating to \"https://landmanschoonmaak.nl/vacatures/servicemonteurriolering?export-pdf=3234\", waiting until \"dom'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -23956,8 +24086,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -24090,13 +24220,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-sekuer-notarissen",
-          "message": "[{'url': 'https://sekuer.nl/vacatures/kandidaat-notaris/over-ons', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://sekuer.nl/vacatures/kandidaat-notaris/columns', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://sekuer.nl/vacatures/kandidaat-notaris/nieuws', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -24229,13 +24359,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-sietzema-techniek",
-          "message": "[{'url': 'https://www.sietzematechniek.nl/nieuws/vacature-allround-technisch-medewerker/algemene-voorwaarden', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.sietzematechniek.nl/vacatures/oplossingen', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.sietzematechniek.nl/vacatures/slijtage', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -24269,7 +24399,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:30.393025+00:00",
+      "last_attempt_at": "2026-12-03T08:58:34.415848+00:00",
       "public_job_records": 17,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -24502,7 +24632,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:53.190537+00:00",
+      "last_attempt_at": "2026-12-03T08:57:55.280584+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -24575,13 +24705,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:34.577306+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.150678+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-smollan",
-          "message": "[{'url': 'https://jobs.hamiltonbright.nl/jobs/8635047-field-sales-representative-unilever', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://jobs.hamiltonbright.nl/jobs/8747035-philips-promoter-tijdelijke-bijbaan', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://app.teamtailor.com/companies/XVIaIo7cc0g@eu/dashboard', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -25044,10 +25174,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-spie-nederland",
+          "message": "[{'url': 'https://www.werkenbijspie.nl/vacatures/monteurs-en-technici/bbl-leerling-laagspanningsdistributie-rucphen', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijspie.nl/vacatures/projectleiding-en--management/technisch-manager-hoogspanningslijnen-breda', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "spinder-dairy-housing-concepts",
@@ -25296,15 +25431,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.856147+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-03T08:58:33.591272+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-staatsbosbeheer",
-          "message": "[{'url': 'https://werkenbijstaatsbosbeheer.nl/vacatures/vrijwilliger-jeugdbegeleider-natuureducatie-de-weerribben-1308402', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "stadsherberg-de-wijnberg",
@@ -25402,10 +25532,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-startel-b-v",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "stavast-creatie",
@@ -26429,8 +26564,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:29.738845+00:00",
-      "public_job_records": 47,
+      "last_attempt_at": "2026-12-03T08:58:24.252397+00:00",
+      "public_job_records": 85,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -26816,10 +26951,10 @@
       "source_ids": [
         "auto-thuiszorg-het-friese-land"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
-      "public_job_records": 21,
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -27018,10 +27153,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:24.146955+00:00",
+      "last_attempt_at": "2026-12-03T08:57:58.405957+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-timmerfabriek-de-jong-woudsend",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "timodo",
@@ -27216,10 +27356,10 @@
       "source_ids": [
         "auto-topwindows"
       ],
-      "state": "blocked-or-failed",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -27291,8 +27431,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:00.798609+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-03T08:58:01.350315+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -27359,7 +27499,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:26.729438+00:00",
+      "last_attempt_at": "2026-12-03T08:57:57.014199+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -27399,10 +27539,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-tres",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "tresoar",
@@ -28028,10 +28173,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:34.577306+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.150678+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-van-campen-dijkstra",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "van-den-brug",
@@ -28261,7 +28411,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.856147+00:00",
+      "last_attempt_at": "2026-12-03T08:58:33.591272+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -28476,7 +28626,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -28549,8 +28699,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:25.446312+00:00",
-      "public_job_records": 11,
+      "last_attempt_at": "2026-12-03T08:58:44.601926+00:00",
+      "public_job_records": 45,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -28655,7 +28805,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:26.729438+00:00",
+      "last_attempt_at": "2026-12-03T08:57:57.014199+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -29260,7 +29410,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:22.922307+00:00",
+      "last_attempt_at": "2026-12-03T08:57:59.098301+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -29630,10 +29780,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-vorm4",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "vrienden-van-leeuwarden",
@@ -30420,7 +30575,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:34.577306+00:00",
+      "last_attempt_at": "2026-12-03T08:58:29.150678+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -30493,13 +30648,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.865932+00:00",
-      "public_job_records": 50,
+      "last_attempt_at": "2026-12-03T08:57:53.134474+00:00",
+      "public_job_records": 54,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-wierenga-de-graaf",
-          "message": "[{'url': 'https://www.wierenga-degraaf.nl/vacature/beleidsadviseur-inburgering-en-participatie/www.noardeast-fryslan.nl', 'error': 'HTTP Error 410: Gone'}]"
+          "message": "[{'url': 'https://www.wierenga-degraaf.nl/vacature/beleidsmedewerker-gebouwen/www.noardeast-fryslan.nl', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.wierenga-degraaf.nl/vacature/consulent-inkomen/www.dantumadiel.nl', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.wierenga-degraaf.nl/vacature/beleidsadviseur-inburgering-en-participatie/www.noardeast-fryslan.nl', 'error': 'HTTP Error 410: Gone'}]"
         }
       ]
     },
@@ -31092,10 +31247,10 @@
       "source_ids": [
         "auto-wrk-frl"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:44:11.740987+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-03T08:58:31.484467+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -31294,8 +31449,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:54.979199+00:00",
-      "public_job_records": 17,
+      "last_attempt_at": "2026-12-03T08:58:38.320455+00:00",
+      "public_job_records": 44,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -31334,8 +31489,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:48.219797+00:00",
-      "public_job_records": 6,
+      "last_attempt_at": "2026-12-03T08:57:56.545206+00:00",
+      "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -31635,8 +31790,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-03T08:43:24.146955+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-03T08:57:58.405957+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
     },
