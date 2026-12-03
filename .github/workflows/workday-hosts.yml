@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - name: Collect Workday through one paced request queue
         run: >-
-          python -m collector.daily collect --shards 1 --workers 12 --workday-lane
+          python -m collector.daily collect --shards 1 --workers 1 --workday-lane
           --workday-delay "$WORKDAY_REQUEST_DELAY" --output .staging/workday-hosts/state.json
       - uses: actions/upload-artifact@v4
         with:

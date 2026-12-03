@@ -227,8 +227,12 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
             priority=0 if any(r.get('size',{}).get('qualification')=='verified_50_plus' for r in research) else 1
             for sid in company.get('source_ids',[]):regional[sid]=min(regional.get(sid,2),priority)
     selected.sort(key=lambda s:(not s.get('slow_collection_lane'),regional.get(s['id'],2),s['id'] not in known,s['adapter']=='universal-employer',-counts.get(s['id'],0),s['id']))
-    BudgetClient.set_host_delays({host: delay for host, (anchor, delay) in shared_hosts.items()
-                                  if shard_for(anchor, shards)==shard})
+    host_delays = {host: delay for host, (anchor, delay) in shared_hosts.items()
+                   if shard_for(anchor, shards) == shard}
+    if workday_queue is not None:
+        workday_queue.host_delays.update(host_delays)
+    else:
+        BudgetClient.set_host_delays(host_delays)
     if slow_lane:
         for source in selected:
             if source.get('slow_collection_lane'):
@@ -292,20 +296,49 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
                 observed.pop(url, None)
             report['recheck_coverage'] = eures_recheck_metrics(observed.values(), report, now())
         return part
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures={pool.submit(work,s):s for s in selected}
-        for future in as_completed(futures):
-            source=futures[future]
-            try:part=future.result()
-            except Exception as exc:part=dict(report=dict(id=source['id'],employer=source['employer'],adapter=source['adapter'],checked_at=stamp,status='failed',error=str(exc)[:400]),jobs=[],closure_eligible=[])
-            parts.append(part)
-            LOG.info('Shard %s: %s/%s employers; %s %s; %s HR matches',shard,len(parts),len(selected),source['employer'],part['report']['status'],len(part['jobs']))
-            # A killed runner leaves a usable diagnostic checkpoint, never a partial catalog.
-            payload=dict(schema_version=1,run_id=run_id,shard=shard,shards=shards,registry_fingerprint=fingerprint(enabled),started_at=stamp,finished_at=now(),expected_source_ids=sorted(s['id'] for s in selected),parts=parts,complete=len(parts)==len(selected))
-            write(output or ROOT/'.staging/results'/('shard-'+str(shard)+'.json'),payload)
-    if not selected:
-        payload=dict(schema_version=1,run_id=run_id,shard=shard,shards=shards,registry_fingerprint=fingerprint(enabled),started_at=stamp,finished_at=now(),expected_source_ids=[],parts=[],complete=True)
-        write(output or ROOT/'.staging/results'/('shard-'+str(shard)+'.json'),payload)
+    output = output or ROOT/'.staging/results'/('shard-'+str(shard)+'.json')
+    payload = dict(schema_version=1,run_id=run_id,shard=shard,shards=shards,registry_fingerprint=fingerprint(enabled),
+                   started_at=stamp,expected_source_ids=sorted(s['id'] for s in selected),parts=parts)
+
+    def failed_part(source, error, **details):
+        return dict(report=dict(id=source['id'],employer=source['employer'],adapter=source['adapter'],
+                                checked_at=stamp,status='failed',error=str(error)[:400],**details),
+                    jobs=[],closure_eligible=[])
+
+    def checkpoint():
+        payload.update(finished_at=now(),complete=len(parts)==len(selected))
+        write(output,payload)
+
+    def collect_part(source, result):
+        try:
+            part = result()
+        except Exception as exc:
+            part = failed_part(source, exc)
+        parts.append(part)
+        LOG.info('Shard %s: %s/%s employers; %s %s; %s HR matches',shard,len(parts),len(selected),
+                 source['employer'],part['report']['status'],len(part['jobs']))
+        # A killed runner leaves a diagnostic checkpoint without publishing a catalog.
+        checkpoint()
+
+    if workday_queue is not None:
+        for source in selected:
+            if workday_queue.circuit_open:
+                # Preserve the expected source assignments without collecting or closing vacancies.
+                parts.append(failed_part(source, 'Workday circuit breaker open',
+                                         access_state='not-attempted',requests=0,bytes_read=0,http_429=0))
+                continue
+            collect_part(source, lambda: work(source))
+        summary = workday_queue.summary(host for source in selected for host in source['allowed_hosts'])
+        payload['workday_summary'] = summary
+        LOG.info('Workday lane summary: %s', json.dumps(summary, sort_keys=True))
+        checkpoint()
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures={pool.submit(work,s):s for s in selected}
+            for future in as_completed(futures):
+                collect_part(futures[future],future.result)
+        if not selected:
+            checkpoint()
     return payload
 
 def employer_report(companies,sources,parts,stamp,catalog_jobs=None):
