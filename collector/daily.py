@@ -186,6 +186,23 @@ def eures_recheck_metrics(jobs, report, stamp):
                 minimum_daily_capacity=len(known) * 0.6)
 
 
+def rotation_ids():
+    return set(read(ROOT/'data/universal-rotation.json', {}).get('source_ids', []))
+
+
+def rotation_due(source, stamp, rotated, jobs, previous):
+    """Keep every known non-closed vacancy and promoted source on daily checks."""
+    sid = source['id']
+    if sid not in rotated or source.get('adapter') != 'universal-employer':
+        return True
+    if previous.get(sid, {}).get('rotation_promoted'):
+        return True
+    if any((job.get('source_id') == sid or sid in job.get('duplicate_source_ids', []))
+           and job.get('status') != 'closed' for job in jobs):
+        return True
+    return shard_for(sid, 7) == collection_time(stamp).date().toordinal() % 7
+
+
 def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False,eures_state=None,*,workday_lane=False,workday_delay=10):
     if shards<1 or not 0<=shard<shards:raise ValueError('Invalid shard')
     run_id=collection_run_id(shards,run_id)
@@ -220,6 +237,9 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         if job.get('status')!='closed':
             known.setdefault(job['source_id'],[]).append(job['url'])
             known_titles.setdefault(job['source_id'],{})[job['url']]=job['title']
+    rotated = rotation_ids()
+    deferred = ([s for s in selected if not rotation_due(s, stamp, rotated, jobs, previous)]
+                if not (slow_lane or eures_lane or workday_lane or source_ids) else [])
     regional={}
     for company in companies:
         research=[company[key] for key in ('friesland_research','groningen_research','drenthe_research','utrecht_research','flevoland_research') if company.get(key)]
@@ -231,6 +251,8 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         selected.sort(key=lambda s:(s['id'] not in {'held-workday-iqvia','held-workday-pfizer'}, s['id']))
     else:
         selected.sort(key=lambda s:(not s.get('slow_collection_lane'),regional.get(s['id'],2),s['id'] not in known,s['adapter']=='universal-employer',-counts.get(s['id'],0),s['id']))
+    deferred_ids_for_shard = {s['id'] for s in deferred}
+    due = [s for s in selected if s['id'] not in deferred_ids_for_shard]
     host_delays = {host: delay for host, (anchor, delay) in shared_hosts.items()
                    if shard_for(anchor, shards) == shard}
     if workday_queue is not None:
@@ -281,7 +303,10 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
                 fallback=dict(source,adapter='universal-employer',start_urls=starts,max_pages=60,max_navigation_depth=3,max_render_pages=4,allowed_hosts=sorted(set(source['allowed_hosts'])|{urlsplit(u).hostname for u in starts}))
                 primary_error=part['report'].get('error');part=process_source(fallback,client,stamp,verify=True,cache=PageCache(source['id']))
                 part['report'].update(primary_adapter=source['adapter'],primary_error=primary_error)
-        report=part['report'];report.update(duration_seconds=round(time.monotonic()-started,2),requests=client.requests,bytes_read=client.bytes,shard=shard)
+        report=part['report']
+        if source['id'] in rotated and (previous.get(source['id'], {}).get('rotation_promoted') or any(j.get('internship_type') == 'internship' for j in part['jobs'])):
+            report['rotation_promoted'] = True
+        report.update(duration_seconds=round(time.monotonic()-started,2),requests=client.requests,bytes_read=client.bytes,shard=shard)
         # Report the saved same-host attempts only when a rate limit occurred.
         # They are local early exits, not successful HTTP reads or new vacancies.
         if client.retry_hosts or client.retry_outcomes:report['retry_outcomes']=dict(client.retry_outcomes)
@@ -318,14 +343,21 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
             part = result()
         except Exception as exc:
             part = failed_part(source, exc)
+        if previous.get(source['id'], {}).get('rotation_promoted'):
+            part['report']['rotation_promoted'] = True
         parts.append(part)
         LOG.info('Shard %s: %s/%s employers; %s %s; %s HR matches',shard,len(parts),len(selected),
                  source['employer'],part['report']['status'],len(part['jobs']))
         # A killed runner leaves a diagnostic checkpoint without publishing a catalog.
         checkpoint()
 
+    for source in deferred:
+        parts.append(dict(report=dict(id=source['id'], employer=source['employer'], adapter=source['adapter'], checked_at=stamp, status='deferred'), jobs=[], closure_eligible=[]))
+    if deferred:
+        checkpoint()
+
     if workday_queue is not None:
-        for source in selected:
+        for source in due:
             if workday_queue.circuit_open:
                 # Preserve the expected source assignments without collecting or closing vacancies.
                 parts.append(failed_part(source, 'Workday circuit breaker open',
@@ -338,10 +370,10 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         checkpoint()
     else:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures={pool.submit(work,s):s for s in selected}
+            futures={pool.submit(work,s):s for s in due}
             for future in as_completed(futures):
                 collect_part(futures[future],future.result)
-        if not selected:
+        if not due:
             checkpoint()
     return payload
 
@@ -350,12 +382,13 @@ def employer_report(companies,sources,parts,stamp,catalog_jobs=None):
     reports={p['report']['id']:p['report'] for p in parts};enabled={s['id'] for s in sources if s.get('enabled')};rows=[]
     for c in companies:
         ids=sorted(enabled.intersection(c['source_ids']));runs=[reports[i] for i in ids if i in reports]
-        if len(runs)!=len(ids) or not ids:state='not-attempted'
+        if any(r['status']=='deferred' for r in runs):state='deferred'
+        elif len(runs)!=len(ids) or not ids:state='not-attempted'
         elif all(r['status']=='ok' for r in runs):state='collected' if any(r.get('collected',0) for r in runs) else 'verified-empty'
         elif any(r.get('records_inspected',0) for r in runs):state='partial'
         elif any(r['status']=='partial' for r in runs):state='discovery-incomplete'
         else:state='blocked-or-failed'
-        rows.append(dict(company_id=c['id'],name=c['name'],candidate_countries=c.get('target_countries',[]),state=state,source_ids=ids,attempted=len(runs)==len(ids) and bool(ids),checked_at=max((r['checked_at'] for r in runs),default=None),public_job_records=sum(r.get('records_inspected',0) for r in runs),matching_hr_positions=sum(unique_matches[sid] for sid in ids),pages_read=sum(r.get('pages_read',0) for r in runs),pending_urls=sum(r.get('pending_urls',0) for r in runs),errors=[dict(source_id=r['id'],error=r.get('error') or str(r.get('page_errors',[])[:3])) for r in runs if r.get('error') or r.get('page_errors')],next_attempt='next daily run'))
+        rows.append(dict(company_id=c['id'],name=c['name'],candidate_countries=c.get('target_countries',[]),state=state,source_ids=ids,attempted=len(runs)==len(ids) and bool(ids) and state!='deferred',checked_at=max((r['checked_at'] for r in runs if r['status']!='deferred'),default=None),public_job_records=sum(r.get('records_inspected',0) for r in runs),matching_hr_positions=sum(unique_matches[sid] for sid in ids),pages_read=sum(r.get('pages_read',0) for r in runs),pending_urls=sum(r.get('pending_urls',0) for r in runs),errors=[dict(source_id=r['id'],error=r.get('error') or str(r.get('page_errors',[])[:3])) for r in runs if r.get('error') or r.get('page_errors')],next_attempt='next scheduled rotation day' if state=='deferred' else 'next daily run'))
     summary=dict(Counter(r['state'] for r in rows));summary.update(companies=len(companies),configured=sum(bool(enabled.intersection(c['source_ids'])) for c in companies),attempted=sum(r['attempted'] for r in rows))
     countries=[dict(code=code,name=name,companies_identified=sum(code in r['candidate_countries'] for r in rows),states=dict(Counter(r['state'] for r in rows if code in r['candidate_countries']))) for code,name in COUNTRIES.items()]
     return dict(generated_at=stamp,exhaustive=False,summary=summary,country_counting='Candidate country membership; multi-country employers counted once per country. Actual job locations require published evidence.',countries=countries,employers=rows)
@@ -403,6 +436,9 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
     enabled,slow=split_collection_sources(sources)
     expected={s['id'] for s in enabled};seen=set();parts=[]
     shared_hosts=shared_collection_hosts(enabled)
+    rotated=rotation_ids()
+    prior_jobs=read(output/'catalog.json', {'jobs': []}).get('jobs', [])
+    prior_sources={r['id']:r for r in read(output/'coverage.json', {}).get('sources', [])}
     for i in range(shards):
         files=list(Path(inputs).rglob('shard-'+str(i)+'.json'))
         if len(files)!=1:raise ValueError('Expected exactly one result for shard '+str(i))
@@ -413,6 +449,11 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
         assigned={s['id'] for s in enabled if source_shard(s,shards,shared_hosts)==i}
         ids=[part['report']['id'] for part in p['parts']]
         if set(ids)!=assigned or len(ids)!=len(set(ids)) or set(ids)&seen:raise ValueError('Missing, duplicate or unexpected employer results in shard '+str(i))
+        for part in p['parts']:
+            if part['report'].get('status') == 'deferred':
+                source=next(s for s in enabled if s['id']==part['report']['id'])
+                if part.get('jobs') or part.get('closure_eligible') or rotation_due(source, p['started_at'], rotated, prior_jobs, prior_sources):
+                    raise ValueError('Invalid deferred source; previous catalog retained')
         seen.update(ids);parts.extend(p['parts'])
     if seen!=expected:raise ValueError('Every regular source must be attempted before publishing')
     stamp=max(finished_times).isoformat()
@@ -422,7 +463,13 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
     parts.extend(load_slow_parts(eures_state,eures,prior_report,collection_time(stamp),lane='EURES',max_duration=EURES_MAX_DURATION))
     workday=workday_sources(sources)
     parts.extend(load_slow_parts(workday_state,workday,prior_report,collection_time(stamp),lane='Workday',max_duration=WORKDAY_MAX_DURATION))
-    result,coverage=finalize(sources,enabled+slow+eures+workday,read(output/'catalog.json',{'jobs':[]}),prior_report,parts,stamp,output)
+    deferred_ids={p['report']['id'] for p in parts if p['report'].get('status')=='deferred'}
+    observed_parts=[p for p in parts if p['report'].get('status')!='deferred']
+    result,coverage=finalize(sources,[s for s in enabled+slow+eures+workday if s['id'] not in deferred_ids],read(output/'catalog.json',{'jobs':[]}),prior_report,observed_parts,stamp,output)
+    for report in coverage.get('sources', []):
+        if report['id'] in rotated:
+            report['rotation_deferred'] = report['id'] in deferred_ids
+    write(output/'coverage.json', coverage)
     eures_ids = {source['id'] for source in eures}
     if eures_ids:
         for report in coverage['sources']:
