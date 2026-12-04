@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 4 dicembre 2026 — Ripresa ABSL Polska, senza attivazione
+
+[Dossier e risultati](cee-member-discovery-2026-12.md#ripresa-absl-polska--limite-di-600-get): 163/172 righe esaminate, 9 rimaste al limite, 4 già censite e 65 nuovi datori in hold. 600 GET, 40.509.610 byte, 367,059 s HTTP. Coda `part_a` 100 → 166 host; nessun replay live o attivazione. Provisioning idempotente, 389 fonti attive invariate. KION e Ingka sono ricondotti al registro; l’identità rockwell resta ambigua.
+Prossimo passo: revisione della PR, delle nove righe sospese e dei termini prima di qualsiasi proposta di attivazione.
+
 ## 4 dicembre 2026 — Robots RFC e ripresa discovery CEE
 Client robots aggiornato: 401/403/429, 5xx, timeout e challenge fermano; termini invariati.
 [Ricognizione](cee-member-discovery-2026-12.md): 395 GET, 30.348.697 byte, 180,137 s HTTP; 33 nuovi datori in hold, 100 host in coda.

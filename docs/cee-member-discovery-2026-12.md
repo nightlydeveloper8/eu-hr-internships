@@ -105,3 +105,28 @@ Le misure storiche e i risultati del primo inventario sopra restano conservati. 
 Durante la preparazione `main` è avanzato al commit dati `48bf7a1`: catalogo 1.407 ID, 611 stage aperti verificati, 35 candidature dirette e 388 lead internship alla data del catalogo. La PR non modifica il catalogo; non è una misura post-merge. Nel nuovo snapshot PL è 14/0/11, CZ 1/0/1, HU 6/0/1, BG e SK 0/0/0 (stage/candidature/lead).
 
 Correzione offline: sette robots 403 prima classificati consentiti sono ora bloccati; le sette righe erano già bloccate per motivi successivi e ora riportano robots 403. Le careers Nokia e HEINEKEN, già censite ma con robots 403 nella verifica ATS, escono dai candidati e dalla coda. Nessuna nuova GET; 100 host restano in `part_a`.
+
+## Ripresa ABSL Polska — limite di 600 GET
+
+Ripresi soltanto i 172 membri PL rimasti al precedente limite: 163 esaminati e 9 ancora non esaminati al raggiungimento del budget. Le nove righe sono Volvo, Volvo Cars, Wella, WNS, Xceedance, żabka, ZF, Zimmer Biomet e Zoetis; l'ultima richiesta del budget può riguardare un tentativo non completato. La sessione locale `.staging/cee-poland-resume-20261204/requests.json` contiene le risposte e gli errori; nessun nuovo elenco è stato acquisito. L'elenco ABSL rimane parziale perché include soltanto i loghi autorizzati.
+
+| Esito della ripresa | Righe |
+|---|---:|
+| Esaminate | 163 |
+| Già presenti, anche se escluse | 4 |
+| Nuovi datori con careers, in hold | 65 |
+| Candidati con careers (nuovi e già presenti) | 68 |
+| Bloccati | 70 |
+| Careers non trovata | 23 |
+| Esclusi | 2 |
+| Ancora non esaminati | 9 |
+
+Tra i 68 candidati della ripresa, 66 sono classificati `altro` e 2 Traffit; nessun segnale riconosciuto per Workday, SuccessFactors, Greenhouse, Lever, Teamtailor, Recruitee, Personio, Oracle HCM o Phenom. `altro` significa che l'HTML o il link esaminato non identifica uno di questi ATS: non prova che il datore non lo usi. La classificazione non equivale a verifica dei termini né a disponibilità di stage.
+
+Dei 70 blocchi: 19 challenge/login, 10 limite per datore, 15 redirect non risolti o host non attestato, 6 DNS, 7 timeout, 7 errori TLS, 4 HTTP 403, 1 robots HTTP 202 e 1 identità ambigua. Le due esclusioni sono KION Group, già censito con Workday wd3 in hold, e un link LinkedIn escluso. I 23 senza careers sono limitati ai percorsi esplorati. `rockwell` espone nel markup un link a google.com: l'abbinamento automatico a Google è stato rimosso e la riga richiede verifica. Ingka è ricondotta all'alias Ingka Group già censito; nessun datore duplicato è stato aggiunto per KION o Ingka.
+
+Nel complesso delle righe polacche dello staging, i candidati con ATS già presente in produzione e cluster Workday non wd3, tutti individuati nella ricognizione precedente, sono [Hitachi (wd1)](https://hitachi.wd1.myworkdayjobs.com/hitachi), [HP Inc (wd5)](https://hp.wd5.myworkdayjobs.com/ExternalCareerSite) e [Stryker (wd1)](https://stryker.wd1.myworkdayjobs.com/StrykerCareers). La ripresa non ne ha aggiunti altri. Il supporto tecnico dell'ATS non costituisce approvazione della fonte: restano da verificare termini, accessibilità corrente e requisiti della discovery; nessuna attivazione è stata autorizzata.
+
+Misure della sola ripresa: **600 GET, 40.509.610 byte, 367,059 s HTTP e circa 17 min 42 s a orologio**, inclusa una breve interruzione per rafforzare il controllo robots dell'host careers. Massimo osservato 5 GET per datore, inclusi robots e redirect. Nessun replay live di annunci. Le 65 nuove anagrafiche hanno `collection_activation_hold: true` e `source_ids: []`; la coda `part_a` passa da 100 a 166 host. Due provisioning consecutivi sono identici e mantengono **389 fonti attive**. La suite offline della §7, la validazione catalogo e la metrica paese sono state eseguite; i file del bot prodotti dal controllo di copertura sono stati ripristinati.
+
+Prossimo passo: rivedere le nove righe rimaste, l'identità di rockwell e i segnali ATS con un'eventuale nuova autorizzazione e un budget distinto; la presente ripresa si ferma qui.

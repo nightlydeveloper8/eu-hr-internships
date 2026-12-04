@@ -43,7 +43,7 @@ COLUMNS = ('paese', 'associazione', 'membro', 'dominio', 'careers_url', 'ats',
 EXCLUSIONS = EXCLUDED | excluded_hosts() | {
     'pg.com', 'pgcareers.com', 'maersk.com', 'fidelity.com', 'fidelityinternational.com',
     'logitech.com', 'bat.com', 'hays.hu', 'hays.pl', 'hays.sk', 'hays.bg',
-    'pracuj.pl', 'jobs.cz', 'prace.cz', 'expats.cz', 'profesia.sk', 'profesia.cz', 'profesia.hu',
+    'pracuj.pl', 'nofluffjobs.com', 'justjoin.it', 'rocketjobs.pl', 'olx.pl', 'jobs.cz', 'prace.cz', 'expats.cz', 'profesia.sk', 'profesia.cz', 'profesia.hu',
     'ejobs.ro', 'bestjobs.eu', 'bestjobs.ro', 'jobs.bg', 'cv.lt', 'cv.lv', 'cv.ee',
     'profession.hu', 'cvonline.lt', 'cvonline.lv', 'cvonline.ee', 'cvbankas.lt',
 }
@@ -566,7 +566,10 @@ class Employers:
         cid = company['id']
         self.by_id[cid] = company
         for name in (company['name'], *company.get('aliases', [])):
-            self.by_name[identity_key(name)].add(cid)
+            key = identity_key(name)
+            self.by_name[key].add(cid)
+            if key.endswith('-group') and len(key[:-6]) >= 4:
+                self.by_name[key[:-6]].add(cid)
         for field in ('website_url', 'career_url'):
             if host := domain_key(company.get(field)):
                 self.by_domain[host].add(cid)
@@ -621,12 +624,12 @@ def resolved_careers(website, scope, session, country):
         return target, markup, 'Link careers nella home ufficiale, percorso controllato'
     path = {'PL': 'kariera', 'CZ': 'kariera', 'SK': 'kariera', 'RO': 'cariere', 'HU': 'karrier',
             'LT': 'karjera', 'LV': 'karjera', 'EE': 'karjaar'}.get(country, 'careers')
-    for route in dict.fromkeys(('careers', path, 'jobs', 'kariery')):
+    for route in dict.fromkeys(('careers', path, 'praca', 'careers/poland', 'jobs', 'kariery') if country == 'PL' else ('careers', path, 'jobs', 'kariery')):
         guessed = urljoin(final, '/' + route)
         try:
             target, markup = session.page(guessed, scope, redirect_as_evidence=True)
         except BudgetExhausted as error:
-            if str(error) == f'Budget di {MEMBER_LIMIT} GET esaurito':
+            if str(error) == f'Budget di {scope.limit} GET esaurito':
                 break
             raise
         except Blocked as error:
@@ -639,7 +642,7 @@ def resolved_careers(website, scope, session, country):
                                    for node in Page(markup).root.nodes()
                                    if node.tag in ('title', 'h1')):
             return target, markup, 'Percorso careers con titolo o intestazione coerente'
-    return '', '', 'Nessun link careers o percorso pubblico riconoscibile nei 3 GET'
+    return '', '', f'Nessun link careers o percorso pubblico riconoscibile nei {scope.limit} GET'
 
 
 
@@ -658,7 +661,7 @@ def recorded_homepage(url):
             and bool(re.fullmatch(r'/?(?:(?:[a-z]{2}(?:-[a-z]{2})?)/)?(?:index\.html?|home/?)?', path, re.I)))
 
 
-def resolve_member(source, member, session, employers):
+def resolve_member(source, member, session, employers, member_limit=MEMBER_LIMIT, check_career_robots=False):
     name, website = member['name'], member['website']
     row = result_row(source, membro=name, dominio=canonical_host(website) or '',
                      citta=member['city'], paese_membro=member['country'], nome_da=member.get('name_basis', ''))
@@ -685,7 +688,7 @@ def resolve_member(source, member, session, employers):
         elif not website:
             return dict(row, stato='careers non trovata', motivo='Sito ufficiale assente dal markup')
         else:
-            scope = session.scope(source['country'], 'datore', MEMBER_LIMIT, identity_key(name))
+            scope = session.scope(source['country'], 'datore', member_limit, identity_key(name))
             url, markup, reason = resolved_careers(website, scope, session, source['country'])
         if not url:
             return dict(row, stato='careers non trovata', motivo=reason)
@@ -695,6 +698,9 @@ def resolve_member(source, member, session, employers):
             raise Excluded(reason_excluded)
         if row['cluster_workday'] == 'wd3' or row['ats'] in ('smartrecruiters', 'ashby'):
             raise Excluded(f"{row['ats']} {row['cluster_workday']}: accesso escluso dalla policy".strip())
+        if check_career_robots:
+            scope = session.scope(source['country'], 'datore', member_limit, identity_key(name))
+            session.check_robots(url, scope)
         return dict(row, stato='candidato', motivo=reason)
     except Excluded as error:
         if error.url and not row['careers_url']:
@@ -843,12 +849,64 @@ def report(sources, table, reviews, new, platforms, session):
                 datori_in_hold=[company['id'] for company in new])
 
 
+def resume_poland(session, companies, source, output):
+    """Resume only quota-stopped Polish rows, checkpointing after each employer."""
+    result = read(output.with_suffix('.json'), {})
+    rows = result['candidati']
+    employers = Employers(companies)
+    selected = [i for i, row in enumerate(rows) if row['paese'] == 'PL' and
+                (row['motivo'] in ('Budget totale di GET esaurito', 'Quota GET per paese esaurita',
+                                    'Budget di 3 GET esaurito', 'quota GET') or not row['stato'])]
+    new = []
+    examined = 0
+    for index in selected:
+        old = rows[index]
+        if len(session.log) >= session.limit:
+            break
+        member = dict(name=old['membro'], website='https://' + old['dominio'] + '/' if old['dominio'] else '',
+                      city=old['citta'], country=old['paese_membro'], name_basis=old['nome_da'])
+        row = resolve_member(source, member, session, employers, member_limit=5, check_career_robots=True)
+        if row['motivo'] == 'Budget totale di GET esaurito':
+            break
+        if row['stato'] == 'candidato' and not row['gia_presente']:
+            company = hold_company(source, member, row)
+            if company['id'] in employers.by_id:
+                row.update(stato='bloccato', motivo='Collisione ID datore richiede revisione')
+            else:
+                companies.append(company)
+                new.append(company)
+                employers.add(company)
+                row['id_in_hold'] = company['id']
+        rows[index] = row
+        examined += 1
+        if row['stato'] == 'candidato':
+            host = urlsplit(row['careers_url']).hostname
+            hint = None if row['ats'] == 'altro' else row['ats']
+            if host not in result['part_a']:
+                result['part_a'][host] = hint
+            elif result['part_a'][host] != hint:
+                result['part_a'][host] = None
+        result['datori_in_hold'] = list(dict.fromkeys(result['datori_in_hold'] + [c['id'] for c in new]))
+        result['ripresa_polonia'] = dict(esaminate=examined, selezionate=len(selected),
+                                          ancora_non_esaminate=len(selected)-examined,
+                                          costo=metrics(session.log))
+        write(output.with_suffix('.json'), result)
+        write(ROOT / 'data/companies.json', companies)
+        with output.with_suffix('.csv').open('w', encoding='utf-8', newline='') as handle:
+            writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(rows)
+        print(f"PL {examined}/{len(selected)} GET {len(session.log)}", flush=True)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', type=date.fromisoformat, required=True)
     parser.add_argument('--session', type=Path, required=True)
     parser.add_argument('--config', type=Path, default=ROOT / 'data/cee-member-lists.json')
     parser.add_argument('--companies', type=Path, default=ROOT / 'data/companies.json')
+    parser.add_argument('--resume-poland', action='store_true')
     parser.add_argument('--offline', action='store_true', help='Use only recorded responses')
     parser.add_argument('--audit-only', action='store_true')
     parser.add_argument('--lists-only', action='store_true')
@@ -860,7 +918,7 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             parser.error('Sessione già in uso')
-        session = Session(args.session, offline=args.offline)
+        session = Session(args.session, request_limit=600 if args.resume_poland else TOTAL_LIMIT, offline=args.offline)
         sources = read(args.config, [])
         if len({s['country'] for s in sources}) != len(sources) or not sources:
             parser.error('Serve una sola sorgente per paese e almeno una sorgente')
@@ -878,6 +936,13 @@ def main():
             write(args.session / 'audit.json', reviews)
             return
         companies = read(args.companies, [])
+        if args.resume_poland:
+            if args.companies != ROOT / 'data/companies.json':
+                parser.error('La ripresa richiede il registro standard')
+            output = ROOT / 'docs/staging' / f'cee-member-candidates-{args.date}'
+            resume_poland(session, companies, next(s for s in sources if s['country'] == 'PL'), output)
+            validate_registry(companies, read(ROOT / 'data/geography.json', {}), read(ROOT / 'data/sources.json', []))
+            return
         table, reviews, new, platforms = inventory_members(sources, session, companies)
         validate_registry(companies + new, read(ROOT / 'data/geography.json', {}),
                           read(ROOT / 'data/sources.json', []))

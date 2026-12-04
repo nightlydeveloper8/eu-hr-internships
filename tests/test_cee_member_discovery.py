@@ -67,6 +67,8 @@ class CEEMemberDiscoveryTests(unittest.TestCase):
             self.assertEqual(discovery.resolve_member(SOURCE, member, None, match)['gia_presente'],
                              COMPANY['id'])
         probe.assert_not_called()
+        group = dict(COMPANY, name='Example Services Group')
+        self.assertEqual(discovery.Employers([group]).match('Example Services', '')['id'], group['id'])
         conflicting = dict(COMPANY, id='other', name='Another Company', aliases=[],
                            website_url='https://another-company.example/')
         with self.assertRaisesRegex(discovery.Blocked, 'Identità ambigua'):
@@ -90,7 +92,8 @@ class CEEMemberDiscoveryTests(unittest.TestCase):
             'https://www.pg.com/', 'https://maersk.com/', 'https://fidelity.com/', 'https://logitech.com/',
             'https://careers.bat.com/', 'https://tenant.wd3.myworkdayjobs.com/site',
             'https://careers.smartrecruiters.com/company', 'https://jobs.ashbyhq.com/company',
-            'https://www.pracuj.pl/', 'https://www.jobs.cz/', 'https://prace.cz/', 'https://profesia.sk/',
+            'https://www.pracuj.pl/', 'https://nofluffjobs.com/', 'https://justjoin.it/',
+            'https://rocketjobs.pl/', 'https://www.olx.pl/praca/', 'https://www.jobs.cz/', 'https://prace.cz/', 'https://profesia.sk/',
             'https://www.ejobs.ro/', 'https://www.bestjobs.eu/', 'https://jobs.bg/', 'https://cv.lt/',
             'https://cv.lv/', 'https://cv.ee/', 'https://profession.hu/',
         ]
@@ -136,6 +139,76 @@ class CEEMemberDiscoveryTests(unittest.TestCase):
                           row['cluster_workday']), ('escluso', target, 'wd3'))
         self.assertEqual(opener.call_count, 3)
         self.assertTrue(all('employer.example' in event['url'] for event in session.log))
+
+    def test_polish_probe_counts_redirects_and_robots_in_five_gets(self):
+        session = self.session()
+        source = dict(SOURCE, country='PL')
+        with patch.object(session.opener, 'open', side_effect=[
+            Response('User-agent: *\nDisallow:', content_type='text/plain'),
+            Response('', 302, Location='/pl/'),
+            Response('<title>Home</title>'),
+            Response('', 404),
+            Response('', 404),
+        ]) as opener:
+            member = dict(name='Employer', website='https://employer.example/', city='', country='')
+            row = discovery.resolve_member(source, member, session, discovery.Employers([]), member_limit=5)
+        self.assertEqual(opener.call_count, 5)
+        self.assertEqual(row['stato'], 'careers non trovata')
+        self.assertIn('5 GET', row['motivo'])
+
+    def test_polish_local_routes_include_praca_and_poland(self):
+        session = self.session()
+        source = dict(SOURCE, country='PL')
+        with patch.object(session.opener, 'open', side_effect=[
+            Response('User-agent: *\nDisallow:', content_type='text/plain'),
+            Response('<title>Home</title>'), Response('', 404), Response('', 404),
+            Response('<h1>Kariera</h1>'),
+        ]):
+            member = dict(name='Employer', website='https://employer.example/', city='', country='')
+            row = discovery.resolve_member(source, member, session, discovery.Employers([]), member_limit=5)
+        self.assertEqual(row['careers_url'], 'https://employer.example/praca')
+        self.assertEqual(len(session.log), 5)
+
+    def test_career_robots_denial_blocks_external_candidate(self):
+        session = self.session()
+        source = dict(SOURCE, country='PL')
+        with patch.object(session.opener, 'open', side_effect=[
+            Response('User-agent: *\nDisallow:', content_type='text/plain'),
+            Response('<a href="https://careers.example.org/">Careers</a>'),
+            Response('Forbidden', 403, content_type='text/plain'),
+        ]):
+            member = dict(name='Employer', website='https://employer.example/', city='', country='')
+            row = discovery.resolve_member(source, member, session, discovery.Employers([]),
+                                           member_limit=5, check_career_robots=True)
+        self.assertEqual(row['stato'], 'bloccato')
+        self.assertIn('403', row['motivo'])
+        self.assertEqual(len(session.log), 3)
+
+    def test_resume_only_quota_rows_and_hold_new_employers(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'data').mkdir()
+            output = root / 'inventory'
+            original = [
+                discovery.result_row(dict(SOURCE, country='PL'), membro='New', dominio='new.example',
+                                     stato='bloccato', motivo='Budget totale di GET esaurito'),
+                discovery.result_row(dict(SOURCE, country='PL'), membro='Stop', dominio='stop.example',
+                                     stato='bloccato', motivo='robots.txt non leggibile: HTTP 403'),
+                discovery.result_row(SOURCE, membro='Elsewhere', stato='bloccato',
+                                     motivo='Budget totale di GET esaurito'),
+            ]
+            write(output.with_suffix('.json'), dict(candidati=original, part_a={}, datori_in_hold=[]))
+            session = discovery.Session(root / 'session', request_limit=600)
+            candidate = dict(original[0], stato='candidato', motivo='fixture',
+                             careers_url='https://new.example/careers', ats='altro')
+            with patch.object(discovery, 'ROOT', root), patch.object(discovery, 'resolve_member', return_value=candidate) as probe:
+                result = discovery.resume_poland(session, [], dict(SOURCE, country='PL'), output)
+            self.assertEqual(probe.call_count, 1)
+            self.assertEqual(result['candidati'][1:], original[1:])
+            held = discovery.read(root / 'data' / 'companies.json', [])
+            self.assertTrue(held[0]['collection_activation_hold'])
+            self.assertEqual(held[0]['source_ids'], [])
+            self.assertIn('new.example', result['part_a'])
 
     def test_denied_robots_or_terms_prevents_list_get(self):
         for robot, decision in [('User-agent: *\nDisallow: /members', 'allow'),
