@@ -39,9 +39,9 @@ Sitemap: https://example.avature.net/careers/sitemap.xml
         self.assertTrue(in_board("avature", host, f"https://{host}/en_GB/careers/sitemap.xml", True))
         self.assertFalse(in_board("avature", host, f"https://{host}/internalcareers/sitemap.xml", True))
         self.assertFalse(in_board("avature", host, "https://other.avature.net/en_GB/careers/sitemap.xml", True))
-        board = "x.wd3.myworkdayjobs.com/external"
-        self.assertTrue(in_board("workday", board, "https://x.wd3.myworkdayjobs.com/External/siteMap.xml", True))
-        self.assertFalse(in_board("workday", board, "https://x.wd3.myworkdayjobs.com/Internal/siteMap.xml", True))
+        board = "x.wd5.myworkdayjobs.com/external"
+        self.assertTrue(in_board("workday", board, "https://x.wd5.myworkdayjobs.com/External/siteMap.xml", True))
+        self.assertFalse(in_board("workday", board, "https://x.wd5.myworkdayjobs.com/Internal/siteMap.xml", True))
 
     def test_retry_wait_never_shortens_retry_after(self):
         self.assertEqual(retry_delay("10"), 60)

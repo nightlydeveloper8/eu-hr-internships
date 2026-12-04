@@ -226,7 +226,11 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         if research:
             priority=0 if any(r.get('size',{}).get('qualification')=='verified_50_plus' for r in research) else 1
             for sid in company.get('source_ids',[]):regional[sid]=min(regional.get(sid,2),priority)
-    selected.sort(key=lambda s:(not s.get('slow_collection_lane'),regional.get(s['id'],2),s['id'] not in known,s['adapter']=='universal-employer',-counts.get(s['id'],0),s['id']))
+    if workday_lane:
+        # These tenants have not completed a production read yet (3–4 December).
+        selected.sort(key=lambda s:(s['id'] not in {'held-workday-iqvia','held-workday-pfizer'}, s['id']))
+    else:
+        selected.sort(key=lambda s:(not s.get('slow_collection_lane'),regional.get(s['id'],2),s['id'] not in known,s['adapter']=='universal-employer',-counts.get(s['id'],0),s['id']))
     host_delays = {host: delay for host, (anchor, delay) in shared_hosts.items()
                    if shard_for(anchor, shards) == shard}
     if workday_queue is not None:

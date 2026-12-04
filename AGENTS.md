@@ -33,6 +33,7 @@ People Placement (https://people-placement-eu.pages.dev/) è un sito statico, se
 
 ## 4. Fonti e raccolta dati
 
+- **Workday wd3 in hold:** HTTP 429 sistematico su robots.txt dai runner GitHub il 3–4 dicembre 2026. Escludere il cluster dalla scoperta e dai candidati; una nuova verifica è necessaria prima della riammissione.
 - **Solo fonti pubbliche accessibili direttamente**: ATS pubblici, sitemap e pagine careers dei datori, servizi pubblici per l'impiego già rivisti (EURES `public-eu-eures`, JobTech `public-se-jobtech`).
   Controlla robots.txt e termini d'uso prima di integrare una fonte e documenta la verifica (`permission_basis`, `review_notes`, `reviewed_on` in `data/sources.json`).
 - **Accesso automatizzato a piattaforme e tenant.** Un canale è ammesso soltanto se valgono tutte le condizioni seguenti.

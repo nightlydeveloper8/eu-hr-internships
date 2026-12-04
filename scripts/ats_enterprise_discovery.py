@@ -58,6 +58,8 @@ def identity(provider, raw):
     if host.split(".")[0] in {"api", "support", "community", "static", "cdn", "www"}:
         return None
     if provider == "workday":
+        if host == "wd3.myworkdayjobs.com" or host.endswith(".wd3.myworkdayjobs.com"):
+            return None  # Cluster held after systematic robots.txt 429 from GitHub runners.
         if host.endswith(".myworkdaysite.com"):
             if len(path) >= 3 and path[0] == "recruiting" and all(TOKEN.fullmatch(p) for p in path[1:3]):
                 return host + "/" + "/".join(path[:3])

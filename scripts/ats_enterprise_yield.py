@@ -240,6 +240,8 @@ def measure(provider, tenant, seed, candidate_urls=()):
     start = time.monotonic()
     row = {"tenant": tenant, "state": "incerto", "pages": 0, "jobposting": [], "listed_urls": 0}
     try:
+        if provider == 'workday' and (host == 'wd3.myworkdayjobs.com' or host.endswith('.wd3.myworkdayjobs.com')):
+            raise ValueError('Cluster wd3 in hold: HTTP 429 sistematico su robots.txt dai runner GitHub, 3-4 dicembre 2026')
         if not any(host.endswith("." + domain) for domain in DOMAINS[provider]):
             raise ValueError("tenant outside reviewed ATS domains")
         ads = client.read_robots()
