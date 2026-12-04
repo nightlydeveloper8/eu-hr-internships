@@ -7,7 +7,7 @@ from scripts.ats_enterprise_discovery import enumerate_enterprise, identity
 
 class EnterpriseDiscoveryTests(unittest.TestCase):
     def test_workday_paths_distinguish_sites_but_not_locales(self):
-        host = "example.wd3.myworkdayjobs.com"
+        host = "example.wd5.myworkdayjobs.com"
         self.assertEqual(identity("workday", f"https://{host}/it-IT/Example_Careers/job/Rome/R1"),
                          f"{host}/example_careers")
         self.assertEqual(identity("workday", f"https://{host}/example_careers"), f"{host}/example_careers")
@@ -43,11 +43,11 @@ class EnterpriseDiscoveryTests(unittest.TestCase):
 
     def test_partition_scan_tracks_missing_metadata_and_distinct_sites(self):
         index = Mock()
-        index.parquet.return_value = [("https://x.wd3.myworkdayjobs.com/en-US/External/job/1",),
-                                      ("https://x.wd3.myworkdayjobs.com/External",)]
+        index.parquet.return_value = [("https://x.wd5.myworkdayjobs.com/en-US/External/job/1",),
+                                      ("https://x.wd5.myworkdayjobs.com/External",)]
         files = [{"path": "inside", "bounds": ["com,myworkdayjobs,x", "com,myworkdayjobs,z"]},
                  {"path": "outside", "bounds": ["a", "b"]},
                  {"path": "unknown", "error": "missing"}]
         seen, reports = enumerate_enterprise(index, {"crawl": files}, ["workday"])
-        self.assertEqual(dict(seen), {("workday", "x.wd3.myworkdayjobs.com/external"): {"crawl"}})
+        self.assertEqual(dict(seen), {("workday", "x.wd5.myworkdayjobs.com/external"): {"crawl"}})
         self.assertEqual([(row["ranges"], row["failures"]) for row in reports], [(1, 1)])

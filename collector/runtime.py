@@ -1,7 +1,7 @@
 """Bounded, host-throttled collection and temporary page metadata checkpoints."""
 from contextlib import contextmanager
 from datetime import datetime,timezone
-import gzip,hashlib,json,logging,os,threading,time
+import gzip,hashlib,json,logging,os,re,threading,time
 from pathlib import Path
 from email.utils import parsedate_to_datetime
 from collections import Counter, deque
@@ -35,11 +35,16 @@ class WorkdayRequestQueue:
         self.host_delays = {}
         self.host_finished = {}
         self.stats = {}
-        self.limited_hosts = set()
+        self.limited_clusters = set()
+
+    @staticmethod
+    def cluster(host):
+        match = re.fullmatch(r'[a-z0-9][a-z0-9-]*\.(wd\d+)\.myworkdayjobs\.com', host or '', re.I)
+        return match.group(1).lower() if match else host
 
     @property
     def circuit_open(self):
-        return len(self.limited_hosts) >= self.BREAKER_THRESHOLD
+        return len(self.limited_clusters) >= self.BREAKER_THRESHOLD
 
     @contextmanager
     def slot(self, client, host):
@@ -59,9 +64,9 @@ class WorkdayRequestQueue:
         try:
             if self.circuit_open:
                 raise CollectionBudgetExceeded('Workday circuit breaker open')
-            if host in self.limited_hosts:
+            if self.cluster(host) in self.limited_clusters:
                 client.rate_limited_skips += 1
-                raise CollectionBudgetExceeded('Workday host rate-limited earlier in this run')
+                raise CollectionBudgetExceeded('Workday cluster rate-limited earlier in this run')
             client.check()
             ready = max(self.resume_at, self.last_finished + self.delay,
                         self.host_finished.get(host, float('-inf')) + self.host_delays.get(host, client.delay))
@@ -100,7 +105,7 @@ class WorkdayRequestQueue:
                 pass
         if status == 429:
             stats['http_429'] += 1
-            self.limited_hosts.add(host)
+            self.limited_clusters.add(self.cluster(host))
         log = LOG.warning if status in (403, 429) else LOG.info
         log('Workday GET %s%s status=%s Retry-After=%r', host, parsed.path or '/', status, retry_after)
 
@@ -112,7 +117,7 @@ class WorkdayRequestQueue:
                     bytes_read=sum(s['bytes_read'] for s in by_host.values()),
                     duration_seconds=round(time.monotonic() - self.started, 2),
                     http_429=sum(s['http_429'] for s in by_host.values()),
-                    circuit_open=self.circuit_open, hosts=dict(sorted(by_host.items())))
+                    circuit_open=self.circuit_open, limited_clusters=sorted(self.limited_clusters), hosts=dict(sorted(by_host.items())))
 
 
 class BudgetClient(Client):

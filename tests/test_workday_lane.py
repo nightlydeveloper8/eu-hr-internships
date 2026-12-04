@@ -21,8 +21,8 @@ from test_workday_adapter import APPLY, JOBS, ROBOTS, SITE_MAP, VACANCY, config,
 STAMP = '2026-12-02T03:00:00+00:00'
 
 
-def source(tenant, enabled=True):
-    host = tenant + '.wd3.myworkdayjobs.com'
+def source(tenant, enabled=True, cluster='wd3'):
+    host = tenant + '.' + cluster + '.myworkdayjobs.com'
     return dict(id=tenant, employer=tenant, adapter='workday', enabled=enabled, allowed_hosts=[host],
                 access_review='allowed', career_url=f'https://{host}/Careers', workday_site='Careers')
 
@@ -96,7 +96,7 @@ class WorkdayLaneTests(unittest.TestCase):
 
     def test_retry_after_seconds_and_http_date_pause_lane_without_retrying_host(self):
         rejected = source('retry-after-a')['career_url'] + '?private=value'
-        other = source('retry-after-b')['career_url']
+        other = source('retry-after-b', cluster='wd5')['career_url']
         wall_time = datetime(2026, 12, 3, 5, tzinfo=timezone.utc)
         for header in ('75',format_datetime(wall_time + timedelta(seconds=75),usegmt=True)):
             with self.subTest(header=header):
@@ -130,7 +130,7 @@ class WorkdayLaneTests(unittest.TestCase):
 
     def test_retry_after_beyond_run_budget_stops_wire_reads_until_next_run(self):
         rejected = source('budget-a')['career_url']
-        other = source('budget-b')['career_url']
+        other = source('budget-b', cluster='wd5')['career_url']
         with (patch.object(Client,'request') as transport,
               patch('collector.runtime.time.sleep') as sleep):
             transport.side_effect = HTTPError(rejected,429,'Rate limited',{'Retry-After':'600'},None)
@@ -146,9 +146,11 @@ class WorkdayLaneTests(unittest.TestCase):
             fresh = BudgetClient(workday_queue=WorkdayRequestQueue())
             self.assertEqual(fresh.request(rejected,robots=False), (b'ok',200,rejected))
 
-    def test_circuit_breaker_stops_on_three_distinct_hosts(self):
-        a, b, c, d, e = (source('breaker-' + key) for key in 'abcde')
-        registry = [a,dict(a,id='breaker-aa'),b,c,d,e]
+    def test_circuit_breaker_stops_on_three_distinct_clusters(self):
+        a = source('breaker-a')
+        same = source('breaker-aa')
+        b, c, d, e = (source('breaker-' + key, cluster=cluster) for key, cluster in zip('bcde', ('wd1','wd5','wd7','wd9')))
+        registry = [a,same,b,c,d,e]
         attempts, started = [], []
         clock = [1000.0]
 
@@ -178,6 +180,7 @@ class WorkdayLaneTests(unittest.TestCase):
         self.assertTrue(state['complete'])
         self.assertTrue(state['workday_summary']['circuit_open'])
         self.assertEqual(state['workday_summary']['http_429'],3)
+        self.assertEqual(state['workday_summary']['limited_clusters'],['wd1','wd3','wd5'])
         self.assertEqual(state['workday_summary']['requests'],3)
         self.assertEqual(state['workday_summary']['bytes_read'],0)
         self.assertEqual(state['workday_summary']['duration_seconds'],40)
@@ -233,6 +236,40 @@ class WorkdayLaneTests(unittest.TestCase):
                 Client().request(f'https://{host}/robots.txt',robots=False)
         report = probe('tenant.wd3.myworkdayjobs.com',{},excluded)
         self.assertEqual((report['platform'],report['requests']),('workday',0))
+        self.assertIn('429', report['reason'])
+
+    def test_priority_and_wd3_hold(self):
+        registry = read(ROOT/'data/sources.json',[])
+        companies = {c['id']:c for c in read(ROOT/'data/companies.json',[])}
+        held = [s for s in registry if s.get('hold_reason') == 'HTTP 429 sistematico su robots.txt del cluster wd3 dai runner GitHub, 3-4 dicembre 2026']
+        self.assertEqual(len(held),11)
+        for s in held:
+            self.assertFalse(s['enabled'])
+            self.assertTrue(s['collection_activation_hold'])
+            self.assertTrue(companies[s['company_id']]['collection_activation_hold'])
+        self.assertEqual(len([s for s in workday_sources(registry) if '.wd3.' in s['career_url']]),0)
+        from scripts.ats_enterprise_discovery import identity
+        self.assertIsNone(identity('workday','https://new.wd3.myworkdayjobs.com/Careers/job/example'))
+        self.assertEqual(identity('workday','https://new.wd5.myworkdayjobs.com/Careers/job/example'), 'new.wd5.myworkdayjobs.com/careers')
+        from scripts.ats_enterprise_yield import measure
+        with patch('scripts.ats_enterprise_yield.PublicClient.read_robots') as robots:
+            result = measure('workday','new.wd3.myworkdayjobs.com/careers','seed')
+        self.assertEqual(result['get'],0)
+        self.assertIn('429',result['stop'])
+        robots.assert_not_called()
+
+    def test_never_successful_tenants_are_first_in_collection(self):
+        registry = [source('zebra'), dict(source('pfizer',cluster='wd1'),id='held-workday-pfizer'),
+                    source('lilly',cluster='wd115'),dict(source('iqvia',cluster='wd1'),id='held-workday-iqvia')]
+        started = []
+        def process(source, client, stamp, count, cache):
+            started.append(source['id'])
+            return dict(report=dict(id=source['id'],status='ok',checked_at=stamp),jobs=[],closure_eligible=[])
+        with (TemporaryDirectory() as temp, patch.dict(os.environ, {'COLLECTOR_CACHE_DIR':str(Path(temp)/'cache')}),
+              patch('collector.daily.ROOT',Path(temp)), patch('collector.daily.provision_files',return_value=([],registry)),
+              patch('collector.daily.process_source',side_effect=process)):
+            collect_shard(shards=1,workday_lane=True)
+        self.assertEqual(started[:2],['held-workday-iqvia','held-workday-pfizer'])
 
     def test_queue_rejects_unscoped_or_non_get_requests(self):
         client = BudgetClient(workday_queue=WorkdayRequestQueue())

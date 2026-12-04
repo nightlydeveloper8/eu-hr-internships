@@ -209,6 +209,8 @@ def robots_failure(cached, week, error):
 
 
 def probe(host, hints, exclusions, cached=None):
+    if host == 'wd3.myworkdayjobs.com' or host.endswith('.wd3.myworkdayjobs.com'):
+        return {'platform': 'workday', 'reason': 'Cluster wd3 in hold: HTTP 429 sistematico su robots.txt dai runner GitHub, 3-4 dicembre 2026', 'requests': 0}
     if (not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host)
             or any(host == domain or host.endswith('.' + domain) for domain in exclusions)
             or re.search(r'(?:^|\.)(?:linkedin|indeed|infojobs|glassdoor|hays|tesserogroup)\.[a-z.]+$', host)):

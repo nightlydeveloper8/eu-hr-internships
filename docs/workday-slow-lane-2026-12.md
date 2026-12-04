@@ -118,3 +118,9 @@ Baseline `3562c28`, orologio della simulazione 17:15:06 CET. Variante con tutte 
 Stage osservati: **7** totali, **0** aperti, **0** diretti v2.
 
 **Prima tranche, 28 fonti** con robots consentito e sitemap letta in questa sessione, compresi i board senza stage osservati. Eli Lilly, Signify, A1 Group / A1 Bulgaria, Aalto University, Adient, Air Liquide, Airbus, BMI Group, BorgWarner, CANPACK, Cencora, Circle K, Covestro, FNZ, Ferring, Freshfields, IQVIA, Infobip, KION Group, Pfizer, Philips, Posti, ROCKWOOL, Sanofi, Saxo Bank, Telia Company, Valeo, Zebra Technologies. **8 da riesaminare dopo i blocchi di accesso o di budget:** Stryker, Labcorp, Hitachi, ING, Roche, PwC, HP, Hamamatsu Photonics. L’attivazione della tranche richiede un’autorizzazione separata del maintainer.
+
+## Hold wd3 e seconda tranche — 4 dicembre 2026
+
+Il [run 47263127953](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47263127953) ha ricevuto 429 alla prima GET robots per Aalto, Adient e Airbus (wd3), senza Retry-After, nonostante la pausa di 20 s; Zebra (wd501) e Lilly (wd115) hanno risposto 200 a tutte le GET. Il 3 dicembre 13/15 tenant hanno ricevuto 429, di cui 11 su wd3. Il cluster wd3 è in hold per questi limiti dai runner GitHub: escluso dalla discovery e dai candidati fino a nuova verifica. Una fonte bloccata non dimostra l'assenza di annunci.
+
+Delle 13 fonti restanti della tranche proposta di 28, i tre candidati non-wd3 sono **BorgWarner** (`wd5`, slug `borgwarner`), **BMI Group** (`wd5`, `gafsgi`) e **Cencora** (`wd5`, `myhrabc`); restano disabilitati e in hold. Gli altri dieci sono esclusi per hold wd3: CANPACK (`giorgiglobal`), Philips (`philips`), Signify (`lighting`), Freshfields (`freshfields`), ROCKWOOL (`rockwoolgroup`), Saxo Bank (`saxobank`), A1 Group (`a1group`), Circle K (`circlek`), Posti (`posti`) e Ferring (`ferring`). Nessun candidato è attivato. Gli otto tenant che richiedevano già un riesame restano separati e in hold.
