@@ -1,0 +1,246 @@
+[
+  {
+    "country": "PL",
+    "association": "ABSL Polska",
+    "url": "https://absl.pl/pl/membership/members",
+    "audit_url": "https://absl.pl/pl",
+    "notes": "Elenco ufficiale dei membri ABSL in Polonia.",
+    "terms_review": {
+      "decision": "pending",
+      "references": [
+        "https://absl.pl/storage/app/media/ABSL%20Polityka%20Prywatno%C5%9Bci%20ABSL%202020.pdf"
+      ],
+      "evidence": [
+        "Nessuna clausola trovata sulla raccolta automatizzata nell’informativa indicizzata. Revisione diretta interrotta per robots.txt non leggibile."
+      ],
+      "reviewed_on": "2026-12-04"
+    }
+  },
+  {
+    "country": "CZ",
+    "association": "ABSL Czech Republic",
+    "url": "https://absl.cz/our-members/",
+    "audit_url": "https://absl.cz/",
+    "notes": "Tre gruppi ufficiali: fondatori, ordinari e supporting. Si leggono i nomi testuali nelle liste, non i caroselli.",
+    "terms_review": {
+      "decision": "allow",
+      "urls": [
+        "https://absl.cz/privacy-policy/"
+      ],
+      "fingerprints": {
+        "https://absl.cz/privacy-policy/": "6b39ea44da70852fb52a55009054ece37d220fbe93e463282a367e4d0fd19291"
+      },
+      "evidence": [
+        "Nessuna clausola trovata su scraping o riuso nella Privacy Policy e nei link legali della home."
+      ],
+      "reviewed_on": "2026-12-04"
+    },
+    "markup": {
+      "cards": "#main .fusion-text ul li",
+      "names": [
+        "@"
+      ],
+      "website": "a@href"
+    }
+  },
+  {
+    "country": "RO",
+    "association": "ABSL Romania",
+    "url": "https://www.absl.ro/members/",
+    "audit_url": "https://www.absl.ro/become-a-member/",
+    "notes": "Elenco istituzionale dei membri Core, Associate e Supporting.",
+    "terms_review": {
+      "decision": "pending",
+      "references": [
+        "https://www.absl.ro/become-a-member/"
+      ],
+      "evidence": [
+        "Nessuna clausola trovata nei link legali della pagina informativa. Revisione interrotta al segnale Cloudflare."
+      ],
+      "reviewed_on": "2026-12-04"
+    }
+  },
+  {
+    "country": "BG",
+    "association": "AIBEST",
+    "url": "https://aibest.org/full-members",
+    "audit_url": "https://aibest.org/services",
+    "notes": "Full Members. Esclude partner e membri strategici. Griglia di loghi: dove manca un nome testuale si usa l’identificatore pubblicato nel markup, senza scaricare il logo.",
+    "terms_review": {
+      "decision": "allow",
+      "urls": [
+        "https://aibest.org/cookie-policy"
+      ],
+      "fingerprints": {
+        "https://aibest.org/cookie-policy": "469cae0b869109d1fae3f937235b84f3bea9d621a622b6af5639e9a61ff6bfb3"
+      },
+      "evidence": [
+        "Nessuna clausola trovata su scraping o riuso nella Cookie policy e nei link legali della pagina Services."
+      ],
+      "reviewed_on": "2026-12-04"
+    },
+    "markup": {
+      "cards": "li.t595__item",
+      "names": [
+        "img@alt",
+        "a@title"
+      ],
+      "website": "a@href",
+      "logo": "img@data-original",
+      "name_overrides": {
+        "cx-g.com": "CXG",
+        "dxc.com": "DXC Technology",
+        "exlservice.com": "EXL",
+        "hiab.com": "Hiab",
+        "inetum.com": "Inetum",
+        "infragistics.com": "Infragistics",
+        "kbc-group.com": "KBC Global Services",
+        "kireygroup.com": "Kirey Group",
+        "lucidlink.com": "LucidLink",
+        "palfinger.com": "PALFINGER",
+        "paysafe.com": "Paysafe",
+        "proxiad.com": "Proxiad SEE",
+        "softserveinc.com": "SoftServe",
+        "accedia.com": "Accedia",
+        "concentrix.com": "Concentrix",
+        "soitron.bg": "Soitron Bulgaria"
+      }
+    }
+  },
+  {
+    "country": "HU",
+    "association": "ABSL Hungary (HOA)",
+    "url": "https://absl.hu/absl-hungary-members/",
+    "audit_url": "https://absl.hu/become-a-member/",
+    "notes": "Denominazione ABSL Hungary dal 2022. Elenco membri ordinari. Griglia di loghi: dove manca un nome testuale si usa l’identificatore pubblicato nel markup, senza scaricare il logo.",
+    "terms_review": {
+      "decision": "allow",
+      "urls": [],
+      "fingerprints": {},
+      "evidence": [
+        "Nessuna clausola trovata nei link legali della pagina Join us."
+      ],
+      "reviewed_on": "2026-12-04"
+    },
+    "markup": {
+      "cards": "div.elementor-widget-image",
+      "names": [
+        "img@alt",
+        "a@title"
+      ],
+      "website": "a@href",
+      "logo": "img@src",
+      "ignore_urls": [
+        "https://fodortgabor.hu/"
+      ],
+      "name_overrides": {
+        "adp.com": "ADP Celergo",
+        "albemarle.com": "Albemarle",
+        "crh.com": "CRH",
+        "ecolab.com": "Ecolab",
+        "eptarefrigeration.com": "Epta",
+        "exxonmobil.com": "ExxonMobil",
+        "mercer.com": "Mercer",
+        "onemobility-group.com": "One Mobility Group",
+        "opella.com": "Opella",
+        "aevengroup.com": "Aeven",
+        "agcocorp.com": "AGCO",
+        "givaudan.com": "Givaudan",
+        "leadec-services.com": "Leadec",
+        "paramount.com": "Paramount",
+        "profexec.com": "Profexec Services"
+      }
+    }
+  },
+  {
+    "country": "LT",
+    "association": "Invest Lithuania",
+    "url": "https://investlithuania.com/gbs-and-ict-sector-overview-2026/",
+    "audit_url": "https://investlithuania.com/",
+    "notes": "Panoramica ufficiale GBS/ICT. Si usano solo le aziende GBS identificabili dal markup.",
+    "terms_review": {
+      "decision": "deny",
+      "references": [
+        "https://investlithuania.com/privacy-policy/"
+      ],
+      "evidence": [
+        "Privacy notice §9: «its copying, reproduction, links to it are allowed only with written permission of the Institution». La home mostrava anche Cloudflare JavaScript Detections."
+      ],
+      "reviewed_on": "2026-12-04"
+    }
+  },
+  {
+    "country": "SK",
+    "association": "Business Service Center Forum Slovakia",
+    "url": "https://www.bscf.eu/members/",
+    "audit_url": "https://www.bscf.eu/activities/human-resources/team/",
+    "notes": "Sito ufficiale del forum. La pagina AmCham equivalente ha restituito robots.txt 404.",
+    "terms_review": {
+      "decision": "allow",
+      "urls": [
+        "https://www.bscf.eu/privacy-policy/"
+      ],
+      "fingerprints": {
+        "https://www.bscf.eu/privacy-policy/": "0413c2f3a1a0a1c3a68d6d068fd45a662228c8250ffae17b42256109da66a6f6"
+      },
+      "evidence": [
+        "Nessuna clausola specifica su scraping o riuso di dati fattuali nella Privacy policy. Nel footer: «© Copyright 2019 Business Service Center Forum All Rights Reserved»."
+      ],
+      "reviewed_on": "2026-12-04"
+    },
+    "markup": {
+      "cards": "div.elementor-widget-image-box",
+      "names": [
+        "img@alt",
+        "a@title"
+      ],
+      "website": "a@href",
+      "profile_website_label": "Website",
+      "profile_country": "SK"
+    }
+  },
+  {
+    "country": "LV",
+    "association": "ABSL Latvia",
+    "url": "https://www.absl-latvia.lv/biedri/",
+    "audit_url": "https://www.absl-latvia.lv/biedri-1",
+    "notes": "Sezione Biedri in lettone, distinta dalle istruzioni di adesione. La griglia dei membri e partner è un’unica immagine senza nomi testuali. Nessun download o OCR.",
+    "terms_review": {
+      "decision": "allow",
+      "urls": [],
+      "fingerprints": {},
+      "evidence": [
+        "Nessuna clausola trovata nei link legali della pagina Membership."
+      ],
+      "reviewed_on": "2026-12-04"
+    },
+    "markup": {
+      "cards": ".moze-wysiwyg-editor img",
+      "names": [
+        "@alt",
+        "@title"
+      ]
+    },
+    "empty_reason": "Griglia membri in un’unica immagine senza nomi testuali nel markup"
+  },
+  {
+    "country": "EE",
+    "association": "Invest in Estonia",
+    "url": "https://investinestonia.com/business-opportunities/business-services/case-studies/",
+    "audit_url": "https://investinestonia.com/",
+    "notes": "Casi aziendali ufficiali del settore business services, campione illustrativo.",
+    "terms_urls": [
+      "https://investinestonia.com/terms-and-conditions/"
+    ],
+    "terms_review": {
+      "decision": "deny",
+      "references": [
+        "https://investinestonia.com/terms-and-conditions/"
+      ],
+      "evidence": [
+        "Terms & Conditions: «Reproduction is prohibited other than in accordance with the copyright notice». La home mostrava anche Cloudflare JavaScript Detections."
+      ],
+      "reviewed_on": "2026-12-04"
+    }
+  }
+]

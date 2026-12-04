@@ -32,8 +32,15 @@ class AllEmployerTests(unittest.TestCase):
    'synergie-italia':'held-synergie-it-jobposting',
   }
   parallel_sitemaps={'accor':'sitemap-careers-accor-com','bosch':'sitemap-jobs-bosch-de'}
-  # An explicitly held, reviewed source is deliberately NOT collected:
-  # assert zero enabled sources only under the fail-closed activation hold.
+  cee_inventory={}
+  for export in (ROOT/'docs/staging').glob('cee-member-candidates-????-??-??.json'):
+   document=read(export,{})
+   new_ids=set(document['datori_in_hold'])
+   for candidate in document['candidati']:
+    if candidate['stato']=='candidato' and candidate['id_in_hold'] in new_ids:
+     cee_inventory.setdefault(candidate['id_in_hold'],set()).add(candidate['careers_url'])
+  # Held employers have no active source. CEE inventory entries can wait
+  # for access review before they receive their first source.
   for company in c:
    active=enabled.keys() & set(company['source_ids'])
    rollout={x['id'] for x in enabled.values() if x.get('collection_lot') in {'AGENZIE-ES','AGENZIE-NL','AGENZIE-PL','CORPORATE-RMK'} and x['company_id']==company['id']}
@@ -43,7 +50,11 @@ class AllEmployerTests(unittest.TestCase):
     self.assertEqual(len(active),0,company['id'])
     held_disabled={src['id'] for src in s if not src.get('enabled')
                    and src.get('company_id')==company['id']}
-    self.assertTrue(bool((held_disabled | retired).intersection(company['source_ids'])),company['id'])
+    if not company['source_ids'] and company['id'] in cee_inventory:
+     self.assertFalse(held_disabled,company['id'])
+     self.assertIn(company['career_url'],cee_inventory[company['id']])
+    else:
+     self.assertTrue(bool((held_disabled | retired).intersection(company['source_ids'])),company['id'])
    elif company['id'] in agency_sources:
     company_id=company['id']
     agency_source=agency_sources[company_id]

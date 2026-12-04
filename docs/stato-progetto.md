@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 4 dicembre 2026 — Inventario datori GBS dell’Europa centro-orientale
+
+[Dossier](cee-member-discovery-2026-12.md) e [inventario](staging/cee-member-candidates-2026-12-04.json). CZ 97, BG 56, HU 57 e SK 41 voci. 61 righe candidate, 56 host in coda e 40 nuovi datori in hold.
+315 GET nel primo passaggio e 42 nella revisione, 37 223 688 byte e 276,39 s HTTP. PL, RO, LT ed EE fermati in preflight. LV senza nomi testuali.
+§7 superata. Due provisioning identici con 400 fonti attive. Catalogo invariato, 1 406 ID conservati. Nessun replay live.
+Prossimo passo: il maintainer rivede gli abbinamenti dai loghi e sceglie gli host per la revisione dei termini.
+
 ## 4 dicembre 2026 — Hold Workday wd3 e circuito per cluster
 Il [run 47263127953](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47263127953) mostra 429 su robots wd3; 11 fonti e datori in hold, ID conservati.
 La corsia blocca il cluster al primo 429 e l'intera corsia dopo tre cluster distinti; IQVIA e Pfizer passano per primi. Discovery e candidati wd3 esclusi; tre candidati wd5 nel [dossier](workday-slow-lane-2026-12.md), non attivati.
