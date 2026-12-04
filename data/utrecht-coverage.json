@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T10:39:06.998896+00:00",
+  "generated_at": "2026-12-04T11:15:01.410200+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,9 +20,9 @@
     "configured": 19,
     "attempted_recently": 19,
     "collection_states": {
-      "discovery-incomplete": 3,
+      "partial": 15,
       "unconfigured": 32,
-      "partial": 14,
+      "discovery-incomplete": 2,
       "collected": 2
     },
     "qualified_collection_states": {
@@ -376,9 +376,8 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
-        "unconfigured": 4,
-        "partial": 3
+        "partial": 4,
+        "unconfigured": 4
       },
       "company_ids": [
         "bcn",
@@ -550,15 +549,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:25.997972+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-04T11:09:55.512122+00:00",
+      "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/internship-campus-recruitment-employer-branding-dutch-speaker-29000-en-us.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stage-charge-e-de-formation-projets-rh-janvier-2027-h-f-29216-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'The read operation timed out'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
         }
       ]
     },
@@ -630,7 +629,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:05.389984+00:00",
+      "last_attempt_at": "2026-12-04T11:10:21.570789+00:00",
       "public_job_records": 65,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -780,10 +779,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:33:51.487366+00:00",
+      "last_attempt_at": "2026-12-04T11:10:03.462231+00:00",
       "public_job_records": 12,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-de-bilt",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-de-ronde-venen",
@@ -854,15 +858,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:33:55.426211+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-04T11:10:35.594975+00:00",
+      "public_job_records": 5,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-houten",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-ijsselstein",
@@ -932,15 +931,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:33.108522+00:00",
+      "last_attempt_at": "2026-12-04T11:09:57.428896+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-leusden",
-          "message": "[{'url': 'https://www.gemeentebanen.nl/vacatures?page=18', 'error': 'The read operation timed out'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-lopik",
@@ -1186,10 +1180,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:00.002780+00:00",
+      "last_attempt_at": "2026-12-04T11:09:44.768889+00:00",
       "public_job_records": 21,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-stichtse-vecht",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-utrechtse-heuvelrug",
@@ -1293,10 +1292,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:10.498492+00:00",
+      "last_attempt_at": "2026-12-04T11:10:15.061217+00:00",
       "public_job_records": 28,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-vijfheerenlanden",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1376,10 +1380,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:33.108522+00:00",
+      "last_attempt_at": "2026-12-04T11:09:57.428896+00:00",
       "public_job_records": 17,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-woerden",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-woudenberg",
@@ -1520,7 +1529,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:11.695232+00:00",
+      "last_attempt_at": "2026-12-04T11:10:26.440358+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1562,7 +1571,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:33:58.791229+00:00",
+      "last_attempt_at": "2026-12-04T11:10:19.839213+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1599,7 +1608,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:33:58.791229+00:00",
+      "last_attempt_at": "2026-12-04T11:10:19.839213+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1636,7 +1645,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:10.498492+00:00",
+      "last_attempt_at": "2026-12-04T11:10:15.061217+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1676,8 +1685,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:33:55.426211+00:00",
-      "public_job_records": 19,
+      "last_attempt_at": "2026-12-04T11:10:35.594975+00:00",
+      "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1753,7 +1762,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:33:51.487366+00:00",
+      "last_attempt_at": "2026-12-04T11:10:03.462231+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1795,7 +1804,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:33:54.213936+00:00",
+      "last_attempt_at": "2026-12-04T11:10:26.355918+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1838,13 +1847,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:03.263053+00:00",
+      "last_attempt_at": "2026-12-04T11:10:18.970150+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-afas-software",
-          "message": "[{'url': 'https://www.afas.nl', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}, {'url': 'https://www.werkenbijafas.nl/job/afstudeer-stages-bim', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijafas.nl/job/allround-geluidstechnicus', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -1917,7 +1926,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:03.263053+00:00",
+      "last_attempt_at": "2026-12-04T11:10:18.970150+00:00",
       "public_job_records": 123,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2100,7 +2109,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:03.118524+00:00",
+      "last_attempt_at": "2026-12-04T11:09:56.475914+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2296,7 +2305,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T10:34:05.389984+00:00",
+      "last_attempt_at": "2026-12-04T11:10:21.570789+00:00",
       "public_job_records": 19,
       "verified_hr_internship_ids": [],
       "errors": [
