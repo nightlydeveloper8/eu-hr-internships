@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 4 dicembre 2026 — Rotazione universal-employer
+[Dossier](universal-employer-rotazione-2026-12.md): 225 fonti analizzate; 92 configurate in rotazione settimanale con promozione quotidiana al primo stage HR e protezione degli annunci noti.
+Replay Python 3.12: 611→611 stage aperti, 1.407→1.407 ID, zero persi; GET regolari stimate 7.955→4.573 medi. La rotazione può perdere stage comparsi tra visite.
+Verifiche offline §7 e provisioning idempotente; nessuna raccolta live o attivazione. Prossimo passo: revisione, poi misurare il primo ciclo ordinario se integrato.
+
 ## 4 dicembre 2026 — Ripresa ABSL Polska, senza attivazione
 
 [Dossier e risultati](cee-member-discovery-2026-12.md#ripresa-absl-polska--limite-di-600-get): 163/172 righe esaminate, 9 rimaste al limite, 4 già censite e 65 nuovi datori in hold. 600 GET, 40.509.610 byte, 367,059 s HTTP. Coda `part_a` 100 → 166 host; nessun replay live o attivazione. Provisioning idempotente, 389 fonti attive invariate. KION e Ingka sono ricondotti al registro; l’identità rockwell resta ambigua.
