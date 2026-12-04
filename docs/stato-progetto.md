@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 2026-12-04 — Rilevazione ATS nelle careers CEE
+Esaminate 175 righe candidate «altro»: 48 segnali su 42 datori distinti, senza replay o attivazioni; dettagli e prove nel [dossier](cee-member-discovery-2026-12.md).
+Spesa 382 GET, 46.044.991 byte e 211,520 s HTTP; massimo 3 GET per datore, wd3 ed esclusioni rispettati.
+Coda invariata a 166 host, 42 indicazioni aggiornate; provisioning idempotente e 389 fonti attive.
+Python 3.12: 725 test; Node: 61; valutazione, copertura, build, anteprima, validazione e metrica paese superate.
+Prossimo passo: riesaminare termini, layout e accessibilità prima di proporre eventuali attivazioni separate.
+
 ## 4 dicembre 2026 — Rotazione universal-employer
 [Dossier](universal-employer-rotazione-2026-12.md): 225 fonti analizzate; 92 configurate in rotazione settimanale con promozione quotidiana al primo stage HR e protezione degli annunci noti.
 Replay Python 3.12: 611→611 stage aperti, 1.407→1.407 ID, zero persi; GET regolari stimate 7.955→4.573 medi. La rotazione può perdere stage comparsi tra visite.

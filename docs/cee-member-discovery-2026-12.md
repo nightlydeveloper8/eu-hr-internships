@@ -130,3 +130,89 @@ Nel complesso delle righe polacche dello staging, i candidati con ATS già prese
 Misure della sola ripresa: **600 GET, 40.509.610 byte, 367,059 s HTTP e circa 17 min 42 s a orologio**, inclusa una breve interruzione per rafforzare il controllo robots dell'host careers. Massimo osservato 5 GET per datore, inclusi robots e redirect. Nessun replay live di annunci. Le 65 nuove anagrafiche hanno `collection_activation_hold: true` e `source_ids: []`; la coda `part_a` passa da 100 a 166 host. Due provisioning consecutivi sono identici e mantengono **389 fonti attive**. La suite offline della §7, la validazione catalogo e la metrica paese sono state eseguite; i file del bot prodotti dal controllo di copertura sono stati ripristinati.
 
 Prossimo passo: rivedere le nove righe rimaste, l'identità di rockwell e i segnali ATS con un'eventuale nuova autorizzazione e un budget distinto; la presente ripresa si ferma qui.
+
+## Rilevazione ATS nelle careers candidate — 4 dicembre 2026
+
+Sono state esaminate tutte le 175 righe `candidato` che prima indicavano `altro`, senza motori di ricerca e senza replay. Sono state lette le careers censite e, dove consentito e possibile entro il limite, un collegamento pertinente sulla stessa origine. Robots, redirect e tentativi falliti sono compresi nel budget. Le prove sono in `prova_ats` nel [JSON di staging](staging/cee-member-candidates-2026-12-04.json); URL e snippet sono segnali, non attestazioni di disponibilità o autorizzazione alla raccolta. I corpi e il registro delle richieste sono locali in `.staging/cee-ats-detection-20261204/`.
+
+**382 GET**, **46.044.991 byte**, **211,520 secondi HTTP**; massimo osservato 3 GET per datore, nessun accesso a wd3, host esclusi o portali nazionali. Il tempo complessivo a orologio non è stato misurato in modo affidabile attraverso le riprese. In 48 righe, relative a 42 datori distinti, è stato individuato un segnale riconoscibile; 102 righe non mostravano segnali riconoscibili, 4 mostravano JobPosting senza ATS identificabile, 15 erano bloccate, 2 avevano segnali multipli, 1 rinviava a un host esterno non visitato e 3 avevano soltanto segnali non conclusivi. Cookie iCIMS di AON, informativa iCIMS di MSA e chatbot Phenom di Mondelēz non sono stati sufficienti a classificare l'ATS. `altro` non significa assenza di ATS. Phenom indica la piattaforma della pagina osservata e non prova l'eventuale sistema sottostante.
+
+Conteggi per datore distinto all'interno di ciascun paese; uno stesso datore può comparire in più paesi.
+
+| Paese | ATS | Prima | Dopo |
+|---|---|---:|---:|
+| BG | altro | 18 | 13 |
+| BG | oracle-hcm | 0 | 1 |
+| BG | phenom | 0 | 1 |
+| BG | recruitee | 0 | 1 |
+| BG | successfactors | 2 | 3 |
+| BG | workday | 1 | 2 |
+| CZ | altro | 9 | 9 |
+| HU | altro | 23 | 13 |
+| HU | greenhouse | 0 | 1 |
+| HU | oracle-hcm | 1 | 1 |
+| HU | phenom | 0 | 3 |
+| HU | recruitee | 0 | 1 |
+| HU | successfactors | 0 | 3 |
+| HU | workday | 0 | 2 |
+| PL | altro | 112 | 83 |
+| PL | eightfold | 0 | 1 |
+| PL | erecruiter | 0 | 2 |
+| PL | oracle-hcm | 0 | 2 |
+| PL | phenom | 0 | 3 |
+| PL | successfactors | 0 | 9 |
+| PL | teamtailor | 0 | 1 |
+| PL | traffit | 2 | 3 |
+| PL | workday | 3 | 13 |
+| SK | altro | 12 | 8 |
+| SK | oracle-hcm | 0 | 1 |
+| SK | workday | 0 | 3 |
+
+Le seguenti righe sono state riclassificate verso piattaforme con un adattatore o una modalità pubblica già presente in produzione; per Workday è mostrato il cluster non wd3. La presenza di un adattatore non dimostra che il singolo percorso sia compatibile o autorizzato: SuccessFactors richiede in particolare la verifica del percorso RMK, e Phenom quella del layout. Le prove complete sono nello staging.
+
+| Paese | Datore | Piattaforma | Prova sulla careers |
+|---|---|---|---|
+| PL | Accenture | workday (wd103) | [pagina](https://www.accenture.com/de-de/careers) |
+| PL | Atos | successfactors | [pagina](https://jobs.atos.net/) |
+| PL | baxter | workday (wd1) | [pagina](https://jobs.baxter.com/en) |
+| PL | Cisco | phenom | [pagina](https://careers.cisco.com/global/en/home) |
+| PL | Colgate-Palmolive | successfactors | [pagina](https://jobs.colgate.com/) |
+| PL | Danish Crown | successfactors | [pagina](https://jobs.danishcrown.com/) |
+| PL | FlintGroup | successfactors | [pagina](https://careers.flintgrp.com/) |
+| PL | Genpact | workday (wd108) | [pagina](https://www.genpact.com/careers) |
+| PL | IAG | workday (wd103) | [pagina](https://www.iairgroup.com/people-and-careers/careers/) |
+| PL | JTI | successfactors | [pagina](https://jobs.jti.com/) |
+| PL | Kemira | successfactors | [pagina](https://www.kemira.com/careers/) |
+| PL | Leo | successfactors | [pagina](https://jobs.leo-pharma.com/) |
+| PL | Metsa | workday (wd103) | [pagina](https://www.metsagroup.com/careers/) |
+| PL | moderna | workday (wd1) | [pagina](https://www.modernatx.com/careers/life-at-moderna) |
+| PL | onwelo | teamtailor | [pagina](https://kariera.onwelo.com/) |
+| PL | orange | phenom | [pagina](https://orange.jobs/fr/fr?footerlink=true) |
+| PL | Phinia | workday (wd5) | [pagina](https://www.phinia.com/careers) |
+| PL | Qiagen | workday (wd502) | [pagina](https://www.qiagen.com/nl/careers) |
+| PL | Roche | phenom | [pagina](https://careers.roche.com/global/en/why-join-us) |
+| PL | Schaeffler | successfactors | [pagina](https://jobs.schaeffler.com/) |
+| PL | Solventum | workday (wd1) | [pagina](https://www.solventum.com/en-us/home/our-company/careers/) |
+| PL | Sonova Warsaw Service Center | successfactors | [pagina](https://www.sonova.com/careers/) |
+| PL | Sony Pictures | workday (wd1) | [pagina](https://www.sonypicturesjobs.com/job/culver-city/lead-engineer-identity-management/22978/87651826448) |
+| BG | Accedia | recruitee | [pagina](https://accedia.com/careers/job-openings) |
+| BG | accenture.com | workday (wd103) | [pagina](https://www.accenture.com/de-de/careers) |
+| BG | atos | successfactors | [pagina](https://jobs.atos.net/) |
+| BG | Thermo Fisher Scient | phenom | [pagina](https://jobs.thermofisher.com/global/en) |
+| HU | AGCO | successfactors | [pagina](https://careers.agcocorp.com/) |
+| HU | Ecolab | phenom | [pagina](https://jobs.ecolab.com/global/en) |
+| HU | Genpact | workday (wd108) | [pagina](https://www.genpact.com/careers) |
+| HU | Grundfos | successfactors | [pagina](https://www.grundfos.com/it/about-us/careers) |
+| HU | One Mobility Group | recruitee | [pagina](https://www.onemobility-group.com/careers/) |
+| HU | roche | phenom | [pagina](https://careers.roche.com/global/en/why-join-us) |
+| HU | spsglobal.com | greenhouse | [pagina](https://www.spsglobal.com/en/careers) |
+| HU | thermofisher.com | phenom | [pagina](https://jobs.thermofisher.com/global/en) |
+| HU | Trivium Packaging Colour | successfactors | [pagina](https://careers.triviumpackaging.com) |
+| HU | Unisys | workday (wd5) | [pagina](https://www.unisys.com/careers/) |
+| SK | Accenture | workday (wd103) | [pagina](https://www.accenture.com/de-de/careers) |
+| SK | Clarios | workday (wd5) | [pagina](https://www.clarios.com/careers) |
+| SK | Johnson Controls | workday (wd5) | [pagina](https://jobs.johnsoncontrols.com/) |
+
+La coda `part_a` conserva 166 host: 42 indicazioni di piattaforma cambiate, nessun host aggiunto o rimosso. I datori già in hold rimangono in hold; nessuna fonte o configurazione attiva è stata aggiunta. Due provisioning consecutivi sono identici e mantengono 389 fonti attive. Il catalogo è invariato rispetto alla base: 1.408 ID, nessuno perso; 611 stage verificati, 35 candidature dirette e 402 lead nel conteggio dell'audit offline, alla data del catalogo. Non sono nuove misure live.
+
+Verifiche: Python 3.12, 725 test; Node, 61 test; valutazione, 217 esempi e zero errori; copertura, build, anteprima locale HTTP 200, validazione e metrica paese. I file bot generati dalla copertura sono stati ripristinati. La prima esecuzione con Python 3.9 ha prodotto 3 fallimenti e 8 errori; la suite con il runtime 3.12 della CI è passata. Nessun replay live o attivazione. Prossimo passo: revisione dei termini e del percorso pubblico delle piattaforme individuate prima di qualunque eventuale proposta separata.
