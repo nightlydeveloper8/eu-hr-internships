@@ -586,7 +586,7 @@
       "cluster_workday": "",
       "gia_presente": "",
       "stato": "bloccato",
-      "motivo": "HTTP 403",
+      "motivo": "robots.txt non leggibile: HTTP 403",
       "citta": "",
       "paese_membro": "",
       "nome_da": "testo o attributo del markup",
@@ -682,7 +682,7 @@
       "cluster_workday": "",
       "gia_presente": "",
       "stato": "bloccato",
-      "motivo": "HTTP 403",
+      "motivo": "robots.txt non leggibile: HTTP 403",
       "citta": "",
       "paese_membro": "",
       "nome_da": "testo o attributo del markup",
@@ -746,7 +746,7 @@
       "cluster_workday": "",
       "gia_presente": "",
       "stato": "bloccato",
-      "motivo": "HTTP 403",
+      "motivo": "robots.txt non leggibile: HTTP 403",
       "citta": "",
       "paese_membro": "",
       "nome_da": "testo o attributo del markup",
@@ -1450,7 +1450,7 @@
       "cluster_workday": "",
       "gia_presente": "",
       "stato": "bloccato",
-      "motivo": "HTTP 403",
+      "motivo": "robots.txt non leggibile: HTTP 403",
       "citta": "",
       "paese_membro": "",
       "nome_da": "testo o attributo del markup",
@@ -2025,8 +2025,8 @@
       "ats": "altro",
       "cluster_workday": "",
       "gia_presente": "heineken",
-      "stato": "candidato",
-      "motivo": "Careers già nel registro; nessun GET",
+      "stato": "bloccato",
+      "motivo": "robots.txt non leggibile: HTTP 403 rilevato nella verifica careers",
       "citta": "",
       "paese_membro": "",
       "nome_da": "testo o attributo del markup",
@@ -6250,7 +6250,7 @@
       "cluster_workday": "",
       "gia_presente": "",
       "stato": "bloccato",
-      "motivo": "La home rimanda a un host non attestato",
+      "motivo": "robots.txt non leggibile: HTTP 403",
       "citta": "",
       "paese_membro": "",
       "nome_da": "nome del file logo nel markup",
@@ -6298,7 +6298,7 @@
       "cluster_workday": "",
       "gia_presente": "",
       "stato": "bloccato",
-      "motivo": "Budget di 3 GET esaurito",
+      "motivo": "robots.txt non leggibile: HTTP 403",
       "citta": "",
       "paese_membro": "",
       "nome_da": "nome del file logo nel markup",
@@ -7082,7 +7082,7 @@
       "cluster_workday": "",
       "gia_presente": "",
       "stato": "bloccato",
-      "motivo": "HTTP 403",
+      "motivo": "robots.txt non leggibile: HTTP 403",
       "citta": "",
       "paese_membro": "",
       "nome_da": "dominio del link nel markup",
@@ -7673,8 +7673,8 @@
       "ats": "altro",
       "cluster_workday": "",
       "gia_presente": "nokia",
-      "stato": "candidato",
-      "motivo": "Careers già nel registro; nessun GET",
+      "stato": "bloccato",
+      "motivo": "robots.txt non leggibile: HTTP 403 rilevato nella verifica careers",
       "citta": "",
       "paese_membro": "",
       "nome_da": "dominio del link nel markup",
@@ -8741,7 +8741,6 @@
     "careers.dxc.com": null,
     "careers.kbc-group.com": "successfactors",
     "careers.roche.com": null,
-    "careers.theheinekencompany.com": null,
     "careers.triviumpackaging.com": null,
     "careers.unilever.com": null,
     "chainiq.com": null,
@@ -8809,7 +8808,6 @@
     "www.lucidlink.com": null,
     "www.manpower.nl": null,
     "www.mondelezinternational.com": null,
-    "www.nokia.com": null,
     "www.onemobility-group.com": null,
     "www.onsemi.com": null,
     "www.palfinger.com": null,
@@ -9127,13 +9125,13 @@
       "gia_presenti": 31,
       "nuovi_con_careers": 26,
       "ats": {
-        "altro": 47,
+        "altro": 46,
         "workday": 3
       },
       "stati": {
         "careers non trovata": 37,
-        "bloccato": 195,
-        "candidato": 50,
+        "bloccato": 196,
+        "candidato": 49,
         "escluso": 8
       },
       "motivi": {
@@ -9142,7 +9140,7 @@
         "robots.txt non leggibile: GET non riuscito: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)>": 2,
         "Challenge Cloudflare/CAPTCHA o login": 1,
         "Budget di 3 GET esaurito": 5,
-        "HTTP 403": 4,
+        "robots.txt non leggibile: HTTP 403": 4,
         "barry-callebaut.com: host escluso dalla policy": 1,
         "Gruppo escluso dalla policy": 1,
         "robots.txt non leggibile: GET non riuscito: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>": 4,
@@ -9152,6 +9150,7 @@
         "robots.txt non leggibile: HTTP 429": 1,
         "Budget totale di GET esaurito": 167,
         "hays.pl: host escluso dalla policy": 1,
+        "robots.txt non leggibile: HTTP 403 rilevato nella verifica careers": 1,
         "careers.loreal.com: host escluso dalla policy": 1,
         "pl.pg.com: host escluso dalla policy": 1,
         "sebgroup.com: host escluso dalla policy": 1
@@ -9250,19 +9249,19 @@
         "careers non trovata": 4
       },
       "motivi": {
-        "La home rimanda a un host non attestato": 2,
-        "robots.txt non leggibile: HTTP 403": 4,
-        "Budget di 3 GET esaurito": 3,
+        "robots.txt non leggibile: HTTP 403": 7,
         "robots.txt non leggibile: GET non riuscito: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1129)>": 1,
         "robots.txt non leggibile: GET non riuscito: <urlopen error [Errno 8] nodename nor servname provided, or not known>": 1,
         "robots.txt non leggibile: GET non riuscito: <urlopen error _ssl.c:1112: The handshake operation timed out>": 1,
         "robots.txt non leggibile: Challenge Cloudflare/CAPTCHA o login": 3,
         "Challenge Cloudflare/CAPTCHA o login": 6,
-        "HTTP 403": 2,
+        "HTTP 403": 1,
         "robots.txt non leggibile: GET non riuscito: The read operation timed out": 2,
         "robots.txt non leggibile: HTTP 503": 1,
+        "La home rimanda a un host non attestato": 1,
         "robots.txt non leggibile: GET non riuscito: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>": 1,
         "GET non riuscito: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>": 1,
+        "Budget di 3 GET esaurito": 2,
         "robots.txt non leggibile: HTTP 429": 1,
         "robots.txt non leggibile: GET non riuscito: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)>": 1
       },
@@ -9287,12 +9286,12 @@
       "gia_presenti": 5,
       "nuovi_con_careers": 20,
       "ats": {
-        "altro": 24,
+        "altro": 23,
         "oracle-hcm": 1
       },
       "stati": {
-        "candidato": 25,
-        "bloccato": 24,
+        "candidato": 24,
+        "bloccato": 25,
         "escluso": 2,
         "careers non trovata": 6
       },
@@ -9307,6 +9306,7 @@
         "robots.txt non leggibile: HTTP 429": 1,
         "robots.txt non leggibile: GET non riuscito: The read operation timed out": 1,
         "Budget di 3 GET esaurito": 2,
+        "robots.txt non leggibile: HTTP 403 rilevato nella verifica careers": 1,
         "GET non riuscito: The read operation timed out": 1,
         "robots.txt non leggibile: HTTP 503": 1,
         "tesserogroup.com: host escluso dalla policy": 1
@@ -9551,19 +9551,19 @@
       "paese": "PL",
       "url": "https://www.amway.pl/robots.txt",
       "status": 403,
-      "decisione": "allow"
+      "decisione": "stop"
     },
     {
       "paese": "PL",
       "url": "https://www.arval.pl/robots.txt",
       "status": 403,
-      "decisione": "allow"
+      "decisione": "stop"
     },
     {
       "paese": "PL",
       "url": "https://www.astrazeneca.pl/robots.txt",
       "status": 403,
-      "decisione": "allow"
+      "decisione": "stop"
     },
     {
       "paese": "PL",
@@ -9593,7 +9593,7 @@
       "paese": "PL",
       "url": "https://www.dentons.com/robots.txt",
       "status": 403,
-      "decisione": "allow"
+      "decisione": "stop"
     },
     {
       "paese": "PL",
@@ -9611,19 +9611,19 @@
       "paese": "BG",
       "url": "https://adata.pro/robots.txt",
       "status": 403,
-      "decisione": "allow"
+      "decisione": "stop"
     },
     {
       "paese": "BG",
       "url": "https://alorica.com/robots.txt",
       "status": 403,
-      "decisione": "allow"
+      "decisione": "stop"
     },
     {
       "paese": "BG",
       "url": "https://wisertech.com/robots.txt",
       "status": 403,
-      "decisione": "allow"
+      "decisione": "stop"
     },
     {
       "paese": "HU",
@@ -9657,7 +9657,7 @@
     }
   ],
   "analisi_fornitori_altro": {
-    "totale_datori": 95,
+    "totale_datori": 93,
     "fornitori": {
       "jobs.cz (portale escluso)": 1,
       "oracle-hcm": 2,
@@ -9666,7 +9666,7 @@
       "successfactors": 5,
       "workday": 7
     },
-    "senza_html": 23,
+    "senza_html": 21,
     "non_identificato_su_html": 53,
     "prove": {
       "workday": [

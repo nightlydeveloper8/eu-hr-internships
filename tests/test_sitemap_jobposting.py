@@ -142,12 +142,12 @@ class SitemapJobPostingTest(unittest.TestCase):
                 self.assertNotIn('application_verification', job)
                 self.assertEqual(client.requests, [host + '/robots.txt', host + '/sitemap.xml', url])
 
-    def test_robots_4xx_allows_sitemap_except_challenge_or_rate_limit(self):
+    def test_robots_4xx_allows_only_non_denied_statuses(self):
         for status in (401, 403, 404, 429, 503):
             with self.subTest(status=status):
                 error = HTTPError(HOST + '/robots.txt', status, '', Message(), io.BytesIO(b''))
                 scan = Scan(source(), FixtureClient({HOST + '/robots.txt': error}))
-                if status in (429, 503):
+                if status in (401, 403, 429, 503):
                     with self.assertRaises(HTTPError): scan.preflight()
                 else:
                     self.assertEqual(scan.preflight(), [HOST + '/sitemap.xml'])

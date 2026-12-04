@@ -21,7 +21,7 @@ class RobotsRFC(TestCase):
                 client = Client()
                 error = HTTPError('https://example.test/robots.txt', status, '', Message(), io.BytesIO(b''))
                 with patch.object(client, 'request', side_effect=error):
-                    if status in (429, 500, 503):
+                    if status in (401, 403, 429, 500, 503):
                         with self.assertRaises(ValueError): client.permitted('https://example.test/jobs')
                     else:
                         self.assertTrue(client.permitted('https://example.test/jobs'))
@@ -42,7 +42,7 @@ class RobotsRFC(TestCase):
             with self.subTest(status=status), TemporaryDirectory() as tmp:
                 session = Session(Path(tmp))
                 with patch.object(session.opener, 'open', return_value=Response('', status)):
-                    if status in (429, 500, 503):
+                    if status in (401, 403, 429, 500, 503):
                         with self.assertRaises(Blocked): session.check_robots('https://example.test/jobs', session.scope('PL', 'elenco', 10))
                     else:
                         session.check_robots('https://example.test/jobs', session.scope('PL', 'elenco', 10))
@@ -111,3 +111,11 @@ class RobotsRFC(TestCase):
                 with self.assertRaises(Blocked):
                     session.check_robots('https://example.test/jobs', session.scope('PL', 'elenco', 10))
             self.assertEqual(op.call_count, 1)
+
+    def test_amazon_robots_403_stops_before_careers(self):
+        client = Client()
+        error = HTTPError('https://www.amazon.jobs/robots.txt', 403, '', Message(), io.BytesIO(b''))
+        with patch.object(client, 'request', side_effect=error) as request:
+            with self.assertRaises(ValueError):
+                client.permitted('https://www.amazon.jobs/en/jobs')
+        self.assertEqual(request.call_count, 1)

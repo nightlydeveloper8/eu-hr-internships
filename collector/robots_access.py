@@ -11,6 +11,6 @@ def robots_response(status, body='', challenge=False):
     """Return 'parse', 'allow' or 'stop'; challenges always take precedence."""
     if challenge or CHALLENGE.search(body):
         return 'stop'
-    if 400 <= status < 500 and status != 429:
+    if 400 <= status < 500 and status not in (401, 403, 429):
         return 'allow'
     return 'parse' if status == 200 else 'stop'
