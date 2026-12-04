@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 3 dicembre 2026 — Chiusura dei Lead con ritiro ripetuto
+[Dossier F1](verifiche-scadute-2026-12.md) sui 47 ID di `a24bcf3`. Nove dettagli Randstad IT e Grupo RAS rispondono ripetutamente 410.
+La raccolta chiude solo dopo tre riscontri su giorni distinti in almeno 48 ore, con stesso URL in 410 e codice assente dalle sitemap lette.
+Replay senza rete: F1 47→38, 616 aperti, 259 Current listing, 35 diretti, 1.399 ID e 0 persi. Zero GET aggiuntivi.
+§7 superata con 692 test Python e 61 Node. Stima collect.yml 11–20 minuti.
+Prossimo passo: revisione del maintainer e confronto dopo tre osservazioni ammissibili dei cicli programmati.
+
 ## 3 dicembre 2026 — Audit dei Lead e verifica a costo ridotto
 [Dossier](audit-lead-2026-12.md) su 381 Lead visibili e 1.395 ID. Campione di 25 Lead: 36 GET, 4.111.626 byte, 243,16 s, zero promozioni live.
 Riuso del dettaglio appena verificato, diagnosi della fase di errore, date ISO Randstad e careers L’Oréal escluso dalla discovery su richiesta.

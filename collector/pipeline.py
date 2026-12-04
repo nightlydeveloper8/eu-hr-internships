@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from .adapters import Client, collect, enrich
 from .intake import extract_intake
+from .vacancy_withdrawal import REVIEWED_ROUTES, apply_withdrawal_checks, withdrawn_detail
 from .classify import COUNTRIES, LANGUAGES, CATEGORIES, canonical_url, classify_role, country_codes, stable_id, workplace_languages, language_summary, advertisement_language, extract_metadata, also_open_to_recent_graduates, explicitly_admits_enrolled_students, italian_student_eligibility, student_eligibility_for_country, classify_spanish_agency_role
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -260,6 +261,17 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         ineligible_italian_urls=set()
         ineligible_student_urls=set()
         agency_sitemap=cache and source['adapter']=='employer-sitemap' and (source.get('italian_agency_slug_triage') or source.get('agency_slug_country'))
+        withdrawal_checks = None
+        if agency_sitemap and source['id'] in REVIEWED_ROUTES:
+            known_urls = set(source.get('known_job_urls', []))
+            withdrawal_candidates = {
+                record['url'] for record in records
+                if record['url'] in known_urls and 'agency_sitemap_identity_present' in record
+            }
+            withdrawal_checks = {
+                record['url']: False for record in records
+                if record['url'] in withdrawal_candidates and record['agency_sitemap_identity_present']
+            }
         if agency_sitemap:
             previous=cache.state().get('agency_sitemap',{})
             snapshot={r['url']:previous[r['url']] for r in records if r['url'] in previous}
@@ -288,6 +300,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     hint=record.get('sitemap_lastmod')
                     cached=cache.get(record['url'],max_age_hours=12 if record['url'] in source.get('known_job_urls',[]) else 48) if cache and not agency_sitemap and not live_sitemap_detail else None
                     if not cached:detail_attempts+=1
+                    if withdrawal_checks is not None and record['url'] in withdrawal_candidates:
+                        withdrawal_checks[record['url']] = False
                     record=cached or enrich(record,source,client,defer_expiry=True)
                     text_observation=record.get('_text_observation',dict(kind='live',checked_at=stamp))
                     record=dict(record,_text_observation=text_observation)
@@ -296,6 +310,9 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 except Exception as exc:
                     from .applications import ApplicationClosed
                     if isinstance(exc,ApplicationClosed):verified_closed_urls.add(record['url']);continue
+                    if (withdrawal_checks is not None and record['url'] in withdrawal_candidates
+                            and withdrawn_detail(record, exc)):
+                        withdrawal_checks[record['url']] = True
                     page_errors.append(dict(url=record['url'],error=str(exc)[:180]))
                     from .runtime import CollectionBudgetExceeded
                     if isinstance(exc,CollectionBudgetExceeded):break
@@ -462,6 +479,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 if record.get('external_application_url'):staged[-1]['external_application_url']=record['external_application_url']
             if closed:staged[-1].update(status='closed',closure_reason='Official recruiting page explicitly disables applications')
         if agency_sitemap:cache.save_state({'agency_sitemap':snapshot})
+        if withdrawal_checks is not None:
+            report['vacancy_withdrawal_checks'] = withdrawal_checks
         current.extend(staged); successful.add(source['id'])
         if page_errors or inventory_stats.get('status','ok')!='ok':partial_sources.add(source['id'])
         if not bulk_disappearance and not page_errors and inventory_stats.get('closure_complete',inventory_stats.get('complete',True)) and source['adapter'] not in ('employer-sitemap','employer-index','sf-rmk'):closure_eligible.add(source['id'])
@@ -540,6 +559,7 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     old={j['id']:j for j in prior['jobs']}
     for j in jobs:
         if not j.get('last_verified_at') and j['id'] in old: j['last_verified_at']=old[j['id']].get('last_verified_at')
+    apply_withdrawal_checks(jobs, reports, report_by_id)
     result={'schema_version':1,'updated_at':stamp if successful else prior.get('updated_at'),'last_attempt_at':stamp,'update_status':'ok' if len(successful)==len(selected) and selected and not partial_sources else 'partial' if successful else 'failed','countries':COUNTRIES,'languages':LANGUAGES,'categories':{k:v[0] for k,v in CATEGORIES.items()},'jobs':jobs}
     from .verification import expired, PERSONIO_STATIC_FORM
     static_form_sources={s['id'] for s in registry if s.get('application_check')==PERSONIO_STATIC_FORM}
