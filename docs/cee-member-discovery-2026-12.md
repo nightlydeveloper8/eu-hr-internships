@@ -68,3 +68,38 @@ python3 -m scripts.cee_member_discovery --date 2026-12-04 --session .staging/cee
 Per una nuova ricognizione usare una data e una cartella di sessione nuove. Prima di leggere un elenco aggiunto o cambiato, aggiornare la revisione dei termini e il selettore del markup in `data/cee-member-lists.json`. `--offline` usa le sole risposte della sessione, senza GET. Per rigenerare il confronto «già presente» usare `--companies` con una copia del registro di partenza. I corpi HTML e il registro delle richieste rimangono nella cartella locale ignorata da Git.
 
 Azione richiesta al maintainer. Rivedere l’inventario, gli abbinamenti ricavati dai loghi e gli host prioritari per la revisione dei termini. La PR consegna la preparazione in hold.
+
+## Ripresa del 4 dicembre — robots RFC 9309
+
+Con la precisazione approvata dal maintainer il controllo segue fino a cinque redirect, anche cross-host, applicando le esclusioni prima della richiesta. HTTP 4xx diverso da 429 è senza restrizioni robots; 429, 5xx, timeout e challenge arrestano la lettura. I termini restano invariati. Gli scanner con vincoli di host più stretti conservano tali vincoli; in particolare il preflight sitemap non amplia automaticamente lo scope dei redirect. Lo status e la decisione dei robots 4xx sono nel JSON di staging.
+
+ABSL Polska: robots 302 sullo stesso host e 404 finale; riletti home e [informativa collegata](https://absl.pl/pl/about/privacy-policy), senza divieto esplicito individuato nel testo esaminato. La pagina [membri](https://absl.pl/pl/membership/members) dichiara che pubblica soltanto i loghi autorizzati: non è un elenco completo. I nomi sono gli attributi alt nel markup, senza scaricare loghi.
+
+| Paese | Membri prima → dopo | Candidati prima → dopo | Nuovi in hold prima → dopo | Bloccati prima → dopo |
+|---|---:|---:|---:|---:|
+| PL | 0 → 290 | 0 → 50 | 0 → 26 | 0 → 195 |
+| CZ | 97 → 97 | 9 → 9 | 4 → 4 | 11 → 10 |
+| BG | 56 → 56 | 22 → 22 | 15 → 15 | 34 → 30 |
+| HU | 57 → 57 | 21 → 25 | 16 → 20 | 35 → 24 |
+| SK | 41 → 41 | 9 → 12 | 6 → 9 | 20 → 15 |
+
+Costo della sola ripresa: **395 GET, 30,348,697 byte e 180.137 s HTTP**; il precedente inventario usava 357 GET separati. La sessione conserva le risposte locali e include robots, redirect, errori e letture ATS. La ricognizione PL ha consumato 150 GET, lasciando 172 righe ferme per quota. I riesami mirati CZ/BG/HU/SK coprono 48 righe precedentemente fermate per redirect, 404 o quota; i limiti per datore e i blocchi continuano a produrre risultati parziali.
+
+### Segnali di fornitori per le righe «altro»
+
+Conteggio per datore distinto tra 95 datori candidati classificati «altro»; i segnali sono desunti da link, widget o marcatori nell’HTML disponibile e possono sovrapporsi. I segnali Workday includono un link a un tenant wd3 in hold; il link al portale Jobs.cz è escluso. Nessuno dei due è stato visitato né viene ammesso alla coda. 23 datori non avevano HTML della careers leggibile; per 53 altri l’HTML non ha fornito un segnale riconoscibile.
+
+| Fornitore o destinazione osservata | Datori | Esempio di prova sulla pagina ufficiale |
+|---|---:|---|
+| jobs.cz (portale escluso) | 1 | [University of New York in Prague, s.r.o.](https://www.unyp.cz/jobs-at-unyp/) |
+| oracle-hcm | 2 | [EXL](https://www.exlservice.com/careers) |
+| phenom | 2 | [Cisco](https://careers.cisco.com/global/en/home) |
+| recruitee | 2 | [Accedia](https://accedia.com/careers/job-openings) |
+| successfactors | 5 | [Colgate-Palmolive](https://jobs.colgate.com/) |
+| workday | 7 | [Accenture](https://www.accenture.com/de-de/careers) |
+
+Non è stato creato alcun adattatore. I link osservati non attestano né la disponibilità degli stage né l’autorizzazione alla raccolta dal fornitore. I nuovi datori restano in hold senza fonti; occorrono revisione dei termini e prova dell’adattatore prima di un’eventuale attivazione.
+
+Le misure storiche e i risultati del primo inventario sopra restano conservati. La copertura territoriale e l’elenco ABSL non sono completi.
+
+Durante la preparazione `main` è avanzato al commit dati `48bf7a1`: catalogo 1.407 ID, 611 stage aperti verificati, 35 candidature dirette e 388 lead internship alla data del catalogo. La PR non modifica il catalogo; non è una misura post-merge. Nel nuovo snapshot PL è 14/0/11, CZ 1/0/1, HU 6/0/1, BG e SK 0/0/0 (stage/candidature/lead).

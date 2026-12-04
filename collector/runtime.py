@@ -170,7 +170,8 @@ class BudgetClient(Client):
             result=self._request_once(url,method,robots,timeout,attempts,accept,body,content_type)
             self.last_get=(target,result)
             return result
-        if method!='GET' or urlsplit(url).hostname not in self.retry_hosts:
+        if (method!='GET' or urlsplit(url).hostname not in self.retry_hosts
+                or (not robots and urlsplit(url).path == '/robots.txt')):
             return self._request_once(url,method,robots,timeout,attempts,accept,body,content_type)
         for attempt in range(3):
             try:
