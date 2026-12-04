@@ -8,6 +8,7 @@ from urllib.parse import urlsplit, quote
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.robotparser import RobotFileParser
 from .classify import plain
+from .robots_access import CHALLENGE as ROBOTS_CHALLENGE, robots_response
 
 LOG = logging.getLogger(__name__)
 AGENT = 'PeoplePlacementBot/1.0 (public HR internship discovery; source: README.md)'
@@ -28,8 +29,15 @@ def require_workday_host_allowed(url):
 
 
 class CheckedRedirect(HTTPRedirectHandler):
-    def __init__(self, client, robots=True): self.client,self.robots=client,robots
+    def __init__(self, client, robots=True, robots_request=False):
+        self.client,self.robots=client,robots
+        self.robots_request=robots_request
+        if robots_request: self.max_redirections = 5
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if self.robots_request:
+            redirect_body = fp.read(100_000).decode('utf-8', 'replace') if fp is not None else ''
+            if headers.get('CF-Mitigated') or ROBOTS_CHALLENGE.search(redirect_body):
+                raise ValueError('robots.txt returned an access challenge')
         if self.client.single_http_attempt:
             raise ScopedRedirect(code, newurl, headers.get('Retry-After'))
         from .classify import canonical_url
@@ -71,7 +79,8 @@ class Client:
                 self.pause(max(0,self.host_delays.get(host,self.delay)-(time.monotonic()-self.last.get(host,0))))
                 self.last[host]=time.monotonic()
             try:
-                with build_opener(CheckedRedirect(self,robots)).open(Request(url,data=body,headers=headers,method=method),timeout=timeout) as response:
+                with build_opener(CheckedRedirect(self,robots,not robots and urlsplit(url).path == '/robots.txt')).open(Request(url,data=body,headers=headers,method=method),timeout=timeout) as response:
+                    self.response_challenge = bool(getattr(response, 'headers', {}).get('CF-Mitigated'))
                     if self.single_http_attempt:
                         self.single_response = response.url, response.status, response.headers.get('Retry-After')
                     if urlsplit(response.url).scheme != 'https': raise ValueError('Unsafe redirect')
@@ -98,8 +107,9 @@ class Client:
         if origin not in self.robots:
             parser=RobotFileParser()
             try:
-                body,_,_=self.request(origin+'/robots.txt',robots=False,accept='text/plain')
+                body,_,_=self.request(origin+'/robots.txt',robots=False,accept='text/plain',attempts=1)
                 robots_text=body.decode('utf-8','replace')
+                if robots_response(200, robots_text, getattr(self, 'response_challenge', False)) == 'stop': raise ValueError('robots.txt returned an access challenge')
                 if re.search(r'<(?:!doctype|html)\b',robots_text,re.I):
                     title=re.search(r'<title[^>]*>(.*?)</title>',robots_text,re.I|re.S)
                     challenge=(title.group(1) if title else '')+' '+plain(robots_text[:3500])
@@ -109,7 +119,13 @@ class Client:
                     LOG.warning('robots.txt has invalid HTML lines: %s; parsing valid directives',origin)
                 parser.parse(robots_text.splitlines())
             except HTTPError as exc:
-                if exc.code in (404,410): parser.parse([])
+                if exc.code == 429 or exc.code >= 500:
+                    raise ValueError('robots.txt unavailable: '+str(exc.code))
+                error_body = exc.read(100_000).decode('utf-8', 'replace') if exc.fp else ''
+                challenge_header = bool(exc.headers and exc.headers.get('CF-Mitigated'))
+                if robots_response(exc.code, error_body, challenge_header) == 'allow':
+                    LOG.warning('robots.txt HTTP %s treated as unrestricted: %s', exc.code, origin)
+                    parser.parse([])
                 else: raise ValueError('robots.txt unavailable: '+str(exc.code))
             self.robots[origin]=parser
         parser=self.robots[origin]

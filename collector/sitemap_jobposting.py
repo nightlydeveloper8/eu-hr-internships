@@ -12,6 +12,7 @@ from .applications import ensure_open_document
 from .classify import canonical_url, country_codes, fold, plain
 from .employer_pages import PageParser, decompress_sitemap, slug_title
 from .runtime import CollectionBudgetExceeded
+from .robots_access import robots_response
 from .ownership import employer_matches
 from .sf_rmk import HR, NON_STAGE, STAGE, PostingMarkup, path_match, rmk_date
 from .universal import Document, Inventory, job_from_json
@@ -154,7 +155,7 @@ class Scan:
             return self._get_once(url, robots=robots)
         except HTTPError as exc:
             retry = getattr(self.client, 'retry_rate_limited_get', None)
-            if (exc.code != 429 or self.source['adapter'] != 'workday'
+            if (robots or exc.code != 429 or self.source['adapter'] != 'workday'
                     or getattr(self.client, 'workday_queue', None) is not None
                     or self.retried_rate_limit or not callable(retry)
                     or (self.discovering and self.requests >= MAX_DISCOVERY_REQUESTS)
@@ -227,7 +228,16 @@ class Scan:
             self.client.preserve_request_url = preserve
 
     def preflight(self):
-        text = self.get(f'https://{self.host}/robots.txt', robots=True).decode('utf-8-sig')
+        try:
+            text = self.get(f'https://{self.host}/robots.txt', robots=True).decode('utf-8-sig')
+        except HTTPError as exc:
+            body = exc.read(100_000).decode('utf-8', 'replace') if exc.fp else ''
+            challenge = bool(exc.headers and exc.headers.get('CF-Mitigated'))
+            if robots_response(exc.code, body, challenge) != 'allow':
+                raise
+            self.blocked = False
+            self.observations[-1]['robots_unrestricted_http'] = exc.code
+            text = ''
         if re.search(r'<(?:html|!doctype|title|body)|captcha', text, re.I):
             raise ValueError('robots.txt returned HTML or an access challenge')
         self.rules, maps, delay = robots_policy(text)

@@ -5,8 +5,7 @@ the audit, acquisition and export so every attempted GET counts once.
 """
 import argparse
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone
-from email.utils import parsedate_to_datetime
+from datetime import date
 from html.parser import HTMLParser
 from http.client import HTTPException
 import csv
@@ -25,6 +24,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from collector.adapters import AGENT
+from collector.robots_access import CHALLENGE as ROBOTS_CHALLENGE, robots_response
 from collector.company_registry import company_key, company_name_index, validate_registry
 from collector.eu_directory_discovery import canonical_host, safe_https_url
 from collector.pipeline import ROOT, read, write
@@ -224,6 +224,7 @@ class Session:
         self.country_limit = None
         self.opener = build_opener(NoRedirect())
         self.rules = {}
+        self.robots_status = {}
         self.closed_hosts = {}
         self.last = 0.
         self.host_last = {}
@@ -298,25 +299,25 @@ class Session:
             robots_url = f'https://{host}/robots.txt'
             response, body = self.raw(robots_url, scope)
             seen = {robots_url}
-            while response['status'] in (301, 302, 307, 308) and response.get('location'):
+            while (response['status'] in (301, 302, 303, 307, 308) and response.get('location')
+                   and not response.get('challenge') and not ROBOTS_CHALLENGE.search(body)):
                 target = https_link(robots_url, response['location'])
-                if (not target or urlsplit(target).hostname != host or target in seen
-                        or len(seen) >= 5 or not urlsplit(target).path.endswith('/robots.txt')):
+                if not target or target in seen or len(seen) > 5:
                     break
                 seen.add(target)
                 robots_url = target
                 response, body = self.raw(robots_url, scope)
-            if response['status'] == 429:
-                delay = retry_delay(response.get('retry_after'))
-                # A long Retry-After leaves the host closed for this run.
-                if not self.offline and delay <= 30 and sum(e['url'] == robots_url for e in self.log) == 1:
-                    response, body = self.raw(robots_url, scope, delay, refresh=True)
-            reason = response_problem(response, body)
-            if reason or not re.search(r'^\s*user-agent\s*:', body, re.I | re.M):
-                self.closed_hosts[host] = 'robots.txt non leggibile: ' + (reason or 'formato non riconosciuto')
+            decision = robots_response(response['status'], body, bool(response.get('challenge')))
+            if response.get('error') or response.get('bytes', 0) > BODY_LIMIT or decision == 'stop':
+                reason = response_problem(response, body) or 'risposta robots non leggibile'
+                self.closed_hosts[host] = 'robots.txt non leggibile: ' + reason
                 raise Blocked(self.closed_hosts[host])
-            rules, _, delay = robots_policy(body)
+            if decision == 'allow':
+                rules, delay, body = [], 0, ''
+            else:
+                rules, _, delay = robots_policy(body)
             self.rules[host] = (rules, delay, body, robots_url)
+            self.robots_status[host] = response['status']
         rules, delay, body, _ = self.rules[host]
         if not robots_allows(rules, url):
             raise Blocked('Percorso vietato da robots.txt')
@@ -378,15 +379,6 @@ class Scope:
             raise BudgetExhausted(f'Budget di {self.limit} GET esaurito')
 
 
-def retry_delay(value):
-    try:
-        if value and not value.isdecimal():
-            return max(10., (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds())
-        return max(10., float(value or 0))
-    except (ValueError, TypeError, OverflowError):
-        return 10.
-
-
 def response_problem(event, body):
     if event.get('error'):
         return event['error']
@@ -430,6 +422,7 @@ def audit_list(source, session):
             raise
         result['robots'] = robots_evidence(body, url)
         result['robots']['risposta_url'] = session.rules[urlsplit(url).hostname][3]
+        result['robots']['http_status'] = session.robots_status[urlsplit(url).hostname]
         if review.get('decision') == 'deny':
             raise Blocked('I termini del sito vietano estrazione o riuso')
         base, html = session.page(source['audit_url'], scope, forbidden={url.rstrip('/')})

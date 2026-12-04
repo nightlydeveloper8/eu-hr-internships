@@ -1,4 +1,6 @@
 import gzip
+import io
+from email.message import Message
 import json
 import unittest
 
@@ -7,7 +9,7 @@ from collector.runtime import BudgetClient, CollectionBudgetExceeded, _RATE_LIMI
 from unittest.mock import patch
 from urllib.error import HTTPError
 from collector.pipeline import process_source
-from collector.sitemap_jobposting import collect_records, phenom_listing, danone_posting, candidate, parse_sitemap, locations
+from collector.sitemap_jobposting import Scan, collect_records, phenom_listing, danone_posting, candidate, parse_sitemap, locations
 
 HOST = 'https://careers.example.org'
 POSTING = HOST + '/en/jobs/hr-intern-12345'
@@ -140,39 +142,40 @@ class SitemapJobPostingTest(unittest.TestCase):
                 self.assertNotIn('application_verification', job)
                 self.assertEqual(client.requests, [host + '/robots.txt', host + '/sitemap.xml', url])
 
-    def test_workday_backoff_honors_retry_after_and_counts_both_gets(self):
+    def test_robots_4xx_allows_only_non_denied_statuses(self):
+        for status in (401, 403, 404, 429, 503):
+            with self.subTest(status=status):
+                error = HTTPError(HOST + '/robots.txt', status, '', Message(), io.BytesIO(b''))
+                scan = Scan(source(), FixtureClient({HOST + '/robots.txt': error}))
+                if status in (401, 403, 429, 503):
+                    with self.assertRaises(HTTPError): scan.preflight()
+                else:
+                    self.assertEqual(scan.preflight(), [HOST + '/sitemap.xml'])
+                    self.assertEqual(scan.observations[-1]['robots_unrestricted_http'], status)
+        error = HTTPError(HOST + '/robots.txt', 403, '', Message(), io.BytesIO(b'<title>Just a moment</title>'))
+        with self.assertRaises(HTTPError):
+            Scan(source(), FixtureClient({HOST + '/robots.txt': error})).preflight()
+
+    def test_workday_robots_429_stops_without_retry(self):
         host = 'workday-backoff.wd3.myworkdayjobs.com'
         root = 'https://' + host
         robots = root + '/robots.txt'
-        jobs = root + '/Example/siteMap.xml'
         cfg = source(career_url=root + '/Example', allowed_hosts=[host], adapter='workday', workday_site='Example')
         requests = []
 
         def response(_client, url, **_kwargs):
             requests.append(url)
-            if len(requests) == 1:
-                raise HTTPError(url, 429, 'Too Many Requests', {'Retry-After': '75'}, None)
-            if url == robots:
-                return f'Sitemap: {jobs}'.encode(), 200, url
-            return sitemap('urlset', 'url', []), 200, url
+            raise HTTPError(url, 429, 'Too Many Requests', {'Retry-After': '75'}, None)
 
         self.addCleanup(_RATE_LIMITED_HOSTS.discard, host)
         with patch.object(Client, 'request', response):
             client = BudgetClient(seconds=90, max_requests=3, delay=0)
-            with patch.object(client, 'pause') as pause:
-                self.assertEqual(collect_records(cfg, client), [])
-            pause.assert_called_once_with(75)
-            self.assertEqual(requests, [robots, robots, jobs])
-            self.assertEqual(client.requests, 3)
-            self.assertEqual(client.retry_outcomes['http-429'], 1)
-            self.assertNotIn(host, _RATE_LIMITED_HOSTS)
-
-        requests.clear()
-        with patch.object(Client, 'request', response):
-            client = BudgetClient(seconds=20, max_requests=3, delay=0)
-            with self.assertRaises(CollectionBudgetExceeded):
+            with patch.object(client, 'pause') as pause, self.assertRaises(HTTPError):
                 collect_records(cfg, client)
+            pause.assert_not_called()
             self.assertEqual(requests, [robots])
+            self.assertEqual(client.requests, 1)
+            self.assertEqual(client.retry_outcomes['http-429'], 0)
             self.assertIn(host, _RATE_LIMITED_HOSTS)
 
     def test_radancy_city_slug_and_numeric_suffix_are_triaged(self):
