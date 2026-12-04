@@ -95,6 +95,12 @@ def inventory(sources):
     small = read(STAGING / 'paesi-piccoli-discovery.json', {})
     for host in (*small['part_a'], *small['universities'], *AGENCY_HOSTS):
         hosts[host]['platform_hint'] = small['part_a'].get(host)
+    for document in sorted(STAGING.glob('cee-member-candidates-????-??-??.json')):
+        # The CEE inventory supplies the same host hints as part_a above.
+        # Only independently reviewed sources can populate templates below.
+        for host, platform_hint in read(document, {}).get('part_a', {}).items():
+            if not hosts[host].get('platform_hint'):
+                hosts[host]['platform_hint'] = platform_hint
     for source in small.get('reviewed_sources', []):
         entry = hosts[host_of(source)]
         entry['maps'].update(source.get('sitemaps', []))

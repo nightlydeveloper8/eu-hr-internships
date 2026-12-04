@@ -1,0 +1,70 @@
+# Inventario dei datori GBS dell’Europa centro-orientale
+
+Ricognizione del 4 dicembre 2026 a partire da `main` `6a5882f`. Gli elenchi istituzionali servono a trovare datori per la scoperta settimanale. L’appartenenza a un’associazione e la presenza di una pagina careers non attestano stage aperti, sede dello stage, idoneità studentesca o inglese come lingua di lavoro.
+
+## Accesso agli elenchi
+
+Ogni percorso è stato controllato prima di leggerne l’HTML. Le righe di robots sono numerate a partire dalla prima riga della risposta. Le pagine legali indicizzate sono state consultate separatamente e non sono state usate per recuperare elenchi bloccati.
+
+| Paese e fonte | Robots e percorso esaminato | Termini e risultato |
+|---|---|---|
+| PL · ABSL Polska | `/pl/membership/members`. [Robots](https://absl.pl/robots.txt) HTTP 302 sullo stesso host verso [`/en/robots.txt`](https://absl.pl/en/robots.txt), HTTP 404. | Bloccato prima dell’elenco. Nessuna clausola sulla raccolta automatizzata trovata nell’informativa indicizzata. [Privacy ABSL](https://absl.pl/storage/app/media/ABSL%20Polityka%20Prywatno%C5%9Bci%20ABSL%202020.pdf) |
+| CZ · ABSL Czech Republic | `/our-members/` consentito. L3 `User-agent: *`, L4 `Disallow:` vuoto. [Robots](https://absl.cz/robots.txt) | Nessuna clausola su scraping o riuso trovata nella pagina legale e nei link della home. Letti fondatori, ordinari e supporting. [Privacy Policy](https://absl.cz/privacy-policy/) |
+| RO · ABSL Romania | `/members/` consentito. L1 `User-agent: *`, L2 `Disallow: /wpfd_file/` non corrisponde. [Robots](https://www.absl.ro/robots.txt) | Cloudflare JavaScript Detections sulla pagina informativa. Nessuna clausola trovata prima di interrompere l’audit. Elenco non richiesto. [Become a member](https://www.absl.ro/become-a-member/) |
+| BG · AIBEST | `/full-members` consentito. L1 `User-Agent: *`, per esempio L5 `Disallow: /header` e L7 `Disallow: /footer`. Nessun divieto della serie corrisponde a `/full-members`. [Robots](https://aibest.org/robots.txt) | Nessuna clausola su scraping o riuso trovata nei link di Services e nella Cookie policy. Letti i Full Members. [Services](https://aibest.org/services), [Cookie policy](https://aibest.org/cookie-policy) |
+| HU · ABSL Hungary (HOA) | `/absl-hungary-members/` consentito. L3 `User-agent: *`, L4 `Disallow:` vuoto. [Robots](https://absl.hu/robots.txt) | Nessuna clausola su scraping o riuso trovata nei link legali di Join us. Letti i membri ordinari. [Join us](https://absl.hu/become-a-member/) |
+| LT · Invest Lithuania | `/gbs-and-ict-sector-overview-2026/` consentito. L1 `User-agent: *`, L2, L4 e L5 escludono `/wp-admin/`, `/?attachment_id=` e `/dev/`. [Robots](https://investlithuania.com/robots.txt) | Il §9 dell’informativa richiede un permesso scritto per copia, riproduzione e collegamenti al materiale dei siti dell’ente. Rilevato anche Cloudflare JavaScript Detections sulla home. Elenco non richiesto. [Privacy notice](https://investlithuania.com/privacy-policy/) |
+| SK · Business Service Center Forum | Il robots AmCham ha risposto 404. Il sito ufficiale del forum consente `/members/` e i profili. L1 `User-agent: *`, L2 `Disallow: /wp-admin/`. [Robots BSCF](https://www.bscf.eu/robots.txt), [robots AmCham](https://amcham.sk/robots.txt) | Nessuna clausola specifica su scraping o riuso di dati fattuali trovata nella pagina legale. Il footer reca la riserva generale dei diritti. Letti i membri e un campione di profili. [Privacy policy](https://www.bscf.eu/privacy-policy/) |
+| LV · ABSL Latvia | `/biedri/` consentito. L6 `User-agent: *`, L7 `Crawl-delay: 10`, nessun divieto per il percorso. [Robots](https://www.absl-latvia.lv/robots.txt) | Nessuna clausola su scraping o riuso trovata nei link della pagina Membership. La lista è un’unica immagine senza nomi testuali nel markup. [Membership](https://www.absl-latvia.lv/biedri-1) |
+| EE · Invest in Estonia | `/business-opportunities/business-services/case-studies/` consentito. L1 `User-agent: *`, L2 `Disallow: /wp-admin/`. [Robots](https://investinestonia.com/robots.txt) | I termini limitano la riproduzione al perimetro dell’avviso di copyright. Rilevato anche Cloudflare JavaScript Detections sulla home. Casi aziendali non richiesti. [Terms & Conditions](https://investinestonia.com/terms-and-conditions/) |
+
+- Nel markup ceco 70 delle 97 voci erano prive di sito del datore. Per le griglie BG e HU, quando mancava un nome testuale si è usato il nome del file logo o il dominio pubblicato nel markup, indicati in `nome_da`. Una voce HU rimandava a un sito individuale ed è stata omessa. Nessun logo è stato scaricato.
+- Per SK il markup esponeva 43 riquadri, 41 con un’identità testuale riconoscibile. Per i datori nuovi, dove il budget lo consentiva, il profilo poteva fornire sito e località esplicita. Per LV l’immagine non è stata scaricata. SI e HR restano fuori dalle sorgenti di questa ricognizione.
+- Per i datori già censiti il registro è stato interrogato per nome, alias e dominio. Le careers già registrate sono segnali di inventario. Per i nuovi si sono usati al massimo tre GET per la risoluzione sul sito del datore, incluso robots. I collegamenti esterni espliciti del sito ufficiale sono stati registrati senza visitarli. Nessun motore di ricerca è stato usato per i datori.
+
+## Risultati misurati
+
+**251 voci** in quattro elenchi con nomi leggibili, **61 righe candidate**, **56 host** in coda e **40 nuovi datori** in hold. Costo complessivo registrato **357 GET su 400**, **37 223 688 byte** e **276,39 s** nelle richieste. La fase di inventario ha richiesto 715,34 s a orologio, incluse le pause. I GET coprono le fasi dello script, inclusi robots, redirect e risposte fallite.
+
+| Paese | Membri letti | Già presenti | Nuovi con careers | ATS delle righe candidate | Esclusi | Datori bloccati | Careers non trovata | GET elenco + datori | Byte | Secondi HTTP |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| PL | 0 | 0 | 0 | — | 0 | 0 | 0 | 2 + 0 | 22 335 | 1,05 |
+| CZ | 97 | 6 | 4 | altro 9 | 2 | 11 | 75 | 4 + 46 | 5 475 385 | 38,42 |
+| RO | 0 | 0 | 0 | — | 0 | 0 | 0 | 2 + 0 | 158 576 | 0,79 |
+| BG | 56 | 7 | 15 | altro 19, successfactors 2, workday 1 | 0 | 34 | 0 | 4 + 102 | 12 865 224 | 100,59 |
+| HU | 57 | 5 | 16 | altro 20, oracle-hcm 1 | 1 | 35 | 0 | 3 + 102 | 10 717 786 | 78,81 |
+| LT | 0 | 0 | 0 | — | 0 | 0 | 0 | 2 + 0 | 193 866 | 0,61 |
+| SK | 41 | 8 | 6 | altro 9 | 4 | 20 | 8 | 30 + 54 | 7 557 194 | 53,77 |
+| LV | 0 | 0 | 0 | — | 0 | 0 | 0 | 4 + 0 | 117 775 | 1,33 |
+| EE | 0 | 0 | 0 | — | 0 | 0 | 0 | 2 + 0 | 115 547 | 1,00 |
+
+Le statistiche dei datori escludono le cinque righe di blocco a livello di elenco. Un datore nuovo che ricorre in più paesi può comparire in più righe nazionali.
+
+| Paese | Motivi di esclusione | Motivi di blocco dei datori |
+|---|---|---|
+| CZ | host escluso 2 | challenge/login 1, challenge/login su robots 1, robots HTTP 301 3, robots HTTP 404 1, robots HTTP 429 1, robots illeggibile 4 |
+| BG | — | HTTP 403 1, challenge/login 6, challenge/login su robots 3, errore GET 1, quota GET 6, robots HTTP 301 3, robots HTTP 302 1, robots HTTP 403 4, robots HTTP 429 1, robots HTTP 503 1, robots illeggibile 7 |
+| HU | host escluso 1 | La home rimanda a un host non attestato 1, challenge/login 4, challenge/login su robots 4, errore GET 1, quota GET 12, robots HTTP 301 7, robots HTTP 302 1, robots HTTP 404 1, robots HTTP 429 1, robots illeggibile 3 |
+| SK | Workday wd3 in hold 4 | challenge/login 1, challenge/login su robots 1, quota GET 12, robots HTTP 301 1, robots HTTP 403 3, robots illeggibile 2 |
+
+Il [JSON di staging](staging/cee-member-candidates-2026-12-04.json) conserva per paese misure, motivi e riferimenti di accesso. Il [CSV](staging/cee-member-candidates-2026-12-04.csv) contiene una riga per voce estratta e una riga per ogni elenco bloccato. `gia_presente` identifica un datore nel registro iniziale. `id_in_hold` collega le voci allo stesso nuovo datore quando ricorre in più elenchi.
+
+## Coda settimanale e verifica
+
+Gli host con stato `candidato` alimentano `part_a` nello stesso formato dell’inventario settimanale esistente. `part_a` passa un’indicazione di piattaforma, senza creare un modello fonte con termini rivisti. I tenant Workday restano soggetti alla corsia prevista dal collector. I nuovi datori hanno `collection_activation_hold: true` e `source_ids: []`. Qualsiasi avanzamento richiede revisione dei termini e un adattatore con la prova prevista dalla discovery. Prima di attivare un nuovo datore in hold serve una modifica autorizzata. Il replay e il tetto settimanale restano a carico della discovery.
+
+Python 3.12 ha superato 703 test, inclusi undici casi per questa ricognizione. Node ha superato 61 test e la valutazione ha classificato correttamente tutti i 217 esempi. Copertura aziendale, build, anteprima locale, validazione del catalogo e metrica paese eseguite. Le prove del collector sono su fixture. Nessun replay live di annunci.
+
+Due comandi di provisioning hanno conservato 400 fonti attive su 2 121. Il catalogo conserva 1 406 ID, zero persi, 614 stage aperti verificati, 34 candidature dirette verificate e 384 Lead di tipo internship prima e dopo, misurati alla data del catalogo. PL 15/0/10, HU 6/0/1, CZ 1/0/1, LT 1/0/0. RO, BG, SK, LV, EE, SI e HR 0/0/0.
+
+## Riesecuzione
+
+```sh
+python3 -m scripts.cee_member_discovery --date 2026-12-04 --session .staging/cee-2026-12-04 --audit-only
+python3 -m scripts.cee_member_discovery --date 2026-12-04 --session .staging/cee-2026-12-04 --lists-only
+python3 -m scripts.cee_member_discovery --date 2026-12-04 --session .staging/cee-2026-12-04 --write-companies
+```
+
+Per una nuova ricognizione usare una data e una cartella di sessione nuove. Prima di leggere un elenco aggiunto o cambiato, aggiornare la revisione dei termini e il selettore del markup in `data/cee-member-lists.json`. `--offline` usa le sole risposte della sessione, senza GET. Per rigenerare il confronto «già presente» usare `--companies` con una copia del registro di partenza. I corpi HTML e il registro delle richieste rimangono nella cartella locale ignorata da Git.
+
+Azione richiesta al maintainer. Rivedere l’inventario, gli abbinamenti ricavati dai loghi e gli host prioritari per la revisione dei termini. La PR consegna la preparazione in hold.
