@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 5 dicembre 2026 — Correzione `Client.check()` nella raccolta mirata
+`python -m collector.pipeline --sources` falliva sulle fonti universal-employer perché il `Client` senza budget non esponeva `check()`. Aggiunto un `check()` neutro; `BudgetClient` continua a far rispettare i limiti e il rilevamento dei client limitati resta invariato.
+Test nuovi in `tests/test_client_check.py`; 727 test Python 3.12, 61 Node, valutazione, copertura, build e provisioning idempotente superati.
+
 ## 5 dicembre 2026 — Diagnosi stage Europa centro-orientale
 [Diagnosi](cee-diagnosi-2026-12.md): 22 stage aperti nella regione; 7 fonti attive solo regionali, 164 datori in hold. Deficit a monte, non di classificazione.
 Ipotesi geografica respinta con raccolta mirata su sei fonti (166 operazioni, 36,4 MB, 1.421 → 1.421 ID); residuo JDE NL e difetto `Client.check()` nel comando `--sources` documentati.

@@ -64,6 +64,9 @@ class Client:
 
     def pause(self,seconds):time.sleep(seconds)
 
+    def check(self):
+        """Unbudgeted clients have no time or request limit to enforce."""
+
     def request(self, url, method='GET', robots=True, timeout=35, attempts=3, accept=None, body=None, content_type=None):
         require_workday_host_allowed(url)
         host = urlsplit(url).netloc
