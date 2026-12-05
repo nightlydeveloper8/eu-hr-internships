@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T12:48:53.515836+00:00",
+  "generated_at": "2026-12-05T07:29:21.001449+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,15 +20,15 @@
     "configured": 12,
     "attempted_recently": 12,
     "collection_states": {
-      "partial": 8,
+      "partial": 7,
+      "discovery-incomplete": 3,
       "unconfigured": 28,
-      "discovery-incomplete": 2,
       "collected": 2
     },
     "qualified_collection_states": {
-      "partial": 6,
+      "partial": 5,
+      "discovery-incomplete": 2,
       "unconfigured": 19,
-      "discovery-incomplete": 1,
       "collected": 1
     },
     "verified_hr_internships": 2,
@@ -46,7 +46,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "discovery-incomplete": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -321,7 +321,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:46:09.189502+00:00",
+      "last_attempt_at": "2026-12-05T07:25:28.749365+00:00",
       "public_job_records": 27,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -361,10 +361,10 @@
       "source_ids": [
         "auto-landal"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:46:05.192591+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-05T07:25:48.618703+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -417,8 +417,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:45:37.634673+00:00",
-      "public_job_records": 65,
+      "last_attempt_at": "2026-12-05T07:25:52.349493+00:00",
+      "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -530,13 +530,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:46:15.774698+00:00",
-      "public_job_records": 11,
+      "last_attempt_at": "2026-12-05T07:25:14.880376+00:00",
+      "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
         }
       ]
     },
@@ -724,7 +724,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:45:52.255309+00:00",
+      "last_attempt_at": "2026-12-05T07:25:24.417958+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -801,15 +801,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:12:48.385591+00:00",
-      "public_job_records": 65,
+      "last_attempt_at": "2026-12-05T07:26:00.568884+00:00",
+      "public_job_records": 62,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-noordenveld",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-tynaarlo",
@@ -1089,7 +1084,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:45:49.676972+00:00",
+      "last_attempt_at": "2026-12-05T07:25:49.590227+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1423,7 +1418,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:46:09.189502+00:00",
+      "last_attempt_at": "2026-12-05T07:25:28.749365+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1462,13 +1457,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:46:15.774698+00:00",
+      "last_attempt_at": "2026-12-05T07:25:14.880376+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-nncz",
-          "message": "[{'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-261204', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-hospice-leek', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-9-10-2026-vledder', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-261204', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-hospice-leek', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/assistent-wonen-en-zorg-261204', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1504,8 +1499,8 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:45:44.030681+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-05T07:26:00.568884+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [
         "95dca55a4e83f8016444"
       ],
@@ -1579,7 +1574,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-04T12:45:44.030681+00:00",
+      "last_attempt_at": "2026-12-05T07:26:00.568884+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
