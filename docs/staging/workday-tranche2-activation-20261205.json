@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-05",
+  "status": "incomplete_not_authorizable",
+  "queue": [
+    "held-workday-iqvia",
+    "held-workday-pfizer",
+    "held-ie-eli-lilly-workday",
+    "held-workday-zebra",
+    "held-workday-hitachi",
+    "held-workday-stryker",
+    "held-workday-hp"
+  ],
+  "tenants": [
+    {
+      "tenant": "Hitachi",
+      "source_id": "held-workday-hitachi",
+      "cluster": "wd1",
+      "queue_position": 5,
+      "verification": "pending_cloud_verification",
+      "eligible_for_activation": false,
+      "reason": "Verifica cloud robots e sitemap non eseguita; nessuna decisione di ammissione.",
+      "evidence": [],
+      "verification_targets": [
+        "https://hitachi.wd1.myworkdayjobs.com/robots.txt",
+        "https://hitachi.wd1.myworkdayjobs.com/hitachi/siteMap.xml"
+      ],
+      "proposed_change": {
+        "enabled": true,
+        "remove_collection_activation_hold": true
+      }
+    },
+    {
+      "tenant": "Stryker",
+      "source_id": "held-workday-stryker",
+      "cluster": "wd1",
+      "queue_position": 6,
+      "verification": "pending_cloud_verification",
+      "eligible_for_activation": false,
+      "reason": "Verifica cloud robots e sitemap non eseguita; nessuna decisione di ammissione.",
+      "evidence": [],
+      "verification_targets": [
+        "https://stryker.wd1.myworkdayjobs.com/robots.txt",
+        "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/siteMap.xml"
+      ],
+      "proposed_change": {
+        "enabled": true,
+        "remove_collection_activation_hold": true
+      }
+    },
+    {
+      "tenant": "HP",
+      "source_id": "held-workday-hp",
+      "cluster": "wd5",
+      "queue_position": 7,
+      "verification": "pending_cloud_verification",
+      "eligible_for_activation": false,
+      "reason": "Verifica cloud robots e sitemap non eseguita; nessuna decisione di ammissione.",
+      "evidence": [],
+      "verification_targets": [
+        "https://hp.wd5.myworkdayjobs.com/robots.txt",
+        "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/siteMap.xml"
+      ],
+      "proposed_change": {
+        "enabled": true,
+        "remove_collection_activation_hold": true
+      }
+    }
+  ]
+}

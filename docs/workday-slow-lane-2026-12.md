@@ -8,6 +8,18 @@ Il workflow `workday-hosts.yml` parte ogni giorno alle 02:47 UTC. Un solo shard 
 
 A parità di osservazioni, stima **19m17s al giorno** con tutte le 36 fonti attive. La stima somma traffico dei tenant preparati, pausa di 10 s e tempo di inattività osservato nella sessione. Con 12 GET per fonte, il tetto è 432 GET, equivalenti a 71m50s di sole pause quando tutti lo raggiungono. Il budget della corsia è 120 minuti, con timeout del workflow a 125. Il suo snapshot è opzionale per la pubblicazione.
 
+## Preparazione seconda tranche — 5 dicembre 2026
+
+La verifica live richiesta dal cloud non è stata eseguita: l'ambiente cloud del repository non era avviabile dalla sessione locale. Nessun tenant è proposto per attivazione finché robots e sitemap non sono verificati; non si tratta di un nuovo 429 osservato. Replay su dati live della tranche non disponibile.
+
+| Tenant | Cluster | GET cloud | Byte | Secondi | Retry-After | Esito |
+|---|---|---:|---:|---:|---|---|
+| Hitachi | wd1 | 0 | — | — | — | verifica in attesa |
+| Stryker | wd1 | 0 | — | — | — | verifica in attesa |
+| HP | wd5 | 0 | — | — | — | verifica in attesa |
+
+Ordine preparato: IQVIA, Pfizer, Lilly, Zebra, Hitachi, Stryker, HP, poi eventuali altre fonti per ID. Le ultime tre restano escluse dalla selezione perché disabilitate; l'ordine opera dopo un'eventuale attivazione autorizzata. Il cloud non condivide necessariamente l'IP dei runner GitHub: l'esame effettivo è il run notturno. [Elenco incompleto](staging/workday-tranche2-activation-20261205.json).
+
 ## Risultato per tenant
 
 **36 fonti disabilitate e in hold**, comprese 21 fermate dai 429 nella prova precedente. 8 esclusioni registrate. I datori senza una fonte attiva hanno l’hold di provisioning. Per Philips, Roche viene riusato il datore già monitorato e la fonte Workday è in hold.

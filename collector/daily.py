@@ -247,8 +247,11 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
             priority=0 if any(r.get('size',{}).get('qualification')=='verified_50_plus' for r in research) else 1
             for sid in company.get('source_ids',[]):regional[sid]=min(regional.get(sid,2),priority)
     if workday_lane:
-        # These tenants have not completed a production read yet (3–4 December).
-        selected.sort(key=lambda s:(s['id'] not in {'held-workday-iqvia','held-workday-pfizer'}, s['id']))
+        # Stable rollout order; disabled sources are filtered before sorting.
+        order = ('held-workday-iqvia', 'held-workday-pfizer', 'held-ie-eli-lilly-workday',
+                 'held-workday-zebra', 'held-workday-hitachi', 'held-workday-stryker', 'held-workday-hp')
+        rank = {source_id: index for index, source_id in enumerate(order)}
+        selected.sort(key=lambda s: (rank.get(s['id'], len(rank)), s['id']))
     else:
         selected.sort(key=lambda s:(not s.get('slow_collection_lane'),regional.get(s['id'],2),s['id'] not in known,s['adapter']=='universal-employer',-counts.get(s['id'],0),s['id']))
     deferred_ids_for_shard = {s['id'] for s in deferred}
