@@ -258,18 +258,24 @@ class WorkdayLaneTests(unittest.TestCase):
         self.assertIn('429',result['stop'])
         robots.assert_not_called()
 
-    def test_never_successful_tenants_are_first_in_collection(self):
-        registry = [source('zebra'), dict(source('pfizer',cluster='wd1'),id='held-workday-pfizer'),
-                    source('lilly',cluster='wd115'),dict(source('iqvia',cluster='wd1'),id='held-workday-iqvia')]
-        started = []
-        def process(source, client, stamp, count, cache):
-            started.append(source['id'])
-            return dict(report=dict(id=source['id'],status='ok',checked_at=stamp),jobs=[],closure_eligible=[])
-        with (TemporaryDirectory() as temp, patch.dict(os.environ, {'COLLECTOR_CACHE_DIR':str(Path(temp)/'cache')}),
-              patch('collector.daily.ROOT',Path(temp)), patch('collector.daily.provision_files',return_value=([],registry)),
-              patch('collector.daily.process_source',side_effect=process)):
-            collect_shard(shards=1,workday_lane=True)
-        self.assertEqual(started[:2],['held-workday-iqvia','held-workday-pfizer'])
+    def test_workday_rollout_order_and_disabled_sources(self):
+        ids = ['held-workday-iqvia', 'held-workday-pfizer', 'held-ie-eli-lilly-workday',
+               'held-workday-zebra', 'held-workday-hitachi', 'held-workday-stryker', 'held-workday-hp']
+        def run(disabled):
+            registry = [dict(source(str(index)), id=sid, enabled=sid not in disabled)
+                        for index, sid in reversed(list(enumerate(ids)))]
+            registry.append(dict(source('other'), id='other'))
+            started = []
+            def process(source, client, stamp, count, cache):
+                started.append(source['id'])
+                return dict(report=dict(id=source['id'],status='ok',checked_at=stamp),jobs=[],closure_eligible=[])
+            with (TemporaryDirectory() as temp, patch.dict(os.environ, {'COLLECTOR_CACHE_DIR':str(Path(temp)/'cache')}),
+                  patch('collector.daily.ROOT',Path(temp)), patch('collector.daily.provision_files',return_value=([],registry)),
+                  patch('collector.daily.process_source',side_effect=process)):
+                collect_shard(shards=1,workday_lane=True)
+            return started
+        self.assertEqual(run(set(ids[4:])), ids[:4] + ['other'])
+        self.assertEqual(run(set()), ids + ['other'])
 
     def test_queue_rejects_unscoped_or_non_get_requests(self):
         client = BudgetClient(workday_queue=WorkdayRequestQueue())

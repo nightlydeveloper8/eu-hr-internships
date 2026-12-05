@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 5 dicembre 2026 — Seconda tranche Workday attivata
+Ordine fisso dei sette tenant; Hitachi e Stryker (wd1) e HP (wd5, ultimo) attivati dal maintainer (PR #182) dopo il run 47474660756 senza 429 su wd1.
+Nessuna GET live e nessun replay per questa tranche; prove precedenti e piano nello [staging](staging/workday-tranche2-activation-20261205.json).
+Verifiche: 725 test Python 3.12, 61 Node, valutazione, copertura, build e due provisioning idempotenti superati.
+Prossimo passo: verifica nel run notturno del 6/12, rientro in hold su 429; controllare doppioni Stryker (sitemap careers.stryker.com + Workday).
+
 ## 2026-12-04 — Rilevazione ATS nelle careers CEE
 Esaminate 175 righe candidate «altro»: 48 segnali su 42 datori distinti, senza replay o attivazioni; dettagli e prove nel [dossier](cee-member-discovery-2026-12.md).
 Spesa 382 GET, 46.044.991 byte e 211,520 s HTTP; massimo 3 GET per datore, wd3 ed esclusioni rispettati.
