@@ -57963,5 +57963,110 @@
     "permission_basis": "Robots permits the Swedish job-details sitemap and /jobb/ details; candidate account terms do not establish an automation restriction on public pages. https://www.randstad.se/robots.txt",
     "review_notes": "Swedish public job-detail sitemap only; staging slug triage 2 GET, 28332 bytes, 2.49 s, 0 candidates. Incomplete filter; application routes disallowed.",
     "staffing_agency": true
+  },
+  {
+    "id": "cee-sf-rmk-flintgroup",
+    "company_id": "flintgroup",
+    "employer": "FlintGroup",
+    "adapter": "sf-rmk",
+    "career_url": "https://careers.flintgrp.com/",
+    "allowed_hosts": [
+      "careers.flintgrp.com"
+    ],
+    "sitemaps": [
+      "https://careers.flintgrp.com/sitemap.xml"
+    ],
+    "target_countries": [
+      "PL"
+    ],
+    "collection_delay": 2,
+    "max_requests": 12,
+    "collection_seconds": 90,
+    "enabled": false,
+    "collection_activation_hold": true,
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-04",
+    "permission_basis": "Public exact-host robots and sitemap permit vacancy routes; careers footer and linked company privacy statement reviewed, no explicit automation prohibition found. https://careers.flintgrp.com/robots.txt",
+    "review_notes": "Staging: 27 sitemap jobs, zero HR internship slug candidates; one non-HR JobPosting detail sampled. Slug filtering is incomplete; no application verification.",
+    "status": "reviewed-disabled"
+  },
+  {
+    "id": "cee-teamtailor-onwelo",
+    "company_id": "onwelo",
+    "employer": "onwelo",
+    "adapter": "employer-sitemap",
+    "published_listing_platform": "teamtailor",
+    "career_url": "https://kariera.onwelo.com/",
+    "allowed_hosts": [
+      "kariera.onwelo.com"
+    ],
+    "sitemaps": [
+      "https://kariera.onwelo.com/sitemap.xml"
+    ],
+    "target_countries": [
+      "PL"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "job_url_pattern": "^https://kariera\\.onwelo\\.com/jobs/\\d+-[^/?]+/?$",
+    "url_slug_prefilter": true,
+    "enabled": false,
+    "collection_activation_hold": true,
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-04",
+    "permission_basis": "Public exact-host robots and sitemap permit job routes; career footer and linked data privacy page reviewed, no explicit automation prohibition found. https://kariera.onwelo.com/robots.txt",
+    "review_notes": "Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification.",
+    "status": "reviewed-disabled"
+  },
+  {
+    "id": "cee-recruitee-accedia",
+    "company_id": "accedia",
+    "employer": "Accedia",
+    "adapter": "recruitee",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://accedia.recruitee.com/",
+    "feed_url": "https://accedia.recruitee.com/api/offers/",
+    "allowed_hosts": [
+      "accedia.recruitee.com"
+    ],
+    "target_countries": [
+      "BG"
+    ],
+    "collection_delay": 2,
+    "max_requests": 12,
+    "collection_seconds": 90,
+    "reviewed_on": "2026-12-04",
+    "access_review": "allowed",
+    "permission_basis": "Official employer-linked public Recruitee feed, robots and linked privacy/legal pages reviewed; no explicit automation prohibition found. https://accedia.com/privacy-notice",
+    "review_notes": "Read-only public feed; no HR internship identified in this snapshot. No application-path verification.",
+    "status": "reviewed-disabled",
+    "documentation_url": "https://docs.recruitee.com/reference/offers"
+  },
+  {
+    "id": "cee-recruitee-one-mobility-group",
+    "company_id": "one-mobility-group",
+    "employer": "One Mobility Group",
+    "adapter": "recruitee",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://onemobility.recruitee.com/",
+    "feed_url": "https://onemobility.recruitee.com/api/offers/",
+    "allowed_hosts": [
+      "onemobility.recruitee.com"
+    ],
+    "target_countries": [
+      "HU"
+    ],
+    "collection_delay": 2,
+    "max_requests": 12,
+    "collection_seconds": 90,
+    "reviewed_on": "2026-12-04",
+    "access_review": "allowed",
+    "permission_basis": "Official employer-linked public Recruitee feed, robots and linked privacy/legal pages reviewed; no explicit automation prohibition found. https://www.onemobility-group.com/data-protection-policy/",
+    "review_notes": "Read-only public feed; no HR internship identified in this snapshot. No application-path verification.",
+    "status": "reviewed-disabled",
+    "documentation_url": "https://docs.recruitee.com/reference/offers"
   }
 ]
