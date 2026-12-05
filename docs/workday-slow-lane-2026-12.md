@@ -10,7 +10,7 @@ A parità di osservazioni, stima **19m17s al giorno** con tutte le 36 fonti atti
 
 ## Preparazione seconda tranche — 5 dicembre 2026
 
-La verifica live richiesta dal cloud non è stata eseguita: l'ambiente cloud del repository non era avviabile dalla sessione locale. Nessun tenant è proposto per attivazione finché robots e sitemap non sono verificati; non si tratta di un nuovo 429 osservato. Replay su dati live della tranche non disponibile.
+La verifica live richiesta dal cloud non è stata eseguita: l'ambiente cloud del repository non era avviabile dalla sessione locale. L'attivazione dei tre tenant è proposta al maintainer, con verifica nel successivo run notturno e rientro in hold su 429; non si tratta di un nuovo 429 osservato. Replay su dati live della tranche non disponibile.
 
 | Tenant | Cluster | GET cloud | Byte | Secondi | Retry-After | Esito |
 |---|---|---:|---:|---:|---|---|
@@ -18,7 +18,7 @@ La verifica live richiesta dal cloud non è stata eseguita: l'ambiente cloud del
 | Stryker | wd1 | 0 | — | — | — | verifica in attesa |
 | HP | wd5 | 0 | — | — | — | verifica in attesa |
 
-Ordine preparato: IQVIA, Pfizer, Lilly, Zebra, Hitachi, Stryker, HP, poi eventuali altre fonti per ID. Le ultime tre restano escluse dalla selezione perché disabilitate; l'ordine opera dopo un'eventuale attivazione autorizzata. Il cloud non condivide necessariamente l'IP dei runner GitHub: l'esame effettivo è il run notturno. [Elenco incompleto](staging/workday-tranche2-activation-20261205.json).
+Ordine preparato: IQVIA, Pfizer, Lilly, Zebra, Hitachi, Stryker, HP, poi eventuali altre fonti per ID. Le ultime tre restano escluse dalla selezione perché disabilitate; l'ordine opera dopo un'eventuale attivazione autorizzata. Il cloud non condivide necessariamente l'IP dei runner GitHub: l'esame effettivo è il run notturno. [Elenco in staging](staging/workday-tranche2-activation-20261205.json).
 
 ## Risultato per tenant
 

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "status": "incomplete_not_authorizable",
+  "status": "pending_authorization_and_nightly_verification",
   "queue": [
     "held-workday-iqvia",
     "held-workday-pfizer",
@@ -16,10 +16,23 @@
       "source_id": "held-workday-hitachi",
       "cluster": "wd1",
       "queue_position": 5,
-      "verification": "pending_cloud_verification",
+      "verification": "pending_nightly_after_authorized_activation",
       "eligible_for_activation": false,
-      "reason": "Verifica cloud robots e sitemap non eseguita; nessuna decisione di ammissione.",
-      "evidence": [],
+      "reason": "In hold; attivazione proposta al maintainer, verifica specifica nel run notturno dopo autorizzazione.",
+      "evidence": [
+        {
+          "source": "docs/workday-slow-lane-2026-12.md",
+          "date": "2026-12-02",
+          "result": "robots 200; sitemap 429 → 429",
+          "note": "Dossier intitolato replay del 2 dicembre; nessuna nuova lettura del tenant."
+        },
+        {
+          "url": "https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47474660756",
+          "date": "2026-12-05",
+          "result": "IQVIA e Pfizer (wd1): robots e sitemap 200, zero 429",
+          "note": "Altri tenant; non prova accessibilità di questo tenant né del cluster wd5."
+        }
+      ],
       "verification_targets": [
         "https://hitachi.wd1.myworkdayjobs.com/robots.txt",
         "https://hitachi.wd1.myworkdayjobs.com/hitachi/siteMap.xml"
@@ -27,17 +40,31 @@
       "proposed_change": {
         "enabled": true,
         "remove_collection_activation_hold": true
-      }
+      },
+      "verification_plan": "nightly workday-hosts.yml run after authorized activation; circuit breaker per cluster; revert to hold on 429"
     },
     {
       "tenant": "Stryker",
       "source_id": "held-workday-stryker",
       "cluster": "wd1",
       "queue_position": 6,
-      "verification": "pending_cloud_verification",
+      "verification": "pending_nightly_after_authorized_activation",
       "eligible_for_activation": false,
-      "reason": "Verifica cloud robots e sitemap non eseguita; nessuna decisione di ammissione.",
-      "evidence": [],
+      "reason": "In hold; attivazione proposta al maintainer, verifica specifica nel run notturno dopo autorizzazione.",
+      "evidence": [
+        {
+          "source": "docs/workday-slow-lane-2026-12.md",
+          "date": "2026-12-02",
+          "result": "robots 429 → 200; sitemap 429",
+          "note": "Dossier intitolato replay del 2 dicembre; nessuna nuova lettura del tenant."
+        },
+        {
+          "url": "https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47474660756",
+          "date": "2026-12-05",
+          "result": "IQVIA e Pfizer (wd1): robots e sitemap 200, zero 429",
+          "note": "Altri tenant; non prova accessibilità di questo tenant né del cluster wd5."
+        }
+      ],
       "verification_targets": [
         "https://stryker.wd1.myworkdayjobs.com/robots.txt",
         "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/siteMap.xml"
@@ -45,17 +72,31 @@
       "proposed_change": {
         "enabled": true,
         "remove_collection_activation_hold": true
-      }
+      },
+      "verification_plan": "nightly workday-hosts.yml run after authorized activation; circuit breaker per cluster; revert to hold on 429"
     },
     {
       "tenant": "HP",
       "source_id": "held-workday-hp",
       "cluster": "wd5",
       "queue_position": 7,
-      "verification": "pending_cloud_verification",
+      "verification": "pending_nightly_after_authorized_activation",
       "eligible_for_activation": false,
-      "reason": "Verifica cloud robots e sitemap non eseguita; nessuna decisione di ammissione.",
-      "evidence": [],
+      "reason": "In hold; attivazione proposta al maintainer, verifica specifica nel run notturno dopo autorizzazione.",
+      "evidence": [
+        {
+          "source": "docs/workday-slow-lane-2026-12.md",
+          "date": "2026-12-02",
+          "result": "robots 429 → 200; sitemap 429",
+          "note": "Dossier intitolato replay del 2 dicembre; nessuna nuova lettura del tenant."
+        },
+        {
+          "url": "https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47474660756",
+          "date": "2026-12-05",
+          "result": "IQVIA e Pfizer (wd1): robots e sitemap 200, zero 429",
+          "note": "Altri tenant; non prova accessibilità di questo tenant né del cluster wd5."
+        }
+      ],
       "verification_targets": [
         "https://hp.wd5.myworkdayjobs.com/robots.txt",
         "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/siteMap.xml"
@@ -63,7 +104,8 @@
       "proposed_change": {
         "enabled": true,
         "remove_collection_activation_hold": true
-      }
+      },
+      "verification_plan": "nightly workday-hosts.yml run after authorized activation; circuit breaker per cluster; revert to hold on 429"
     }
   ]
 }
