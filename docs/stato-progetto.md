@@ -1,5 +1,8 @@
 # Stato di ripresa — People Placement
 
+## 5 dicembre 2026 — Diagnosi CEE incompleta
+Prova locale protetta su sei fonti, Sia esclusa per SmartRecruiters; nessuna correzione o pubblicazione. [Dossier](cee-geography-leak-2026-12.md): scarti osservati senza paese CEE dimostrato, 57 località PMI irrisolte, 1.421 ID conservati nell’output diagnostico. Python 3.9: 3 fallimenti e 8 errori su 725 test; altri controlli offline riusciti. Prossimo passo: reperire sedi esplicite su canali autorizzati e valutare una correzione con test e confronto prima/dopo.
+
 ## 5 dicembre 2026 — Seconda tranche Workday attivata
 Ordine fisso dei sette tenant; Hitachi e Stryker (wd1) e HP (wd5, ultimo) attivati dal maintainer (PR #182) dopo il run 47474660756 senza 429 su wd1.
 Nessuna GET live e nessun replay per questa tranche; prove precedenti e piano nello [staging](staging/workday-tranche2-activation-20261205.json).
