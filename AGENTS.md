@@ -130,7 +130,7 @@ stessa issue e una nuova attivazione dopo il rientro richiede il maintainer.
 
 ## 7. Comandi
 
-Python 3.9+ (la CI usa 3.12) e Node 22+. Non servono pacchetti per test e build. Playwright (`requirements-collector.txt`) serve solo alla raccolta.
+Python 3.12 (come la CI; con 3.9 alcuni test falliscono) e Node 22+. Non servono pacchetti per test e build. Playwright (`requirements-collector.txt`) serve solo alla raccolta.
 
 ```sh
 # Gli stessi controlli della CI (.github/workflows/check.yml): devono passare tutti prima di aprire una PR

@@ -46,7 +46,7 @@ Official job banks are reviewed one by one for terms, data licence and robots.tx
 
 ## Run locally
 
-Python 3.9+ and Node 22+ for JavaScript tests. No Python packages or npm installation are needed.
+Python 3.12 (as in CI) and Node 22+ for JavaScript tests. No Python packages or npm installation are needed.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -120,7 +120,7 @@ The website runs independently of Codex, Work and ChatGPT. It is entirely static
 
 1. In Cloudflare, choose **Workers & Pages → Create → Pages → Connect to Git** and connect the GitHub repository.
 2. Set the production branch to `main`, framework preset to **None**, build command to `python3 scripts/build.py`, and output directory to `dist`.
-3. Use a build image with Python 3.9+; there are no pip/npm installation steps or environment secrets.
+3. Use a build image with Python 3.12; there are no pip/npm installation steps or environment secrets.
 4. Deploy, open the returned `pages.dev` URL in an anonymous browser and verify filtering and original employer links.
 5. Confirm every subsequent bot data commit triggers a Pages build. Configure production build notifications in Cloudflare.
 

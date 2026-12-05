@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 5 dicembre 2026 — Diagnosi stage Europa centro-orientale
+[Diagnosi](cee-diagnosi-2026-12.md): 22 stage aperti nella regione; 7 fonti attive solo regionali, 164 datori in hold. Deficit a monte, non di classificazione.
+Ipotesi geografica respinta con raccolta mirata su sei fonti (166 operazioni, 36,4 MB, 1.421 → 1.421 ID); residuo JDE NL e difetto `Client.check()` nel comando `--sources` documentati.
+AGENTS.md, README e architettura allineati a Python 3.12. Prossimo passo: revisione PR #181 e attivazione a lotti.
+
 ## 5 dicembre 2026 — Seconda tranche Workday attivata
 Ordine fisso dei sette tenant; Hitachi e Stryker (wd1) e HP (wd5, ultimo) attivati dal maintainer (PR #182) dopo il run 47474660756 senza 429 su wd1.
 Nessuna GET live e nessun replay per questa tranche; prove precedenti e piano nello [staging](staging/workday-tranche2-activation-20261205.json).

@@ -1,6 +1,6 @@
 # Phase 0: architecture and acceptance contract
 
-People Placement is a static, registration-free EU HR internship directory. Python 3.9+ standard-library collectors use documented public employer ATS APIs. Browser-native JavaScript renders a static JSON export; there are no runtime dependencies, paid APIs, AI calls, cookies or accounts. This deliberately uses buildless JavaScript instead of Vite to keep maintenance and deployment small.
+People Placement is a static, registration-free EU HR internship directory. Python 3.12 standard-library collectors use documented public employer ATS APIs. Browser-native JavaScript renders a static JSON export; there are no runtime dependencies, paid APIs, AI calls, cookies or accounts. This deliberately uses buildless JavaScript instead of Vite to keep maintenance and deployment small.
 
 ## Acceptance gates
 
