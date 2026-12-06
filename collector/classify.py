@@ -287,7 +287,7 @@ LOCAL_STUDENT_RULES = {
            r"\b(?:meewerkstage|afstudeerstage|stageovereenkomst|ingeschreven|studerende|je volgt (?:een |de )?opleiding)\b"),
     'DE': (r"\b(?:werkstudent\w*|trainee(?:programm|ship)?|ausbildung|auszubildende\w*)\b",
            r"\b(?:pflichtpraktikum|freiwillig\w* praktikum|immatrikuliert\w*|eingeschrieben\w*)\b"),
-    'PL': (r"\b(?:staz z urzedu pracy|staz (?:dla bezrobotnych|z pup)|skierowanie z urzedu pracy|status osoby bezrobotnej)\b",
+    'PL': (r"\b(?:staz z urzedu pracy|staz (?:dla bezrobotnych|z pup)|oferta dla bezrobotnych z urzedu pracy|skierowanie z urzedu pracy|status osoby bezrobotnej)\b",
            r"\b(?:praktyki studenckie|staz dla student\w*|status student\w*|aktualnie studiuj\w*)\b"),
 }
 

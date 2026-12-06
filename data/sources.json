@@ -57962,5 +57962,51 @@
     "permission_basis": "Robots permits the Swedish job-details sitemap and /jobb/ details; candidate account terms do not establish an automation restriction on public pages. https://www.randstad.se/robots.txt",
     "review_notes": "Swedish public job-detail sitemap only; staging slug triage 2 GET, 28332 bytes, 2.49 s, 0 candidates. Incomplete filter; application routes disallowed.",
     "staffing_agency": true
+  },
+  {
+    "id": "held-traffit-helprise",
+    "company_id": "helprise",
+    "employer": "Helprise",
+    "adapter": "traffit",
+    "enabled": false,
+    "career_url": "https://helprise.traffit.com/career/",
+    "allowed_hosts": [
+      "helprise.traffit.com"
+    ],
+    "target_countries": [
+      "PL"
+    ],
+    "max_requests": 8,
+    "collection_seconds": 45,
+    "collection_delay": 2,
+    "collection_activation_hold": true,
+    "status": "reviewed-hold",
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-06",
+    "permission_basis": "Public JSON used by the career widget; robots HTTP 404, no challenge: https://helprise.traffit.com/robots.txt",
+    "review_notes": "Platform and employer terms reviewed in docs/pl-ats-erecruiter-traffit-2026-12.md. Replay: 43 publications, zero eligible HR internships; no absence-based closure."
+  },
+  {
+    "id": "held-traffit-soflab",
+    "company_id": "soflab",
+    "employer": "SOFLAB",
+    "adapter": "traffit",
+    "enabled": false,
+    "career_url": "https://soflab.traffit.com/career/",
+    "allowed_hosts": [
+      "soflab.traffit.com"
+    ],
+    "target_countries": [
+      "PL"
+    ],
+    "max_requests": 8,
+    "collection_seconds": 45,
+    "collection_delay": 2,
+    "collection_activation_hold": true,
+    "status": "reviewed-hold",
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-06",
+    "permission_basis": "Public JSON used by the career widget; robots HTTP 404, no challenge: https://soflab.traffit.com/robots.txt",
+    "review_notes": "Platform and employer terms reviewed in docs/pl-ats-erecruiter-traffit-2026-12.md. Replay: 20 publications, zero eligible HR internships; no absence-based closure."
   }
 ]

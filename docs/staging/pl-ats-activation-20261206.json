@@ -1,0 +1,52 @@
+{
+  "reviewed_on": "2026-12-06",
+  "base": "a79160a",
+  "sources": [
+    {
+      "source_id": "held-traffit-helprise",
+      "company_id": "helprise",
+      "platform": "traffit",
+      "evidence_url": "https://helprise.traffit.com/career/",
+      "feed_url": "https://helprise.traffit.com/public/an/list/",
+      "enabled": false,
+      "collection_activation_hold": true,
+      "replay": {"gets": 2, "bytes": 300155, "http_seconds": 3.944122, "publications": 43, "european_hr_internships": 0}
+    },
+    {
+      "source_id": "held-traffit-soflab",
+      "company_id": "soflab",
+      "platform": "traffit",
+      "evidence_url": "https://soflab.traffit.com/career/",
+      "feed_url": "https://soflab.traffit.com/public/an/list/",
+      "enabled": false,
+      "collection_activation_hold": true,
+      "replay": {"gets": 2, "bytes": 187979, "http_seconds": 8.16033, "publications": 20, "european_hr_internships": 0}
+    }
+  ],
+  "remaining_in_hold": [
+    {
+      "company_id": "jit",
+      "platform": "traffit",
+      "evidence_url": "https://jit.traffit.com/career/",
+      "collection_activation_hold": true,
+      "reason": "La seconda pagina JSON è arrivata troncata dopo il timeout; inventario incompleto."
+    },
+    {
+      "company_id": "hicron",
+      "platform": "erecruiter",
+      "evidence_url": "https://kariera.hicron.com/",
+      "collection_activation_hold": true,
+      "reason": "FormTemplates osservato nello staging CEE; system.erecruiter.pl vieta il percorso."
+    },
+    {
+      "company_id": "psc-transition",
+      "platform": "erecruiter",
+      "evidence_url": "https://kariera.ttpsc.com/en/",
+      "collection_activation_hold": true,
+      "reason": "Offer.aspx osservato nello staging CEE; feed ATS e termini applicabili incerti."
+    }
+  ],
+  "catalog_ids_before": 1427,
+  "catalog_ids_after": 1427,
+  "catalog_ids_lost": 0
+}
