@@ -56,7 +56,8 @@ function euresCoverage(coverage) {
   if (!metric) return null;
   const oldest = metric.oldest_hours === null ? 'unknown' : `${metric.oldest_hours}h`;
   const summary = `EURES: ${metric.known} known, ${metric.rechecked_24h} rechecked within 24h, ${metric.rechecked_48h} within 48h, oldest ${oldest}, ${metric.never_rechecked} never rechecked. Estimated capacity ${metric.estimated_daily_capacity}/day (minimum ${metric.minimum_daily_capacity}/day).`;
-  const alert = metric.overdue_open > 0 || metric.estimated_daily_capacity < metric.minimum_daily_capacity;
+  const alert = metric.rechecked_48h < metric.known || metric.overdue_open > 0 ||
+    metric.estimated_daily_capacity < metric.minimum_daily_capacity;
   return {summary, lines: alert ? [summary, `Open IDs overdue by the 36h rule: ${metric.overdue_open}.`] : []};
 }
 

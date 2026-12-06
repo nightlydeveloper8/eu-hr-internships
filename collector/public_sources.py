@@ -396,14 +396,24 @@ def rank_eures_queries(queries, history):
     return sorted(queries, key=lambda q: (-new.get(q, 0) / (pages.get(q) or 1), pages.get(q, 0)))
 
 
+def rotate_eures_queries(queries, cursor):
+    """Keep the weekly order stable as yield rankings and the budget change."""
+    index = queries.index(cursor) if cursor in queries else 0
+    return queries[index:] + queries[:index]
+
+
 def eures_records(source, client):
     from .classify import classify_role
     records, requests, truncated, errors = {}, 0, [], []
     stamp = source.get('collection_stamp')
+    mode = source.get('eures_mode', 'combined')
+    cursor = source.get('query_cursor')
     history = eures_query_history(source.get('query_yield_history', []), stamp) if stamp else []
     query_yield = {}
+    queries_executed = []
     known_urls = set(source.get('historical_job_urls', source.get('known_job_urls', [])))
-    priority_urls = list(dict.fromkeys(source.get('priority_recheck_urls', source.get('known_job_urls', []))))
+    priority_urls = [] if mode == 'search' else list(dict.fromkeys(
+        source.get('priority_recheck_urls', source.get('known_job_urls', []))))
     seen_urls = known_urls.union(priority_urls)
     previous_lookups = source.get('lookup_checked_at', {})
     lookup_checked_at = {
@@ -431,8 +441,7 @@ def eures_records(source, client):
             records.setdefault(record['external_id'], record)
         return jvs, matches
 
-    # 1. Everything the national services coded as an internship.
-    def scan(label, criteria_for, max_pages, stop_without_matches):
+    def scan(label, criteria_for, max_pages, track_yield=False):
         empty = 0
         for page in range(1, max_pages + 1):
             try:
@@ -442,25 +451,30 @@ def eures_records(source, client):
                     raise
                 errors.append(dict(query=label, page=page, error=str(exc)[:160]))
                 return
-            if stop_without_matches:
+            if page == 1:
+                queries_executed.append(label)
+            if track_yield:
                 counts = query_yield.setdefault(label, [0, 0])
                 counts[0] += 1
                 counts[1] += matches
             empty = 0 if matches else empty + 1
-            if len(jvs) < EURES_PAGE or (stop_without_matches and empty >= EURES_EMPTY_PAGES):
+            yield
+            if len(jvs) < EURES_PAGE or (track_yield and empty >= EURES_EMPTY_PAGES):
                 return
         truncated.append(label)
 
     budget_stop = []
 
-    def guarded(label, criteria_for, max_pages, stop_without_matches):
+    def guarded(label, pages, first_page_only=False):
         # The daily time/request budget ends the run gracefully: what was read
         # is kept (status partial) instead of failing the whole source.
         if budget_stop:
             truncated.append(label)
             return
         try:
-            scan(label, criteria_for, max_pages, stop_without_matches)
+            for _ in pages:
+                if first_page_only:
+                    return
         except Exception as exc:
             if type(exc).__name__ != 'CollectionBudgetExceeded':
                 raise
@@ -482,8 +496,9 @@ def eures_records(source, client):
         nonlocal requests
         requests += 1
         identifier = urlsplit(url).path.rstrip('/').split('/')[-1]
+        detail_url = EURES_API + '/jv/id/' + identifier + '?requestLang=en&preferredLang=en'
         try:
-            jv = client.json(EURES_API + '/jv/id/' + identifier + '?requestLang=en&preferredLang=en')
+            jv = _retry_once(lambda: client.json(detail_url)) if mode == 'recheck' else client.json(detail_url)
         except Exception as exc:
             if getattr(exc, 'code', None) != 404:
                 raise
@@ -497,10 +512,11 @@ def eures_records(source, client):
         return eures_record(source, eures_detail_summary(jv, identifier))
 
     for index, url in enumerate(priority_urls):
-        # Preserve the configured discovery reserve, including the robots read.
-        used = getattr(client, 'requests', initial_requests + index) - initial_requests
-        if max(index, used) + (2 if index == 0 else 1) > max_lookups:
-            break
+        if mode == 'combined':
+            # Preserve the discovery reserve for the standalone combined adapter.
+            used = getattr(client, 'requests', initial_requests + index) - initial_requests
+            if max(index, used) + (2 if index == 0 else 1) > max_lookups:
+                break
         lookup_attempts += 1
         try:
             record = lookup(url)
@@ -515,18 +531,64 @@ def eures_records(source, client):
         if record:
             rechecked[record['external_id']] = record
 
-    guarded('positionOffering=internship', lambda page: eures_criteria(offering=['internship'], page=page),
-            EURES_OFFERING_MAX_PAGES, False)
-    queries = [q for q in source.get('queries', EURES_PAIR_QUERIES)
-               if not EURES_EXCLUDED_SEARCH_TERMS.search(fold(q))]
-    for query in rank_eures_queries(queries, history):
-        guarded(query, lambda page, q=query: eures_criteria(keywords=[q], page=page), EURES_PAIR_PAGES, True)
+    queries = list(dict.fromkeys(q for q in source.get('queries', EURES_PAIR_QUERIES)
+                                 if not EURES_EXCLUDED_SEARCH_TERMS.search(fold(q))))
+    ranked = rank_eures_queries(queries, history)
+
+    def title_pages(query):
+        return scan(query, lambda page: eures_criteria(keywords=[query], page=page), EURES_PAIR_PAGES, True)
+
+    def offering_scan():
+        label = 'positionOffering=internship'
+        guarded(label, scan(label, lambda page: eures_criteria(
+            offering=['internship'], page=page), EURES_OFFERING_MAX_PAGES))
+
+    rotation_attempts = 0
+    productive_due = set()
+    if mode == 'search':
+        # Seven successful batches suffice even with one of the two daily runs missing.
+        rotation = rotate_eures_queries(queries, cursor)
+        batch_size = (len(rotation) + 6) // 7
+        continuations = {}
+        for index, query in enumerate(rotation[:batch_size]):
+            pages = title_pages(query)
+            guarded(query, pages, first_page_only=True)
+            if budget_stop:
+                break
+            continuations[query] = pages
+            rotation_attempts += 1
+            cursor = rotation[(index + 1) % len(rotation)]
+
+        day = _instant(stamp).date()
+        productive = {q for entry in history for q, (_, matches) in entry['queries'].items() if matches}
+        checked_today = {q for entry in history if _instant(entry['checked_at']).date() == day
+                         for q in entry['queries']}
+        productive_due = productive.intersection(queries) - checked_today
+        for query in ranked:
+            if budget_stop:
+                break
+            if query in productive_due and query not in continuations:
+                pages = title_pages(query)
+                guarded(query, pages, first_page_only=True)
+                continuations[query] = pages
+        if not budget_stop:
+            offering_scan()
+        for query in ranked:
+            if budget_stop:
+                break
+            if query in continuations:
+                guarded(query, continuations[query])
+    elif mode == 'combined':
+        offering_scan()
+        for query in ranked:
+            guarded(query, title_pages(query))
     closed = [url for url in closed if urlsplit(url).path.rstrip('/').split('/')[-1] not in records]
     for identifier, record in rechecked.items():
         records.setdefault(identifier, record)
     if stamp and query_yield:
         history.append(dict(checked_at=stamp, queries=query_yield))
-    if errors and not records and not closed:
+    weekly_reached = {q for entry in history for q in entry['queries']}.intersection(queries)
+    if errors and not (records or closed or queries_executed or successful_rechecks):
         raise ValueError('EURES search unavailable: ' + errors[0]['error'])
     # The same vacancy is sometimes republished under a new id (a repost, or a
     # second language version). Keep the most recent copy only.
@@ -542,6 +604,10 @@ def eures_records(source, client):
         budget_stopped_at=budget_stop[0] if budget_stop else None,
         complete=False, closure_complete=False, queries=requests, truncated_queries=truncated,
         lookup_checked_at=lookup_checked_at, query_yield_history=history,
+        eures_mode=mode, query_cursor=cursor, rotation_attempts=rotation_attempts, queries_executed=queries_executed,
+        query_coverage=dict(configured=len(queries), reached_7d=len(weekly_reached),
+                            productive_due_today=len(productive_due),
+                            productive_remaining_today=len(productive_due.difference(query_yield))),
         lookup_attempts=lookup_attempts, successful_rechecks=successful_rechecks, lookup_queue_size=len(priority_urls),
         published_records=len(records), verified_closed_urls=closed, snapshot_kind='public-api-query-inventory',
         discovery_scope=source.get('discovery_scope')))

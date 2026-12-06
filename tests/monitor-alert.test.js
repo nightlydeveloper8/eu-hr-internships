@@ -251,16 +251,17 @@ test('The scheduled freshness monitor creates and updates one stale issue', asyn
   assert.equal(created.number, updated.number);
 });
 
-test('EURES recheck coverage reports counts and alerts on either threshold', () => {
+test('EURES recheck coverage alerts on the 48h, 36h and throughput thresholds', () => {
   const metric = {
-    known: 400, rechecked_24h: 350, rechecked_48h: 390, oldest_hours: 51,
-    never_rechecked: 2, overdue_open: 0, estimated_daily_capacity: 240, minimum_daily_capacity: 240,
+    known: 400, rechecked_24h: 350, rechecked_48h: 400, oldest_hours: 33,
+    never_rechecked: 0, overdue_open: 0, estimated_daily_capacity: 240, minimum_daily_capacity: 240,
   };
   const coverage = overrides => ({sources: [{
     id: 'public-eu-eures', recheck_coverage: {...metric, ...overrides},
   }]});
   assert.deepEqual(euresCoverage(coverage()).lines, []);
-  assert.match(euresCoverage(coverage()).summary, /350.*24h.*390.*48h.*51h/);
+  assert.match(euresCoverage(coverage()).summary, /350.*24h.*400.*48h.*33h/);
+  assert.equal(euresCoverage(coverage({rechecked_48h: 390})).lines.length, 2);
   assert.equal(euresCoverage(coverage({estimated_daily_capacity: 239})).lines.length, 2);
   assert.match(euresCoverage(coverage({overdue_open: 1})).lines[1], /36h rule: 1/);
 });

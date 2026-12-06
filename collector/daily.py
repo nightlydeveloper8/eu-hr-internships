@@ -120,21 +120,27 @@ def workday_sources(sources):
     return [source for source in sources if source.get('enabled') and source.get('adapter')=='workday']
 
 
-def eures_rechecks(jobs, source_id, lookups):
+def eures_rechecks(jobs, source_id, lookups, stamp):
+    cutoff = collection_time(stamp) - timedelta(hours=36)
     candidates = []
     for job in jobs:
         if job['source_id'] != source_id or job['status'] not in ('open', 'unverified'):
             continue
-        observed = lookups.get(job['url']) or job.get('first_discovered_at') or job.get('last_seen_at')
+        lookup = lookups.get(job['url'])
+        observed = lookup or job.get('first_discovered_at') or job.get('last_seen_at')
         try:
             checked = collection_time(observed)
         except ValueError:
             checked = datetime.min.replace(tzinfo=timezone.utc)
-        candidates.append((checked, job['url']))
-    return list(dict.fromkeys(url for _, url in sorted(candidates)))
+        # Clear overdue work first, then verify new discoveries before the next publish.
+        priority = 0 if checked < cutoff else 2 if lookup else 1
+        candidates.append((priority, checked, job['url']))
+    return list(dict.fromkeys(url for _, _, url in sorted(candidates)))
 
 
 EURES_MAX_DURATION = timedelta(minutes=60)
+EURES_SEARCH_SECONDS = 20 * 60
+EURES_SEARCH_MAX_REQUESTS = 110
 WORKDAY_MAX_DURATION = timedelta(minutes=125)
 WORKDAY_RUN_SECONDS = 120 * 60
 WORKDAY_SOURCE_SECONDS = 900
@@ -175,8 +181,9 @@ def eures_recheck_metrics(jobs, report, stamp):
         reference = age if age is not None else (
             clock - collection_time(job.get('first_discovered_at') or job['last_seen_at'])).total_seconds()
         overdue += job['status'] == 'open' and reference > 36 * 3600
-    capacity = 2 * report.get('successful_rechecks', 0)
-    if (clock - collection_time(report['checked_at'])) >= timedelta(hours=24):
+    last_recheck = report.get('last_recheck_run', report)
+    capacity = 2 * last_recheck.get('successful_rechecks', 0)
+    if (clock - collection_time(last_recheck['checked_at'])) >= timedelta(hours=24):
         capacity = 0
     return dict(known=len(known), rechecked_24h=sum(age <= 86400 for age in ages),
                 rechecked_48h=sum(age <= 172800 for age in ages),
@@ -203,13 +210,15 @@ def rotation_due(source, stamp, rotated, jobs, previous):
     return shard_for(sid, 7) == collection_time(stamp).date().toordinal() % 7
 
 
-def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False,eures_state=None,*,workday_lane=False,workday_delay=10):
+def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds=None,run_id=None,slow_lane=False,eures_lane=False,eures_state=None,*,eures_mode='combined',workday_lane=False,workday_delay=10):
     if shards<1 or not 0<=shard<shards:raise ValueError('Invalid shard')
     run_id=collection_run_id(shards,run_id)
     companies,sources=provision_files()
     regular,slow=split_collection_sources(sources)
     if sum((slow_lane,eures_lane,workday_lane)) > 1:
         raise ValueError('Select one independent collection lane')
+    if eures_mode != 'combined' and (not eures_lane or eures_mode not in ('recheck', 'search')):
+        raise ValueError('Select the EURES lane for split EURES collection')
     if workday_lane and shards != 1:
         raise ValueError('Workday sources must share a single collection shard')
     enabled=workday_sources(sources) if workday_lane else eures_sources(sources) if eures_lane else slow if slow_lane else regular
@@ -281,14 +290,18 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
             queue.update({job['url']: job for job in pending_part.get('jobs', [])})
             closed_urls = set(prior.get('verified_closed_urls', []))
             source.update(priority_recheck_urls=eures_rechecks(
-                              [job for url, job in queue.items() if url not in closed_urls], source['id'], lookups),
+                              [job for url, job in queue.items() if url not in closed_urls], source['id'], lookups, stamp),
                           historical_job_urls=list(queue),
                           lookup_checked_at=lookups, query_yield_history=prior.get('query_yield_history',[]),
+                          query_cursor=prior.get('query_cursor'), eures_mode=eures_mode,
                           collection_stamp=stamp)
         started = time.monotonic()
         default_seconds = 180 if source['adapter'] in ('employer-sitemap','employer-index') else 120
         source_seconds = seconds or source.get('collection_seconds', default_seconds)
         request_limit = source.get('max_requests',180)
+        if eures_lane and eures_mode == 'search':
+            source_seconds = min(source_seconds, EURES_SEARCH_SECONDS)
+            request_limit = min(request_limit, EURES_SEARCH_MAX_REQUESTS)
         if workday_queue is not None:
             source_seconds = seconds or source.get('collection_seconds',WORKDAY_SOURCE_SECONDS)
             request_limit = min(request_limit, WORKDAY_REQUEST_LIMIT)
@@ -315,10 +328,20 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         if client.retry_hosts or client.retry_outcomes:report['retry_outcomes']=dict(client.retry_outcomes)
         if client.rate_limited_skips:report['rate_limited_skips']=client.rate_limited_skips
         if workday_queue is not None:report['http_429']=client.http_statuses[429]
-        if eures_lane and report['status']=='failed':
-            report.update(lookup_checked_at=source['lookup_checked_at'],
-                          query_yield_history=source['query_yield_history'])
         if eures_lane:
+            if report['status'] == 'failed':
+                report.update(lookup_checked_at=lookups, query_yield_history=source['query_yield_history'],
+                              query_cursor=source['query_cursor'], eures_mode=eures_mode)
+            if eures_mode == 'search' or report['status'] == 'failed':
+                last_recheck = prior.get('last_recheck_run')
+                if last_recheck is None and 'successful_rechecks' in prior and prior.get('eures_mode') != 'search':
+                    last_recheck = dict(checked_at=prior['checked_at'], successful_rechecks=prior['successful_rechecks'])
+                if last_recheck is not None:
+                    report['last_recheck_run'] = last_recheck
+            for job in part['jobs']:
+                earlier = queue.get(job['url'], {}).get('first_discovered_at')
+                if earlier:
+                    job['first_discovered_at'] = earlier
             report['open_observations'] = sum(job['status'] == 'open' for job in part['jobs'])
             if source['id'] in pending:
                 carry_eures_evidence(part, pending[source['id']], stamp)
@@ -486,11 +509,12 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['provision','collect','merge']);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=8);p.add_argument('--workers',type=int,default=6);p.add_argument('--output',type=Path);p.add_argument('--inputs',type=Path,default=ROOT/'.staging/results');p.add_argument('--sources',nargs='+');p.add_argument('--seconds',type=int);p.add_argument('--slow-lane',action='store_true',help='Collect only independently scheduled slow hosts');p.add_argument('--slow-state',type=Path,help='Optional independent snapshot to merge');p.add_argument('--run-id',help='Shared ID for this collection run; defaults to COLLECTOR_RUN_ID')
     p.add_argument('--eures-lane',action='store_true');p.add_argument('--eures-state',type=Path)
+    p.add_argument('--eures-mode', choices=('recheck', 'search'), default='combined')
     p.add_argument('--workday-lane',action='store_true');p.add_argument('--workday-state',type=Path)
     p.add_argument('--workday-delay',type=float,default=10);a=p.parse_args()
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
     if a.command=='provision':
         c,s=provision_files();print(len(c),'employers;',sum(x.get('enabled',False) for x in s),'active collectors')
-    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane,eures_lane=a.eures_lane,eures_state=a.eures_state,workday_lane=a.workday_lane,workday_delay=a.workday_delay)
+    elif a.command=='collect':collect_shard(a.shard,a.shards,a.workers,a.output,a.sources,a.seconds,a.run_id,slow_lane=a.slow_lane,eures_lane=a.eures_lane,eures_state=a.eures_state,eures_mode=a.eures_mode,workday_lane=a.workday_lane,workday_delay=a.workday_delay)
     else:merge(a.inputs,a.shards,a.output or ROOT/'data',a.run_id,slow_state=a.slow_state,eures_state=a.eures_state,workday_state=a.workday_state)
 if __name__=='__main__':main()

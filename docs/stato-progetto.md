@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 2026-12-06 — Budget EURES separati
+Due riverifiche e due ricerche al giorno, 10 s fra richieste. Rotazione persistente delle 157 coppie e ripresa quotidiana delle produttive. [Dossier](eures-search-budget-2026-12.md)
+Staging con 8 query eseguite, 2 stage aperti osservati (NL e SE), 1 nuovo ID dopo deduplica, zero ID persi, 343/343 riverificati entro 48 ore e zero aperti oltre 36 ore dopo un retry.
+Python 3.12 con 731 test, Node con 61, valutazione con zero errori, copertura, build e provisioning idempotente.
+Prossimo passo dopo l'eventuale merge: misurare 157/157 coppie in sette giorni e monitorare la riverifica al publish.
+
 ## 6 dicembre 2026 — HP e Stryker Workday di nuovo in hold
 Run Workday [47604207589](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47604207589): 429 al primo robots IQVIA (wd1, cluster fermato) e alla sitemap HP (wd5). HP e Stryker Workday tornano in hold; Stryker resta coperto dalla sitemap careers.stryker.com. Hitachi, IQVIA e Pfizer restano attivi: un altro 429 su wd1 porta l'intero cluster in hold come wd3.
 Bosch: `jobs.bosch.de` risponde 404 DEPLOYMENT_NOT_FOUND dal 3/12; 27 record restano da verificare, nuova verifica il 13/12 prima di disattivare.
