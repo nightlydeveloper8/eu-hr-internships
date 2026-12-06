@@ -160,6 +160,9 @@ def ensure_open_document(doc):
     if re.search(r'(?:vacature|vacancy|position|job|posting).{0,45}(?:niet (?:meer )?beschikbaar|niet meer open|is gesloten|is closed|has closed|has (?:now )?expired|no longer available|no longer accepting)|solliciteren.{0,25}niet meer mogelijk|offre.{0,30}(?:expiree|pourvue)|stelle.{0,30}(?:besetzt|geschlossen)', text, re.I) or re.search(
         r'\b(?:job|position|vacancy|posting)\b.{0,90}\b(?:has been filled|is already filled|is filled)\b', text, re.I):
         raise ApplicationClosed('Official application page says the posting is closed')
+    if re.search(r"\b(?:cette |l['’])?offre(?: d['’]emploi)? (?:n['’]est plus disponible|"
+                 r"est (?:cloturee|fermee|pourvue))\b", text):
+        raise ApplicationClosed('Official French posting says it is closed')
 
 
 def odoo_application(doc, source, client, title):

@@ -281,7 +281,7 @@ LOCAL_STUDENT_RULES = {
     ),
     'BE': (r"\b(?:job[ -]?etudiant|studentenjob|jobstudent|flexi[ -]?job)\b",
            r"\b(?:stage curriculaire|convention de stage|student\w* inscrit\w*|etudiant\w* inscrit\w*|ingeschreven (?:aan|bij|in) (?:een |de )?(?:hogeschool|universiteit|opleiding)|je volgt (?:een |de )?opleiding)\b"),
-    'FR': (r"\b(?:alternance|apprentissage|alternant\w*|contrat de professionnalisation)\b",
+    'FR': (r"\b(?:alternance|apprentissage|alternant\w*|stage alterne|contrat de professionnalisation)\b",
            r"\b(?:convention de stage|etudiant\w* inscrit\w*|en cours d'etudes)\b"),
     'NL': (r"\b(?:werkstudent\w*|studentenbijbaan|bijbaan|traineeship)\b",
            r"\b(?:meewerkstage|afstudeerstage|stageovereenkomst|ingeschreven|studerende|je volgt (?:een |de )?opleiding)\b"),
@@ -316,6 +316,8 @@ def student_eligibility_for_country(country, title, text='', employment=''):
     excluded, confirmed=LOCAL_STUDENT_RULES[country]
     restriction_scope=title_and_type+'. '+description if country in ('ES','PL') else title_and_type
     if re.search(excluded,restriction_scope):
+        return 'excluded'
+    if country == 'FR' and re.search(r'\bstage (?:alterne|en alternance)\b', description):
         return 'excluded'
     if explicitly_admits_enrolled_students(description) or re.search(confirmed,title_and_type+'. '+description):
         return 'confirmed'

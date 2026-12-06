@@ -368,7 +368,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                         continue
                 elif countries==['NO']:
                     eligibility=norwegian_eligibility
-            elif len(countries)==1 and source.get('agency_slug_country')==countries[0]:
+            elif len(countries)==1 and (source.get('agency_slug_country')==countries[0]
+                    or (countries[0]=='FR' and source['adapter']=='employer-sitemap')):
                 eligibility=student_eligibility_for_country(countries[0],record['title'],record['text'],record.get('employment',''))
                 if eligibility=='excluded':
                     filter_reasons['student-eligibility-excluded']+=1
@@ -383,6 +384,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
             url=allowed_url(record['url'],source); apply=allowed_url(record['apply_url'],source)
             verified=None; link_status='not-checked'; application=None; closed=False
             observation={}
+            deadline=record.get('valid_through')
             verification={'state':'incomplete','checked_at':stamp,'policy_version':2,'reason':'Verification disabled'}
             from .public_sources import PUBLIC_API_ADAPTERS
             public_api=source['adapter'] in PUBLIC_API_ADAPTERS
@@ -396,7 +398,6 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 if verified:verification['policy']='public-api-active-listing'
             elif verify and live_sitemap_detail:
                 from .verification import expired, blocked_error
-                deadline=record.get('valid_through')
                 published=record.get('published_at')
                 listing = record.get('sitemap_jobposting_cta' if sitemap_jobposting else 'sf_rmk_listing')
                 if expired(deadline,stamp):
@@ -442,6 +443,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     if listing and not closed:
                         verified=stamp;link_status='verified'
                         verification.update(state='verified',reason=listing['method'])
+                        deadline=listing.get('valid_through',deadline)
                         verification['application_reason']=str(exc)[:200]
                     else:
                         state='closed' if closed else 'blocked' if blocked_error(exc) else 'incomplete'
@@ -454,7 +456,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 report.setdefault('dynamic_ats',[]).append(dict(url=url,**observation['dynamic_ats']))
             language_text = record.get('language_text') or record['text']
             langs=workplace_languages(language_text)
-            staged.append(dict(id=stable_id(source['id'],record['external_id']),external_id=record['external_id'],source_id=source['id'],source_name=source['employer'],source_type=source['adapter'],source_posting_id=record.get('posting_identifier'),employer=record['employer'],title=record['title'],country=countries[0],countries=countries,city=record.get('city') or record['location'],url=url,apply_url=apply,**role,advertisement_language=advertisement_language(language_text, record.get('language'), page_hint=record.get('page_language')),workplace_languages=langs,language_requirements=language_summary(language_text,langs,country=countries[0] if len(countries)==1 else None),language_confidence='confirmed' if langs else 'unspecified',**extract_metadata(record['text'],record.get('work_mode')),published_at=record.get('published_at'),valid_through=application.get('valid_through') if application else record.get('valid_through'),first_discovered_at=stamp,last_seen_at=stamp,last_verified_at=verified,link_status=link_status,verification=verification,status='open' if verified else 'unverified'))
+            staged.append(dict(id=stable_id(source['id'],record['external_id']),external_id=record['external_id'],source_id=source['id'],source_name=source['employer'],source_type=source['adapter'],source_posting_id=record.get('posting_identifier'),employer=record['employer'],title=record['title'],country=countries[0],countries=countries,city=record.get('city') or record['location'],url=url,apply_url=apply,**role,advertisement_language=advertisement_language(language_text, record.get('language'), page_hint=record.get('page_language')),workplace_languages=langs,language_requirements=language_summary(language_text,langs,country=countries[0] if len(countries)==1 else None),language_confidence='confirmed' if langs else 'unspecified',**extract_metadata(record['text'],record.get('work_mode')),published_at=record.get('published_at'),valid_through=application.get('valid_through') if application else deadline,first_discovered_at=stamp,last_seen_at=stamp,last_verified_at=verified,link_status=link_status,verification=verification,status='open' if verified else 'unverified'))
             intake=observation['intake'] if 'intake' in observation else extract_intake(record['text'],text_observation['checked_at'])
             if intake:
                 provenance=dict(kind='live',checked_at=stamp) if 'intake' in observation else text_observation
