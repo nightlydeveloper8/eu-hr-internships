@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T11:02:46.906039+00:00",
+  "generated_at": "2026-12-06T17:35:49.954099+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -18,12 +18,13 @@
     "municipalities": 12,
     "municipalities_with_qualified_employers": 12,
     "configured": 12,
-    "attempted_recently": 12,
+    "attempted_recently": 11,
     "collection_states": {
       "partial": 8,
       "unconfigured": 28,
-      "discovery-incomplete": 2,
-      "collected": 2
+      "not-recently-checked": 1,
+      "collected": 2,
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "partial": 6,
@@ -177,7 +178,8 @@
       "collection_states": {
         "partial": 2,
         "unconfigured": 3,
-        "discovery-incomplete": 2
+        "not-recently-checked": 1,
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "doc-kaas-b-v",
@@ -321,7 +323,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:49.922864+00:00",
+      "last_attempt_at": "2026-12-06T17:32:05.414390+00:00",
       "public_job_records": 27,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -363,13 +365,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:52.661815+00:00",
+      "last_attempt_at": "2026-12-06T17:32:03.991317+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-landal",
-          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-marketing-en-communicatie/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -417,7 +419,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:49.542128+00:00",
+      "last_attempt_at": "2026-12-06T17:32:34.686180+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -530,13 +532,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:52.574484+00:00",
-      "public_job_records": 10,
+      "last_attempt_at": "2026-12-06T17:32:11.507444+00:00",
+      "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -724,7 +726,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:47.455359+00:00",
+      "last_attempt_at": "2026-12-06T17:32:09.549734+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1084,7 +1086,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:50.316156+00:00",
+      "last_attempt_at": "2026-12-06T17:32:10.830652+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1304,17 +1306,12 @@
       "source_ids": [
         "auto-doc-kaas-b-v"
       ],
-      "state": "discovery-incomplete",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-04T12:12:36.211728+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-doc-kaas-b-v",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "forbo-novilon",
@@ -1418,7 +1415,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:49.922864+00:00",
+      "last_attempt_at": "2026-12-06T17:32:05.414390+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1457,7 +1454,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:52.574484+00:00",
+      "last_attempt_at": "2026-12-06T17:32:11.507444+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1499,7 +1496,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:59:22.273323+00:00",
+      "last_attempt_at": "2026-12-06T17:32:39.915335+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "95dca55a4e83f8016444"
@@ -1574,7 +1571,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:59:22.273323+00:00",
+      "last_attempt_at": "2026-12-06T17:32:39.915335+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [

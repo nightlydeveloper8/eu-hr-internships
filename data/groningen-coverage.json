@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T11:02:46.803974+00:00",
+  "generated_at": "2026-12-06T17:35:49.865737+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -18,17 +18,17 @@
     "municipalities": 10,
     "municipalities_with_qualified_employers": 10,
     "configured": 7,
-    "attempted_recently": 7,
+    "attempted_recently": 5,
     "collection_states": {
       "unconfigured": 24,
-      "collected": 1,
-      "partial": 5,
-      "blocked-or-failed": 1
+      "partial": 4,
+      "not-recently-checked": 2,
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "collected": 1,
-      "partial": 5
+      "partial": 4,
+      "not-recently-checked": 2
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 1
@@ -68,8 +68,8 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "collected": 1,
-        "partial": 3
+        "partial": 3,
+        "not-recently-checked": 1
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -192,7 +192,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -213,7 +213,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "partial": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -415,14 +415,19 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "collected",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:49.542128+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-06T17:32:34.686180+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
       ],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-hanos",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "ikea-ingka-group",
@@ -456,7 +461,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:49.863667+00:00",
+      "last_attempt_at": "2026-12-06T17:32:10.600651+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -498,7 +503,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:40.680815+00:00",
+      "last_attempt_at": "2026-12-06T17:32:04.113541+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -621,17 +626,12 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-04T12:12:40.541613+00:00",
-      "public_job_records": 46,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-belsimpel-gomibo-group",
-          "message": "[{'url': 'https://jobs.werkenbijbelsimpel.nl/vacature-traineeship-management-teamleider-operations-fulltime', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "veiligheidsregio-groningen",
@@ -977,17 +977,12 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-04T12:12:10.446286+00:00",
-      "public_job_records": 2,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-de-zijlen",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "stichting-vredewold",
@@ -1056,7 +1051,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:59:18.123741+00:00",
+      "last_attempt_at": "2026-12-06T17:32:13.858188+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1429,9 +1424,9 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-06T10:58:50.329792+00:00",
+      "last_attempt_at": "2026-12-06T17:32:11.744383+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
