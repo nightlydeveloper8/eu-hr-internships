@@ -132,8 +132,8 @@ class SlowHostStateTests(unittest.TestCase):
             return dict(source_id=self.eures['id'], url=url, last_seen_at=seen, status=status)
         jobs = [job('open', self.stamp), job('unverified', self.snapshot_time, 'unverified'),
                 job('checked', self.snapshot_time), job('closed', self.snapshot_time, 'closed')]
-        self.assertEqual(eures_rechecks(jobs, self.eures['id'], {'checked': self.stamp}),
-                         ['unverified', 'checked', 'open'])
+        self.assertEqual(eures_rechecks(jobs, self.eures['id'], {'checked': self.stamp}, self.stamp),
+                         ['unverified', 'open', 'checked'])
 
     def test_consecutive_eures_runs_carry_unimported_observations(self):
         older = {
@@ -158,10 +158,13 @@ class SlowHostStateTests(unittest.TestCase):
         write(self.root/'data/catalog.json', {'jobs': jobs})
         payload = self.payload(self.eures, self.snapshot_time, [first])
         payload['parts'][0]['report']['lookup_checked_at'] = {first['url']: self.snapshot_time}
+        payload['parts'][0]['report']['query_cursor'] = 'stage rh'
         write(self.state, payload)
 
         def process(source, client, stamp, count, cache):
             self.assertEqual(source['priority_recheck_urls'], [second['url'], first['url']])
+            self.assertEqual(source['eures_mode'], 'recheck')
+            self.assertEqual(source['query_cursor'], 'stage rh')
             report = dict(id=source['id'], status='ok', checked_at=stamp, successful_rechecks=1,
                           lookup_checked_at={**source['lookup_checked_at'], second['url']: stamp})
             return dict(report=report, jobs=[dict(second, last_seen_at=stamp)], closure_eligible=[])
@@ -170,10 +173,38 @@ class SlowHostStateTests(unittest.TestCase):
               patch('collector.daily.now', return_value=self.stamp),
               patch('collector.daily.provision_files', return_value=([], [self.eures])),
               patch('collector.daily.process_source', side_effect=process)):
-            latest = collect_shard(shards=1, workers=1, eures_lane=True, eures_state=self.state)
+            latest = collect_shard(shards=1, workers=1, eures_lane=True, eures_mode='recheck', eures_state=self.state)
         part = latest['parts'][0]
         self.assertEqual({job['id'] for job in part['jobs']}, {first['id'], second['id']}, part['report'])
         self.assertEqual(part['report']['recheck_coverage']['rechecked_24h'], 2)
+
+    def test_eures_queue_covers_all_known_ids_even_after_a_missed_recheck(self):
+        from datetime import datetime, timedelta
+        from collector.daily import EURES_MAX_DURATION
+
+        clock = datetime.fromisoformat(self.stamp)
+        start = (clock - timedelta(hours=12)).isoformat()
+        jobs = [dict(source_id=self.eures['id'], status='open', url=f'https://europa.eu/{index}',
+                     first_discovered_at=start, last_seen_at=start) for index in range(346)]
+        lookups = {job['url']: (clock - timedelta(hours=age)).isoformat()
+                   for age, job in enumerate(jobs[:48], start=1)}
+        ordered = eures_rechecks(jobs, self.eures['id'], lookups, clock.isoformat())
+        overdue = {url for url, checked in lookups.items()
+                   if clock - datetime.fromisoformat(checked) > timedelta(hours=36)}
+        self.assertEqual(set(ordered[:len(overdue)]), overdue)
+        self.assertTrue(all(url not in lookups for url in ordered[len(overdue):len(overdue) + 10]))
+        capacity = self.eures['max_requests'] - 1
+        for gap in (0, 24):
+            stamp = (clock + timedelta(hours=gap)).isoformat()
+            due = eures_rechecks(jobs, self.eures['id'], lookups, stamp)[:capacity]
+            lookups.update(dict.fromkeys(due, stamp))
+        end = clock + timedelta(hours=24) + EURES_MAX_DURATION
+        report = dict(id=self.eures['id'], lookup_checked_at=lookups, checked_at=end.isoformat(),
+                      successful_rechecks=0, last_recheck_run=dict(checked_at=stamp, successful_rechecks=capacity))
+        metrics = eures_recheck_metrics(jobs, report, end.isoformat())
+        self.assertEqual(metrics['rechecked_48h'], metrics['known'])
+        self.assertEqual(metrics['overdue_open'], 0)
+        self.assertEqual(metrics['estimated_daily_capacity'], 2 * capacity)
 
     def test_eures_coverage_windows_and_alert_inputs(self):
         report = {'id': self.eures['id'], 'checked_at': self.stamp, 'successful_rechecks': 1,

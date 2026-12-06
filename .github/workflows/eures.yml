@@ -1,9 +1,15 @@
 name: EURES collection
 on:
   schedule:
-    - cron: '17 16 * * *'
-    - cron: '17 4 * * *'
+    - cron: '17 1,13 * * *'
+    - cron: '17 9,21 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: EURES collection mode
+        type: choice
+        options: [recheck, search]
+        default: recheck
 permissions:
   contents: read
   actions: read
@@ -17,6 +23,7 @@ jobs:
     timeout-minutes: 60
     env:
       COLLECTOR_RUN_ID: ${{ github.run_id }}/${{ github.run_attempt }}
+      EURES_MODE: ${{ inputs.mode || (github.event.schedule == '17 9,21 * * *' && 'search' || 'recheck') }}
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
@@ -24,18 +31,20 @@ jobs:
         with:
           python-version: '3.12'
       - name: Retrieve the latest completed EURES snapshot
-        continue-on-error: true
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           run_id=$(gh run list --workflow eures.yml --branch main --status success --limit 20 \
-            --json databaseId,updatedAt --jq 'max_by(.updatedAt) | .databaseId // empty')
+            --json databaseId,updatedAt \
+            --jq 'map(select((.updatedAt | fromdateiso8601) > now - 172800)) | max_by(.updatedAt) | .databaseId // empty')
           if [ -n "$run_id" ]; then
             gh run download "$run_id" --name eures-state --dir .staging/eures-previous
           fi
-      - name: Recheck known vacancies and discover HR internships
-        run: python -m collector.daily collect --shards 1 --workers 1 --eures-lane --eures-state .staging/eures-previous/state.json --output .staging/eures/state.json
+      - name: Collect EURES snapshot
+        run: |
+          python -m collector.daily collect --shards 1 --workers 1 --eures-lane --eures-mode "$EURES_MODE" \
+            --eures-state .staging/eures-previous/state.json --output .staging/eures/state.json
       - uses: actions/upload-artifact@v4
         with:
           name: eures-state
@@ -45,5 +54,8 @@ jobs:
           retention-days: 3
       - name: Report coverage
         run: |
-          jq -r '.parts[].report | "EURES: \(.requests) requests, \(.duration_seconds)s, \(.open_observations) open observations" + (.recheck_coverage | tostring)' \
-            .staging/eures/state.json >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.parts[].report |
+            "EURES \(.eures_mode): \(.requests) requests, \(.bytes_read) bytes, \(.duration_seconds)s, \(.open_observations) open observations",
+            "Queries executed: \((.queries_executed // []) | length); rotation cursor: \(.query_cursor // "-")",
+            (.query_coverage | tostring),
+            (.recheck_coverage | tostring)' .staging/eures/state.json >> "$GITHUB_STEP_SUMMARY"

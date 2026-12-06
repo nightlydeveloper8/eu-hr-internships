@@ -26,17 +26,11 @@ Fonti mai considerate, per vincolo del progetto: LinkedIn, Indeed e qualsiasi ac
 
 ## EURES (`eures-search`)
 
-- **Raccolta**:
-  1. Tutte le offerte che i servizi nazionali hanno codificato come *internship* (~870).
-  2. 164 ricerche a coppie (termine di stage + termine HR) generate da `data/hr-vocabulary.json` in 22 lingue, a partire dalle lingue con più annunci. Ogni coppia va avanti di pagina, fino a 3 pagine, solo se la pagina precedente ha portato nuovi stage HR.
-  3. Se resta tempo, le 22 ricerche combinate per lingua.
-
-  Le pagine sono da 50 risultati, con la pausa di 10 secondi imposta dal robots.txt: circa 35-40 minuti al giorno, su un budget di 45. A budget esaurito la fonte si ferma e conserva quanto raccolto (stato "parziale").
-
-  **Validazione dal vivo del 18/11/2026**: la ricerca combinata trovava 82 stage HR in italiano e 91 in tedesco; le coppie ne trovano 96 e 108. La combinata ne perdeva il 17-18%, mentre ne aggiungeva solo 2-3 che alle coppie sfuggivano: per questo si eseguono entrambe, coppie prima.
+- **Ricerca**. Due run al giorno con budget separato da quello dei lookup. Le 157 coppie (termine di stage + termine HR) derivano da `data/hr-vocabulary.json`. Il cursore assegna 23 prime pagine per run, poi la resa degli ultimi sette giorni ordina le coppie produttive ancora da eseguire in giornata. Seguono il filtro globale `internship` (fino a 30 pagine) e le pagine successive delle coppie selezionate (fino a tre pagine totali per coppia). Ogni pagina contiene fino a 50 risultati. Il collector conserva le osservazioni a budget esaurito.
+- **Cadenza**. La pausa su `europa.eu` resta di almeno 10 secondi per richiesta. Il job limita la ricerca a 110 operazioni o 20 minuti e la riverifica a 270 operazioni o 45 minuti. Cron, rotazione e risultati di staging nel [dossier del 6 dicembre](eures-search-budget-2026-12.md).
 - **Classificazione**: la stessa usata per le altre fonti. Se il servizio nazionale ha codificato l'offerta come *internship*, quel codice vale come segnale di stage, ma il titolo deve comunque essere HR.
 - **Paesi**: quelli indicati da EURES (`EL` → GR). Il luogo è il nome NUTS da `data/geography.json`. Dalla Fase 4 gli annunci in Svizzera entrano nel catalogo (luogo: grandi regioni e cantoni NUTS 2024); Norvegia, Islanda e Liechtenstein restano fuori ambito. Il Regno Unito non è in EURES.
-- **Chiusura**: l'assenza dai risultati non chiude mai un annuncio. Fino a 40 annunci noti per esecuzione vengono ricontrollati singolarmente; un 404 li chiude.
+- **Riverifica e chiusura**. Due run al giorno controllano i dettagli delle vacancy note, a partire dalle verifiche oltre le 36 ore, poi dalle vacancy ancora prive di lookup e infine dalle verifiche più vecchie. La chiusura EURES richiede un HTTP 404 sul lookup della singola vacancy.
 - **Dati personali**: i contatti (nomi, email, telefoni) della scheda di dettaglio non vengono mai letti nel record, e il testo viene ripulito. Se il servizio nazionale non trasmette il nome del datore di lavoro (es. UWV), si mostra "Employer not disclosed (see EURES advertisement)".
 - **Datore di lavoro negli annunci ripresi dal web** (UWV): se manca il campo datore ma la pagina riportata inizia con "<Nome> logo" e il nome si ripete nel testo, si usa quel nome; i nomi di bacheche (Indeed, LinkedIn, werk.nl…) sono esclusi.
 - **Lingua dell'annuncio**: l'etichetta di lingua di EURES è quella predefinita del servizio nazionale (UWV etichetta come olandesi anche gli annunci in inglese). Se il testo è chiaramente in un'altra lingua, vale la lettura del testo (marcata come stima).

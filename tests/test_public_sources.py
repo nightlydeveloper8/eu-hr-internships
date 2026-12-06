@@ -3,6 +3,7 @@ import io
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
@@ -370,6 +371,90 @@ class PublicApiVerificationRuleTests(unittest.TestCase):
 
 
 class EuresBudgetTests(unittest.TestCase):
+    def test_search_rotation_covers_the_configured_queries_in_seven_batches(self):
+        from collector.public_sources import EURES_PAIR_QUERIES
+
+        class EmptySearch(FakeEuresClient):
+            def post_json(self, url, payload):
+                self.posts.append(payload)
+                return {'jvs': []}
+
+        day = datetime(2026, 12, 6, 9, 17, tzinfo=timezone.utc)
+        history, cursor, visited = [], None, []
+        for offset in range(7):
+            client = EmptySearch()
+            rows = collect(eures_source(
+                eures_mode='search', queries=EURES_PAIR_QUERIES, query_cursor=cursor,
+                query_yield_history=history, collection_stamp=(day + timedelta(days=offset)).isoformat(),
+                known_job_urls=['https://europa.eu/eures/portal/jv-se/jv-details/known'],
+            ), client)
+            cursor, history = rows.stats['query_cursor'], rows.stats['query_yield_history']
+            visited.extend(post['keywords'][0]['keyword'] for post in client.posts if post['keywords'])
+            self.assertEqual(client.gets, [])
+            self.assertEqual(rows.stats['verified_closed_urls'], [])
+            self.assertFalse(rows.stats['closure_complete'])
+        self.assertEqual(tuple(visited[:len(EURES_PAIR_QUERIES)]), EURES_PAIR_QUERIES)
+        self.assertEqual(rows.stats['query_coverage']['reached_7d'], len(EURES_PAIR_QUERIES))
+
+    def test_search_resumes_after_budget_and_adds_daily_winners_in_rank_order(self):
+        from collector.runtime import CollectionBudgetExceeded
+
+        class Search(FakeEuresClient):
+            def __init__(self, budget=100):
+                super().__init__()
+                self.budget = budget
+
+            def post_json(self, url, payload):
+                if len(self.posts) >= self.budget:
+                    raise CollectionBudgetExceeded('Request budget exhausted')
+                self.posts.append(payload)
+                if payload['page'] == 1 and payload['keywords']:
+                    return {'jvs': [EURES_PAGE['jvs'][0]] * 50}
+                return {'jvs': []}
+
+        queries = [f'placement {i}' for i in range(14)]
+        history = [dict(checked_at='2026-12-05T09:17:00Z', queries={
+            queries[-2]: [2, 1], queries[-1]: [1, 2],
+        })]
+        source = eures_source(eures_mode='search', queries=queries, query_yield_history=history,
+                              known_job_urls=['https://europa.eu/eures/portal/jv-se/jv-details/QkUtSFItMQ?lang=en'],
+                              collection_stamp='2026-12-06T09:17:00Z')
+        first = collect(source, Search(budget=1)).stats
+        self.assertEqual(first['queries_executed'], queries[:1])
+        self.assertEqual(first['query_cursor'], first['budget_stopped_at'])
+        second = collect(dict(source, query_cursor=first['query_cursor'],
+                              query_yield_history=first['query_yield_history']), Search()).stats
+        self.assertEqual(second['queries_executed'], queries[1:3] + queries[-2:][::-1] +
+                         ['positionOffering=internship'])
+        self.assertEqual(second['query_coverage']['productive_remaining_today'], 0)
+        later = collect(dict(source, query_cursor=second['query_cursor'],
+                             query_yield_history=second['query_yield_history'],
+                             collection_stamp='2026-12-06T21:17:00Z'), Search()).stats
+        self.assertEqual(later['queries_executed'], queries[3:5] + ['positionOffering=internship'])
+
+    def test_dedicated_recheck_closes_only_404_and_ignores_combined_reserve(self):
+        class Recheck(FakeEuresClient):
+            def json(self, url):
+                if '/ERROR?' in url:
+                    self.gets.append(url)
+                    raise HTTPError(url, 503, 'Unavailable', None, None)
+                return super().json(url)
+
+        active = {'id': 'OK', 'preferredLanguage': 'nl',
+                  'jvProfiles': {'nl': {'title': 'Stage HR', 'locations': [{'countryCode': 'BE'}]}}}
+        known = ['https://europa.eu/eures/portal/jv-se/jv-details/' + identifier + '?lang=en'
+                 for identifier in ('ERROR', 'OK', 'GONE')]
+        client = Recheck({'OK': active})
+        rows = collect(eures_source(eures_mode='recheck', priority_recheck_urls=known,
+                                    priority_recheck_limit=2, query_cursor='HR intern',
+                                    collection_stamp='2026-12-06T01:17:00Z'), client)
+        self.assertEqual(client.posts, [])
+        self.assertEqual(len(client.gets), 4)  # Only the 503 is retried.
+        self.assertEqual(rows.stats['verified_closed_urls'], [known[-1]])
+        self.assertEqual(set(rows.stats['lookup_checked_at']), set(known[1:]))
+        self.assertEqual(rows.stats['query_cursor'], 'HR intern')
+        self.assertEqual([row['external_id'] for row in rows], ['OK'])
+
     def test_budget_exhaustion_keeps_collected_records_as_partial(self):
         from collector.runtime import CollectionBudgetExceeded
 
