@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 6 dicembre 2026 — HP e Stryker Workday di nuovo in hold
+Run Workday [47604207589](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47604207589): 429 al primo robots IQVIA (wd1, cluster fermato) e alla sitemap HP (wd5). HP e Stryker Workday tornano in hold; Stryker resta coperto dalla sitemap careers.stryker.com. Hitachi, IQVIA e Pfizer restano attivi: un altro 429 su wd1 porta l'intero cluster in hold come wd3.
+Bosch: `jobs.bosch.de` risponde 404 DEPLOYMENT_NOT_FOUND dal 3/12; 27 record restano da verificare, nuova verifica il 13/12 prima di disattivare.
+
 ## 5 dicembre 2026 — Correzione `Client.check()` nella raccolta mirata
 `python -m collector.pipeline --sources` falliva sulle fonti universal-employer perché il `Client` senza budget non esponeva `check()`. Aggiunto un `check()` neutro; `BudgetClient` continua a far rispettare i limiti e il rilevamento dei client limitati resta invariato.
 Test nuovi in `tests/test_client_check.py`; 727 test Python 3.12, 61 Node, valutazione, copertura, build e provisioning idempotente superati.
