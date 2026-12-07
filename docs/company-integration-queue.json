@@ -822,8 +822,12 @@
     ],
     "state": "integration-required",
     "career_url": "https://accedia.com/careers/job-openings",
-    "source_ids": [],
-    "access_blocks": [],
+    "source_ids": [
+      "cee-recruitee-accedia"
+    ],
+    "access_blocks": [
+      "Read-only public feed; no HR internship identified in this snapshot. No application-path verification."
+    ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
@@ -932,6 +936,24 @@
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
+    "company_id": "adecco",
+    "name": "Adecco",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://jobs.nl.adecco.com/openjob/a0wWy000000bW49IAE/apply",
+    "source_ids": [
+      "auto-adecco",
+      "held-adecco-it-jobposting",
+      "held-adecco-es-jobposting"
+    ],
+    "access_blocks": [
+      "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "adient",
@@ -10034,8 +10056,12 @@
     ],
     "state": "integration-required",
     "career_url": "https://careers.flintgrp.com/",
-    "source_ids": [],
-    "access_blocks": [],
+    "source_ids": [
+      "cee-sf-rmk-flintgroup"
+    ],
+    "access_blocks": [
+      "Staging: 27 sitemap jobs, zero HR internship slug candidates; one non-HR JobPosting detail sampled. Slug filtering is incomplete; no application verification."
+    ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
@@ -12764,20 +12790,6 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
-    "company_id": "hanos",
-    "name": "HANOS",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "collection-review-required",
-    "career_url": "https://www.werkenbijhanos.nl/werkgebieden/HR",
-    "source_ids": [
-      "auto-hanos"
-    ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
     "company_id": "havi",
     "name": "HAVI",
     "candidate_countries": [
@@ -13327,8 +13339,12 @@
     ],
     "state": "integration-required",
     "career_url": "https://helprise.eu/careers",
-    "source_ids": [],
-    "access_blocks": [],
+    "source_ids": [
+      "held-traffit-helprise"
+    ],
+    "access_blocks": [
+      "Platform and employer terms reviewed in docs/pl-ats-erecruiter-traffit-2026-12.md. Replay: 43 publications, zero eligible HR internships; no absence-based closure."
+    ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
@@ -17123,6 +17139,24 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
+    "company_id": "l-oreal",
+    "name": "L’Oréal",
+    "candidate_countries": [
+      "FR"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://careers.loreal.com/",
+    "source_ids": [
+      "discovery-fr",
+      "auto-l-oreal",
+      "sitemap-careers-loreal-com"
+    ],
+    "access_blocks": [
+      "Homepage candidate: HTTP validation report is separate. API/terms/robots extraction review required before enabling. No listings collected."
+    ],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "m-g-biscotteria-veneziana-s-r-l",
     "name": "M.G. Biscotteria Veneziana S.R.L.",
     "candidate_countries": [
@@ -19748,8 +19782,12 @@
     ],
     "state": "integration-required",
     "career_url": "https://www.onemobility-group.com/careers/",
-    "source_ids": [],
-    "access_blocks": [],
+    "source_ids": [
+      "cee-recruitee-one-mobility-group"
+    ],
+    "access_blocks": [
+      "Read-only public feed; no HR internship identified in this snapshot. No application-path verification."
+    ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
@@ -23351,8 +23389,12 @@
     ],
     "state": "integration-required",
     "career_url": "https://soflab.traffit.com/career/",
-    "source_ids": [],
-    "access_blocks": [],
+    "source_ids": [
+      "held-traffit-soflab"
+    ],
+    "access_blocks": [
+      "Platform and employer terms reviewed in docs/pl-ats-erecruiter-traffit-2026-12.md. Replay: 20 publications, zero eligible HR internships; no absence-based closure."
+    ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
@@ -31232,8 +31274,12 @@
     ],
     "state": "integration-required",
     "career_url": "https://kariera.onwelo.com/",
-    "source_ids": [],
-    "access_blocks": [],
+    "source_ids": [
+      "cee-teamtailor-onwelo"
+    ],
+    "access_blocks": [
+      "Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification."
+    ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
@@ -31451,24 +31497,6 @@
       "recruitee-batch-abrio"
     ],
     "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
-    "company_id": "adecco",
-    "name": "Adecco",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "collecting",
-    "career_url": "https://jobs.nl.adecco.com/openjob/a0wWy000000bW49IAE/apply",
-    "source_ids": [
-      "auto-adecco",
-      "held-adecco-it-jobposting",
-      "held-adecco-es-jobposting"
-    ],
-    "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
@@ -31883,6 +31911,20 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
+    "company_id": "hanos",
+    "name": "HANOS",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collecting",
+    "career_url": "https://www.werkenbijhanos.nl/werkgebieden/HR",
+    "source_ids": [
+      "auto-hanos"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "haitsma-beton",
     "name": "Haitsma Beton",
     "candidate_countries": [
@@ -32030,24 +32072,6 @@
       "employer-sitemap-leyton"
     ],
     "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
-    "company_id": "l-oreal",
-    "name": "L’Oréal",
-    "candidate_countries": [
-      "FR"
-    ],
-    "state": "collecting",
-    "career_url": "https://careers.loreal.com/",
-    "source_ids": [
-      "discovery-fr",
-      "auto-l-oreal",
-      "sitemap-careers-loreal-com"
-    ],
-    "access_blocks": [
-      "Homepage candidate: HTTP validation report is separate. API/terms/robots extraction review required before enabling. No listings collected."
-    ],
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
