@@ -225,7 +225,7 @@ EURES_OFFERING_MAX_PAGES = 30
 # keeps producing new HR internships. Recall aids only: classification and an
 # explicit country still decide inclusion.
 EURES_LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl', 'pt', 'pl', 'sv', 'da', 'no', 'fi', 'cs', 'sk', 'sl', 'hr',
-                   'hu', 'ro', 'bg', 'el', 'et', 'lv', 'lt')
+                   'hu', 'ro', 'bg', 'el', 'et', 'lv', 'lt', 'ga', 'mt')
 EURES_EMPTY_PAGES = 2  # stop after this many consecutive pages without new HR internships
 
 
@@ -242,8 +242,8 @@ def eures_pair_queries():
         pairs.extend(p + ' ' + h for p in placements for h in hr_terms)
     unique = {}
     for query in pairs:
-        key = fold(query)
-        if not EURES_EXCLUDED_SEARCH_TERMS.search(key):
+        key = query.casefold()
+        if not EURES_EXCLUDED_SEARCH_TERMS.search(fold(query)):
             unique.setdefault(key, query)
     return tuple(unique.values())
 
@@ -546,11 +546,11 @@ def eures_records(source, client):
     rotation_attempts = 0
     productive_due = set()
     if mode == 'search':
-        # Seven successful batches suffice even with one of the two daily runs missing.
+        # Walk the whole rotation until the request budget stops it; the cursor
+        # persists, so the next search resumes where this one ended.
         rotation = rotate_eures_queries(queries, cursor)
-        batch_size = (len(rotation) + 6) // 7
         continuations = {}
-        for index, query in enumerate(rotation[:batch_size]):
+        for index, query in enumerate(rotation):
             pages = title_pages(query)
             guarded(query, pages, first_page_only=True)
             if budget_stop:

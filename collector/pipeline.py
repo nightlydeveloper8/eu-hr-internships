@@ -258,7 +258,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
             partial_sources.add(source['id']);report['bulk_disappearance_quarantined']=True
             report['error']='Large inventory reduction; new valid matches accepted, absence-based closure disabled pending review'
         report['collected']=len(records)
-        staged=[];page_errors=[];inspected=[];filter_reasons=Counter();verified_closed_urls=set(inventory_stats.get('verified_closed_urls',[]))
+        staged=[];page_errors=[];inspected=[];filter_reasons=Counter();rejected_titles=[];verified_closed_urls=set(inventory_stats.get('verified_closed_urls',[]))
         ineligible_italian_urls=set()
         ineligible_student_urls=set()
         agency_sitemap=cache and source['adapter']=='employer-sitemap' and (source.get('italian_agency_slug_triage') or source.get('agency_slug_country'))
@@ -343,6 +343,9 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
             countries=record_countries(record)
             if not role or not countries:
                 filter_reasons['not-hr-student-role' if not role else 'hr-candidate-without-country']+=1
+                if not role and len(rejected_titles)<40:
+                    # Bounded audit sample: titles only, no description or contact data.
+                    rejected_titles.append(str(record.get('title',''))[:120])
                 continue
             eligibility=None
             if live_sitemap_detail or traffit:
@@ -496,7 +499,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         current.extend(staged); successful.add(source['id'])
         if page_errors or inventory_stats.get('status','ok')!='ok':partial_sources.add(source['id'])
         if not bulk_disappearance and not page_errors and inventory_stats.get('closure_complete',inventory_stats.get('complete',True)) and source['adapter'] not in ('employer-sitemap','employer-index','sf-rmk'):closure_eligible.add(source['id'])
-        report.update(status='partial' if source['id'] in partial_sources else 'ok',candidate_filter_reasons=dict(filter_reasons),matching=len(staged),verification_states=dict(Counter(j['verification']['state'] for j in staged)),observed_countries=sorted({c for r in inspected for c in record_countries(r)}),records_inspected=len(inspected),page_failures=len(page_errors),page_errors=page_errors[:30],page_errors_truncated=len(page_errors)>30)
+        report.update(status='partial' if source['id'] in partial_sources else 'ok',candidate_filter_reasons=dict(filter_reasons),rejected_title_sample=rejected_titles,matching=len(staged),verification_states=dict(Counter(j['verification']['state'] for j in staged)),observed_countries=sorted({c for r in inspected for c in record_countries(r)}),records_inspected=len(inspected),page_failures=len(page_errors),page_errors=page_errors[:30],page_errors_truncated=len(page_errors)>30)
         report.update(inventory_stats)
         if source.get('retry_transient_reads') or source.get('slow_collection_lane'):
             report['detail_attempts']=detail_attempts

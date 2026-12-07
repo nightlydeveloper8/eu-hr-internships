@@ -108,6 +108,23 @@ def recovery_due(last, markers, now):
     return not any(parse(marker.removeprefix('<!-- dispatch collect ').removesuffix(' -->')) >= last for marker in markers)
 
 
+def eures_recovery(reports, runs, markers, now):
+    """Choose one stale mode; successful artifact reports are the evidence of a run."""
+    if any(run.get('status') != 'completed' for run in runs):
+        return None
+    due = []
+    for mode in ('recheck', 'search'):
+        last = max((stamp for stamp, report in reports if report.get('eures_mode') == mode), default=None)
+        if last is not None and now - last <= 14 * HOUR:
+            continue
+        dispatched = [parse(match.group(1)) for marker in markers
+                      if (match := re.fullmatch(r'<!-- dispatch eures ' + mode + r' ([^ ]+) -->', marker))]
+        if any(last is None or stamp >= last for stamp in dispatched):
+            continue
+        due.append((last or dt.datetime.min.replace(tzinfo=UTC), mode))
+    return min(due)[1] if due else None
+
+
 def gh(*args):
     return subprocess.check_output(['gh', *args], text=True)
 
@@ -122,6 +139,18 @@ def sync_issue(repo, title, lines, issues):
             gh('api', '--method', 'POST', f'repos/{repo}/issues', '-f', f'title={title}', '-f', f'body={body}')
     elif found and found[0].get('state', 'open') == 'open':
         gh('api', '--method', 'PATCH', f'repos/{repo}/issues/{found[0]["number"]}', '-f', 'state=closed')
+
+
+def dispatch_eures(repo, reports, runs, markers, now, lines, issues, link):
+    mode = eures_recovery(reports, runs, markers, now)
+    if not mode:
+        return False
+    marker = f'<!-- dispatch eures {mode} {now.isoformat()} -->'
+    markers.append(marker)
+    lines.extend([f'- Avvio di recupero EURES {mode} richiesto.', *markers, f'Run: {link}'])
+    sync_issue(repo, TITLES['runs'], lines, issues)
+    gh('workflow', 'run', 'eures.yml', '--repo', repo, '--ref', 'main', '-f', f'mode={mode}')
+    return True
 
 
 def main():
@@ -157,7 +186,7 @@ def main():
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps({'snapshots': snapshots}))
     source_lines = source_alerts(sources, catalog, snapshots, now)
-    runs = {wf: json.loads(gh('run', 'list', '--repo', repo, '--workflow', wf, '--branch', 'main', '--limit', '100', '--json', 'databaseId,createdAt,event,conclusion')) for wf in SLOTS}
+    runs = {wf: json.loads(gh('run', 'list', '--repo', repo, '--workflow', wf, '--branch', 'main', '--limit', '100', '--json', 'databaseId,createdAt,event,conclusion,status')) for wf in SLOTS}
     reports = []
     artifacts_complete = True
     with tempfile.TemporaryDirectory() as directory:
@@ -190,11 +219,11 @@ def main():
     # Dispatch only once per missing slot: persist the marker before the API call.
     existing = next((i for i in issues if i['title'] == TITLES['runs'] and not i.get('pull_request')), None)
     old_body = (existing or {}).get('body') or ''
-    markers = re.findall(r'<!-- dispatch collect [^>]+ -->', old_body)
+    markers = re.findall(r'<!-- dispatch (?:collect|eures (?:search|recheck)) [^>]+ -->', old_body)
     # A slot can age past 26h after leaving the 24h reporting window: inspect the previous day too.
     all_collect = runs['collect.yml']
     last = max((parse(r['createdAt']) for r in all_collect), default=None)
-    if recovery_due(last, markers, now):
+    if recovery_due(last, [m for m in markers if m.startswith('<!-- dispatch collect ')], now):
         today = dt.datetime.combine(now.date(), dt.time(6, 17), UTC)
         slot = today if today <= now else today - 24 * HOUR
         marker = f'<!-- dispatch collect {slot.isoformat()} -->'
@@ -202,6 +231,8 @@ def main():
         lines.extend([f'- Avvio di recupero collect richiesto per {slot.isoformat()}.', *markers, f'Run: {link}'])
         sync_issue(repo, TITLES['runs'], lines, issues)
         gh('workflow', 'run', 'collect.yml', '--repo', repo, '--ref', 'main')
+        return
+    if artifacts_complete and dispatch_eures(repo, reports, runs['eures.yml'], markers, now, lines, issues, link):
         return
     if lines:
         lines.extend(markers + [f'Run: {link}'])
