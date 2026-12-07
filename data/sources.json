@@ -54142,7 +54142,7 @@
     "company_id": "amac-nl",
     "employer": "Amac",
     "adapter": "recruitee",
-    "enabled": false,
+    "enabled": true,
     "feed_format": "recruitee-public-xml",
     "application_check": "recruitee-linked",
     "feed_url": "https://werkenbijamac.nl/api/feeds/offers.xml",
@@ -54160,9 +54160,20 @@
     "reviewed_public_mirrors": {
       "2828451": "https://europa.eu/eures/portal/jv-se/jv-details/NjBhZTRlNTctZmQ3Ni0wODhhLWUwNjMtNjg5M2IyMGFhM2M1IDQy?lang=en"
     },
-    "permission_basis": "Public employer XML and vacancy-specific form GET; reviewed host and runtime robots.",
-    "reviewed_on": "2026-11-22",
-    "status": "pending-integration-and-rollout-approval"
+    "permission_basis": "Feed XML pubblico documentato da Tellent e privacy Amac già esaminati. Il robots e il feed del tenant sono stati riletti.",
+    "reviewed_on": "2026-12-07",
+    "status": "pending-integration-and-rollout-approval",
+    "access_review": "allowed",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). Mantiene l’ID esistente e l’alias EURES rivisto. Il feed ripubblica lo stage già presente su EURES. Vacancy e modulo same-ID da riverificare.",
+    "review_urls": [
+      "https://werkenbijamac.nl/robots.txt",
+      "https://werkenbijamac.nl/",
+      "https://docs.recruitee.com/reference/authentication-1",
+      "https://recruitee.com/terms",
+      "https://www.amac.nl/privacy-policy",
+      "https://werkenbijamac.nl/api/feeds/offers.xml"
+    ],
+    "collection_delay": 2.0
   },
   {
     "id": "held-synergie-it-jobposting",
@@ -55946,22 +55957,32 @@
     "id": "held-sitemap-jobposting-jobs-bechtle-com",
     "adapter": "sitemap-jobposting",
     "employer": "Bechtle",
-    "career_url": "https://jobs.bechtle.com",
+    "career_url": "https://jobs.bechtle.com/",
     "allowed_hosts": [
       "jobs.bechtle.com"
     ],
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "access_review": "allowed",
-    "permission_basis": "Revisione esterna dei termini del 24 novembre 2026 confermata dal maintainer. Solo robots, sitemap e annunci pubblici consentiti.",
-    "reviewed_on": "2026-11-24",
-    "review_notes": "Percorso pubblico ammesso dal maintainer. Robots e crawl delay verificati a ogni raccolta.",
+    "permission_basis": "Revisione del 24 novembre confermata dal maintainer per robots, sitemap e annunci pubblici del portale. Sitemap pubblica riletta.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). Ricollegato al datore esistente. Il dettaglio campionato ha risposto 302 a budget esaurito. I titoli DE e NL della sitemap sono segnali.",
     "collection_seconds": 120,
-    "collection_delay": 2,
+    "collection_delay": 2.0,
     "max_requests": 90,
     "replaces_source_ids": [],
     "collection_lot": "CORPORATE-SITEMAP-TERMS",
-    "status": "migration-review-required"
+    "status": "migration-review-required",
+    "company_id": "bechtle",
+    "target_countries": [
+      "DE",
+      "NL"
+    ],
+    "review_urls": [
+      "https://jobs.bechtle.com/robots.txt",
+      "https://jobs.bechtle.com/",
+      "https://jobs.bechtle.com/sitemap.xml",
+      "https://www.bechtle.com/impressum"
+    ]
   },
   {
     "id": "held-sitemap-jobposting-www-jobs-fraport-com",
@@ -57074,12 +57095,12 @@
     "employer": "BorgWarner",
     "adapter": "workday",
     "enabled": false,
-    "collection_activation_hold": true,
     "career_url": "https://borgwarner.wd5.myworkdayjobs.com/borgwarner_careers",
     "allowed_hosts": [
       "borgwarner.wd5.myworkdayjobs.com"
     ],
     "target_countries": [
+      "LU",
       "PT"
     ],
     "workday_site": "borgwarner_careers",
@@ -57087,16 +57108,18 @@
     "collection_delay": 2.0,
     "max_requests": 12,
     "access_review": "allowed",
-    "reviewed_on": "2026-12-02",
-    "permission_basis": "Employer career and corporate review found no explicit prohibition on automated public sitemap and JobPosting reads. The slow replay robots check advertised and permitted the exact same-host board sitemap.",
-    "review_notes": "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+    "reviewed_on": "2026-12-07",
+    "permission_basis": "Termini corporate già rivisti per la sitemap pubblica esatta. Robots e sitemap pubblica riletti sul tenant Workday wd5.",
+    "review_notes": "Kept in hold on 2026-12-07: Workday wd5 returned 429 on 2026-12-06 (HP). La sitemap letta contiene 100 URL. Lo slug HR selezionato è negli Stati Uniti. Il campione non attesta l’inventario europeo né una candidatura.",
     "review_urls": [
       "https://borgwarner.wd5.myworkdayjobs.com/robots.txt",
+      "https://borgwarner.wd5.myworkdayjobs.com/borgwarner_careers",
       "https://borgwarner.wd5.myworkdayjobs.com/BorgWarner_Careers/siteMap.xml",
       "https://www.borgwarner.com/careers/job-search",
       "https://www.borgwarner.com/terms-of-use"
     ],
-    "status": "held-workday-monitoring"
+    "status": "held-workday-monitoring",
+    "collection_activation_hold": true
   },
   {
     "id": "held-workday-airliquidehr",
@@ -57876,7 +57899,7 @@
       "staffpoint"
     ],
     "adapter": "employer-index",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://www.staffpoint.fi/tyopaikat",
     "index_urls": [
       "https://www.staffpoint.fi/tyopaikat"
@@ -57890,17 +57913,21 @@
     ],
     "max_requests": 12,
     "collection_seconds": 45,
-    "collection_delay": 2,
+    "collection_delay": 2.0,
     "report_index_scope": true,
     "inventory_scope_complete": false,
-    "collection_activation_hold": true,
     "collection_lot": "AGENZIE-NORD-EST",
     "status": "reviewed-hold",
     "access_review": "allowed",
-    "reviewed_on": "2026-12-03",
-    "permission_basis": "Robots permits /tyopaikat and its job details; no explicit automated access clause found in the accessible footer examined. https://www.staffpoint.fi/robots.txt",
-    "review_notes": "Index covers only the first public listing page; the sitemap contains no vacancy detail URLs. Staging 12 GET, 2922275 bytes, 24.19 s, 10 links and 0 HR matches, partial with one 404. No complete vacancy coverage.",
-    "staffing_agency": true
+    "reviewed_on": "2026-12-07",
+    "permission_basis": "Revisione dei termini del 3 dicembre riutilizzata. Il robots, l’indice pubblico e un dettaglio JobPosting dello stesso host sono stati riletti.",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). L’indice rende disponibile solo la prima pagina. Una scheda tecnica campionata non è uno stage HR. Nessuna chiusura per assenza.",
+    "staffing_agency": true,
+    "review_urls": [
+      "https://www.staffpoint.fi/robots.txt",
+      "https://www.staffpoint.fi/tyopaikat",
+      "https://www.staffpoint.fi/tyopaikat/avoin-haku-asiantuntijatehtaviin-bEpoD3"
+    ]
   },
   {
     "id": "held-uniflex-se",
@@ -58119,5 +58146,262 @@
     "review_notes": "Read-only public feed; no HR internship identified in this snapshot. No application-path verification.",
     "status": "reviewed-disabled",
     "documentation_url": "https://docs.recruitee.com/reference/offers"
+  },
+  {
+    "adapter": "employer-sitemap",
+    "sitemaps": [
+      "https://talents.refashion.fr/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://talents\\.refashion\\.fr/jobs/\\d+-[^/?]+/?$",
+    "url_slug_prefilter": true,
+    "require_employer_identity": true,
+    "published_listing_platform": "teamtailor",
+    "allowed_hosts": [
+      "talents.refashion.fr"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-refashion",
+    "company_id": "refashion",
+    "employer": "Refashion",
+    "enabled": true,
+    "career_url": "https://talents.refashion.fr/jobs",
+    "target_countries": [
+      "FR"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Mentions légales del tenant consultate. La sitemap Teamtailor pubblica gli URL delle vacancy e il robots consente i percorsi esaminati.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). L’indice e la sitemap mostrano un titolo di stage RH. Il dettaglio non è stato letto entro il tetto di quattro GET.",
+    "review_urls": [
+      "https://talents.refashion.fr/robots.txt",
+      "https://talents.refashion.fr/jobs",
+      "https://talents.refashion.fr/sitemap.xml",
+      "https://talents.refashion.fr/pages/mentions-legales",
+      "https://talents.refashion.fr/jobs.rss"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
+  },
+  {
+    "adapter": "employer-index",
+    "index_urls": [
+      "https://jobs.denys.com/nl/jobs"
+    ],
+    "job_url_pattern": "^https://jobs\\.denys\\.com/nl/jobs/\\d+-[^/?]+/?$",
+    "report_index_scope": true,
+    "inventory_scope_complete": false,
+    "require_employer_identity": true,
+    "allowed_hosts": [
+      "jobs.denys.com"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-denys",
+    "company_id": "denys",
+    "employer": "DENYS NV",
+    "enabled": true,
+    "career_url": "https://jobs.denys.com/nl/jobs",
+    "target_countries": [
+      "BE"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Disclaimer corporate e privacy del tenant consultati per l’indice careers; Teamtailor documenta l’accesso alle pagine pubbliche. JobPosting sullo stesso host.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). Indice NL limitato alla prima pagina. Campionato il ruolo payroll; l’altro titolo Talent Acquisition richiede il dettaglio.",
+    "review_urls": [
+      "https://jobs.denys.com/robots.txt",
+      "https://jobs.denys.com/nl/jobs",
+      "https://www.denys.com/disclaimer",
+      "https://jobs.denys.com/privacy-policy",
+      "https://www.teamtailor.com/en/productnews/agent-ready-career-sites/",
+      "https://jobs.denys.com/nl/jobs/8629508-stage-hr-administratie-payroll"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
+  },
+  {
+    "adapter": "employer-sitemap",
+    "sitemaps": [
+      "https://deinjob.diakonie-stetten.de/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://deinjob\\.diakonie\\-stetten\\.de/jobs/\\d+/[^/?]+/?$",
+    "url_slug_prefilter": true,
+    "require_employer_identity": true,
+    "allowed_hosts": [
+      "deinjob.diakonie-stetten.de"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-diakonie-stetten",
+    "company_id": "diakonie-stetten",
+    "employer": "Diakonie Stetten e. V.",
+    "enabled": true,
+    "career_url": "https://deinjob.diakonie-stetten.de/",
+    "target_countries": [
+      "DE"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Portale Softgarden su dominio del datore, con sitemap pubblica e JobPosting del datore. Note legali e privacy della Diakonie consultate per le letture pubbliche.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). Percorsi limitati all’indice e ai dettagli su host esatto. Il modulo Softgarden su host separato resta fuori della revisione.",
+    "review_urls": [
+      "https://deinjob.diakonie-stetten.de/robots.txt",
+      "https://deinjob.diakonie-stetten.de/",
+      "https://deinjob.diakonie-stetten.de/sitemap.xml",
+      "https://www.diakonie-stetten.de/impressum.html",
+      "https://www.diakonie-stetten.de/datenschutz.html",
+      "https://deinjob.diakonie-stetten.de/jobs/61243932/Praktikant-m-w-d-in-der-Personalabteilung---Praxissemester/"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
+  },
+  {
+    "adapter": "employer-sitemap",
+    "sitemaps": [
+      "https://jobs.wvv.de/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://jobs\\.wvv\\.de/jobs/\\d+/[^/?]+/?$",
+    "url_slug_prefilter": true,
+    "require_employer_identity": true,
+    "employer_aliases": [
+      "WVV GmbH"
+    ],
+    "employer_tokens": [
+      "wvv gmbh"
+    ],
+    "allowed_hosts": [
+      "jobs.wvv.de"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-wvv",
+    "company_id": "wvv",
+    "employer": "Würzburger Versorgungs- und Verkehrs-GmbH",
+    "enabled": true,
+    "career_url": "https://jobs.wvv.de/",
+    "target_countries": [
+      "DE"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Portale Softgarden ufficiale del gruppo, con robots, sitemap pubblica e JobPosting concordante. Impressum WVV e informativa collegata consultati.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). Il JobPosting campionato attribuisce il ruolo a WVV GmbH. Il modulo Softgarden su host separato resta fuori della revisione.",
+    "review_urls": [
+      "https://jobs.wvv.de/robots.txt",
+      "https://jobs.wvv.de/",
+      "https://jobs.wvv.de/sitemap.xml",
+      "https://www.wvv.de/rechtliches/impressum/",
+      "https://wvv.softgarden.io/data-security",
+      "https://jobs.wvv.de/jobs/59125143/Praktikant-im-Bereich-Personalentwicklung-m-w-d-/"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
+  },
+  {
+    "adapter": "recruitee",
+    "feed_url": "https://join.rongastrobar.nl/api/offers/",
+    "require_employer_identity": true,
+    "ownership_scope": "reviewed-hosts",
+    "allowed_hosts": [
+      "join.rongastrobar.nl"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-ron-gastrobar-groep",
+    "company_id": "ron-gastrobar-groep",
+    "employer": "Ron Gastrobar Groep",
+    "enabled": true,
+    "career_url": "https://join.rongastrobar.nl/vacatures-ron-gastrobar-groep",
+    "target_countries": [
+      "NL"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Lettura sul tenant Recruitee pubblico. Le condizioni commerciali riguardano i clienti della ristorazione. Esaminate la privacy aziendale e le condizioni del fornitore.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). Il feed e la vacancy osservata identificano lo stage HR per studenti HBO. La prova include solo gli URL salvati entro quattro GET.",
+    "review_urls": [
+      "https://join.rongastrobar.nl/robots.txt",
+      "https://join.rongastrobar.nl/vacatures-ron-gastrobar-groep",
+      "https://rongastrobar.nl/algemene-voorwaarden",
+      "https://rongastrobar.nl/privacy-policy",
+      "https://recruitee.com/terms",
+      "https://join.rongastrobar.nl/api/offers/"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
+  },
+  {
+    "adapter": "greenhouse",
+    "board": "thequalitygroupgmbh2",
+    "allowed_hosts": [
+      "boards-api.greenhouse.io",
+      "job-boards.greenhouse.io"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-the-quality-group",
+    "company_id": "the-quality-group",
+    "employer": "The Quality Group",
+    "enabled": true,
+    "career_url": "https://job-boards.greenhouse.io/thequalitygroupgmbh2",
+    "target_countries": [
+      "DE"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Il sito ufficiale rimanda a questa bacheca. Greenhouse documenta la Job Board API pubblica e senza autenticazione per GET. Esaminate le note legali sul sito del datore.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). La sede del ruolo Recruiting appare come Elmshorn, Schleswig-Holstein. Il parser non ricava DE da quel solo campo e il dettaglio non è nel replay.",
+    "review_urls": [
+      "https://job-boards.greenhouse.io/robots.txt",
+      "https://job-boards.greenhouse.io/thequalitygroupgmbh2",
+      "https://www.tqgg.com/jobs/",
+      "https://www.tqgg.com/de/impressum/",
+      "https://docs.greenhouse.io/job-board",
+      "https://boards-api.greenhouse.io/v1/boards/thequalitygroupgmbh2/jobs?content=true"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
+  },
+  {
+    "adapter": "employer-index",
+    "index_urls": [
+      "https://perceptricapply.com/"
+    ],
+    "job_url_pattern": "^https://perceptricapply\\.com/jobs/[0-9a-f-]{36}/?$",
+    "report_index_scope": true,
+    "inventory_scope_complete": false,
+    "require_employer_identity": true,
+    "allowed_hosts": [
+      "perceptricapply.com"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-perceptric-ai",
+    "company_id": "perceptric-ai",
+    "employer": "Perceptric AI",
+    "enabled": true,
+    "career_url": "https://perceptricapply.com/",
+    "target_countries": [
+      "SE"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Portale ufficiale indicato dal datore in JobTech. Il robots consente indice e dettaglio pubblico. Nessuna condizione d’uso pubblicata nel portale esaminato.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Activated by the maintainer on 2026-12-07 (proven HR hirers, PR #199). Il JobPosting descrive una pratica HR per chi studia. L’indice è utilizzato perché il sitemap contiene URL relativi.",
+    "review_urls": [
+      "https://perceptricapply.com/robots.txt",
+      "https://perceptricapply.com/",
+      "https://perceptricapply.com/jobs/d60ecec0-998d-4941-8411-67d3fab89356"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
   }
 ]
