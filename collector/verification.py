@@ -1,6 +1,6 @@
 """Conservative, read-only evidence of a vacancy and its application entry."""
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urljoin, urlsplit
 from .classify import canonical_url, fold, plain, classify_role
@@ -208,6 +208,41 @@ def teamtailor_published_listing(body,url,published,stamp):
     expected=canonical_url(url)+'/'+'applications/new'
     return expected in parser.teamtailor_application_frames
 
+def _employer_sitemap_listing(record, source, doc, matching_posts, identifiers, dates, stamp):
+    """Require fresh structured evidence at the collected sitemap vacancy URL."""
+    if (source.get('adapter') != 'employer-sitemap' or record.get('agency_sitemap_current') is False
+            or urlsplit(doc.url).hostname not in source['allowed_hosts']
+            or len(matching_posts) != 1 or not record.get('posting_identifier')
+            or identifiers != {str(record['posting_identifier']).strip()}):
+        return None
+    # Sitemap inventory uses the original URL as its external ID. A redirect
+    # during enrichment must not substitute a different vacancy for that URL.
+    inventory_url = record.get('external_id')
+    if not isinstance(inventory_url, str) or not inventory_url.startswith('https://'):
+        return None
+    if canonical_url(inventory_url) != canonical_url(doc.url):
+        return None
+    posted, deadline = dates[0]
+    if matching_posts[0].get('validThrough') and not deadline:
+        # A discarded, contradictory deadline is not a missing deadline.
+        return None
+    clock = datetime.fromisoformat(stamp)
+    publication = None
+    if isinstance(posted, str):
+        try:
+            publication = datetime.fromisoformat(posted.strip())
+        except ValueError:
+            pass
+    if publication is not None and publication.tzinfo is None:
+        publication = publication.replace(tzinfo=timezone.utc)
+    if publication is not None and publication > clock:
+        return None
+    if deadline or (publication is not None and clock.date() - publication.date() <= timedelta(days=180)):
+        # The caller has already checked live closure signals and expiry.
+        return dict(method='official-sitemap-live-jobposting', valid_through=deadline)
+    return None
+
+
 def _verify_vacancy(record, source, client, stamp, observation=None):
     """No successful HEAD, cached page or JSON-LD alone establishes an opening."""
     if observation is not None:
@@ -263,6 +298,11 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
             # Discovering the frame only confirms that this posting is advertised.
             # We do not treat the frame URL as verified application evidence.
             observation['current_listing']=dict(method='teamtailor-sitemap-same-job-form-frame')
+    if observation is not None and 'current_listing' not in observation:
+        listing = _employer_sitemap_listing(record, source, doc, matching_posts, identifiers,
+                                            matching_dates, stamp)
+        if listing:
+            observation['current_listing'] = listing
     if source.get('slow_collection_lane'):
         raise ValueError('Slow lane checks the public listing only')
     if observation is not None:
