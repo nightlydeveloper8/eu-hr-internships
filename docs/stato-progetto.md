@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 8 dicembre 2026 — Adattatore softgarden e attivazione di 5 fonti
+Nuovo adattatore `softgarden`: legge il DataFeed pubblico `/jobs.feed.json` dei siti carriera softgarden (1 robots + 1 GET per fonte); URL e ID dei job vincolati all'host rivisto (o al tenant softgarden.io dichiarato). Verifica come annuncio attivo del feed, come Traffit. Robots dei siti: consentono tutti i crawler; imprint dei siti carriera senza clausole su automazione o ripubblicazione.
+Fonti: Crown (99 annunci), Siltronic (28), andrena (9), Lauterbach (2), XL2 (7). Replay live: 10 richieste, 145 annunci letti, 0 stage HR oggi (Werkstudent, duale, Schülerpraktikum esclusi). G+H e Martin non espongono il feed.
+4 test nuovi. **Attivate l’8/12** su autorizzazione del maintainer (via hold da fonti e datori); i crawler generici `auto-*` restano disabilitati.
+
 ## 7 dicembre 2026 — SF-RMK: sitemap in formato RSS
 L'adattatore SF-RMK legge ora anche `/sitemap.xml` servito come feed RSS dei job (rss/channel/item/link); altre radici XML restano rifiutate. Test con risposte registrate.
 Fonti in hold per Tetra Pak (205 annunci), Bilfinger (783) e Tennant (70): replay live 6 richieste, inventari letti, nessuno stage HR oggi (solo stage tecnici, trainee e Schülerpraktikum, correttamente esclusi).
