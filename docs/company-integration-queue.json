@@ -8786,6 +8786,24 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
+    "company_id": "emma-the-sleep-company",
+    "name": "Emma – The Sleep Company",
+    "candidate_countries": [
+      "DE",
+      "ES",
+      "FR",
+      "IT",
+      "PT"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://jobs.lever.co/emma-sleep",
+    "source_ids": [
+      "lever-emma-sleep"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "empatec",
     "name": "Empatec",
     "candidate_countries": [
@@ -12790,20 +12808,6 @@
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
-  },
-  {
-    "company_id": "hanos",
-    "name": "HANOS",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "collection-review-required",
-    "career_url": "https://www.werkenbijhanos.nl/werkgebieden/HR",
-    "source_ids": [
-      "auto-hanos"
-    ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "havi",
@@ -17160,7 +17164,7 @@
     "candidate_countries": [
       "FR"
     ],
-    "state": "collection-review-required",
+    "state": "integration-required",
     "career_url": "https://careers.loreal.com/",
     "source_ids": [
       "discovery-fr",
@@ -17168,9 +17172,10 @@
       "sitemap-careers-loreal-com"
     ],
     "access_blocks": [
-      "Homepage candidate: HTTP validation report is separate. API/terms/robots extraction review required before enabling. No listings collected."
+      "Homepage candidate: HTTP validation report is separate. API/terms/robots extraction review required before enabling. No listings collected.",
+      "Permanent exclusion decided by the maintainer on 2026-12-07 (restriction on text/data mining and scraping reported on 2026-12-03). Do not re-enable without a new terms review. Rollout approved by maintainer on 2026-11-25 after evidence of current listings on the official detail pages."
     ],
-    "next_action": "Check source completeness, country coverage and freshness"
+    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
     "company_id": "m-g-biscotteria-veneziana-s-r-l",
@@ -31805,24 +31810,6 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
-    "company_id": "emma-the-sleep-company",
-    "name": "Emma – The Sleep Company",
-    "candidate_countries": [
-      "DE",
-      "ES",
-      "FR",
-      "IT",
-      "PT"
-    ],
-    "state": "collecting",
-    "career_url": "https://jobs.lever.co/emma-sleep",
-    "source_ids": [
-      "lever-emma-sleep"
-    ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
     "company_id": "enforto-gmbh",
     "name": "Enforto GmbH",
     "candidate_countries": [
@@ -31958,6 +31945,20 @@
     "career_url": "https://gerardbertrand.recruitee.com/o/stage-ressources-humaines-deploiement-sirh-hf?lang=fr",
     "source_ids": [
       "recruitee-gerard-bertrand"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
+    "company_id": "hanos",
+    "name": "HANOS",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collecting",
+    "career_url": "https://www.werkenbijhanos.nl/werkgebieden/HR",
+    "source_ids": [
+      "auto-hanos"
     ],
     "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"
