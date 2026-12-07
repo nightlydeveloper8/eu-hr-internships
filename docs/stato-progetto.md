@@ -1,5 +1,13 @@
 # Stato di ripresa — People Placement
 
+## 6 dicembre 2026 — Lotto CEE in hold: ricognizione incompleta
+
+20 candidati preliminari: 3 esclusi per termini, 17 incerti; nessuna attivazione.
+[Dossier](cee-hold-batch1-2026-12.md).
+Python 3.12: 731 test; Node: 61; valutazione senza errori; build e controlli dati superati.
+Nessun replay o stima di durata: completare verifiche e misure prima di proporre il lotto.
+PR #185 chiusa senza attivazioni: integrato solo il dossier; il prossimo lotto ripartirà da ATS supportati e termini chiari dopo la misura EURES dell'11/12.
+
 ## 4 dicembre 2026 — Fonti ATS CEE preparate in hold
 Quattro fonti nuove disabilitate; Atos già in hold. Cinque tenant proposti, nessuna attivazione.
 Replay parziale: 59 GET, 17.229.614 byte, 51,670 s HTTP; zero stage HR osservati.
