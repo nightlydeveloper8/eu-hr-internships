@@ -1755,20 +1755,6 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
-    "company_id": "amac-nl",
-    "name": "Amac",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "integration-required",
-    "career_url": "https://werkenbijamac.nl/",
-    "source_ids": [
-      "recruitee-amac-nl"
-    ],
-    "access_blocks": [],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
-  },
-  {
     "company_id": "amazon",
     "name": "Amazon",
     "candidate_countries": [
@@ -3427,17 +3413,19 @@
     "company_id": "bechtle",
     "name": "Bechtle",
     "candidate_countries": [
+      "DE",
       "NL"
     ],
-    "state": "career-discovery-required",
-    "career_url": null,
+    "state": "collection-review-required",
+    "career_url": "https://jobs.bechtle.com/",
     "source_ids": [
-      "auto-bechtle"
+      "auto-bechtle",
+      "held-sitemap-jobposting-jobs-bechtle-com"
     ],
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
-    "next_action": "Locate official recruiting channel, including externally hosted ATS"
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "beijk-catering",
@@ -4191,6 +4179,7 @@
     "company_id": "borgwarner",
     "name": "BorgWarner",
     "candidate_countries": [
+      "LU",
       "PT"
     ],
     "state": "integration-required",
@@ -4199,7 +4188,7 @@
       "held-workday-borgwarner"
     ],
     "access_blocks": [
-      "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only."
+      "Kept in hold on 2026-12-07: Workday wd5 returned 429 on 2026-12-06 (HP). La sitemap letta contiene 100 URL. Lo slug HR selezionato è negli Stati Uniti. Il campione non attesta l’inventario europeo né una candidatura."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -6637,6 +6626,20 @@
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
+    "company_id": "denys",
+    "name": "DENYS NV",
+    "candidate_countries": [
+      "BE"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://jobs.denys.com/nl/jobs",
+    "source_ids": [
+      "held-proven-denys"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "dero-groep",
@@ -20592,6 +20595,20 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
+    "company_id": "perceptric-ai",
+    "name": "Perceptric AI",
+    "candidate_countries": [
+      "SE"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://perceptricapply.com/",
+    "source_ids": [
+      "held-proven-perceptric-ai"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "perfetti-van-melle",
     "name": "Perfetti Van Melle",
     "candidate_countries": [
@@ -25182,15 +25199,13 @@
     "candidate_countries": [
       "FI"
     ],
-    "state": "integration-required",
+    "state": "collection-review-required",
     "career_url": "https://www.staffpoint.fi/tyopaikat",
     "source_ids": [
       "held-staffpoint-fi"
     ],
-    "access_blocks": [
-      "Index covers only the first public listing page; the sitemap contains no vacancy detail URLs. Staging 12 GET, 2922275 bytes, 24.19 s, 10 links and 0 HR matches, partial with one 404. No complete vacancy coverage."
-    ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "stanzani-spa",
@@ -30043,6 +30058,20 @@
     "next_action": "Locate official recruiting channel, including externally hosted ATS"
   },
   {
+    "company_id": "wvv",
+    "name": "Würzburger Versorgungs- und Verkehrs-GmbH",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://jobs.wvv.de/",
+    "source_ids": [
+      "held-proven-wvv"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "xl2-gmbh",
     "name": "XL2 GmbH",
     "candidate_countries": [
@@ -31572,6 +31601,20 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
+    "company_id": "amac-nl",
+    "name": "Amac",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collecting",
+    "career_url": "https://werkenbijamac.nl/",
+    "source_ids": [
+      "recruitee-amac-nl"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "ampelmann-operations-b-v",
     "name": "Ampelmann Operations B.V.",
     "candidate_countries": [
@@ -31759,6 +31802,20 @@
     "career_url": "https://jobs.danishcrown.com/",
     "source_ids": [
       "held-sf-rmk-danish-crown-rmk"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
+    "company_id": "diakonie-stetten",
+    "name": "Diakonie Stetten e. V.",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collecting",
+    "career_url": "https://deinjob.diakonie-stetten.de/",
+    "source_ids": [
+      "held-proven-diakonie-stetten"
     ],
     "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"
@@ -32342,6 +32399,20 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
+    "company_id": "refashion",
+    "name": "Refashion",
+    "candidate_countries": [
+      "FR"
+    ],
+    "state": "collecting",
+    "career_url": "https://talents.refashion.fr/jobs",
+    "source_ids": [
+      "held-proven-refashion"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "reformer-club-de",
     "name": "Reformer Club",
     "candidate_countries": [
@@ -32351,6 +32422,20 @@
     "career_url": "https://reformer-club.jobs.personio.de/",
     "source_ids": [
       "personio-reformer-club-de"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
+    "company_id": "ron-gastrobar-groep",
+    "name": "Ron Gastrobar Groep",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collecting",
+    "career_url": "https://join.rongastrobar.nl/vacatures-ron-gastrobar-groep",
+    "source_ids": [
+      "held-proven-ron-gastrobar-groep"
     ],
     "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"
@@ -32449,6 +32534,20 @@
     "career_url": "https://studyflix-gmbh.jobs.personio.de/",
     "source_ids": [
       "personio-studyflix-de"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
+    "company_id": "the-quality-group",
+    "name": "The Quality Group",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collecting",
+    "career_url": "https://job-boards.greenhouse.io/thequalitygroupgmbh2",
+    "source_ids": [
+      "held-proven-the-quality-group"
     ],
     "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"
