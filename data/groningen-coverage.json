@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T08:25:37.678721+00:00",
+  "generated_at": "2026-12-07T10:39:31.124899+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,15 +21,13 @@
     "attempted_recently": 5,
     "collection_states": {
       "unconfigured": 24,
-      "collected": 1,
-      "partial": 3,
+      "partial": 4,
       "not-recently-checked": 2,
       "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "collected": 1,
-      "partial": 3,
+      "partial": 4,
       "not-recently-checked": 2
     },
     "verified_hr_internships": 1,
@@ -70,8 +68,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "collected": 1,
-        "partial": 2,
+        "partial": 3,
         "not-recently-checked": 1
       },
       "company_ids": [
@@ -418,14 +415,19 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "collected",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:37.475258+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-07T10:36:31.302882+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
       ],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-hanos",
+          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
+        }
+      ]
     },
     {
       "company_id": "ikea-ingka-group",
@@ -459,7 +461,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:14.983201+00:00",
+      "last_attempt_at": "2026-12-07T10:35:54.798704+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -501,7 +503,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:12.798417+00:00",
+      "last_attempt_at": "2026-12-07T10:35:48.654522+00:00",
       "public_job_records": 18,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1049,15 +1051,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:13.139549+00:00",
+      "last_attempt_at": "2026-12-07T10:36:29.960088+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1424,7 +1421,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:46.768350+00:00",
+      "last_attempt_at": "2026-12-07T10:35:52.716071+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []

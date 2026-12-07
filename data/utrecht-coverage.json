@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T08:25:37.809215+00:00",
+  "generated_at": "2026-12-07T10:39:31.264439+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,9 +20,10 @@
     "configured": 19,
     "attempted_recently": 15,
     "collection_states": {
-      "discovery-incomplete": 2,
+      "blocked-or-failed": 1,
       "unconfigured": 32,
       "partial": 11,
+      "discovery-incomplete": 1,
       "not-recently-checked": 4,
       "collected": 2
     },
@@ -379,7 +380,7 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "blocked-or-failed": 1,
         "unconfigured": 4,
         "partial": 3
       },
@@ -553,15 +554,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "discovery-incomplete",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:14.983201+00:00",
+      "last_attempt_at": "2026-12-07T10:35:54.798704+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/internship-campus-recruitment-employer-branding-dutch-speaker-29000-en-us.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stage-charge-e-de-formation-projets-rh-janvier-2027-h-f-29216-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "The read operation timed out"
         }
       ]
     },
@@ -633,7 +634,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:37.475258+00:00",
+      "last_attempt_at": "2026-12-07T10:36:31.302882+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -783,10 +784,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:07.507852+00:00",
+      "last_attempt_at": "2026-12-07T10:36:12.865156+00:00",
       "public_job_records": 12,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-de-bilt",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-de-ronde-venen",
@@ -857,8 +863,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:33.445296+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-07T10:36:22.342790+00:00",
+      "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -930,7 +936,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:11.632638+00:00",
+      "last_attempt_at": "2026-12-07T10:36:36.346966+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1286,7 +1292,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:34.050240+00:00",
+      "last_attempt_at": "2026-12-07T10:35:53.231084+00:00",
       "public_job_records": 28,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1513,7 +1519,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:13.843075+00:00",
+      "last_attempt_at": "2026-12-07T10:36:18.035994+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1555,7 +1561,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:12.798417+00:00",
+      "last_attempt_at": "2026-12-07T10:35:48.654522+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1592,7 +1598,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:12.798417+00:00",
+      "last_attempt_at": "2026-12-07T10:35:48.654522+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1629,7 +1635,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:34.050240+00:00",
+      "last_attempt_at": "2026-12-07T10:35:53.231084+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1669,8 +1675,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:33.445296+00:00",
-      "public_job_records": 16,
+      "last_attempt_at": "2026-12-07T10:36:22.342790+00:00",
+      "public_job_records": 14,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1746,13 +1752,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:07.507852+00:00",
+      "last_attempt_at": "2026-12-07T10:36:12.865156+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1788,7 +1794,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:46.768350+00:00",
+      "last_attempt_at": "2026-12-07T10:35:52.716071+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1905,13 +1911,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:35.435569+00:00",
-      "public_job_records": 123,
+      "last_attempt_at": "2026-12-07T10:35:50.553110+00:00",
+      "public_job_records": 122,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-berenschot",
-          "message": "[{'url': 'https://www.berenschot.nl/human-capital/search/vacatures/lid-raad-commissarissen-l-escaut', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/manager-vastgoed-bij-oost-west-wonen', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/vacatures/cooerdinator-assessment-support-berenschot', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://www.berenschot.nl/human-capital/interim-management/interim-vacatures/interim-directeur-digitalisering-rijksvastgoedbedrijf', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/lid-raad-commissarissen-l-escaut', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/manager-vastgoed-bij-oost-west-wonen', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -2088,7 +2094,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T08:22:13.139549+00:00",
+      "last_attempt_at": "2026-12-07T10:36:29.960088+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
