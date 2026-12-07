@@ -132,13 +132,18 @@ def collect_records(source, client):
     if b'<!DOCTYPE' in body.upper():
         raise ValueError('DOCTYPE not permitted in sitemap')
     root=ET.fromstring(body)
-    if root.tag.rsplit('}',1)[-1]!='urlset':
-        raise ValueError('Expected SF-RMK job sitemap URL set')
+    kind=root.tag.rsplit('}',1)[-1]
+    # Some RMK sites serve /sitemap.xml as the platform's RSS job feed
+    # (rss/channel/item/link) instead of a URL set; both list the same job URLs.
+    if kind=='urlset':
+        links=[loc.text for loc in root.iter() if loc.tag.rsplit('}',1)[-1]=='loc' and loc.text]
+    elif kind=='rss':
+        links=[item.findtext('link') for item in root.iter('item') if item.findtext('link')]
+    else:
+        raise ValueError('Expected SF-RMK job sitemap URL set or RSS job feed')
     postings={}
-    for loc in root.iter():
-        if loc.tag.rsplit('}',1)[-1]!='loc' or not loc.text:
-            continue
-        url=canonical_url(loc.text.strip())
+    for link in links:
+        url=canonical_url(link.strip())
         match=path_match(url)
         if match and urlsplit(url).hostname==urlsplit(sitemap).hostname:
             key=(match['id'],candidate(url))

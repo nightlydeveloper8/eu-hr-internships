@@ -102,3 +102,29 @@ class RmkTests(unittest.TestCase):
         self.assertFalse(candidate(HOST+'/talentcommunity/apply/42/'))
         self.assertTrue(candidate(HOST+'/job/M%C3%BCnchen-Praktikant-Employer-Branding/42/'))
         self.assertTrue(candidate(HOST+'/Provinzial/job/D%C3%BCsseldorf-Praktikum-HRPersonal/42/'))
+
+
+class RmkRssSitemapTests(unittest.TestCase):
+    def test_rss_job_feed_at_sitemap_path_lists_the_same_job_urls(self):
+        body = f'''<html lang="de"><link rel="canonical" href="{JOB}">
+          <div itemscope itemtype="https://schema.org/JobPosting">
+            <h1 itemprop="title">Pflichtpraktikum HR</h1>
+            <div itemprop="description"><p>Pflichtpraktikum für immatrikulierte Studierende.</p></div>
+            <meta itemprop="datePosted" content="Mon Nov 23 00:00:00 UTC 2026">
+            <meta itemprop="streetAddress" content="Berlin, DE, 12345">
+            <a href="/talentcommunity/apply/123/">Jetzt bewerben</a>
+          </div></html>'''.encode()
+        client = Replay(body)
+        client.responses[SITEMAP] = (f'<?xml version="1.0"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">'
+                                     f'<channel><item><title>Pflichtpraktikum HR</title><link>{JOB}</link></item>'
+                                     f'<item><title>Engineer</title><link>{OTHER}</link></item></channel></rss>').encode()
+        report = process_source(SOURCE, client, STAMP)
+        job, = report['jobs']
+        self.assertEqual(job['status'], 'open')
+        self.assertEqual(report['report']['sitemap_jobs'], 2)
+
+    def test_other_xml_roots_are_rejected(self):
+        client = Replay(b'')
+        client.responses[SITEMAP] = b'<sitemapindex><sitemap><loc>x</loc></sitemap></sitemapindex>'
+        report = process_source(SOURCE, client, STAMP)
+        self.assertEqual(report['report']['status'], 'failed')
