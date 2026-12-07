@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T18:46:52.687241+00:00",
+  "generated_at": "2026-12-07T20:39:59.613497+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,10 +20,9 @@
     "configured": 19,
     "attempted_recently": 15,
     "collection_states": {
-      "blocked-or-failed": 1,
+      "discovery-incomplete": 2,
       "unconfigured": 32,
       "partial": 11,
-      "discovery-incomplete": 1,
       "not-recently-checked": 4,
       "collected": 2
     },
@@ -380,7 +379,7 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "blocked-or-failed": 1,
+        "discovery-incomplete": 1,
         "unconfigured": 4,
         "partial": 3
       },
@@ -554,15 +553,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:40:54.422871+00:00",
+      "last_attempt_at": "2026-12-07T20:36:35.403115+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "The read operation timed out"
+          "message": "[{'url': 'https://careers.danone.com/en-global/internship-campus-recruitment-employer-branding-dutch-speaker-29000-en-us.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stage-charge-e-de-formation-projets-rh-janvier-2027-h-f-29216-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -634,7 +633,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:40:54.655573+00:00",
+      "last_attempt_at": "2026-12-07T20:36:18.280848+00:00",
       "public_job_records": 67,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -784,7 +783,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:43:44.751538+00:00",
+      "last_attempt_at": "2026-12-07T20:36:51.054507+00:00",
       "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -863,8 +862,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:40:53.974026+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-07T20:36:57.717110+00:00",
+      "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -941,10 +940,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:41:25.735484+00:00",
+      "last_attempt_at": "2026-12-07T20:36:09.106231+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-leusden",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-lopik",
@@ -1297,7 +1301,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:41:15.077866+00:00",
+      "last_attempt_at": "2026-12-07T20:36:57.257738+00:00",
       "public_job_records": 30,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1529,7 +1533,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:40:55.008868+00:00",
+      "last_attempt_at": "2026-12-07T20:37:11.509156+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1571,7 +1575,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:40:54.111032+00:00",
+      "last_attempt_at": "2026-12-07T20:36:11.303863+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1608,7 +1612,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:40:54.111032+00:00",
+      "last_attempt_at": "2026-12-07T20:36:11.303863+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1645,7 +1649,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:41:15.077866+00:00",
+      "last_attempt_at": "2026-12-07T20:36:57.257738+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1685,13 +1689,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:40:53.974026+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-07T20:36:57.717110+00:00",
+      "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-sopra-steria",
-          "message": "[{'url': 'https://careers.soprasteria.com/job/stage-transformation-change-ia-people-experience-and-change-idf-h-f-in-courbevoie-france-jid-10535', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
+          "message": "[{'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://careers.soprasteria.com/job/stage-transformation-change-ia-people-experience-and-change-idf-h-f-in-courbevoie-france-jid-10535', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
         }
       ]
     },
@@ -1762,13 +1766,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:43:44.751538+00:00",
+      "last_attempt_at": "2026-12-07T20:36:51.054507+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1804,7 +1808,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:41:19.415868+00:00",
+      "last_attempt_at": "2026-12-07T20:36:56.234892+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1921,7 +1925,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:41:16.544500+00:00",
+      "last_attempt_at": "2026-12-07T20:36:57.864504+00:00",
       "public_job_records": 121,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2104,7 +2108,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-07T18:43:29.139547+00:00",
+      "last_attempt_at": "2026-12-07T20:36:56.815700+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [

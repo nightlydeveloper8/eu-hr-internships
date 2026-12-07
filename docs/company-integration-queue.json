@@ -4595,22 +4595,6 @@
     "next_action": "Locate official recruiting channel, including externally hosted ATS"
   },
   {
-    "company_id": "bruckner-maschinenbau-gmbh",
-    "name": "Brückner Maschinenbau GmbH",
-    "candidate_countries": [
-      "DE"
-    ],
-    "state": "integration-required",
-    "career_url": "https://jobs.brueckner-group.com/brueckner-maschinenbau/go/Stellenmarkt-Br%C3%BCckner-Maschinenbau/5489401/",
-    "source_ids": [
-      "auto-bruckner-maschinenbau-gmbh"
-    ],
-    "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
-  },
-  {
     "company_id": "buiten-gewoon-ludema",
     "name": "Buiten Gewoon Ludema",
     "candidate_countries": [
@@ -6617,15 +6601,16 @@
     "candidate_countries": [
       "DE"
     ],
-    "state": "integration-required",
+    "state": "collection-review-required",
     "career_url": "https://www.delo.de/karriere",
     "source_ids": [
-      "auto-delo-industrie-klebstoffe-gmbh-co-kgaa"
+      "auto-delo-industrie-klebstoffe-gmbh-co-kgaa",
+      "held-census-workday-delo"
     ],
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "denys",
@@ -8012,22 +7997,6 @@
     "career_url": "https://corporate.dow.com/en-us/careers/jobs.html",
     "source_ids": [
       "auto-dow"
-    ],
-    "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
-  },
-  {
-    "company_id": "dr-oetker-nederland",
-    "name": "Dr. Oetker Nederland",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "integration-required",
-    "career_url": "https://jobs.oetker.com/Oetker/search/?searchby=location&createNewAlert=false&q=&locationsearch=Leeuwarden&geolocation=&optionsFacetsDD_customfield1=&optionsFacetsDD_customfield3=&optionsFacetsDD_city=&locale=nl_NL",
-    "source_ids": [
-      "auto-dr-oetker-nederland"
     ],
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
@@ -14293,22 +14262,6 @@
     "next_action": "Locate official recruiting channel, including externally hosted ATS"
   },
   {
-    "company_id": "ima-spa",
-    "name": "IMA SPA",
-    "candidate_countries": [
-      "IT"
-    ],
-    "state": "integration-required",
-    "career_url": "https://careers.imagroup.com/",
-    "source_ids": [
-      "auto-ima-spa"
-    ],
-    "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
-  },
-  {
     "company_id": "imc",
     "name": "IMC",
     "candidate_countries": [
@@ -14832,22 +14785,6 @@
     "career_url": "https://www.interay.com/vacatures/",
     "source_ids": [
       "auto-interay-solutions-b-v"
-    ],
-    "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
-  },
-  {
-    "company_id": "intergas-verwarming-b-v",
-    "name": "Intergas Verwarming B.V.",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "integration-required",
-    "career_url": "https://werkenbijintergas.nl/",
-    "source_ids": [
-      "auto-intergas-verwarming-b-v"
     ],
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
@@ -31716,6 +31653,23 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
+    "company_id": "bruckner-maschinenbau-gmbh",
+    "name": "Brückner Maschinenbau GmbH",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collecting",
+    "career_url": "https://jobs.brueckner-group.com/brueckner-maschinenbau/go/Stellenmarkt-Br%C3%BCckner-Maschinenbau/5489401/",
+    "source_ids": [
+      "auto-bruckner-maschinenbau-gmbh",
+      "held-census-sf-rmk-brueckner"
+    ],
+    "access_blocks": [
+      "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "bundl",
     "name": "Bundl",
     "candidate_countries": [
@@ -31846,6 +31800,23 @@
       "recruitee-dienst-dommelvallei"
     ],
     "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
+    "company_id": "dr-oetker-nederland",
+    "name": "Dr. Oetker Nederland",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collecting",
+    "career_url": "https://jobs.oetker.com/Oetker/search/?searchby=location&createNewAlert=false&q=&locationsearch=Leeuwarden&geolocation=&optionsFacetsDD_customfield1=&optionsFacetsDD_customfield3=&optionsFacetsDD_city=&locale=nl_NL",
+    "source_ids": [
+      "auto-dr-oetker-nederland",
+      "held-census-sf-rmk-oetker"
+    ],
+    "access_blocks": [
+      "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
@@ -32097,6 +32068,23 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
+    "company_id": "ima-spa",
+    "name": "IMA SPA",
+    "candidate_countries": [
+      "IT"
+    ],
+    "state": "collecting",
+    "career_url": "https://careers.imagroup.com/",
+    "source_ids": [
+      "auto-ima-spa",
+      "held-census-sf-rmk-ima"
+    ],
+    "access_blocks": [
+      "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "ibexa",
     "name": "Ibexa",
     "candidate_countries": [
@@ -32108,6 +32096,23 @@
       "recruitee-ibexa"
     ],
     "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
+    "company_id": "intergas-verwarming-b-v",
+    "name": "Intergas Verwarming B.V.",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collecting",
+    "career_url": "https://werkenbijintergas.nl/",
+    "source_ids": [
+      "auto-intergas-verwarming-b-v",
+      "held-census-recruitee-intergas"
+    ],
+    "access_blocks": [
+      "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
