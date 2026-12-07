@@ -1,0 +1,27 @@
+name: Operational monitoring
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency:
+  group: operational-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .cache/operational-monitor
+          key: operational-sources-v1-${{ hashFiles('data/coverage.json', 'data/sources.json', 'data/catalog.json') }}
+      - name: Check sources, EURES and scheduled runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/monitor-operational.py
