@@ -1,5 +1,14 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — Attivate 5 fonti dal censimento ATS
+Su autorizzazione del maintainer: Brückner, Dr. Oetker, IMA (SF-RMK), Intergas (Recruitee) e DELO (Workday wd103).
+
+## 7 dicembre 2026 — Fonti su piattaforme già supportate dal censimento ATS
+Dei 22 datori con prova HR su piattaforme supportate (censimento 47893990424): 5 ammessi in hold (Brückner, Dr. Oetker e IMA su SF-RMK, Intergas su Recruitee, DELO su Workday wd103).
+Esclusi per termini: Pirelli, Wacker, Arthrex (riproduzione vietata) e Packsize/Sparck (ripubblicazione vietata). Ignite incerto (termini commerciali restrittivi). Sitemap RSS non supportate: Bilfinger, Tennant, Tetra Pak. Futrue: robots Disallow. VTG e 2-CNNCT: nessuna offerta.
+Replay live: 2 stage HR genuini (Oetker «Stagiair HR» NL, IMA tirocinio HR formazione IT, idoneità confermata), 13 richieste; ID nuovi senza collisioni.
+Prossimo passo: attivazione su autorizzazione; supporto delle sitemap RSS SF-RMK.
+
 ## 7 dicembre 2026 — Censimento ATS manuale
 Il censimento della PR #201 ha attribuito l'ATS solo a 94 datori su 1.758, senza richieste ai siti. Aggiunti `scripts/ats_census.py` e il workflow manuale `ats-census.yml`: un robots.txt per host e una GET sulla pagina careers per datore, pausa di 2 s per host, nessuna pagina di vacancy. Risultato come artefatto; nessun dato pubblicato modificato.
 
