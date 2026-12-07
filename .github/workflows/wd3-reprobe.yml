@@ -1,0 +1,23 @@
+name: Manual wd3 robots reprobe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reprobe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read robots only
+        run: python scripts/wd3_reprobe.py wd3-reprobe/results.json
+      - name: Preserve observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wd3-reprobe
+          path: wd3-reprobe/results.json
+          if-no-files-found: error

@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — Preparazione verifica manuale wd3
+Workflow solo manuale: un GET robots per tenant, 60 s tra richieste, stop al secondo 429; artefatto con esiti e tempi.
+Proposta offline solo dopo 25 risposte 200, lotti fino a tre dopo IQVIA e Pfizer; nessuna modifica agli hold.
+Test offline e controlli §7; nessuna verifica live, attivazione o pubblicazione effettuata.
+Prossimo passo: revisione e integrazione autorizzata; Claude avvia il workflow e valuta l'artefatto.
+
 ## 7 dicembre 2026 — L'Oréal esclusa
 Su decisione del maintainer, coerente con l'esclusione dalla discovery del 3/12 (restrizione su text/data mining e scraping): `sitemap-careers-loreal-com` disattivata (`excluded-terms`), datore `l-oreal` in hold, 14 record (10 aperti, 4 da verificare) chiusi con motivo dichiarato, ID conservati. Fonti attive 388 → 387.
 Il pilota di segnalazioni dirette via email alle organizzazioni è stato scartato dal maintainer.
