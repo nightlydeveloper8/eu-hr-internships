@@ -1,0 +1,29 @@
+name: Manual ATS census
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Number of employers (0 = all)
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run census (robots + one careers GET per employer)
+        run: python scripts/ats_census.py --output ats-census --limit "${{ inputs.limit }}"
+      - name: Summary
+        if: always()
+        run: cat ats-census/ats-census.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ats-census
+          path: ats-census/
+          retention-days: 14

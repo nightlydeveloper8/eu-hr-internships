@@ -1,5 +1,8 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — Censimento ATS manuale
+Il censimento della PR #201 ha attribuito l'ATS solo a 94 datori su 1.758, senza richieste ai siti. Aggiunti `scripts/ats_census.py` e il workflow manuale `ats-census.yml`: un robots.txt per host e una GET sulla pagina careers per datore, pausa di 2 s per host, nessuna pagina di vacancy. Risultato come artefatto; nessun dato pubblicato modificato.
+
 ## 7 dicembre 2026 — Attivate SEIRO e Floreal Holidays
 Su autorizzazione del maintainer, dopo la PR #200 (45 incerti: 2 ammessi, 7 esclusi, 36 ancora incerti). I lotti di incerti sono sospesi in attesa del censimento ATS.
 
