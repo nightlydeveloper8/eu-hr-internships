@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — Pulizia: Amazon e Tilburg University ritirate
+Su decisione del maintainer: `amazon-hr-internships` disattivata (robots.txt HTTP 403, RFC 9309) e `auto-tilburg-university` disattivata (annunci di un aggregatore esterno, Nationale Vacaturebank, non vacancy dell'università). Datori in hold per evitare il provisioning automatico.
+106 record «da verificare» chiusi con motivo dichiarato in un commit rivisto (32 Amazon, 74 Tilburg), ID conservati. Fonti attive 390 → 388; aperti invariati (646).
+
 ## 7 dicembre 2026 — Capacità e ripresa EURES
 Ricerca e riverifica: 300 richieste e 52 minuti, pausa minima 10 s; 346/346 note entro 48 ore nel run osservato.
 Watchdog: ripresa per modalità oltre 14 ore, marcatore persistente e nessun dispatch con run EURES attivo.

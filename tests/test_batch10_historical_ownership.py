@@ -90,8 +90,11 @@ class HistoricalOwnershipQuarantineTests(unittest.TestCase):
         # Use current catalog records but no current live source. No network.
         registry=read(ROOT/'data/sources.json',[])
         prior=read(ROOT/'data/catalog.json',{})
-        old_unverified=next(j for j in prior['jobs'] if j['source_id']==SOURCE_ID and j['status']=='unverified')
         old_closed=next(j for j in prior['jobs'] if j['source_id']==SOURCE_ID and j['status']=='closed')
+        # The source was withdrawn on 2026-12-07 and its leads closed; keep the
+        # quarantine check meaningful with a synthetic unverified copy.
+        old_unverified=next((j for j in prior['jobs'] if j['source_id']==SOURCE_ID and j['status']=='unverified'),
+                            dict(copy.deepcopy(old_closed),id='synthetic-unverified',status='unverified',url=old_closed['url']+'-synthetic',apply_url=old_closed['url']+'-synthetic',external_id='synthetic-unverified',title=old_closed['title']+' (synthetic)'))
         true_verified=next(j for j in prior['jobs'] if j['status']=='open' and j['source_id']!=SOURCE_ID
                           and j['verification']['state']=='verified')
         before=[copy.deepcopy(j) for j in [old_unverified,old_closed,true_verified]]
