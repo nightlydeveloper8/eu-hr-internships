@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — Pilota agenzie PL, CZ, SK, HU, RO e BG
+Esaminati 12 siti nazionali con massimo 4 tentativi ciascuno: 3 esclusi (2 già registrati), 9 incerti e nessuna fonte ammessa.
+Nel [dossier](agenzie-est-2026-12.md) sono documentati termini, robots, costi e un indizio HR a Sofia. PR #193 chiusa: integrato solo il dossier.
+Simulazione offline: 1.435 ID conservati, nessuna variazione dei conteggi e 390 fonti attive. Controlli §7 superati con Python 3.12 e Node.
+Per un eventuale seguito, chiarire i termini pubblici di Randstad HU/RO e Manpower BG prima di un replay sui dettagli.
+
 ## 2026-12-07 — Verifica dei lead residui e prova Current listing
 Adecco FR, 8 casi. Tre HTTP 404, un annuncio oltre 180 giorni senza scadenza, quattro JobPosting coerenti con segnali di alternanza esclusi dalle regole FR.
 Su 58 lead Adecco, 26 già esclusi, 20 oltre 180 giorni e 12 recenti da ricontrollare. Un solo JobPosting per pagina e URL dichiarati coerenti con l’inventario. [Raccolta](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/47779224566)
