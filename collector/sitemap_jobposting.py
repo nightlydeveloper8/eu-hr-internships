@@ -472,6 +472,22 @@ def next_workday_posting(body, doc, source, url, stable):
                 jobLocation={'address': {'addressLocality': job.get('city'), 'addressCountry': job.get('country')}})
 
 
+def tui_successfactors_listing(doc, url, identifier):
+    """Recognize the reviewed TUI form link without visiting its host."""
+    if urlsplit(url).hostname != 'careers.tuigroup.com' or not identifier or not str(identifier).isdecimal():
+        return False
+    for href, label, _ in doc.links:
+        target = urlsplit(href)
+        query = parse_qs(target.query, keep_blank_values=True)
+        if (target.scheme == 'https' and target.netloc == 'career5.successfactors.eu'
+                and target.path == '/careers' and 'apply' in fold(label)
+                and query.get('company') == ['tuiinfotec']
+                and query.get('career_ns') == ['job_application']
+                and query.get('career_job_req_id') == [str(identifier)]):
+            return True
+    return False
+
+
 def reference_cta(target, identifier, hosts):
     parsed = urlsplit(target)
     if parsed.scheme != 'https' or parsed.netloc not in hosts or not identifier:
@@ -650,6 +666,8 @@ def job_record(record, source, client):
             and urlsplit(href).path.rstrip('/') == f'/jobs/{identifier}/login'
             and 'apply' in fold(label)
             for href,label,_ in doc.links)
+    if source.get('reviewed_listing_layout') == 'tui-successfactors':
+        result['sitemap_jobposting_cta'] |= tui_successfactors_listing(doc, url, identifier)
     if source.get('reviewed_listing_layout') == 'mercedes-benz':
         result['sitemap_jobposting_cta'] |= mercedes_listing_control(
             body, url, source, result.get('posting_identifier'))
