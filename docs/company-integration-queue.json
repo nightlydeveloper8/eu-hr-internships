@@ -1780,13 +1780,15 @@
       "LU",
       "PL"
     ],
-    "state": "collection-review-required",
+    "state": "integration-required",
     "career_url": "https://www.amazon.jobs/de/search?base_query=human+resources+intern&invalid_location=false",
     "source_ids": [
       "amazon-hr-internships"
     ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
+    "access_blocks": [
+      "Disabled by the maintainer on 2026-12-07: robots.txt HTTP 403 (RFC 9309: stop). Do not re-enable without a new robots check. "
+    ],
+    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
     "company_id": "ambiotis",
@@ -9889,6 +9891,20 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
+    "company_id": "festo-rmk",
+    "name": "Festo",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://jobs.festo.com/",
+    "source_ids": [
+      "held-sf-rmk-festo-rmk"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "fibremax-b-v",
     "name": "FibreMax B.V.",
     "candidate_countries": [
@@ -15900,6 +15916,21 @@
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
+    "company_id": "knorr-bremse-ag",
+    "name": "Knorr Bremse AG",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://careers.knorr-bremse.com/?locale=en_US",
+    "source_ids": [
+      "auto-knorr-bremse-ag",
+      "sitemap-careers-knorr-bremse-com"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "koch-business-solutions-poland-sp-z-o-o",
@@ -26605,13 +26636,15 @@
     "candidate_countries": [
       "NL"
     ],
-    "state": "collection-review-required",
+    "state": "career-discovery-required",
     "career_url": null,
     "source_ids": [
       "auto-tilburg-university"
     ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
+    "access_blocks": [
+      "Disabled by the maintainer on 2026-12-07: the career portal relays third-party aggregator listings, not Tilburg University vacancies. Student career/referral portals are third-party discovery, not Tilburg employment. External hosts require individual ownership review; historical external rows remain unverified pending individual review."
+    ],
+    "next_action": "Locate official recruiting channel, including externally hosted ATS"
   },
   {
     "company_id": "timac-agro-italia",
@@ -31847,20 +31880,6 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
-    "company_id": "festo-rmk",
-    "name": "Festo",
-    "candidate_countries": [
-      "DE"
-    ],
-    "state": "collecting",
-    "career_url": "https://jobs.festo.com/",
-    "source_ids": [
-      "held-sf-rmk-festo-rmk"
-    ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
     "company_id": "flow-traders",
     "name": "Flow Traders",
     "candidate_countries": [
@@ -32063,21 +32082,6 @@
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
-    "company_id": "knorr-bremse-ag",
-    "name": "Knorr Bremse AG",
-    "candidate_countries": [
-      "DE"
-    ],
-    "state": "collecting",
-    "career_url": "https://careers.knorr-bremse.com/?locale=en_US",
-    "source_ids": [
-      "auto-knorr-bremse-ag",
-      "sitemap-careers-knorr-bremse-com"
-    ],
-    "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
