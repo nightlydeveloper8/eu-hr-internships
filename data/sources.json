@@ -58403,5 +58403,78 @@
     "collection_delay": 2.0,
     "collection_lot": "PROVEN-HR-HIRERS",
     "status": "reviewed-hold"
+  },
+  {
+    "adapter": "employer-sitemap",
+    "sitemaps": [
+      "https://floreal-group.jobtoolz.com/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://floreal-group\\.jobtoolz\\.com/nl/(?!spontaan-solliciteren/?$|stage-lopen-bij-floreal-holidays-ontdek-jouw-kans/?$)[^/?]+/?$",
+    "url_slug_prefilter": true,
+    "require_employer_identity": true,
+    "allowed_hosts": [
+      "floreal-group.jobtoolz.com"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-floreal-holidays",
+    "company_id": "floreal-holidays",
+    "employer": "Floreal Holidays",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://floreal-group.jobtoolz.com/nl",
+    "target_countries": [
+      "BE"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Le condizioni Jobtoolz riguardano gli abbonati al software (§1 e §3). Il tenant pubblica la sitemap bilingue e i JobPosting, su percorsi consentiti.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "Sitemap con 13 coppie di annunci NL/FR, escluse le pagine di candidatura spontanea e di orientamento. La copia NL evita duplicati di lingua. Il campione HR è per studenti a Bruxelles.",
+    "review_urls": [
+      "https://floreal-group.jobtoolz.com/robots.txt",
+      "https://floreal-group.jobtoolz.com/sitemap.xml",
+      "https://jobtoolz.com/robots.txt",
+      "https://jobtoolz.com/BE_NL/terms-of-use/",
+      "https://floreal-group.jobtoolz.com/nl/stage-human-resources"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
+  },
+  {
+    "adapter": "employer-sitemap",
+    "sitemaps": [
+      "https://seiro.ch/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://seiro\\.ch/jobs/[^/?]+-\\d+-[a-z]/?$",
+    "url_slug_prefilter": true,
+    "require_employer_identity": true,
+    "allowed_hosts": [
+      "seiro.ch"
+    ],
+    "max_requests": 12,
+    "collection_seconds": 45,
+    "id": "held-proven-seiro",
+    "company_id": "seiro",
+    "employer": "SEIRO",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://seiro.ch/jobs",
+    "target_countries": [
+      "CH"
+    ],
+    "access_review": "allowed",
+    "permission_basis": "Impressum, Urheberrechte: l’obbligo di consenso riguarda gli usi oltre quelli consentiti dalla legge. Il robots consente sitemap e vacancy pubbliche.",
+    "reviewed_on": "2026-12-07",
+    "review_notes": "La sitemap elenca gli annunci con ID e titolo nello slug. JobPosting dello stage di Baar, con paese CH nel campo addressCountry.",
+    "review_urls": [
+      "https://seiro.ch/robots.txt",
+      "https://seiro.ch/impressum",
+      "https://seiro.ch/sitemap.xml",
+      "https://seiro.ch/jobs/personalassistentin-hr-praktikum-in-baar-4986-b"
+    ],
+    "collection_delay": 2.0,
+    "collection_lot": "PROVEN-HR-HIRERS",
+    "status": "reviewed-hold"
   }
 ]
