@@ -379,7 +379,7 @@ class EuresBudgetTests(unittest.TestCase):
                       'stagiu resurse umane', 'harjoittelu hr', 'praktik hr', 'estágio rh'):
             self.assertIn(query, EURES_PAIR_QUERIES)
 
-    def test_search_rotation_covers_the_configured_queries_in_seven_batches(self):
+    def test_search_rotation_covers_the_configured_queries(self):
         from collector.public_sources import EURES_PAIR_QUERIES
 
         class EmptySearch(FakeEuresClient):
@@ -432,13 +432,14 @@ class EuresBudgetTests(unittest.TestCase):
         self.assertEqual(first['query_cursor'], first['budget_stopped_at'])
         second = collect(dict(source, query_cursor=first['query_cursor'],
                               query_yield_history=first['query_yield_history']), Search()).stats
-        self.assertEqual(second['queries_executed'], queries[1:3] + queries[-2:][::-1] +
+        # With budget left, one search walks the whole rotation from the cursor.
+        self.assertEqual(second['queries_executed'], queries[1:] + queries[:1] +
                          ['positionOffering=internship'])
         self.assertEqual(second['query_coverage']['productive_remaining_today'], 0)
         later = collect(dict(source, query_cursor=second['query_cursor'],
                              query_yield_history=second['query_yield_history'],
                              collection_stamp='2026-12-06T21:17:00Z'), Search()).stats
-        self.assertEqual(later['queries_executed'], queries[3:5] + ['positionOffering=internship'])
+        self.assertEqual(later['queries_executed'], queries[1:] + queries[:1] + ['positionOffering=internship'])
 
     def test_dedicated_recheck_closes_only_404_and_ignores_combined_reserve(self):
         class Recheck(FakeEuresClient):

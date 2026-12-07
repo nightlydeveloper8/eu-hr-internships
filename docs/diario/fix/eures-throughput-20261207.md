@@ -5,3 +5,4 @@ Conservate grafie polacca e ceca/slovacca, aggiunte query irlandese e maltese; v
 Controlli §7 e test offline; nessuna raccolta live aggiuntiva.
 Limiti: capacità effettiva dipende da ritardi, errori e tempi HTTP; dispatch falliti richiedono intervento.
 Prossimo passo: dopo integrazione osservare copertura delle query e riverifiche nei run ordinari.
+Ricerca manuale 47834799385: solo 68 richieste e 24 query (lotto di 1/7), 2 ID nuovi, 1.933 scarti «not-hr-student-role». Ora una ricerca percorre tutta la rotazione fino al budget e il report conserva 40 titoli scartati per l'audit.

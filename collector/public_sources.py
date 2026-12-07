@@ -546,11 +546,11 @@ def eures_records(source, client):
     rotation_attempts = 0
     productive_due = set()
     if mode == 'search':
-        # Seven successful batches suffice even with one of the two daily runs missing.
+        # Walk the whole rotation until the request budget stops it; the cursor
+        # persists, so the next search resumes where this one ended.
         rotation = rotate_eures_queries(queries, cursor)
-        batch_size = (len(rotation) + 6) // 7
         continuations = {}
-        for index, query in enumerate(rotation[:batch_size]):
+        for index, query in enumerate(rotation):
             pages = title_pages(query)
             guarded(query, pages, first_page_only=True)
             if budget_stop:
