@@ -244,7 +244,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
     from .sitemap_jobposting import ADAPTERS as SITEMAP_JOBPOSTING_ADAPTERS
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
     live_sitemap_detail = source['adapter']=='sf-rmk' or sitemap_jobposting
-    traffit = source['adapter']=='traffit'
+    # Reviewed public feeds whose active listing is itself the vacancy evidence.
+    traffit = source['adapter'] in ('traffit','softgarden')
     current=[];successful=set();closure_eligible=set();partial_sources=set()
     LOG.info('Collecting %s (%s)',source['employer'],source['adapter'])
     report={'id':source['id'],'employer':source['employer'],'adapter':source['adapter'],'checked_at':stamp}
@@ -406,7 +407,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     verification.update(reason='Feed deadline elapsed')
                 elif record['published_at'] and record['published_at'] <= stamp:
                     verified=stamp; link_status='verified'
-                    verification.update(state='verified',reason='official-traffit-active-listing-feed')
+                    verification.update(state='verified',reason='official-'+source['adapter']+'-active-listing-feed')
                 else:
                     verification.update(reason='Feed publication date missing or in the future')
             elif verify and live_sitemap_detail:
@@ -638,7 +639,7 @@ def run(source_ids=None,verify=True,output=ROOT/'data'):
     parts=[]
     for source in selected:
         source_client=client
-        if source['adapter']=='traffit':
+        if source['adapter'] in ('traffit','softgarden'):
             from .runtime import BudgetClient
             source_client=BudgetClient(seconds=source['collection_seconds'],max_requests=source['max_requests'],
                                        delay=source['collection_delay'])
