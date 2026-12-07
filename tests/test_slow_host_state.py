@@ -127,6 +127,15 @@ class SlowHostStateTests(unittest.TestCase):
         self.assertEqual({row['id'] for row in result['jobs']}, {self.prior['id'],job['id']})
         self.assertEqual(next(row for row in result['jobs'] if row['id']==job['id'])['missing_count'],0)
 
+    def test_eures_budget_can_cover_observed_queue_in_two_runs(self):
+        from collector.daily import EURES_SEARCH_SECONDS, EURES_SEARCH_MAX_REQUESTS
+        source = self.eures
+        self.assertEqual((EURES_SEARCH_SECONDS, EURES_SEARCH_MAX_REQUESTS), (3120, 300))
+        self.assertEqual((source['collection_seconds'], source['max_requests'], source['collection_delay']), (3120, 300, 10))
+        # One robots request per run; 346 known at the observed 7 December run.
+        self.assertGreaterEqual(2 * (source['max_requests'] - 1), 346)
+        self.assertLessEqual((source['max_requests'] - 1) * source['collection_delay'], EURES_SEARCH_SECONDS)
+
     def test_rechecks_sort_oldest_first_and_omit_closed(self):
         def job(url, seen, status='open'):
             return dict(source_id=self.eures['id'], url=url, last_seen_at=seen, status=status)

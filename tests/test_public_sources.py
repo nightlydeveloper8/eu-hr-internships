@@ -371,6 +371,14 @@ class PublicApiVerificationRuleTests(unittest.TestCase):
 
 
 class EuresBudgetTests(unittest.TestCase):
+    def test_local_query_spellings_remain_distinct(self):
+        from collector.public_sources import EURES_PAIR_QUERIES
+        for query in ('staż hr', 'stáž hr', 'intéirneacht acmhainní daonna',
+                      'internship riżorsi umani', 'praktikum personal', 'stage rh', 'stage risorse umane',
+                      'prácticas rrhh', 'stage hr', 'praktyki kadry', 'gyakornok hr',
+                      'stagiu resurse umane', 'harjoittelu hr', 'praktik hr', 'estágio rh'):
+            self.assertIn(query, EURES_PAIR_QUERIES)
+
     def test_search_rotation_covers_the_configured_queries_in_seven_batches(self):
         from collector.public_sources import EURES_PAIR_QUERIES
 
@@ -532,7 +540,7 @@ class EuresBudgetTests(unittest.TestCase):
         from collector.classify import fold
         self.assertIn('tirocinio paghe', EURES_PAIR_QUERIES)
         self.assertIn('praktikum personalentwicklung', EURES_PAIR_QUERIES)
-        self.assertEqual(len({fold(q) for q in EURES_PAIR_QUERIES}), len(EURES_PAIR_QUERIES))
+        self.assertEqual(len({q.casefold() for q in EURES_PAIR_QUERIES}), len(EURES_PAIR_QUERIES))
 
     def test_lookup_budget_precedes_facet_and_ranked_pairs(self):
         events = []

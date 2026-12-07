@@ -27,7 +27,7 @@ CATEGORIES = {
 PLACEMENT_TITLE = r'\bintern\b|\binternship|\bstag(?:e|es|iair|iaire|ista|io)\b|praktik|placement|tirocin|estagi|practicas|stagiu|meewerkstage|afstudeer'
 STUDENT_PLACEMENT = r'curricular|currently (?:enrolled|pursuing|studying)|enrolled (?:in|at|as)|still (?:a )?student|during your stud|as part of your (?:studies|degree|programme|program)|ingeschreven|studerende|nel corso degli studi|iscritt[oaie] (?:a|al|ad|presso)|convention de stage|pflichtpraktikum|learning agreement|stageovereenkomst|internship agreement|university placement|placement year|sandwich year|in het kader van je (?:studie|opleiding)|im rahmen (?:deines|ihres) studiums'
 STUDENT_JOB = r'werk[ -]?stud(?:ent|ierende)\w*|working.students?|student(?:ische)? (?:assistant|hilfskraft|aushilfe|job)|studentisch(?:e(?:[:*_-]r)?|er|en|em|es)[ -]+(?:mitarbeiter(?:[:*_-]?in(?:nen)?)?|hilfskraft|hilfskrafte)|studentenjob|studentermedhj(?:æ|ae)lper\w*'
-INTERNSHIP = r'\b(?:meewerk|afstudeer)stage\b|\b(?:intern(?:ship|ships|s)?|sommerinternship)\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bstaz\b(?!\s+pracy\b)|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel'
+INTERNSHIP = r'\binteirneacht\b|\b(?:meewerk|afstudeer)stage\b|\b(?:intern(?:ship|ships|s)?|sommerinternship)\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bstaz\b(?!\s+pracy\b)|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel'
 # These terms can also mean work experience or ordinary summer employment.
 NORWEGIAN_STUDENT_PLACEMENT = r'\b(?:(?:som (?:en )?del av|inngar (?:som (?:en )?del av|i)) (?:studiet|utdanning\w*)|gir studiepoeng)\b'
 CONTEXTUAL_NORWEGIAN_PLACEMENT = r'\b(?:praksisplass|sommerjobb)\b|^praksis\b|\bhr[- ]praksis\b'
@@ -203,6 +203,7 @@ def classify_role(title, text='', employment=''):
             and not NON_HR_DOMAIN.search(title)
             and re.search(r'\b(?:hr-projekte|hr-teilprojekte|personalstammdaten|employee records)\b', text)):
         cats = ['people-operations']
+    if not cats and re.fullmatch(r'praktikum (?:im bereich )?personal', title):cats=['hr-generalist']
     if not cats and re.search(r'people (?:&|and) events',title) and re.search(r'personalbetreuung|personalentwicklung|human resources|hr administration',text):cats=['hr-generalist']
     # A People & Organisation internship is HR only when the description
     # actually establishes an HR function, not from generic organisation work.

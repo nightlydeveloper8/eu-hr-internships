@@ -55,6 +55,36 @@ class MonitorTests(unittest.TestCase):
         self.assertFalse(m.recovery_due(None, [], now))
         self.assertFalse(m.recovery_due(m.parse('2026-12-06T08:00:00Z'), [], now))
 
+    def test_eures_recovery_is_once_per_outage_and_never_overlaps(self):
+        now = m.parse('2026-12-07T12:00:00Z')
+        reports = [(now - 15 * m.HOUR, {'eures_mode': 'search'}),
+                   (now - 2 * m.HOUR, {'eures_mode': 'recheck'})]
+        marker = f'<!-- dispatch eures search {now.isoformat()} -->'
+        self.assertEqual(m.eures_recovery(reports, [], [], now), 'search')
+        self.assertIsNone(m.eures_recovery(reports, [], [marker], now))
+        for status in ('queued', 'in_progress', 'waiting', 'pending'):
+            self.assertIsNone(m.eures_recovery(reports, [{'status': status}], [], now))
+        self.assertEqual(m.eures_recovery(reports, [{'status': 'completed'}], [], now), 'search')
+        self.assertEqual(m.eures_recovery([], [], [], now), 'recheck')
+        reports[0] = (now - 14 * m.HOUR, {'eures_mode': 'search'})
+        self.assertIsNone(m.eures_recovery(reports, [], [], now))
+
+    def test_eures_dispatch_persists_marker_before_call_and_only_once(self):
+        now = m.parse('2026-12-07T12:00:00Z')
+        reports = [(now - 15 * m.HOUR, {'eures_mode': 'search'}),
+                   (now - m.HOUR, {'eures_mode': 'recheck'})]
+        markers, events = [], []
+        with patch.object(m, 'sync_issue', side_effect=lambda *args: events.append(('issue', list(args[2])))), \
+             patch.object(m, 'gh', side_effect=lambda *args: events.append(('dispatch', args))):
+            self.assertTrue(m.dispatch_eures('a/b', reports, [], markers, now, [], [], 'link'))
+            self.assertFalse(m.dispatch_eures('a/b', reports, [], markers, now, [], [], 'link'))
+        self.assertEqual([e[0] for e in events], ['issue', 'dispatch'])
+        self.assertIn(markers[0], events[0][1])
+        self.assertIn('mode=search', events[1][1])
+        with patch.object(m, 'gh') as gh:
+            self.assertFalse(m.dispatch_eures('a/b', reports, [{'status': 'in_progress'}], [], now, [], [], 'link'))
+            gh.assert_not_called()
+
     def test_no_duplicate_issue(self):
         issues = [{'title': m.TITLES['sources'], 'number': 7}]
         with patch.object(m, 'gh') as gh:
