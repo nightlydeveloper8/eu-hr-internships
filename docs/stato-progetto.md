@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — Controllo CI del diario
+Le PR non possono modificare il diario consolidato; i frammenti aggiunti rispettano intestazione e limite di otto righe.
+Il controllo opera solo sulle PR, così la consolidazione su main resta consentita.
+Test mirati e verifiche §7 con Python 3.12 e Node; nessuna variazione del catalogo.
+Prossimo passo: revisionare la PR e verificare il job CI dopo l'integrazione.
+
 ## 7 dicembre 2026 — monitoraggio operativo
 Monitor orario per fonti fallite con record a rischio, EURES e slot mancanti; issue riutilizzate e chiuse al rientro.
 Solo per collect è previsto un recupero automatico tracciato dopo 26 ore; nessuna richiesta ai siti dei datori.
