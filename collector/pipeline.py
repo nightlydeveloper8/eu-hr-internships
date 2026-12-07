@@ -244,6 +244,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
     from .sitemap_jobposting import ADAPTERS as SITEMAP_JOBPOSTING_ADAPTERS
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
     live_sitemap_detail = source['adapter']=='sf-rmk' or sitemap_jobposting
+    traffit = source['adapter']=='traffit'
     current=[];successful=set();closure_eligible=set();partial_sources=set()
     LOG.info('Collecting %s (%s)',source['employer'],source['adapter'])
     report={'id':source['id'],'employer':source['employer'],'adapter':source['adapter'],'checked_at':stamp}
@@ -344,7 +345,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 filter_reasons['not-hr-student-role' if not role else 'hr-candidate-without-country']+=1
                 continue
             eligibility=None
-            if live_sitemap_detail:
+            if live_sitemap_detail or traffit:
                 from .sf_rmk import student_scope
                 countries,eligibility=student_scope(countries,record,role)
                 if not countries:
@@ -396,6 +397,15 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 verified,link_status,reason=public_api_verification(source,record,stamp)
                 verification.update(state='verified' if verified else 'incomplete',reason=reason)
                 if verified:verification['policy']='public-api-active-listing'
+            elif verify and traffit:
+                from .verification import expired
+                if expired(record['valid_through'],stamp):
+                    verification.update(reason='Feed deadline elapsed')
+                elif record['published_at'] and record['published_at'] <= stamp:
+                    verified=stamp; link_status='verified'
+                    verification.update(state='verified',reason='official-traffit-active-listing-feed')
+                else:
+                    verification.update(reason='Feed publication date missing or in the future')
             elif verify and live_sitemap_detail:
                 from .verification import expired, blocked_error
                 published=record.get('published_at')
@@ -622,7 +632,15 @@ def run(source_ids=None,verify=True,output=ROOT/'data'):
     prior_report=read(output/'coverage.json',{'sources':[]})
     counts={r['id']:r.get('collected',0) for r in prior_report.get('sources',[])}
     stamp=now();client=Client()
-    parts=[process_source(reviewed_source(source,identity_reviews),client,stamp,counts.get(source['id'],0),verify) for source in selected]
+    parts=[]
+    for source in selected:
+        source_client=client
+        if source['adapter']=='traffit':
+            from .runtime import BudgetClient
+            source_client=BudgetClient(seconds=source['collection_seconds'],max_requests=source['max_requests'],
+                                       delay=source['collection_delay'])
+        parts.append(process_source(reviewed_source(source,identity_reviews),source_client,stamp,
+                                    counts.get(source['id'],0),verify))
     return finalize(registry,selected,prior,prior_report,parts,stamp,output)
 
 def main():
