@@ -1,0 +1,68 @@
+{
+  "reviewed_on": "2026-12-07",
+  "base": "3169bef16c9e360b186357c75ab31a975c449cac",
+  "target_countries": ["PL", "CZ", "SK", "HU", "RO", "BG"],
+  "dossier": "../agenzie-est-2026-12.md",
+  "activation_authorized": false,
+  "sources": [],
+  "reference_source_id": "held-randstad-pl-jobposting",
+  "review_summary": {
+    "country_sites_reviewed": 12,
+    "admitted": 0,
+    "excluded": 3,
+    "previously_excluded": 2,
+    "uncertain": 9,
+    "get_attempts": 36,
+    "http_gets": 35,
+    "download_bytes": 2401815,
+    "request_seconds": 10.871612,
+    "minimum_delay_seconds": 2,
+    "max_get_attempts_per_site": 4
+  },
+  "excluded_sites": [
+    {
+      "host": "www.grafton.cz",
+      "country": "CZ",
+      "already_excluded": true,
+      "terms_url": "https://www.grafton.cz/cs/vseobecne-podminky",
+      "clause": "§4.3"
+    },
+    {
+      "host": "www.grafton.sk",
+      "country": "SK",
+      "already_excluded": true,
+      "terms_url": "https://www.grafton.sk/sk/podmienky",
+      "clause": "§4.3"
+    },
+    {
+      "host": "www.manpower.pl",
+      "country": "PL",
+      "already_excluded": false,
+      "terms_url": "https://www.manpower.pl/pl/regulamin-serwisu",
+      "clause": "§3.7"
+    }
+  ],
+  "uncertain_sites": [
+    {"host": "antal.pl", "country": "PL", "reason": "Termini non accessibili in GET diretto (403 con challenge)."},
+    {"host": "pl.gigroup.com", "country": "PL", "reason": "Ambito del regolamento MyGiGroup sulle offerte pubbliche da chiarire."},
+    {"host": "cz.gigroup.com", "country": "CZ", "reason": "Termini pubblici e formato dei dettagli non verificati."},
+    {"host": "ro.gigroup.com", "country": "RO", "reason": "Termini pubblici e formato dei dettagli non verificati."},
+    {"host": "www.manpower.bg", "country": "BG", "reason": "Termini pubblici da chiarire, sitemap locale non letta nel budget."},
+    {"host": "www.manpower.hu", "country": "HU", "reason": "Termini pubblici da chiarire, sitemap locale non letta nel budget."},
+    {"host": "www.randstad.hu", "country": "HU", "reason": "Termini pubblici e JobPosting nei dettagli non verificati."},
+    {"host": "www.randstad.ro", "country": "RO", "reason": "Termini pubblici e JobPosting nei dettagli non verificati."},
+    {"host": "www.randstad.sk", "country": "SK", "reason": "Robots non leggibile per errore TLS, termini e formato non verificati."}
+  ],
+  "live_replay": {
+    "status": "not_applicable_no_admitted_sources",
+    "countries_measured": []
+  },
+  "offline_catalog_simulation": {
+    "snapshot_at": "2026-12-07T08:25:16.033132+00:00",
+    "catalog_ids_before": 1435,
+    "catalog_ids_after": 1435,
+    "catalog_ids_lost": 0,
+    "active_sources_before": 390,
+    "active_sources_after": 390
+  }
+}
