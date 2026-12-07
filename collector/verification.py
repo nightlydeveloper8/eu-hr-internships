@@ -212,7 +212,8 @@ def _employer_sitemap_listing(record, source, doc, matching_posts, identifiers, 
     """Require fresh structured evidence at the collected sitemap vacancy URL."""
     if (source.get('adapter') != 'employer-sitemap' or record.get('agency_sitemap_current') is False
             or urlsplit(doc.url).hostname not in source['allowed_hosts']
-            or len(matching_posts) != 1 or not record.get('posting_identifier')
+            or len(doc.jobposts()) != 1 or len(matching_posts) != 1
+            or not record.get('posting_identifier')
             or identifiers != {str(record['posting_identifier']).strip()}):
         return None
     # Sitemap inventory uses the original URL as its external ID. A redirect
@@ -220,8 +221,21 @@ def _employer_sitemap_listing(record, source, doc, matching_posts, identifiers, 
     inventory_url = record.get('external_id')
     if not isinstance(inventory_url, str) or not inventory_url.startswith('https://'):
         return None
-    if canonical_url(inventory_url) != canonical_url(doc.url):
+    inventory_url = canonical_url(inventory_url)
+    if inventory_url != canonical_url(doc.url):
         return None
+    # A page can return 200 at the inventory URL and still declare another job.
+    identity_urls = doc.canonical_links.copy()
+    if 'url' in matching_posts[0]:
+        identity_urls.append(matching_posts[0]['url'])
+    for identity_url in identity_urls:
+        if not isinstance(identity_url, str) or not identity_url.strip():
+            return None
+        try:
+            if canonical_url(urljoin(doc.url, identity_url.strip())) != inventory_url:
+                return None
+        except ValueError:
+            return None
     posted, deadline = dates[0]
     if matching_posts[0].get('validThrough') and not deadline:
         # A discarded, contradictory deadline is not a missing deadline.
