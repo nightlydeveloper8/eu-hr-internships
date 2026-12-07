@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — L'Oréal esclusa
+Su decisione del maintainer, coerente con l'esclusione dalla discovery del 3/12 (restrizione su text/data mining e scraping): `sitemap-careers-loreal-com` disattivata (`excluded-terms`), datore `l-oreal` in hold, 14 record (10 aperti, 4 da verificare) chiusi con motivo dichiarato, ID conservati. Fonti attive 388 → 387.
+Il pilota di segnalazioni dirette via email alle organizzazioni è stato scartato dal maintainer.
+
 ## 7 dicembre 2026 — Classificatore: «intern» come «interno» e composti finlandesi
 Prima ricerca EURES completa (run 47841799465): 160/160 query, 300 richieste, 332 stage HR di cui 15 nuovi (SE 6, CH 3, FR 2, FI 2, NL 1, DE 1); Est 0. EURES è vicino alla saturazione.
 Dal campione di 40 scarti e dai nuovi: «Personalsachbearbeiter intern» e «till intern rekrytering» erano impieghi ordinari accettati. Ora «intern» dopo un ruolo tedesco o in formule svedesi richiede prova di studio nel testo; riconosciuti «henkilöstö» e i composti «…harjoittelija».
