@@ -50,6 +50,19 @@ class SitemapPlatformTest(unittest.TestCase):
                 self.assertNotIn('application_verification', result)
                 self.assertEqual(result['apply_url'], url)
 
+    def test_tui_listing_requires_reviewed_form_and_same_identifier(self):
+        url = 'https://careers.tuigroup.com/en/job/hamburg/hr-internship/3117/46984938752'
+        post = dict(self.posting('DE'), identifier={'value': '141386'}, url=url)
+        base = 'https://career5.successfactors.eu/careers?company=tuiinfotec&career_ns=job_application&career_job_req_id='
+        for target, expected in ((base + '141386', 'open'), (base + '141387', 'unverified'),
+                                 (base + '141386&career_job_req_id=2', 'unverified'),
+                                 (base.replace('career5.successfactors.eu', 'evil.example') + '141386', 'unverified')):
+            with self.subTest(target=target):
+                body = f'<a href="{target}">Apply by Form</a>' + structured_script(post)
+                job, = self.replay(url, body, reviewed_listing_layout='tui-successfactors')
+                self.assertEqual(job['status'], expected)
+                self.assertNotIn('application_verification', job)
+
     def test_next_workday_requires_an_open_matching_requisition(self):
         url = HOST + '/job/hr-internship-j00355161'
         host = 'example.wd3.myworkdayjobs.com'
