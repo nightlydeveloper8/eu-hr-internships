@@ -22,12 +22,12 @@ CATEGORIES = {
  'organizational-development': ('Organizational development', r'organi[sz]ational development|organi[sz]ation development|organisationsentwicklung'),
  'hr-administration': ('HR administration', r'hr admin|personnel admin|administration du personnel|personaladministration|personeelsadministratie|amministrazione del personale'),
  'diversity-inclusion': ('Diversity, equity & inclusion', r'diversity,? equity (?:and|&) inclusion|diversity (?:and|&) inclusion|\bd&i\b'),
- 'hr-generalist': ('Human resources & generalist', r'\bhr(?:bp|m)?\b|human resources|ressources humaines|risorse umane|recursos humanos|personalwesen|human resource|personalsach|personeelszaken|menselijke hulpbronnen|\brh\b|people (?:&|and) talent|people partner(?:ing)?|people intern|insan kaynak|ανθρωπιν|ανθρώπιν|resurse umane|zasobow ludzkich|zasoby ludzkie|ljudsk|lidsk|emberi eroforras|personalo|personali')
+ 'hr-generalist': ('Human resources & generalist', r'\bhr(?:bp|m)?\b|human resources|ressources humaines|risorse umane|recursos humanos|personalwesen|human resource|personalsach|personeelszaken|menselijke hulpbronnen|\brh\b|people (?:&|and) talent|people partner(?:ing)?|people intern|insan kaynak|ανθρωπιν|ανθρώπιν|resurse umane|zasobow ludzkich|zasoby ludzkie|ljudsk|lidsk|emberi eroforras|personalo|personali|henkilosto')
 }
 PLACEMENT_TITLE = r'\bintern\b|\binternship|\bstag(?:e|es|iair|iaire|ista|io)\b|praktik|placement|tirocin|estagi|practicas|stagiu|meewerkstage|afstudeer'
 STUDENT_PLACEMENT = r'curricular|currently (?:enrolled|pursuing|studying)|enrolled (?:in|at|as)|still (?:a )?student|during your stud|as part of your (?:studies|degree|programme|program)|ingeschreven|studerende|nel corso degli studi|iscritt[oaie] (?:a|al|ad|presso)|convention de stage|pflichtpraktikum|learning agreement|stageovereenkomst|internship agreement|university placement|placement year|sandwich year|in het kader van je (?:studie|opleiding)|im rahmen (?:deines|ihres) studiums'
 STUDENT_JOB = r'werk[ -]?stud(?:ent|ierende)\w*|working.students?|student(?:ische)? (?:assistant|hilfskraft|aushilfe|job)|studentisch(?:e(?:[:*_-]r)?|er|en|em|es)[ -]+(?:mitarbeiter(?:[:*_-]?in(?:nen)?)?|hilfskraft|hilfskrafte)|studentenjob|studentermedhj(?:æ|ae)lper\w*'
-INTERNSHIP = r'\binteirneacht\b|\b(?:meewerk|afstudeer)stage\b|\b(?:intern(?:ship|ships|s)?|sommerinternship)\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bstaz\b(?!\s+pracy\b)|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel'
+INTERNSHIP = r'\binteirneacht\b|\b(?:meewerk|afstudeer)stage\b|\b(?:intern(?:ship|ships|s)?|sommerinternship)\b|\btrainee(?:ship)?\b|\bstag(?:e|es|iair|iaire|iaires|eplaats|ista|io)\b|\bpraktik(?:ant|antin|um|a|plads|plats)?\b|praktikant(?:en|er|s|as|ai|e)?\b|praktikum\b|\bwerkstudent\b|working.student|student (?:placement|assistant)|\bpraktijkstage\b|\bpraktyk(?:i|a|ant(?:ka|ki|ow)?)?\b|\bbeca(?:rio|ria)?\b|\btirocin(?:io|ante|anti|i)\b|\bestagi(?:o|os|ari[oa]s?)\b|\bstagi(?:u|ar|ara|ari)\b|\bstazist(?:a|ka|i|ky)\b|\bstaz\b(?!\s+pracy\b)|\bodborna praxe\b|\bstrucna praksa\b|\bstudentska praksa\b|\ben practicas\b|\bgyakornok|\bπρακτικ|\bстаж|\bpripravnik|\bprakse\b|\bpraktika\b|\bharjoittel|harjoittelij'
 # These terms can also mean work experience or ordinary summer employment.
 NORWEGIAN_STUDENT_PLACEMENT = r'\b(?:(?:som (?:en )?del av|inngar (?:som (?:en )?del av|i)) (?:studiet|utdanning\w*)|gir studiepoeng)\b'
 CONTEXTUAL_NORWEGIAN_PLACEMENT = r'\b(?:praksisplass|sommerjobb)\b|^praksis\b|\bhr[- ]praksis\b'
@@ -220,6 +220,13 @@ def classify_role(title, text='', employment=''):
     # student/placement evidence when the surrounding text is Dutch.
     if re.search(r'\bintern\b',title) and re.search(r'\b(?:jij|jouw|werkervaring|salarisverwerking|medewerkers)\b',text):
         if not re.search(r'\bstag(?:e|iair|iaire|iairs|iaires)|\binternship|\bstudent|\bmeewerk|\bafstudeer|\binschrev',title+' '+text):return None
+    # German and Scandinavian 'intern' means internal ("Personalsachbearbeiter
+    # intern (m/w/d)", "intern rekrytering"). When it is the only placement word
+    # in such a title, require explicit student/placement evidence.
+    if (re.search(r'\bintern\b',title) and not re.search(r'\binternship|\bstag(?:e|iair|iaire)\b|praktik|tirocin|placement|harjoittel|gyakornok|praktyk',title)
+            and re.search(r'(?:bearbeiter|referent|mitarbeiter|assistent|spezialist|berater|koordinator)(?:in)?(?:/in)? intern\b|\bintern (?:rekrytering|kommunikation|revision|service|kontroll)|\btill intern\b|\bfor intern\b',title)
+            and not re.search(r'praktik|studium|studierende|\bstudent|internship|hochschul|universit|hogskol|studerande',text)):
+        return None
     if not placement_signal(title, text, employment) and not lia_marker: return None
     # Traineeships are usually graduate jobs, out of scope (owner decision 18/11/2026).
     # A trainee title counts only when the text documents a student placement.

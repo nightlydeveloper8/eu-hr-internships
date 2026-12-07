@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 7 dicembre 2026 — Classificatore: «intern» come «interno» e composti finlandesi
+Prima ricerca EURES completa (run 47841799465): 160/160 query, 300 richieste, 332 stage HR di cui 15 nuovi (SE 6, CH 3, FR 2, FI 2, NL 1, DE 1); Est 0. EURES è vicino alla saturazione.
+Dal campione di 40 scarti e dai nuovi: «Personalsachbearbeiter intern» e «till intern rekrytering» erano impieghi ordinari accettati. Ora «intern» dopo un ruolo tedesco o in formule svedesi richiede prova di studio nel testo; riconosciuti «henkilöstö» e i composti «…harjoittelija».
+Quattro esempi etichettati nuovi (238 totali, 0 errori). Gli annunci aperti con «HR Intern (m/f/d)» restano inclusi.
+
 ## 7 dicembre 2026 — Recupero TUI e diagnosi budget DE
 TUI: collegamento SuccessFactors con ID concordante riconosciuto come current listing, senza verificare il modulo.
 Replay locale: quattro lead riaperti (DE 1, NL 1, BE 2), 1.440 ID conservati; nessuna candidatura diretta aggiunta.
