@@ -28,7 +28,7 @@ def failed(report):
 
 
 def source_alerts(sources, catalog, snapshots, now):
-    active = {s['id'] for s in sources if s.get('enabled') and s.get('status', 'active') == 'active'}
+    active = {s['id'] for s in sources if s.get('enabled')}
     jobs = {}
     for job in catalog['jobs']:
         if job.get('status') in ('open', 'unverified'):
@@ -137,7 +137,7 @@ def main():
         # GitHub history only, never employer endpoints. Resolve each outage to its
         # last successful snapshot or conservatively mark the first observation.
         commits = json.loads(gh('api', f'repos/{repo}/commits?path=data/coverage.json&per_page=100'))
-        active = {s['id'] for s in sources if s.get('enabled') and s.get('status', 'active') == 'active'}
+        active = {s['id'] for s in sources if s.get('enabled')}
         at_risk = {sid for j in catalog['jobs'] if j.get('status') in ('open', 'unverified') for sid in [j.get('source_id'), *(j.get('duplicate_source_ids') or [])]} & active
         unresolved = {r['id'] for r in coverage['sources'] if r['id'] in at_risk and failed(r)}
         relevant = set(unresolved)

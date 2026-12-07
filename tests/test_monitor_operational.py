@@ -66,3 +66,16 @@ class MonitorTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EnabledStatusTests(unittest.TestCase):
+    def test_any_enabled_status_is_monitored(self):
+        import datetime as dt, importlib.util, pathlib
+        spec = importlib.util.spec_from_file_location('mon', pathlib.Path(__file__).resolve().parents[1] / 'scripts' / 'monitor-operational.py')
+        mon = importlib.util.module_from_spec(spec); spec.loader.exec_module(mon)
+        now = dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc)
+        sources = [{'id': 'x', 'enabled': True, 'status': 'automatic-collection-pending'}]
+        catalog = {'jobs': [{'id': '1', 'source_id': 'x', 'status': 'open'}]}
+        row = {'id': 'x', 'status': 'failed', 'error': 'HTTP Error 404', 'checked_at': '2026-12-03T06:00:00+00:00'}
+        lines = mon.source_alerts(sources, catalog, [{'sources': [row]}], now)
+        self.assertEqual(len(lines), 1)
