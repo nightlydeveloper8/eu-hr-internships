@@ -56674,8 +56674,7 @@
     "company_id": "ats-hr-20261130-aampere",
     "employer": "Aampere GmbH",
     "adapter": "personio-xml",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://aampere.jobs.personio.de/",
     "feed_url": "https://aampere.jobs.personio.de/xml",
     "allowed_hosts": [
@@ -56689,9 +56688,9 @@
     "collection_delay": 1,
     "permission_basis": "Public Personio XML feed; robots HTTP 200 allowed /xml on 2026-11-30; GET only.",
     "documentation_url": "https://support.personio.de/hc/en-us/articles/207576365-Integrate-jobs-from-Personio-into-your-website-via-XML",
-    "status": "pending-ats-rollout-approval",
+    "status": "reviewed-active",
     "reviewed_on": "2026-11-30",
-    "review_notes": "Held: live feed contained internship 2844259; same-ID Personio vacancy and applicant form confirmed on 2026-11-30; rollout remains pending. Employer legal name evidenced by https://aampere.jobs.personio.de/privacy-policy?language=en",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PR #209). Held: live feed contained internship 2844259; same-ID Personio vacancy and applicant form confirmed on 2026-11-30; rollout remains pending. Employer legal name evidenced by https://aampere.jobs.personio.de/privacy-policy?language=en",
     "application_check": "personio-feed-same-id-static-form"
   },
   {
@@ -56699,8 +56698,7 @@
     "company_id": "ats-hr-20261130-audi-business-innovation",
     "employer": "Audi Business Innovation GmbH",
     "adapter": "personio-xml",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://audi-business-innovation-gmbh.jobs.personio.de/",
     "feed_url": "https://audi-business-innovation-gmbh.jobs.personio.de/xml",
     "allowed_hosts": [
@@ -56714,9 +56712,9 @@
     "collection_delay": 1,
     "permission_basis": "Public Personio XML feed; robots HTTP 200 allowed /xml on 2026-11-30; GET only.",
     "documentation_url": "https://support.personio.de/hc/en-us/articles/207576365-Integrate-jobs-from-Personio-into-your-website-via-XML",
-    "status": "pending-ats-rollout-approval",
+    "status": "reviewed-active",
     "reviewed_on": "2026-11-30",
-    "review_notes": "Held: live feed contained internship 2540621; same-ID Personio vacancy and applicant form confirmed on 2026-11-30; rollout remains pending. Employer legal name evidenced by https://audi-business-innovation-gmbh.jobs.personio.de/privacy-policy?language=de",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PR #209). Held: live feed contained internship 2540621; same-ID Personio vacancy and applicant form confirmed on 2026-11-30; rollout remains pending. Employer legal name evidenced by https://audi-business-innovation-gmbh.jobs.personio.de/privacy-policy?language=de",
     "application_check": "personio-feed-same-id-static-form"
   },
   {
@@ -58578,7 +58576,7 @@
     "company_id": "2-cnnct",
     "employer": "2-CNNCT",
     "adapter": "recruitee",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://2cnnct.recruitee.com/",
     "feed_url": "https://2cnnct.recruitee.com/api/offers/",
     "allowed_hosts": [
@@ -58588,12 +58586,11 @@
       "NL"
     ],
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
+    "status": "reviewed-active",
     "permission_basis": "Official Recruitee career site; documented public GET endpoint (https://docs.recruitee.com/reference/offers); robots checked each run",
     "documentation_url": "https://docs.recruitee.com/reference/offers",
     "discovery_scope": "All positions returned by the reviewed public feed; final role and explicit country/city determine inclusion; unknown locations excluded.",
-    "review_notes": "ATS census 2026-12-07 (prior HR internship evidence). Replay 2026-12-08: 2 GET, feed reachable, 0 open positions."
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PR #209). ATS census 2026-12-07 (prior HR internship evidence). Replay 2026-12-08: 2 GET, feed reachable, 0 open positions."
   },
   {
     "id": "held-census-workday-delo",
