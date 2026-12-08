@@ -245,7 +245,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
     live_sitemap_detail = source['adapter']=='sf-rmk' or sitemap_jobposting
     # Reviewed public feeds whose active listing is itself the vacancy evidence.
-    traffit = source['adapter'] in ('traffit','softgarden','homerun')
+    traffit = source['adapter'] in ('traffit','softgarden','homerun','teamtailor')
     current=[];successful=set();closure_eligible=set();partial_sources=set()
     LOG.info('Collecting %s (%s)',source['employer'],source['adapter'])
     report={'id':source['id'],'employer':source['employer'],'adapter':source['adapter'],'checked_at':stamp}
@@ -643,7 +643,7 @@ def run(source_ids=None,verify=True,output=ROOT/'data'):
     parts=[]
     for source in selected:
         source_client=client
-        if source['adapter'] in ('traffit','softgarden','homerun'):
+        if source['adapter'] in ('traffit','softgarden','homerun','teamtailor'):
             from .runtime import BudgetClient
             source_client=BudgetClient(seconds=source['collection_seconds'],max_requests=source['max_requests'],
                                        delay=source['collection_delay'])

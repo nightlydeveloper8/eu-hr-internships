@@ -151,7 +151,7 @@ def _record(source, job_id,title,location,text,url,apply=None,**extra):
 
 def collect(source,client,*,staging=False):
     held_staging = (staging and source.get('enabled') is False
-                    and source['adapter'] in ('sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun'))
+                    and source['adapter'] in ('sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor'))
     if source.get('collection_activation_hold') and not held_staging:
         raise ValueError('Source is on collection activation hold: '+source['id'])
     kind,board=source['adapter'],quote(source.get('board',''),safe='')
@@ -193,6 +193,9 @@ def collect(source,client,*,staging=False):
         return collect_records(source,client)
     if kind=='homerun':
         from .homerun import collect_records
+        return collect_records(source,client)
+    if kind=='teamtailor':
+        from .teamtailor import collect_records
         return collect_records(source,client)
     if kind=='sf-rmk':
         from .sf_rmk import collect_records

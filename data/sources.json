@@ -57936,14 +57936,9 @@
     "employer_tokens": [
       "uniflex"
     ],
-    "adapter": "employer-sitemap",
+    "adapter": "teamtailor",
     "enabled": false,
     "career_url": "https://karriar.uniflex.se/jobs",
-    "sitemaps": [
-      "https://karriar.uniflex.se/sitemap.xml"
-    ],
-    "job_url_pattern": "^https://karriar\\.uniflex\\.se/jobs/\\d+-[^/?]+$",
-    "url_slug_prefilter": true,
     "published_listing_platform": "teamtailor",
     "allowed_hosts": [
       "karriar.uniflex.se"
@@ -57951,8 +57946,8 @@
     "target_countries": [
       "SE"
     ],
-    "max_requests": 12,
-    "collection_seconds": 45,
+    "max_requests": 6,
+    "collection_seconds": 90,
     "collection_delay": 2,
     "collection_activation_hold": true,
     "collection_lot": "AGENZIE-NORD-EST",
@@ -57960,8 +57955,11 @@
     "access_review": "allowed",
     "reviewed_on": "2026-12-03",
     "permission_basis": "Robots permits /jobs and /sitemap.xml; no explicit automated access clause found in the accessible career footer examined. https://karriar.uniflex.se/robots.txt",
-    "review_notes": "Teamtailor public JobPosting; staging slug triage 2 GET, 34426 bytes, 2.17 s, 0 candidates. Slug filtering is incomplete; no empty-market claim.",
-    "staffing_agency": true
+    "review_notes": "Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Teamtailor public JobPosting; staging slug triage 2 GET, 34426 bytes, 2.17 s, 0 candidates. Slug filtering is incomplete; no empty-market claim.",
+    "staffing_agency": true,
+    "review_urls": [
+      "https://karriar.uniflex.se/jobs.rss"
+    ]
   },
   {
     "id": "held-randstad-se",
@@ -58072,30 +58070,28 @@
     "id": "cee-teamtailor-onwelo",
     "company_id": "onwelo",
     "employer": "onwelo",
-    "adapter": "employer-sitemap",
+    "adapter": "teamtailor",
     "published_listing_platform": "teamtailor",
     "career_url": "https://kariera.onwelo.com/",
     "allowed_hosts": [
       "kariera.onwelo.com"
     ],
-    "sitemaps": [
-      "https://kariera.onwelo.com/sitemap.xml"
-    ],
     "target_countries": [
       "PL"
     ],
-    "max_requests": 12,
+    "max_requests": 6,
     "collection_seconds": 90,
     "collection_delay": 2,
-    "job_url_pattern": "^https://kariera\\.onwelo\\.com/jobs/\\d+-[^/?]+/?$",
-    "url_slug_prefilter": true,
     "enabled": false,
     "collection_activation_hold": true,
     "access_review": "allowed",
     "reviewed_on": "2026-12-04",
     "permission_basis": "Public exact-host robots and sitemap permit job routes; career footer and linked data privacy page reviewed, no explicit automation prohibition found. https://kariera.onwelo.com/robots.txt",
-    "review_notes": "Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification.",
-    "status": "reviewed-disabled"
+    "review_notes": "Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification.",
+    "status": "reviewed-disabled",
+    "review_urls": [
+      "https://kariera.onwelo.com/jobs.rss"
+    ]
   },
   {
     "id": "cee-recruitee-accedia",
@@ -58976,6 +58972,114 @@
       "https://stichtingmove.homerun.co/robots.txt",
       "https://stichtingmove.homerun.co/",
       "https://homerun.co/terms-of-service"
+    ]
+  },
+  {
+    "id": "held-teamtailor-inovarion",
+    "company_id": "inovarion",
+    "employer": "Inovarion",
+    "adapter": "teamtailor",
+    "enabled": false,
+    "career_url": "https://inovarion-1670250444.teamtailor.com/jobs",
+    "allowed_hosts": [
+      "inovarion-1670250444.teamtailor.com"
+    ],
+    "target_countries": [
+      "FR"
+    ],
+    "access_review": "allowed",
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "max_requests": 6,
+    "reviewed_on": "2026-12-08",
+    "status": "held-census-review",
+    "collection_activation_hold": true,
+    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "review_urls": [
+      "https://inovarion-1670250444.teamtailor.com/robots.txt",
+      "https://inovarion-1670250444.teamtailor.com/jobs.rss",
+      "https://www.teamtailor.com/en/terms-and-conditions/"
+    ]
+  },
+  {
+    "id": "held-teamtailor-renaissance-fusion",
+    "company_id": "renaissance-fusion",
+    "employer": "Renaissance fusion",
+    "adapter": "teamtailor",
+    "enabled": false,
+    "career_url": "https://jobs.renfusion.eu/jobs",
+    "allowed_hosts": [
+      "jobs.renfusion.eu"
+    ],
+    "target_countries": [
+      "FR"
+    ],
+    "access_review": "allowed",
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "max_requests": 6,
+    "reviewed_on": "2026-12-08",
+    "status": "held-census-review",
+    "collection_activation_hold": true,
+    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "review_urls": [
+      "https://jobs.renfusion.eu/robots.txt",
+      "https://jobs.renfusion.eu/jobs.rss",
+      "https://www.teamtailor.com/en/terms-and-conditions/"
+    ]
+  },
+  {
+    "id": "held-teamtailor-teamviewer-germany-gmbh",
+    "company_id": "teamviewer-germany-gmbh",
+    "employer": "TeamViewer Germany GmbH",
+    "adapter": "teamtailor",
+    "enabled": false,
+    "career_url": "https://careers.teamviewer.com/jobs",
+    "allowed_hosts": [
+      "careers.teamviewer.com"
+    ],
+    "target_countries": [
+      "DE"
+    ],
+    "access_review": "allowed",
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "max_requests": 6,
+    "reviewed_on": "2026-12-08",
+    "status": "held-census-review",
+    "collection_activation_hold": true,
+    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "review_urls": [
+      "https://careers.teamviewer.com/robots.txt",
+      "https://careers.teamviewer.com/jobs.rss",
+      "https://www.teamtailor.com/en/terms-and-conditions/"
+    ]
+  },
+  {
+    "id": "held-teamtailor-vako-kozijntechniek",
+    "company_id": "vako-kozijntechniek",
+    "employer": "Vako Kozijntechniek",
+    "adapter": "teamtailor",
+    "enabled": false,
+    "career_url": "https://werkenbij.vakokozijntechniek.nl/jobs",
+    "allowed_hosts": [
+      "werkenbij.vakokozijntechniek.nl"
+    ],
+    "target_countries": [
+      "NL"
+    ],
+    "access_review": "allowed",
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "max_requests": 6,
+    "reviewed_on": "2026-12-08",
+    "status": "held-census-review",
+    "collection_activation_hold": true,
+    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "review_urls": [
+      "https://werkenbij.vakokozijntechniek.nl/robots.txt",
+      "https://werkenbij.vakokozijntechniek.nl/jobs.rss",
+      "https://www.teamtailor.com/en/terms-and-conditions/"
     ]
   }
 ]
