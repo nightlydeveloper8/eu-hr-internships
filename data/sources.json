@@ -59437,9 +59437,12 @@
     "enabled": false,
     "career_url": "https://orange.jobs/gb/en",
     "sitemaps": [
-      "https://orange.jobs/gb/en/sitemap_index.xml"
+      "https://orange.jobs/gb/en/sitemap_index.xml",
+      "https://orange.jobs/fr/fr/sitemap_index.xml",
+      "https://orange.jobs/pl/pl/sitemap_index.xml",
+      "https://orange.jobs/ro/ro/sitemap_index.xml"
     ],
-    "job_url_pattern": "^https://orange\\.jobs/(?:gb/en)/job/[^/]+/[^/?#]+$",
+    "job_url_pattern": "^https://orange\\.jobs/(?:gb/en|fr/fr|pl/pl|ro/ro)/job/[^/]+/[^/?#]+$",
     "url_slug_prefilter": true,
     "allowed_hosts": [
       "orange.jobs"
@@ -59487,10 +59490,14 @@
     "collection_activation_hold": true,
     "permission_basis": "Official employer career site (Phenom); robots.txt (User-agent: *) disallows only apply, jobcart, chatbot, tracking and widget paths and declares the sitemaps; only schema.org JobPosting data is read; robots checked every run",
     "discovery_scope": "JobPosting only: every job URL in the reviewed sitemap is listed, but only pages whose URL title already names an HR internship are read; each page is then classified on its JobPosting title and description. Internships whose URL title lacks the HR or placement term are a coverage gap. Sitemap absence never closes a posting.",
-    "review_notes": "Phenom career site from the ATS census 2026-12-07; same platform and adapter as employer-thermo-fisher and employer-ge-aerospace (2026-11-25). No visitor terms prohibiting automated access found on the career site footer.",
+    "review_notes": "Phenom career site from the ATS census 2026-12-07; same platform and adapter as employer-thermo-fisher and employer-ge-aerospace (2026-11-25). No visitor terms prohibiting automated access found on the career site footer. 2026-12-08: added the fr/fr, pl/pl and ro/ro sitemaps declared in robots.txt (gb/en lists 797 of 861 jobs); job_id_pattern deduplicates the same Phenom job across locales, first sitemap wins.",
     "review_urls": [
       "https://orange.jobs/robots.txt",
-      "https://orange.jobs/gb/en/sitemap_index.xml"
-    ]
+      "https://orange.jobs/gb/en/sitemap_index.xml",
+      "https://orange.jobs/fr/fr/sitemap_index.xml",
+      "https://orange.jobs/pl/pl/sitemap_index.xml",
+      "https://orange.jobs/ro/ro/sitemap_index.xml"
+    ],
+    "job_id_pattern": "/job/(?P<id>[^/]+)/"
   }
 ]
