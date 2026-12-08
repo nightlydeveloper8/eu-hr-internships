@@ -1,0 +1,3 @@
+## 8 dicembre 2026 — Recruitee e Personio dal censimento ATS
+Adattatori `recruitee` e `personio-xml` già in produzione: nessun codice. Dei 10 datori del censimento: Intergas già attiva; nuova fonte in hold `held-recruitee-2-cnnct` (feed raggiungibile, 0 annunci oggi). Aampere (`ats-hr-20261130-aampere-personio`, in attesa di rollout) ha uno stage HR aperto, «People & Talent Intern (m/w/d)», DE.
+Esclusi o fermi: FUTRUE e Ignite (robots dei rispettivi host Personio vietano `/xml`), VTG (feed XML disattivato, 404), Climeworks (termini del datore vietano robot), Audi Business Innovation, Accedia e One Mobility (feed letti, 0 stage HR; le ultime due senza prova HR). Replay: 20 GET, ~20 s.
