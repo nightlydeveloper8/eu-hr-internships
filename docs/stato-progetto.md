@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 8 dicembre 2026 — Attivazione di 7 fonti Phenom
+Su autorizzazione del maintainer: attive ASN Bank, BCG, Kerry, LivaNova, Cisco, Ecolab e Orange (`employer-sitemap`, Orange con sitemap per lingua deduplicate). Tolto l'hold da fonti e datori; crawler `auto-*` restano disabilitati.
+Replay dell'8/12: 11 stage HR aperti attesi (BCG 8, Orange 2, Ecolab 1). Prossimo passo: verifica alla raccolta successiva.
+
 ## 8 dicembre 2026 — Sitemap per lingua di Orange e verifica dei siti propri Oracle/Taleo
 Orange: aggiunte le sitemap `fr/fr`, `pl/pl`, `ro/ro` dichiarate nel robots (`gb/en` elenca 797 dei 861 annunci). `employer-sitemap` ora usa `job_id_pattern`, se presente, per tenere un solo URL per annuncio tra le lingue (primo in ordine di sitemap); senza il campo nulla cambia. Replay: 17 GET, 33 s, 2 stage HR in Francia (+1 rispetto alla sola `gb/en`), nessun doppione. Kerry e LivaNova: la sitemap inglese contiene già tutti gli annunci, nessuna modifica.
 Oracle/Taleo: nessuno dei siti propri (Credem, Expleo, Darling/Sonac, International Paper, onsemi, Verisk, Danske Bank, EXL, Epta) pubblica le singole offerte; Mercedes-Benz è già coperta da `held-sitemap-jobposting-jobs-mercedes-benz-com`. Nessuna fonte aggiunta. 2 test nuovi.
