@@ -1,21 +1,5 @@
 [
   {
-    "company_id": "2-cnnct",
-    "name": "2-CNNCT",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "career-discovery-required",
-    "career_url": null,
-    "source_ids": [
-      "auto-2-cnnct"
-    ],
-    "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
-    "next_action": "Locate official recruiting channel, including externally hosted ATS"
-  },
-  {
     "company_id": "3dse-management-consultants-gmbh",
     "name": "3DSE Management Consultants GmbH",
     "candidate_countries": [
@@ -710,15 +694,13 @@
     "candidate_countries": [
       "DE"
     ],
-    "state": "integration-required",
+    "state": "collection-review-required",
     "career_url": "https://aampere.jobs.personio.de/",
     "source_ids": [
       "ats-hr-20261130-aampere-personio"
     ],
-    "access_blocks": [
-      "Held: live feed contained internship 2844259; same-ID Personio vacancy and applicant form confirmed on 2026-11-30; rollout remains pending. Employer legal name evidenced by https://aampere.jobs.personio.de/privacy-policy?language=en"
-    ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "aanhangwagendirect",
@@ -2287,22 +2269,6 @@
     ],
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
-    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
-  },
-  {
-    "company_id": "ats-hr-20261130-audi-business-innovation",
-    "name": "Audi Business Innovation GmbH",
-    "candidate_countries": [
-      "DE"
-    ],
-    "state": "integration-required",
-    "career_url": "https://audi-business-innovation-gmbh.jobs.personio.de/",
-    "source_ids": [
-      "ats-hr-20261130-audi-business-innovation-personio"
-    ],
-    "access_blocks": [
-      "Held: live feed contained internship 2540621; same-ID Personio vacancy and applicant form confirmed on 2026-11-30; rollout remains pending. Employer legal name evidenced by https://audi-business-innovation-gmbh.jobs.personio.de/privacy-policy?language=de"
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -4562,6 +4528,20 @@
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
+    "company_id": "bundl",
+    "name": "Bundl",
+    "candidate_countries": [
+      "BE"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://bundl.recruitee.com/o/hr-intern",
+    "source_ids": [
+      "recruitee-bundl"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "bureau-schmidt",
@@ -31082,6 +31062,23 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
+    "company_id": "2-cnnct",
+    "name": "2-CNNCT",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collecting",
+    "career_url": null,
+    "source_ids": [
+      "auto-2-cnnct",
+      "held-recruitee-2-cnnct"
+    ],
+    "access_blocks": [
+      "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "recruitee-batch-abrio",
     "name": "ABRIO GmbH",
     "candidate_countries": [
@@ -31183,6 +31180,20 @@
     "career_url": "https://aquablu.recruitee.com/",
     "source_ids": [
       "recruitee-aquablu-nl"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
+    "company_id": "ats-hr-20261130-audi-business-innovation",
+    "name": "Audi Business Innovation GmbH",
+    "candidate_countries": [
+      "DE"
+    ],
+    "state": "collecting",
+    "career_url": "https://audi-business-innovation-gmbh.jobs.personio.de/",
+    "source_ids": [
+      "ats-hr-20261130-audi-business-innovation-personio"
     ],
     "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"
@@ -31295,20 +31306,6 @@
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
-    "company_id": "bundl",
-    "name": "Bundl",
-    "candidate_countries": [
-      "BE"
-    ],
-    "state": "collecting",
-    "career_url": "https://bundl.recruitee.com/o/hr-intern",
-    "source_ids": [
-      "recruitee-bundl"
-    ],
-    "access_blocks": [],
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
