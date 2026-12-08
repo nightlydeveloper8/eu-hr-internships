@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T16:34:07.932172+00:00",
+  "generated_at": "2026-12-08T16:56:59.916763+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -23,7 +23,8 @@
       "unconfigured": 24,
       "collected": 1,
       "partial": 3,
-      "discovery-incomplete": 3
+      "discovery-incomplete": 2,
+      "blocked-or-failed": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
@@ -194,7 +195,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "discovery-incomplete": 1
+        "blocked-or-failed": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -419,7 +420,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:18:14.885453+00:00",
+      "last_attempt_at": "2026-12-08T16:47:00.438822+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
@@ -458,7 +459,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:18:06.988262+00:00",
+      "last_attempt_at": "2026-12-08T16:40:57.671894+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -500,7 +501,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:18:17.566080+00:00",
+      "last_attempt_at": "2026-12-08T16:48:08.010613+00:00",
       "public_job_records": 17,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -625,13 +626,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:25:22.628051+00:00",
+      "last_attempt_at": "2026-12-08T16:54:09.516534+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-belsimpel-gomibo-group",
-          "message": "[{'url': 'https://werkenbijbelsimpel.nl/ons_verhaal.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://jobs.werkenbijbelsimpel.nl/vacature-traineeship-management-teamleider-operations-fulltime', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -981,7 +982,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:27:08.488215+00:00",
+      "last_attempt_at": "2026-12-08T16:48:38.897216+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1053,7 +1054,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:32:06.621756+00:00",
+      "last_attempt_at": "2026-12-08T16:41:19.893632+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1426,9 +1427,9 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "discovery-incomplete",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:18:08.251250+00:00",
+      "last_attempt_at": "2026-12-08T16:54:05.197975+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
