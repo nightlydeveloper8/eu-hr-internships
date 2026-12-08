@@ -58574,6 +58574,28 @@
     "review_notes": "Activated by the maintainer on 2026-12-07 (PR #202). Supported-platform source from the ATS census of 2026-12-07 (run 47893990424): robots read, careers terms scanned with no automation, scraping or republication prohibition found."
   },
   {
+    "id": "held-recruitee-2-cnnct",
+    "company_id": "2-cnnct",
+    "employer": "2-CNNCT",
+    "adapter": "recruitee",
+    "enabled": false,
+    "career_url": "https://2cnnct.recruitee.com/",
+    "feed_url": "https://2cnnct.recruitee.com/api/offers/",
+    "allowed_hosts": [
+      "2cnnct.recruitee.com"
+    ],
+    "target_countries": [
+      "NL"
+    ],
+    "reviewed_on": "2026-12-08",
+    "status": "held-census-review",
+    "collection_activation_hold": true,
+    "permission_basis": "Official Recruitee career site; documented public GET endpoint (https://docs.recruitee.com/reference/offers); robots checked each run",
+    "documentation_url": "https://docs.recruitee.com/reference/offers",
+    "discovery_scope": "All positions returned by the reviewed public feed; final role and explicit country/city determine inclusion; unknown locations excluded.",
+    "review_notes": "ATS census 2026-12-07 (prior HR internship evidence). Replay 2026-12-08: 2 GET, feed reachable, 0 open positions."
+  },
+  {
     "id": "held-census-workday-delo",
     "company_id": "delo-industrie-klebstoffe-gmbh-co-kgaa",
     "employer": "DELO Industrie Klebstoffe GmbH & Co. KGaA",
