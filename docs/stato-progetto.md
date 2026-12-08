@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 8 dicembre 2026 — Attivazione di 12 fonti Homerun e Teamtailor
+Su autorizzazione del maintainer: attive BBENG, Fers (+Planbureau Fryslân), GH+O, Kontakt der Kontinenten, Probo, Stichting Move (Homerun) e Inovarion, Renaissance Fusion, TeamViewer, Vako Kozijntechniek, onwelo, Uniflex (Teamtailor). Tolto l'hold da fonti e datori; crawler `auto-*` restano disabilitati.
+Replay dell'8/12: 0 stage HR oggi; onwelo e Uniflex senza prova HR nel censimento. Prossimo passo: misura alla raccolta successiva.
+
 ## 8 dicembre 2026 — Adattatore Teamtailor
 Nuovo adattatore `teamtailor`: legge il feed pubblico `/jobs.rss` dichiarato come `rel=alternate` dalla lista lavori (100 voci per pagina, paginazione con `offset` fino alla pagina corta); 1 robots + 1 GET ogni 100 annunci, URL vincolati all'host rivisto, verifica con `pubDate` come softgarden. Robots consentono `/jobs` (Content-Signal `search=yes, ai-train=no`); i termini Teamtailor vincolano i clienti e non vietano crawling o ripubblicazione.
 Fonti in hold: Inovarion, Renaissance Fusion, TeamViewer, Vako Kozijntechniek; onwelo e Uniflex migrate da `employer-sitemap` mantenendo l'ID. KNDS escluso (il link porta a KNDS UK). Replay live: 14 GET, 21 s, 384 annunci letti, 0 stage HR oggi (TeamViewer ha 2 stage non HR; Uniflex «Extrajobb inom HR» escluso).

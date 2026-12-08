@@ -57937,7 +57937,7 @@
       "uniflex"
     ],
     "adapter": "teamtailor",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://karriar.uniflex.se/jobs",
     "published_listing_platform": "teamtailor",
     "allowed_hosts": [
@@ -57949,13 +57949,12 @@
     "max_requests": 6,
     "collection_seconds": 90,
     "collection_delay": 2,
-    "collection_activation_hold": true,
     "collection_lot": "AGENZIE-NORD-EST",
-    "status": "reviewed-hold",
+    "status": "reviewed-active",
     "access_review": "allowed",
     "reviewed_on": "2026-12-03",
     "permission_basis": "Robots permits /jobs and /sitemap.xml; no explicit automated access clause found in the accessible career footer examined. https://karriar.uniflex.se/robots.txt",
-    "review_notes": "Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Teamtailor public JobPosting; staging slug triage 2 GET, 34426 bytes, 2.17 s, 0 candidates. Slug filtering is incomplete; no empty-market claim.",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Teamtailor public JobPosting; staging slug triage 2 GET, 34426 bytes, 2.17 s, 0 candidates. Slug filtering is incomplete; no empty-market claim.",
     "staffing_agency": true,
     "review_urls": [
       "https://karriar.uniflex.se/jobs.rss"
@@ -58082,13 +58081,12 @@
     "max_requests": 6,
     "collection_seconds": 90,
     "collection_delay": 2,
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "access_review": "allowed",
     "reviewed_on": "2026-12-04",
     "permission_basis": "Public exact-host robots and sitemap permit job routes; career footer and linked data privacy page reviewed, no explicit automation prohibition found. https://kariera.onwelo.com/robots.txt",
-    "review_notes": "Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification.",
-    "status": "reviewed-disabled",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification.",
+    "status": "reviewed-active",
     "review_urls": [
       "https://kariera.onwelo.com/jobs.rss"
     ]
@@ -58813,7 +58811,7 @@
     "company_id": "bbeng",
     "employer": "BBENG",
     "adapter": "homerun",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://bbeng.homerun.co/",
     "allowed_hosts": [
       "bbeng.homerun.co"
@@ -58826,9 +58824,8 @@
     "collection_delay": 2,
     "max_requests": 8,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://bbeng.homerun.co/robots.txt",
       "https://bbeng.homerun.co/",
@@ -58840,7 +58837,7 @@
     "company_id": "fers",
     "employer": "Fers",
     "adapter": "homerun",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://fers.homerun.co/",
     "allowed_hosts": [
       "fers.homerun.co"
@@ -58853,9 +58850,8 @@
     "collection_delay": 2,
     "max_requests": 8,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08). Fers also hosts Planbureau Fryslân vacancies (department mapped to that employer).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08). Fers also hosts Planbureau Fryslân vacancies (department mapped to that employer).",
     "review_urls": [
       "https://fers.homerun.co/robots.txt",
       "https://fers.homerun.co/",
@@ -58871,7 +58867,7 @@
     "company_id": "gh-o",
     "employer": "GH+O",
     "adapter": "homerun",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://ghocommunicatie.homerun.co/",
     "allowed_hosts": [
       "ghocommunicatie.homerun.co"
@@ -58884,9 +58880,8 @@
     "collection_delay": 2,
     "max_requests": 8,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://ghocommunicatie.homerun.co/robots.txt",
       "https://ghocommunicatie.homerun.co/",
@@ -58898,7 +58893,7 @@
     "company_id": "kontakt-der-kontinenten",
     "employer": "Kontakt der Kontinenten",
     "adapter": "homerun",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://vacatures.kontaktderkontinenten.nl/",
     "allowed_hosts": [
       "vacatures.kontaktderkontinenten.nl"
@@ -58911,9 +58906,8 @@
     "collection_delay": 2,
     "max_requests": 8,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://vacatures.kontaktderkontinenten.nl/robots.txt",
       "https://vacatures.kontaktderkontinenten.nl/",
@@ -58925,7 +58919,7 @@
     "company_id": "probo",
     "employer": "Probo",
     "adapter": "homerun",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://www.werkenbijprobo.nl/",
     "allowed_hosts": [
       "www.werkenbijprobo.nl"
@@ -58938,9 +58932,8 @@
     "collection_delay": 2,
     "max_requests": 8,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://www.werkenbijprobo.nl/robots.txt",
       "https://www.werkenbijprobo.nl/",
@@ -58952,7 +58945,7 @@
     "company_id": "stichting-move",
     "employer": "Stichting Move",
     "adapter": "homerun",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://stichtingmove.homerun.co/",
     "allowed_hosts": [
       "stichtingmove.homerun.co"
@@ -58965,9 +58958,8 @@
     "collection_delay": 2,
     "max_requests": 8,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Homerun career page: robots.txt allows all crawlers (User-agent: * with no Disallow); the public page embeds its vacancy list as JSON in the <job-list> v-bind attribute (format already used by the page). Homerun Terms of Service (homerun.co/terms-of-service, 15 Jan 2026) bind Homerun customers and contain no scraping, crawling or republication prohibition; no visitor terms on the career page (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://stichtingmove.homerun.co/robots.txt",
       "https://stichtingmove.homerun.co/",
@@ -58979,7 +58971,7 @@
     "company_id": "inovarion",
     "employer": "Inovarion",
     "adapter": "teamtailor",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://inovarion-1670250444.teamtailor.com/jobs",
     "allowed_hosts": [
       "inovarion-1670250444.teamtailor.com"
@@ -58992,9 +58984,8 @@
     "collection_delay": 2,
     "max_requests": 6,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://inovarion-1670250444.teamtailor.com/robots.txt",
       "https://inovarion-1670250444.teamtailor.com/jobs.rss",
@@ -59006,7 +58997,7 @@
     "company_id": "renaissance-fusion",
     "employer": "Renaissance fusion",
     "adapter": "teamtailor",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://jobs.renfusion.eu/jobs",
     "allowed_hosts": [
       "jobs.renfusion.eu"
@@ -59019,9 +59010,8 @@
     "collection_delay": 2,
     "max_requests": 6,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://jobs.renfusion.eu/robots.txt",
       "https://jobs.renfusion.eu/jobs.rss",
@@ -59033,7 +59023,7 @@
     "company_id": "teamviewer-germany-gmbh",
     "employer": "TeamViewer Germany GmbH",
     "adapter": "teamtailor",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://careers.teamviewer.com/jobs",
     "allowed_hosts": [
       "careers.teamviewer.com"
@@ -59046,9 +59036,8 @@
     "collection_delay": 2,
     "max_requests": 6,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://careers.teamviewer.com/robots.txt",
       "https://careers.teamviewer.com/jobs.rss",
@@ -59060,7 +59049,7 @@
     "company_id": "vako-kozijntechniek",
     "employer": "Vako Kozijntechniek",
     "adapter": "teamtailor",
-    "enabled": false,
+    "enabled": true,
     "career_url": "https://werkenbij.vakokozijntechniek.nl/jobs",
     "allowed_hosts": [
       "werkenbij.vakokozijntechniek.nl"
@@ -59073,9 +59062,8 @@
     "collection_delay": 2,
     "max_requests": 6,
     "reviewed_on": "2026-12-08",
-    "status": "held-census-review",
-    "collection_activation_hold": true,
-    "review_notes": "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
+    "status": "reviewed-active",
+    "review_notes": "Activated by the maintainer on 2026-12-08 (PRs #205/#206). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08).",
     "review_urls": [
       "https://werkenbij.vakokozijntechniek.nl/robots.txt",
       "https://werkenbij.vakokozijntechniek.nl/jobs.rss",
