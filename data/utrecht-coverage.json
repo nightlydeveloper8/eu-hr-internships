@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T16:14:25.829533+00:00",
+  "generated_at": "2026-12-08T16:34:08.154035+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -17,20 +17,21 @@
     "below_threshold": 0,
     "municipalities": 26,
     "municipalities_with_qualified_employers": 17,
-    "configured": 19,
-    "attempted_recently": 15,
+    "configured": 20,
+    "attempted_recently": 16,
     "collection_states": {
-      "partial": 11,
-      "unconfigured": 32,
       "discovery-incomplete": 2,
+      "unconfigured": 31,
+      "partial": 11,
       "not-recently-checked": 4,
-      "collected": 2
+      "collected": 3
     },
     "qualified_collection_states": {
-      "discovery-incomplete": 2,
-      "unconfigured": 11,
-      "partial": 5,
-      "not-recently-checked": 2
+      "partial": 6,
+      "unconfigured": 10,
+      "discovery-incomplete": 1,
+      "not-recently-checked": 2,
+      "collected": 1
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 0
@@ -228,7 +229,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -341,7 +342,8 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "unconfigured": 3
+        "unconfigured": 2,
+        "collected": 1
       },
       "company_ids": [
         "eemhart",
@@ -379,8 +381,9 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 4,
-        "unconfigured": 4
+        "discovery-incomplete": 1,
+        "unconfigured": 4,
+        "partial": 3
       },
       "company_ids": [
         "bcn",
@@ -552,15 +555,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:11:47.916925+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-08T16:18:06.988262+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'Explicit workplace country outside scope or missing'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/internship-campus-recruitment-employer-branding-dutch-speaker-29000-en-us.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stage-charge-e-de-formation-projets-rh-janvier-2027-h-f-29216-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -630,15 +633,15 @@
       "source_ids": [
         "auto-royal-a-ware"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:06:57.498778+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-08T16:18:14.885453+00:00",
+      "public_job_records": 65,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-royal-a-ware",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://werkenbijaware.com/vacatures/stage-hr-heerenveen-req2679', 'error': 'Vacancy verification: Current page does not identify the same vacancy'}, {'url': 'https://werkenbijaware.com/vacatures/manager-maintenance-req2157', 'error': 'A-ware reviewed title, workplace, description or application form missing'}, {'url': 'https://werkenbijaware.com/vacatures/operator-rijping-req1420', 'error': 'A-ware workplace country requires review: Woerden'}]"
         }
       ]
     },
@@ -861,8 +864,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T15:59:03.452653+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-08T16:18:30.836998+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -939,15 +942,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T15:59:06.304558+00:00",
+      "last_attempt_at": "2026-12-08T16:18:10.714713+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-leusden",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-lopik",
@@ -1300,7 +1298,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T15:58:50.865258+00:00",
+      "last_attempt_at": "2026-12-08T16:25:29.484644+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1532,7 +1530,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:07:32.568401+00:00",
+      "last_attempt_at": "2026-12-08T16:18:14.825328+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1574,7 +1572,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:09:10.172874+00:00",
+      "last_attempt_at": "2026-12-08T16:18:17.566080+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1611,7 +1609,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:09:10.172874+00:00",
+      "last_attempt_at": "2026-12-08T16:18:17.566080+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1648,7 +1646,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T15:58:50.865258+00:00",
+      "last_attempt_at": "2026-12-08T16:25:29.484644+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1688,8 +1686,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T15:59:03.452653+00:00",
-      "public_job_records": 8,
+      "last_attempt_at": "2026-12-08T16:18:30.836998+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1765,7 +1763,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T15:58:51.664252+00:00",
+      "last_attempt_at": "2026-12-08T16:19:41.906743+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1807,7 +1805,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:11:34.640242+00:00",
+      "last_attempt_at": "2026-12-08T16:18:08.251250+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1924,7 +1922,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:08:13.040616+00:00",
+      "last_attempt_at": "2026-12-08T16:27:08.488215+00:00",
       "public_job_records": 127,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2107,7 +2105,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T15:58:51.630988+00:00",
+      "last_attempt_at": "2026-12-08T16:32:06.621756+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2227,11 +2225,13 @@
           "checked_on": "2026-11-07"
         }
       ],
-      "source_ids": [],
-      "state": "unconfigured",
-      "attempted_recently": false,
-      "last_attempt_at": null,
-      "public_job_records": 0,
+      "source_ids": [
+        "held-homerun-kontakt-der-kontinenten"
+      ],
+      "state": "collected",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-08T16:18:30.836998+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
     },
