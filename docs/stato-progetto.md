@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 8 dicembre 2026 — Fonti Phenom dal censimento ATS (in hold)
+Phenom non richiede un adattatore nuovo: `employer-sitemap` (sitemap + JSON-LD JobPosting, prefiltro sullo slug) è già in produzione sullo stesso tipo di sito (Thermo Fisher, GE Aerospace). Aggiunte in hold 7 fonti: ASN Bank, BCG, Kerry, LivaNova, Cisco, Ecolab, Orange; robots aperti sui percorsi job, sitemap dichiarate.
+Replay in staging: 49 GET, 94 s, **10 stage HR aperti non presenti nel catalogo** (BCG 8 in FR/DE/PT, Ecolab 1 ES, Orange 1 FR). BCG parziale per 2 pagine senza JSON-LD. GE e Thermo restano disattivate (14 cicli vuoti); LivaNova Deutschland usa lo stesso host di LivaNova.
+Taleo / Oracle Recruiting Cloud (10 datori, 9 su ORC): **incerto**, i termini Oracle vietano robot e scraping sui «Oracle Web sites» senza chiarire se valgano per i siti candidati ospitati; nessuna fonte aggiunta.
+
 ## 8 dicembre 2026 — Attivazione di 12 fonti Homerun e Teamtailor
 Su autorizzazione del maintainer: attive BBENG, Fers (+Planbureau Fryslân), GH+O, Kontakt der Kontinenten, Probo, Stichting Move (Homerun) e Inovarion, Renaissance Fusion, TeamViewer, Vako Kozijntechniek, onwelo, Uniflex (Teamtailor). Tolto l'hold da fonti e datori; crawler `auto-*` restano disabilitati.
 Replay dell'8/12: 0 stage HR oggi; onwelo e Uniflex senza prova HR nel censimento. Prossimo passo: misura alla raccolta successiva.
