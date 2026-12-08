@@ -146,6 +146,9 @@ def decompress_sitemap(body):
 def sitemap_records(source,client):
     pending=list(source['sitemaps']);seen=set();job_urls=set();pattern=re.compile(source['job_url_pattern'])
     prefilter=source.get('url_slug_prefilter')==True;listed=0
+    # Locale sitemaps of one career site may list the same posting under several
+    # URLs; with a reviewed job_id_pattern the first URL in sitemap order wins.
+    id_pattern=re.compile(source['job_id_pattern']) if source.get('job_id_pattern') else None;first_url={}
     country=source.get('agency_slug_country')
     matches_slug = {'ES': spanish_agency_slug_candidate, 'NL': dutch_agency_slug_candidate,
                     'DE': german_hr_stage_slug_candidate, 'PL': polish_agency_slug_candidate,
@@ -177,6 +180,10 @@ def sitemap_records(source,client):
                 listed+=1
                 if prefilter and not agency_triage and not matches_slug(target):continue
                 url=approved(target,source)
+                if id_pattern:
+                    match=id_pattern.search(urlsplit(url).path)
+                    if not match:raise ValueError('Job URL without the reviewed posting identifier')
+                    url=first_url.setdefault(match.group(1).casefold(),url)
                 if not prefilter or matches_slug(target):job_urls.add(url)
                 if agency_triage:lastmods[url]=fields.get('lastmod')
         if len(job_urls)>source.get('max_job_urls',20000):raise ValueError('Job URL safety limit; snapshot incomplete')
