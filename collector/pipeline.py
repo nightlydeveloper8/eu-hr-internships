@@ -245,7 +245,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
     live_sitemap_detail = source['adapter']=='sf-rmk' or sitemap_jobposting
     # Reviewed public feeds whose active listing is itself the vacancy evidence.
-    traffit = source['adapter'] in ('traffit','softgarden')
+    traffit = source['adapter'] in ('traffit','softgarden','homerun')
     current=[];successful=set();closure_eligible=set();partial_sources=set()
     LOG.info('Collecting %s (%s)',source['employer'],source['adapter'])
     report={'id':source['id'],'employer':source['employer'],'adapter':source['adapter'],'checked_at':stamp}
@@ -408,6 +408,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 elif record['published_at'] and record['published_at'] <= stamp:
                     verified=stamp; link_status='verified'
                     verification.update(state='verified',reason='official-'+source['adapter']+'-active-listing-feed')
+                elif source['adapter']=='homerun' and record['published_at'] is None:
+                    # Homerun career pages publish no dates: presence in the live official list is the evidence.
+                    verified=stamp; link_status='verified'
+                    verification.update(state='verified',reason='official-homerun-active-listing-page')
                 else:
                     verification.update(reason='Feed publication date missing or in the future')
             elif verify and live_sitemap_detail:
@@ -639,7 +643,7 @@ def run(source_ids=None,verify=True,output=ROOT/'data'):
     parts=[]
     for source in selected:
         source_client=client
-        if source['adapter'] in ('traffit','softgarden'):
+        if source['adapter'] in ('traffit','softgarden','homerun'):
             from .runtime import BudgetClient
             source_client=BudgetClient(seconds=source['collection_seconds'],max_requests=source['max_requests'],
                                        delay=source['collection_delay'])
