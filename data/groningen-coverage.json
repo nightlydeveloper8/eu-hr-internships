@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T16:56:59.916763+00:00",
+  "generated_at": "2026-12-08T18:23:36.008018+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -22,15 +22,14 @@
     "collection_states": {
       "unconfigured": 24,
       "collected": 1,
-      "partial": 3,
-      "discovery-incomplete": 2,
-      "blocked-or-failed": 1
+      "partial": 4,
+      "discovery-incomplete": 2
     },
     "qualified_collection_states": {
       "unconfigured": 21,
       "collected": 1,
-      "partial": 3,
-      "discovery-incomplete": 2
+      "partial": 4,
+      "discovery-incomplete": 1
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 1
@@ -71,8 +70,7 @@
       "collection_states": {
         "unconfigured": 7,
         "collected": 1,
-        "partial": 2,
-        "discovery-incomplete": 1
+        "partial": 3
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -195,7 +193,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -420,7 +418,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:47:00.438822+00:00",
+      "last_attempt_at": "2026-12-08T18:19:46.825528+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
@@ -459,7 +457,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:40:57.671894+00:00",
+      "last_attempt_at": "2026-12-08T18:20:11.256822+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -501,7 +499,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:48:08.010613+00:00",
+      "last_attempt_at": "2026-12-08T18:19:49.899824+00:00",
       "public_job_records": 17,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -624,15 +622,15 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:54:09.516534+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-08T18:20:34.528566+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-belsimpel-gomibo-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://jobs.werkenbijbelsimpel.nl/vacature-traineeship-management-teamleider-operations-fulltime/nl', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -982,7 +980,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:48:38.897216+00:00",
+      "last_attempt_at": "2026-12-08T18:19:49.061326+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1054,7 +1052,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:41:19.893632+00:00",
+      "last_attempt_at": "2026-12-08T18:20:00.375344+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1427,17 +1425,12 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T16:54:05.197975+00:00",
+      "last_attempt_at": "2026-12-08T18:19:55.819845+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",
