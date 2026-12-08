@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 8 dicembre 2026 — Est Europa, punto A: 164 datori CEE in hold
+Tutti già nel censimento ATS del 7/12: 89 siti propri, 21 robots, 17 Workday (wd3), 15 su piattaforme supportate, 6 Oracle, 10 non supportate. Replay delle supportate e sonda di robots e sitemap dei siti propri (~345 GET): **zero stage HR oggi**. Aggiunte 6 fonti in hold (KBC, Trivium, LEO, Kemira su SuccessFactors; JIT su Traffit; Wargaming su Greenhouse).
+Allegro (prova HR) usa SuccessFactors classico non supportato; ESET (prova HR) è su Workday wd3. [Dossier](est-europa-punto-a-2026-12-08.md). Prossimo passo: verifica wd3 il 14/12 e attivazione a febbraio con misura stagionale.
+
 ## 8 dicembre 2026 — Attivazione di Aampere, Audi Business Innovation e 2-CNNCT
 Su autorizzazione del maintainer: attive `ats-hr-20261130-aampere-personio` (stage HR aperto «People & Talent Intern», DE), `ats-hr-20261130-audi-business-innovation-personio` e `held-recruitee-2-cnnct`. Tolto l'hold da fonti e datori.
 
