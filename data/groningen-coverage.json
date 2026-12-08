@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T13:27:51.969456+00:00",
+  "generated_at": "2026-12-08T13:51:57.980426+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,12 +21,14 @@
     "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
-      "partial": 4,
+      "collected": 1,
+      "partial": 3,
       "discovery-incomplete": 3
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "partial": 4,
+      "collected": 1,
+      "partial": 3,
       "discovery-incomplete": 2
     },
     "verified_hr_internships": 1,
@@ -67,7 +69,8 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "partial": 3,
+        "collected": 1,
+        "partial": 2,
         "discovery-incomplete": 1
       },
       "company_ids": [
@@ -414,19 +417,14 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T13:23:50.343856+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-08T13:48:16.881784+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [
         "9f900cc9419de8ce264a"
       ],
-      "errors": [
-        {
-          "source_id": "auto-hanos",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "ikea-ingka-group",
@@ -460,7 +458,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T13:23:03.535003+00:00",
+      "last_attempt_at": "2026-12-08T13:48:49.776224+00:00",
       "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -502,7 +500,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T13:23:28.411283+00:00",
+      "last_attempt_at": "2026-12-08T13:49:14.255479+00:00",
       "public_job_records": 17,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -627,7 +625,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T13:22:59.251172+00:00",
+      "last_attempt_at": "2026-12-08T13:48:29.740833+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -978,7 +976,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T13:24:02.658614+00:00",
+      "last_attempt_at": "2026-12-08T13:48:53.156738+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1050,7 +1048,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T13:22:57.562844+00:00",
+      "last_attempt_at": "2026-12-08T13:48:35.394043+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1425,10 +1423,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-08T13:23:44.449540+00:00",
+      "last_attempt_at": "2026-12-08T13:48:11.626814+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-mobacc-group",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-pekela",
