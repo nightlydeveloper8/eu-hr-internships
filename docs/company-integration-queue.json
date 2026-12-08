@@ -6878,6 +6878,21 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
+    "company_id": "danish-crown-rmk",
+    "name": "Danish Crown",
+    "candidate_countries": [
+      "DK",
+      "PL"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://jobs.danishcrown.com/",
+    "source_ids": [
+      "held-sf-rmk-danish-crown-rmk"
+    ],
+    "access_blocks": [],
+    "next_action": "Check source completeness, country coverage and freshness"
+  },
+  {
     "company_id": "danone",
     "name": "Danone",
     "candidate_countries": [
@@ -7972,6 +7987,23 @@
       "nessuno stage aperto in 14 cicli, crawler generico"
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
+    "company_id": "dr-oetker-nederland",
+    "name": "Dr. Oetker Nederland",
+    "candidate_countries": [
+      "NL"
+    ],
+    "state": "collection-review-required",
+    "career_url": "https://jobs.oetker.com/Oetker/search/?searchby=location&createNewAlert=false&q=&locationsearch=Leeuwarden&geolocation=&optionsFacetsDD_customfield1=&optionsFacetsDD_customfield3=&optionsFacetsDD_city=&locale=nl_NL",
+    "source_ids": [
+      "auto-dr-oetker-nederland",
+      "held-census-sf-rmk-oetker"
+    ],
+    "access_blocks": [
+      "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
+    "next_action": "Check source completeness, country coverage and freshness"
   },
   {
     "company_id": "dragt-houtkonstruktie-b-v",
@@ -14710,10 +14742,12 @@
     "state": "integration-required",
     "career_url": "https://www.inovarion.com/join-us/",
     "source_ids": [
-      "auto-inovarion"
+      "auto-inovarion",
+      "held-teamtailor-inovarion"
     ],
     "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
+      "nessuno stage aperto in 14 cicli, crawler generico",
+      "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08)."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -22152,10 +22186,12 @@
     "state": "integration-required",
     "career_url": "https://renfusion.eu/jobs",
     "source_ids": [
-      "auto-renaissance-fusion"
+      "auto-renaissance-fusion",
+      "held-teamtailor-renaissance-fusion"
     ],
     "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
+      "nessuno stage aperto in 14 cicli, crawler generico",
+      "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08)."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -26029,10 +26065,12 @@
     "state": "integration-required",
     "career_url": "https://www.teamviewer.com/en/global/company/careers/",
     "source_ids": [
-      "auto-teamviewer-germany-gmbh"
+      "auto-teamviewer-germany-gmbh",
+      "held-teamtailor-teamviewer-germany-gmbh"
     ],
     "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
+      "nessuno stage aperto in 14 cicli, crawler generico",
+      "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08)."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -27106,7 +27144,7 @@
       "held-uniflex-se"
     ],
     "access_blocks": [
-      "Teamtailor public JobPosting; staging slug triage 2 GET, 34426 bytes, 2.17 s, 0 candidates. Slug filtering is incomplete; no empty-market claim."
+      "Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Teamtailor public JobPosting; staging slug triage 2 GET, 34426 bytes, 2.17 s, 0 candidates. Slug filtering is incomplete; no empty-market claim."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -27599,10 +27637,12 @@
     "state": "integration-required",
     "career_url": "https://vakokozijntechniek.nl/werken-bij",
     "source_ids": [
-      "auto-vako-kozijntechniek"
+      "auto-vako-kozijntechniek",
+      "held-teamtailor-vako-kozijntechniek"
     ],
     "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
+      "nessuno stage aperto in 14 cicli, crawler generico",
+      "Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08)."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -31163,7 +31203,7 @@
       "cee-teamtailor-onwelo"
     ],
     "access_blocks": [
-      "Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification."
+      "Migrated 2026-12-08 from employer-sitemap to the teamtailor RSS adapter (source ID kept). Teamtailor career site: robots.txt allows /jobs and /jobs.rss for all user agents (only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/ disallowed; Content-Signal search=yes, ai-train=no); the public job list declares /jobs.rss as rel=alternate (100 items per page, offset pagination). Teamtailor terms (teamtailor.com/en/terms-and-conditions) bind customers only and contain no scraping, crawling or republication prohibition (ATS census 2026-12-07, replay 2026-12-08). Previous notes: Staging: 34 job URLs, zero HR internship slug candidates; one non-HR JSON-LD JobPosting sampled. Slug filtering is incomplete; no application verification."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -31660,21 +31700,6 @@
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
-    "company_id": "danish-crown-rmk",
-    "name": "Danish Crown",
-    "candidate_countries": [
-      "DK",
-      "PL"
-    ],
-    "state": "collecting",
-    "career_url": "https://jobs.danishcrown.com/",
-    "source_ids": [
-      "held-sf-rmk-danish-crown-rmk"
-    ],
-    "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
     "company_id": "diakonie-stetten",
     "name": "Diakonie Stetten e. V.",
     "candidate_countries": [
@@ -31700,23 +31725,6 @@
       "recruitee-dienst-dommelvallei"
     ],
     "access_blocks": [],
-    "next_action": "Check source completeness, country coverage and freshness"
-  },
-  {
-    "company_id": "dr-oetker-nederland",
-    "name": "Dr. Oetker Nederland",
-    "candidate_countries": [
-      "NL"
-    ],
-    "state": "collecting",
-    "career_url": "https://jobs.oetker.com/Oetker/search/?searchby=location&createNewAlert=false&q=&locationsearch=Leeuwarden&geolocation=&optionsFacetsDD_customfield1=&optionsFacetsDD_customfield3=&optionsFacetsDD_city=&locale=nl_NL",
-    "source_ids": [
-      "auto-dr-oetker-nederland",
-      "held-census-sf-rmk-oetker"
-    ],
-    "access_blocks": [
-      "nessuno stage aperto in 14 cicli, crawler generico"
-    ],
     "next_action": "Check source completeness, country coverage and freshness"
   },
   {
