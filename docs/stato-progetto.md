@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 9 dicembre 2026 — Ricerca a ritroso, secondo giro (RO, SK, BG)
+Tracciati dagli annunci reali: ING Hubs Slovakia (pubblica su `careers.ing.com`, coperto dalla fonte ING attiva; stage HR del 2025 chiusi), Lenovo Bratislava (stage Talent Acquisition ricorrenti su Avature, sitemap senza schede: serve un adattatore), Celestica Oradea (SuccessFactors RMK con microdati incompleti: parser da adattare; nessuno stage HR europeo oggi), Trendyol Bucarest (Lever, 30 annunci, 0 HR oggi). Nuova fonte in hold `held-lever-trendyol`.
+Lettura: in RO, SK e BG gli stage HR restano aperti poche settimane e i risultati degli aggregatori sono per lo più chiusi; il valore sta nel seguire i datori che ne pubblicano ripetutamente.
+
 ## 9 dicembre 2026 — Attivazione di ING
 Su autorizzazione del maintainer: attiva `held-employer-ing` (careers.ing.com); tolto l'hold dal datore. La fonte Workday `held-workday-ing` resta in hold (wd3). Replay: 6 stage HR aperti (DE 2, LU 2, FR 1, PL 1).
 
