@@ -1,0 +1,811 @@
+{
+  "date": "2026-12-09",
+  "status": "bounded-survey",
+  "base": "d6c40bf",
+  "note": "Ricerca circoscritta, non esaustiva. GET diretti comprendono robots, redirect e verifiche scheda; ricerca web e replay sono conteggiati separatamente. Marker captcha nel codice HTML non prova di challenge. Le fonti proposte restano disabilitate; nessuna modifica a ING o al catalogo. Il limite di 3 GET di scoperta esclude verifiche robots e scheda.",
+  "employers": [
+    {
+      "id": "eset",
+      "name": "ESET",
+      "countries": [
+        "SK"
+      ],
+      "hr_evidence_census": true,
+      "wd3_source_ids": [],
+      "host_tested": "www.eset.com",
+      "outcome": "Pagina carriere ufficiale ispezionata; nessun URL di vacancy individuale individuato; censimento precedente collegava al wd3.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.eset.com/int/about/careers/",
+      "evidence": {
+        "id": "eset",
+        "url": "https://www.eset.com/int/about/careers/",
+        "host": "www.eset.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.eset.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.eset.com/za/sitemap.xml",
+          "https://www.eset.com/vn/sitemap.xml",
+          "https://www.eset.com/vn-en/sitemap.xml",
+          "https://www.eset.com/ve/sitemap.xml",
+          "https://www.eset.com/ua/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.eset.com/int/about/careers/",
+        "workday_links": [],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "infobip",
+      "name": "Infobip",
+      "countries": [
+        "HR"
+      ],
+      "hr_evidence_census": true,
+      "wd3_source_ids": [
+        "held-workday-infobip"
+      ],
+      "host_tested": "www.infobip.com",
+      "outcome": "Pagina ufficiale restituisce HTTP 200 con marker captcha nel contenuto; non trattato come prova certa di challenge, approfondimento sospeso cautelativamente.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.infobip.com/jobs-at-infobip",
+      "evidence": {
+        "id": "infobip",
+        "url": "https://www.infobip.com/jobs-at-infobip",
+        "host": "www.infobip.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.infobip.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.infobip.com/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.infobip.com/jobs-at-infobip",
+        "outcome": "page-blocked-or-challenge"
+      }
+    },
+    {
+      "id": "a1-group-a1-bulgaria",
+      "name": "A1 Group / A1 Bulgaria",
+      "countries": [
+        "BG"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-a1group"
+      ],
+      "host_tested": "jobs.a1.com",
+      "outcome": "Robots 200; indice e sitemap pagine pubbliche contengono pagina template /bg/jobs/job/ ma non URL di singole vacancy; formato non sufficiente.",
+      "direct_gets": 3,
+      "robots_http": 200
+    },
+    {
+      "id": "adient",
+      "name": "Adient",
+      "countries": [
+        "SK"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-adient"
+      ],
+      "host_tested": "www.adient.com",
+      "outcome": "La pagina carriere rimanda al tenant wd3; non individuata sitemap di vacancy alternativa.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.adient.com/careers/",
+      "evidence": {
+        "id": "adient",
+        "url": "https://www.adient.com/careers/",
+        "host": "www.adient.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.adient.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.adient.com/sitemap_index.xml",
+          "https://ethics.adient.com/sitemap_index.xml",
+          "https://www.adient.com/japan/sitemap_index.xml",
+          "https://www.adient.com/czech-republic/sitemap_index.xml",
+          "https://www.adient.com/hungary/sitemap_index.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.adient.com/careers/",
+        "workday_links": [
+          "https://adient.wd3.myworkdayjobs.com/External"
+        ],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "canpack",
+      "name": "CANPACK",
+      "countries": [
+        "PL"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-giorgiglobal"
+      ],
+      "host_tested": "www.canpack.com",
+      "outcome": "Pagina ufficiale HTTP 200 con marker captcha nel contenuto; non trattato come prova certa di challenge, approfondimento sospeso cautelativamente.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.canpack.com/join-us/",
+      "evidence": {
+        "id": "canpack",
+        "url": "https://www.canpack.com/join-us/",
+        "host": "www.canpack.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.canpack.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.canpack.com/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.canpack.com/join-us/",
+        "outcome": "page-blocked-or-challenge"
+      }
+    },
+    {
+      "id": "circle-k",
+      "name": "Circle K",
+      "countries": [
+        "LV"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-circlek"
+      ],
+      "host_tested": "workwithus.circlek.com",
+      "outcome": "Sitemap LV e JobPosting verificati; fonte held-employer-circle-k proposta per la sola Lettonia.",
+      "direct_gets": 3,
+      "terms_url": "https://www.circlek.com/terms-of-use",
+      "terms_clause": "in the United States where these Terms are posted",
+      "terms_note": "Limite di riuso dei termini USA relativo al sito USA; applicabilità al sito carriere LV non stabilita. Nessun divieto trovato nel footer del sito carriere e nella relativa informativa candidati.",
+      "jobposting": true,
+      "replay": {
+        "gets": 2,
+        "seconds": 2.57,
+        "bytes": 22682,
+        "open_hr": [],
+        "discard_reasons": {},
+        "limitation": "solo sitemap lettone e prefiltro slug"
+      }
+    },
+    {
+      "id": "covestro",
+      "name": "Covestro",
+      "countries": [
+        "SK"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-covestro"
+      ],
+      "host_tested": "www.covestro.com",
+      "outcome": "Pagina carriere rimanda al tenant wd3; non individuata sitemap di vacancy alternativa.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.covestro.com/en/career",
+      "evidence": {
+        "id": "covestro",
+        "url": "https://www.covestro.com/en/career",
+        "host": "www.covestro.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.covestro.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [],
+        "page_status": 200,
+        "page_redirect": "https://www.covestro.com/en/career",
+        "workday_links": [
+          "https://covestro.wd3.myworkdayjobs.com/cov_external"
+        ],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "fnz",
+      "name": "FNZ",
+      "countries": [
+        "CZ"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-fnz"
+      ],
+      "host_tested": "www.fnz.com",
+      "outcome": "Pagina carriere e link per paese rimandano al tenant wd3.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.fnz.com/careers",
+      "evidence": {
+        "id": "fnz",
+        "url": "https://www.fnz.com/careers",
+        "host": "www.fnz.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.fnz.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.fnz.com/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.fnz.com/careers",
+        "workday_links": [
+          "https://fnz.wd3.myworkdayjobs.com/fnz_careers",
+          "https://fnz.wd3.myworkdayjobs.com/fnz_careers?locations=565ae0c72c9101718ad1a2f01e006101&locations=c2b1535405440101c299c2a1a23c0000&locations=565ae0c72c9101c94b72aaf01e007501",
+          "https://fnz.wd3.myworkdayjobs.com/fnz_careers?locations=eac31acff40f0101a266e7a94e270000",
+          "https://fnz.wd3.myworkdayjobs.com/fnz_careers?locations=8437ea1994111000f14a91b271e70000&locations=565ae0c72c91019ec9589cf01e004d01",
+          "https://fnz.wd3.myworkdayjobs.com/fnz_careers?locations=31271d7456e91000a36e20ee17880000"
+        ],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "ing",
+      "name": "ING",
+      "countries": [
+        "BE",
+        "DE",
+        "FR",
+        "LU",
+        "RO"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-ing"
+      ],
+      "host_tested": "careers.ing.com",
+      "outcome": "Già coperta da held-employer-ing attiva su main; esclusa dalle modifiche.",
+      "direct_gets": 0
+    },
+    {
+      "id": "kion-group",
+      "name": "KION Group",
+      "countries": [
+        "PL"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-kiongroup"
+      ],
+      "host_tested": "www.kiongroup.com",
+      "outcome": "Pagina carriere rimanda al tenant wd3; non individuata sitemap di vacancy alternativa.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.kiongroup.com/careers/",
+      "evidence": {
+        "id": "kion-group",
+        "url": "https://www.kiongroup.com/careers/",
+        "host": "www.kiongroup.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.kiongroup.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.kiongroup.com/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.kiongroup.com/careers/",
+        "workday_links": [
+          "https://kiongroup.wd3.myworkdayjobs.com/en-US/KIONGroup"
+        ],
+        "sitemap_links": [
+          "https://www.kiongroup.com/careers/ ../en/Service/Sitemap/ "
+        ],
+        "job_links": [
+          "https://www.still.de/en-DE/job-career.html"
+        ],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "philips",
+      "name": "Philips",
+      "countries": [
+        "NL",
+        "PL"
+      ],
+      "hr_evidence_census": null,
+      "wd3_source_ids": [
+        "held-workday-philips"
+      ],
+      "host_tested": "www.careers.philips.com",
+      "outcome": "Già coperta dalla fonte attiva employer-philips. Robots 303 verso homepage HTML 200 senza challenge o direttive robots; sitemap indice e figlia con job, scheda corrente JobPosting collegata a wd3. Prima scheda 410. Nessuna duplicazione proposta.",
+      "direct_gets": 10,
+      "robots_http": "303 -> 200 HTML",
+      "tested_url": "https://www.careers.philips.com/global/en/home",
+      "evidence": {
+        "id": "philips",
+        "url": "https://www.careers.philips.com/global/en/home",
+        "host": "www.careers.philips.com",
+        "robots_status": 303,
+        "robots_redirect": "/global/en",
+        "gets": 1,
+        "outcome": "robots-unreadable-or-redirect"
+      },
+      "jobposting": true,
+      "terms": "Nessun termine specifico del career site identificato nel footer accessibile; termini prodotto non assunti applicabili.",
+      "terms_url": "https://www.philips.com.au/c-w/terms/terms-of-use-for-daily-care.html"
+    },
+    {
+      "id": "posti",
+      "name": "Posti",
+      "countries": [
+        "EE"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-posti"
+      ],
+      "host_tested": "www.smartposti.ee",
+      "outcome": "Pagina SmartPosti Estonia rimanda al tenant wd3.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.smartposti.ee/en/careers",
+      "evidence": {
+        "id": "posti",
+        "url": "https://www.smartposti.ee/en/careers",
+        "host": "www.smartposti.ee",
+        "robots_status": 200,
+        "robots_redirect": "https://www.smartposti.ee/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.smartposti.ee/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.smartposti.ee/en/careers",
+        "workday_links": [
+          "https://posti.wd3.myworkdayjobs.com/en-EE/baltics_external"
+        ],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "roche",
+      "name": "Roche",
+      "countries": [
+        "DE",
+        "HU"
+      ],
+      "hr_evidence_census": null,
+      "wd3_source_ids": [
+        "held-workday-roche"
+      ],
+      "host_tested": "careers.roche.com",
+      "outcome": "Già coperta da sitemap-careers-roche-com attiva; non duplicata. Nota legale Roche vieta riproduzione, ma applicabilità al separato career site non stabilita: segnalazione per revisione.",
+      "direct_gets": 4,
+      "terms_url": "https://www.roche.com/legal-statement",
+      "terms_clause": "Any reproduction, retransmission or other use is strictly prohibited.",
+      "jobposting": true
+    },
+    {
+      "id": "sanofi",
+      "name": "Sanofi",
+      "countries": [
+        "PL"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-sanofi"
+      ],
+      "host_tested": "jobs.sanofi.com",
+      "outcome": "Già coperta da employer-sanofi attiva; non duplicata. Nota legale Sanofi vieta la riproduzione per i siti elencati; applicabilità a jobs.sanofi.com non stabilita.",
+      "direct_gets": 2,
+      "terms_url": "https://www.sanofi.com/en/terms-of-use",
+      "terms_clause": "No material from the site may be copied, reproduced, modified, republished"
+    },
+    {
+      "id": "signify",
+      "name": "Signify",
+      "countries": [
+        "NL",
+        "PL"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-lighting"
+      ],
+      "host_tested": "www.careers.signify.com",
+      "outcome": "Sitemap e JobPosting verificati; fonte held-employer-signify proposta; già presente held-sitemap-jobposting-www-careers-signify-com disabilitata sullo stesso host.",
+      "direct_gets": 4,
+      "terms_url": "https://www.signify.com/global/legal/terms-of-use",
+      "terms_clause": "You shall not interfere with or disrupt our sites, servers or networks",
+      "jobposting": true,
+      "replay": {
+        "gets": 4,
+        "seconds": 6.67,
+        "bytes": 494360,
+        "open_hr": [
+          {
+            "title": "Global Employer Branding Intern",
+            "country": "NL",
+            "student_evidence": "JobPosting requires student status throughout the internship, with at least one year remaining."
+          }
+        ],
+        "discard_reasons": {}
+      }
+    },
+    {
+      "id": "telia-company",
+      "name": "Telia Company",
+      "countries": [
+        "FI",
+        "LT",
+        "SE"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-teliacompany"
+      ],
+      "host_tested": "www.teliacompany.com",
+      "outcome": "Pagina offerte esaminata; nessuna sitemap di schede o JobPosting individuata nel limite.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.teliacompany.com/en/careers/open-positions?job-category=customer+services_sales_commercial",
+      "evidence": {
+        "id": "telia-company",
+        "url": "https://www.teliacompany.com/en/careers/open-positions?job-category=customer+services_sales_commercial",
+        "host": "www.teliacompany.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.teliacompany.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.teliacompany.com/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.teliacompany.com/en/careers/open-positions?job-category=customer+services_sales_commercial",
+        "workday_links": [],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "valeo",
+      "name": "Valeo",
+      "countries": [
+        "HU"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-valeo"
+      ],
+      "host_tested": "www.valeo.com",
+      "outcome": "Pagina ufficiale HTTP 200 con marker captcha nel contenuto; non trattato come prova certa di challenge, approfondimento sospeso cautelativamente.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.valeo.com/en/careers/",
+      "evidence": {
+        "id": "valeo",
+        "url": "https://www.valeo.com/en/careers/",
+        "host": "www.valeo.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.valeo.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.valeo.com/sitemap_index.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.valeo.com/en/careers/",
+        "outcome": "page-blocked-or-challenge"
+      }
+    },
+    {
+      "id": "air-liquide",
+      "name": "Air Liquide",
+      "countries": [
+        "FR",
+        "PT"
+      ],
+      "hr_evidence_census": true,
+      "wd3_source_ids": [
+        "held-workday-airliquidehr"
+      ],
+      "host_tested": "www.airliquide.com",
+      "outcome": "Pagina carriere ufficiale HTTP 403: arrestato.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.airliquide.com/join-us/careers-air-liquide",
+      "evidence": {
+        "id": "air-liquide",
+        "url": "https://www.airliquide.com/join-us/careers-air-liquide",
+        "host": "www.airliquide.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.airliquide.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.airliquide.com/sitemap.xml"
+        ],
+        "page_status": 403,
+        "page_redirect": "",
+        "outcome": "page-blocked-or-challenge"
+      }
+    },
+    {
+      "id": "pwc",
+      "name": "PwC",
+      "countries": [
+        "BE",
+        "IT"
+      ],
+      "hr_evidence_census": true,
+      "wd3_source_ids": [
+        "held-workday-pwc"
+      ],
+      "host_tested": "jobs-it.pwc.com",
+      "outcome": "Pagina ufficiale HTTP 200 con marker captcha nel contenuto; non trattato come prova certa di challenge, approfondimento sospeso cautelativamente.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://jobs-it.pwc.com/it/it",
+      "evidence": {
+        "id": "pwc",
+        "url": "https://jobs-it.pwc.com/it/it",
+        "host": "jobs-it.pwc.com",
+        "robots_status": 200,
+        "robots_redirect": "https://jobs-it.pwc.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://jobs-it.pwc.com/intern/it/it/sitemap.xml",
+          "https://jobs-it.pwc.com/senior-professional/it/it/sitemap.xml",
+          "https://jobs-it.pwc.com/intern/it/en/sitemap.xml",
+          "https://jobs-it.pwc.com/senior-professional/it/en/sitemap.xml",
+          "https://jobs-it.pwc.com/young-professional/it/en/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://jobs-it.pwc.com/it/it",
+        "outcome": "page-blocked-or-challenge"
+      }
+    },
+    {
+      "id": "aalto-university",
+      "name": "Aalto University",
+      "countries": [
+        "FI"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-aalto"
+      ],
+      "host_tested": "www.aalto.fi",
+      "outcome": "Pagina istituzionale indica Workday come canale; nessuna sitemap di vacancy alternativa verificata.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.aalto.fi/en/open-positions?redirectFrom=careers",
+      "evidence": {
+        "id": "aalto-university",
+        "url": "https://www.aalto.fi/en/open-positions?redirectFrom=careers",
+        "host": "www.aalto.fi",
+        "robots_status": 200,
+        "robots_redirect": "https://www.aalto.fi/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.aalto.fi/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.aalto.fi/en/open-positions?redirectFrom=careers",
+        "workday_links": [
+          "https://aalto.wd3.myworkdayjobs.com/en-US/aalto/login?redirect=%2Fen-US%2Faalto%2FuserHome"
+        ],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "airbus",
+      "name": "Airbus",
+      "countries": [
+        "PT"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-ag"
+      ],
+      "host_tested": "www.airbus.com",
+      "outcome": "Pagina ufficiale elenca offerte che rimandano direttamente al tenant wd3.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.airbus.com/en/careers",
+      "evidence": {
+        "id": "airbus",
+        "url": "https://www.airbus.com/en/careers",
+        "host": "www.airbus.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.airbus.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.airbus.com/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.airbus.com/en/careers",
+        "workday_links": [
+          "https://ag.wd3.myworkdayjobs.com/Airbus",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Safety---Reliability-Engineer_JR10451843?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=29247e57dbaf46fb855b224e03170bc7",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/jobs?q=%27certifying+staff%27+OR+%27LMA%27+OR+%27TMA%27",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Wichita-KS/Principal-Stress-Engineer_JR10447399-1?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=bc33aa3152ec42d4995f4791a106ed09",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Getafe-Area/Services-Quality-Manager---Matacn--Salamanca--On-site-_JR10428392?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=bd34c524a6a04ae6915f5d96fa086199"
+        ],
+        "sitemap_links": [],
+        "job_links": [
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Safety---Reliability-Engineer_JR10451843?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=29247e57dbaf46fb855b224e03170bc7",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/jobs?q=%27certifying+staff%27+OR+%27LMA%27+OR+%27TMA%27",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Wichita-KS/Principal-Stress-Engineer_JR10447399-1?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=bc33aa3152ec42d4995f4791a106ed09",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Getafe-Area/Services-Quality-Manager---Matacn--Salamanca--On-site-_JR10428392?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=bd34c524a6a04ae6915f5d96fa086199",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bangalore-Area/Training-Product-Support-Engineer_JR10446378?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=c4f78be1a8f14da0ab49ce1162348a5e",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Mnchen-Area/Optical-Architect--d-f-m--for-Optical-Instruments_JR10430570-1?workerSubType=f5811cef9cb501a69768a71d470a6d15&locationCountry=dcc5b7608d8644b3a93716604e78e995",
+          "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Kinston-NC/Finance-Controlling-Manager_JR10405895-1?locationCountry=bc33aa3152ec42d4995f4791a106ed09"
+        ],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "ferring",
+      "name": "Ferring",
+      "countries": [
+        "PT"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-ferring"
+      ],
+      "host_tested": "www.ferring.com.hk",
+      "outcome": "Robots del sito Ferring Hong Kong HTTP 403: arrestato, nessuna conclusione sugli altri host.",
+      "direct_gets": 1,
+      "robots_http": 403,
+      "tested_url": "https://www.ferring.com.hk/join-us/applications/search-opportunities/",
+      "evidence": {
+        "id": "ferring",
+        "url": "https://www.ferring.com.hk/join-us/applications/search-opportunities/",
+        "host": "www.ferring.com.hk",
+        "robots_status": 403,
+        "robots_redirect": "",
+        "gets": 1,
+        "outcome": "robots-unreadable-or-redirect"
+      }
+    },
+    {
+      "id": "freshfields",
+      "name": "Freshfields",
+      "countries": [
+        "AT"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-freshfields"
+      ],
+      "host_tested": "www.freshfields.com",
+      "outcome": "Pagina carriera esaminata; nessun URL di singola vacancy o sitemap di offerte individuato nel limite.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.freshfields.com/en/your-career",
+      "evidence": {
+        "id": "freshfields",
+        "url": "https://www.freshfields.com/en/your-career",
+        "host": "www.freshfields.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.freshfields.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.freshfields.com/sitemapindex.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.freshfields.com/en/your-career",
+        "workday_links": [],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "rockwool",
+      "name": "ROCKWOOL",
+      "countries": [
+        "DK"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-rockwoolgroup"
+      ],
+      "host_tested": "www.rockwool.com",
+      "outcome": "Lista ufficiale offre collegamenti diretti alle schede wd3; nessuna sitemap alternativa verificata.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.rockwool.com/group/about-us/careers/vacancies/",
+      "evidence": {
+        "id": "rockwool",
+        "url": "https://www.rockwool.com/group/about-us/careers/vacancies/",
+        "host": "www.rockwool.com",
+        "robots_status": 200,
+        "robots_redirect": "https://www.rockwool.com/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.rockwool.com/sitemap-index.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.rockwool.com/group/about-us/careers/vacancies/",
+        "workday_links": [
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Ho-Chi-Minh/SHE-OFFICER_R0037028-2",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Hedehusene/Project-Manager--Maternity-Cover-_R0037197",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Cigacice/Koordynator-Dziau-Utrzymania-Ruchu--k-m-_R0033624-1",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Chennai/SAP-MM-Senior-Consultant_R0037304-2",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Roermond/Area-Marketing-Manager_R0037202-2"
+        ],
+        "sitemap_links": [],
+        "job_links": [
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Ho-Chi-Minh/SHE-OFFICER_R0037028-2",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Hedehusene/Project-Manager--Maternity-Cover-_R0037197",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Cigacice/Koordynator-Dziau-Utrzymania-Ruchu--k-m-_R0033624-1",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Chennai/SAP-MM-Senior-Consultant_R0037304-2",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Roermond/Area-Marketing-Manager_R0037202-2",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Pozna/Mechanical-Designer_R0034883",
+          "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Singapore/Senior-Account-Manager_R0037323"
+        ],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    },
+    {
+      "id": "saxo-bank",
+      "name": "Saxo Bank",
+      "countries": [
+        "DK"
+      ],
+      "hr_evidence_census": false,
+      "wd3_source_ids": [
+        "held-workday-saxobank"
+      ],
+      "host_tested": "www.home.saxo",
+      "outcome": "Pagina carriere rimanda al tenant wd3.",
+      "direct_gets": 2,
+      "robots_http": 200,
+      "tested_url": "https://www.home.saxo/about-us/careers",
+      "evidence": {
+        "id": "saxo-bank",
+        "url": "https://www.home.saxo/about-us/careers",
+        "host": "www.home.saxo",
+        "robots_status": 200,
+        "robots_redirect": "https://www.home.saxo/robots.txt",
+        "gets": 2,
+        "robots_sitemaps": [
+          "https://www.home.saxo/sitemap.xml"
+        ],
+        "page_status": 200,
+        "page_redirect": "https://www.home.saxo/about-us/careers",
+        "workday_links": [
+          "https://saxobank.wd3.myworkdayjobs.com/en-US/CareeratSaxoBank/jobAlerts",
+          "https://saxobank.wd3.myworkdayjobs.com/CareeratSaxoBank"
+        ],
+        "sitemap_links": [],
+        "job_links": [],
+        "jobposting": false,
+        "outcome": "inspected"
+      }
+    }
+  ],
+  "michelin": {
+    "status": "fuori registro",
+    "outcome": "Non presente come datore né nel censimento ATS consultato; non aggiunta."
+  }
+}
