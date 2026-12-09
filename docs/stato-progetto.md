@@ -1,5 +1,13 @@
 # Stato di ripresa — People Placement
 
+## 9 dicembre 2026 — Ricerca a ritroso nei paesi a zero
+Rimi LT e Tet LV in hold: replay 5 GET, 522.135 byte, 6,54 s; uno stage HR LT aperto, zero osservati in LV.
+HR: stage Total Rewards Infobip documentato, candidatura su wd3 in hold; EE: stage curriculare Rocket Nova dal portale universitario, nessun feed offerte ufficiale.
+GR: Cosmos senza JobPosting sulla scheda campione; CY: Human Asset usa Recruit CRM non supportato, stato ufficiale incerto.
+Nessun datore con due stage HR qualificati dimostrato; GamingCenter esclusa per termini, paese della vacancy non attestato.
+Verifiche: Python 3.12, Node 22, evaluate, coverage, build, validate e provisioning idempotente; ID persi zero.
+Prossimo passo: autorizzare integrazione; attivazione separata e copertura ancora non esaustiva.
+
 ## 9 dicembre 2026 — Ricerca a ritroso, secondo giro (RO, SK, BG)
 Tracciati dagli annunci reali: ING Hubs Slovakia (pubblica su `careers.ing.com`, coperto dalla fonte ING attiva; stage HR del 2025 chiusi), Lenovo Bratislava (stage Talent Acquisition ricorrenti su Avature, sitemap senza schede: serve un adattatore), Celestica Oradea (SuccessFactors RMK con microdati incompleti: parser da adattare; nessuno stage HR europeo oggi), Trendyol Bucarest (Lever, 30 annunci, 0 HR oggi). Nuova fonte in hold `held-lever-trendyol`.
 Lettura: in RO, SK e BG gli stage HR restano aperti poche settimane e i risultati degli aggregatori sono per lo più chiusi; il valore sta nel seguire i datori che ne pubblicano ripetutamente.

@@ -59777,5 +59777,64 @@
       "https://orange.jobs/ro/ro/sitemap_index.xml"
     ],
     "job_id_pattern": "/job/(?P<id>[^/]+)/"
+  },
+  {
+    "id": "held-teamtailor-rimi-lietuva",
+    "company_id": "rimi-lietuva",
+    "employer": "Rimi Lietuva",
+    "adapter": "teamtailor",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://karjera.rimi.lt/jobs",
+    "allowed_hosts": [
+      "karjera.rimi.lt"
+    ],
+    "target_countries": [
+      "LT"
+    ],
+    "access_review": "allowed",
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "max_requests": 10,
+    "reviewed_on": "2026-12-09",
+    "status": "held-census-review",
+    "permission_basis": "Public Teamtailor RSS feed declared by the career site; robots permits the job feed. Accessible career-site footer and Teamtailor terms were reviewed for explicit automation and reuse restrictions.",
+    "review_notes": "Robots permits /jobs and /jobs.rss (Content-Signal search=yes, ai-input=yes, ai-train=no). Public job page links to /jobs.rss. Teamtailor terms govern customers; no explicit scraping or republication prohibition was found in the accessible career-site footer. Official student HR internship 8812670 was published on 2026-11-30, with validThrough 2026-12-30; current status must be checked at collection time.",
+    "review_urls": [
+      "https://karjera.rimi.lt/robots.txt",
+      "https://karjera.rimi.lt/jobs.rss",
+      "https://karjera.rimi.lt/jobs/8812670-praktika-personalo-operaciju-komandoje",
+      "https://www.teamtailor.com/en/terms-and-conditions/"
+    ]
+  },
+  {
+    "id": "held-teamtailor-tet",
+    "company_id": "tet-latvia",
+    "employer": "Tet",
+    "adapter": "teamtailor",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://karjera.tet.lv/jobs",
+    "allowed_hosts": [
+      "karjera.tet.lv"
+    ],
+    "target_countries": [
+      "LV"
+    ],
+    "access_review": "allowed",
+    "collection_seconds": 90,
+    "collection_delay": 2,
+    "max_requests": 6,
+    "reviewed_on": "2026-12-09",
+    "status": "held-census-review",
+    "permission_basis": "Public Teamtailor RSS feed declared by the career site; robots permits the job feed. Accessible career-site footer and Teamtailor terms were reviewed for explicit automation and reuse restrictions.",
+    "review_notes": "Robots permits /jobs and /jobs.rss (Content-Signal search=yes, ai-input=yes, ai-train=no). Public job list declares /jobs.rss. Teamtailor terms govern customers; no explicit scraping or republication prohibition was found in the accessible career-site footer. A student recruitment internship in Riga was advertised in 2026; it was absent from the current RSS feed during review.",
+    "review_urls": [
+      "https://karjera.tet.lv/robots.txt",
+      "https://karjera.tet.lv/jobs",
+      "https://karjera.tet.lv/jobs.rss",
+      "https://www.teamtailor.com/en/terms-and-conditions/",
+      "https://www.thejobsmap.com/job/b1d8edcd-6af5-4391-aa35-06d4c45195ef"
+    ]
   }
 ]
