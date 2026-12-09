@@ -58776,8 +58776,7 @@
     "company_id": "ing",
     "employer": "ING",
     "adapter": "employer-sitemap",
-    "enabled": false,
-    "collection_activation_hold": true,
+    "enabled": true,
     "career_url": "https://careers.ing.com/en",
     "sitemaps": [
       "https://careers.ing.com/sitemap.xml"
@@ -58826,10 +58825,10 @@
     "max_requests": 120,
     "access_review": "allowed",
     "reviewed_on": "2026-12-09",
-    "status": "held-census-review",
+    "status": "reviewed-active",
     "permission_basis": "Official ING careers site (Radancy); robots.txt (User-agent: *) disallows only /search-jobs/; sitemap public; schema.org JobPosting on each job page; robots checked every run",
     "discovery_scope": "Phase 3 (JobPosting only): every job URL in the reviewed sitemap is listed, but only pages whose URL title already names an HR internship are read; each page is then classified on its JobPosting title and description. Internships whose URL title lacks the HR or placement term are a coverage gap. Sitemap absence never closes a posting.",
-    "review_notes": "Found while tracing real CEE HR internships (9 Dec 2026). No terms of use restricting automated access on the careers site (legal page and footer checked). Replay 2026-12-09: 13 GET, 5 HR internships open (DE 2, LU 2, FR 1); the Warsaw talent-management internship needs the Polish vocabulary added in the same PR.",
+    "review_notes": "Activated by the maintainer on 2026-12-09 (PR #213). Found while tracing real CEE HR internships (9 Dec 2026). No terms of use restricting automated access on the careers site (legal page and footer checked). Replay 2026-12-09: 13 GET, 5 HR internships open (DE 2, LU 2, FR 1); the Warsaw talent-management internship needs the Polish vocabulary added in the same PR.",
     "review_urls": [
       "https://careers.ing.com/robots.txt",
       "https://careers.ing.com/sitemap.xml",
