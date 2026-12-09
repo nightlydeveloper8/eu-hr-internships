@@ -5718,10 +5718,12 @@
     "state": "integration-required",
     "career_url": "https://circlek.wd3.myworkdayjobs.com/CircleKStoreJobs",
     "source_ids": [
-      "held-workday-circlek"
+      "held-workday-circlek",
+      "held-employer-circle-k"
     ],
     "access_blocks": [
-      "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only."
+      "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+      "2026-12-09: robots permits the reviewed sitemap and job paths; Latvian sitemap lists individual vacancies, sampled JobPosting links to the same Workday vacancy. Career footer links the candidate privacy notice and no terms-of-use link was found. Circle K US website terms restrict reuse but explicitly define their scope as the US website where posted; their application to this separate Latvian careers site is not established. The reviewed sitemap is Latvian only and is not a complete global inventory. 2026-12-09 (integration): extended from lv/lv to all European locale sitemaps declared in robots.txt; job_id_pattern keeps one URL per posting across locales."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -22365,6 +22367,22 @@
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
   {
+    "company_id": "rimi-lietuva",
+    "name": "Rimi Lietuva",
+    "candidate_countries": [
+      "LT"
+    ],
+    "state": "integration-required",
+    "career_url": "https://karjera.rimi.lt/jobs",
+    "source_ids": [
+      "held-teamtailor-rimi-lietuva"
+    ],
+    "access_blocks": [
+      "Robots permits /jobs and /jobs.rss (Content-Signal search=yes, ai-input=yes, ai-train=no). Public job page links to /jobs.rss. Teamtailor terms govern customers; no explicit scraping or republication prohibition was found in the accessible career-site footer. Official student HR internship 8812670 was published on 2026-11-30, with validThrough 2026-12-30; current status must be checked at collection time."
+    ],
+    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
     "company_id": "rinsma-modeplein",
     "name": "Rinsma Modeplein",
     "candidate_countries": [
@@ -24102,10 +24120,12 @@
     "state": "integration-required",
     "career_url": "https://lighting.wd3.myworkdayjobs.com/jobs-and-careers",
     "source_ids": [
-      "held-workday-lighting"
+      "held-workday-lighting",
+      "held-employer-signify"
     ],
     "access_blocks": [
-      "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only."
+      "Monitoring candidate under explicit rollout hold. Reviewed exact tenant host and board only.",
+      "2026-12-09: robots permits reviewed job and sitemap paths; sitemap contains individual job URLs and sampled JobPosting links to the same Workday vacancy. Signify corporate terms section 6 restricts disproportionate load and section 9 reserves rights; they do not explicitly prohibit scraping, crawling or reuse. Those terms state that other Signify websites may have their own terms; no separate terms link was identified in the accessible career-page footer. Existing held-sitemap-jobposting-www-careers-signify-com uses the same host and remains disabled: avoid duplicate activation and assess historical identities before rollout. Staging replay 2026-12-09: 4 GET, 6.67 seconds, one open Global Employer Branding Intern in the Netherlands; the public job page requires student status throughout the internship."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },
@@ -26008,6 +26028,22 @@
     "next_action": "Locate official recruiting channel, including externally hosted ATS"
   },
   {
+    "company_id": "tet-latvia",
+    "name": "Tet",
+    "candidate_countries": [
+      "LV"
+    ],
+    "state": "integration-required",
+    "career_url": "https://karjera.tet.lv/jobs",
+    "source_ids": [
+      "held-teamtailor-tet"
+    ],
+    "access_blocks": [
+      "Robots permits /jobs and /jobs.rss (Content-Signal search=yes, ai-input=yes, ai-train=no). Public job list declares /jobs.rss. Teamtailor terms govern customers; no explicit scraping or republication prohibition was found in the accessible career-site footer. A student recruitment internship in Riga was advertised in 2026; it was absent from the current RSS feed during review."
+    ],
+    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
     "company_id": "texas-instruments-deutschland-gmbh",
     "name": "Texas Instruments Deutschland GmbH",
     "candidate_countries": [
@@ -26494,6 +26530,22 @@
     ],
     "access_blocks": [
       "nessuno stage aperto in 14 cicli, crawler generico"
+    ],
+    "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
+  },
+  {
+    "company_id": "trendyol",
+    "name": "Trendyol",
+    "candidate_countries": [
+      "RO"
+    ],
+    "state": "integration-required",
+    "career_url": "https://jobs.lever.co/trendyol",
+    "source_ids": [
+      "held-lever-trendyol"
+    ],
+    "access_blocks": [
+      "Backward research 9 Dec 2026: Trendyol published 'HR Shared Services & Mobility Intern' in Bucharest on this Lever board (closed by 9 Dec). Replay 2026-12-09: 2 GET, 30 jobs, 0 HR internships open. Held as a recurrent CEE HR internship publisher."
     ],
     "next_action": "Review public recruiting system, HTML pagination and permitted rendered pages; implement and run extractor"
   },

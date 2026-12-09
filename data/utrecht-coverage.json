@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T19:20:53.088624+00:00",
+  "generated_at": "2026-12-09T20:05:42.904814+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,15 +20,18 @@
     "configured": 20,
     "attempted_recently": 16,
     "collection_states": {
-      "discovery-incomplete": 1,
+      "discovery-incomplete": 2,
       "unconfigured": 31,
-      "partial": 12,
+      "partial": 10,
+      "blocked-or-failed": 1,
       "not-recently-checked": 4,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 7,
+      "partial": 5,
       "unconfigured": 10,
+      "blocked-or-failed": 1,
+      "discovery-incomplete": 1,
       "not-recently-checked": 2,
       "collected": 1
     },
@@ -173,7 +176,8 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 2
+        "blocked-or-failed": 1,
+        "partial": 1
       },
       "company_ids": [
         "gemeente-houten",
@@ -209,7 +213,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "discovery-incomplete": 1,
         "not-recently-checked": 1
       },
       "company_ids": [
@@ -554,7 +558,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:32.267337+00:00",
+      "last_attempt_at": "2026-12-09T20:01:53.748893+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -632,7 +636,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:16:44.261568+00:00",
+      "last_attempt_at": "2026-12-09T20:01:57.673957+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -859,10 +863,10 @@
       "source_ids": [
         "auto-gemeente-houten"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:05.601848+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-09T20:01:22.176924+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -937,10 +941,10 @@
       "source_ids": [
         "auto-gemeente-leusden"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:16:46.622065+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-09T20:02:02.507308+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1295,10 +1299,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:17.136045+00:00",
+      "last_attempt_at": "2026-12-09T20:02:03.677873+00:00",
       "public_job_records": 30,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-vijfheerenlanden",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1522,7 +1531,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:25.461576+00:00",
+      "last_attempt_at": "2026-12-09T20:02:02.777828+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1564,7 +1573,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:16:58.161093+00:00",
+      "last_attempt_at": "2026-12-09T20:02:15.622434+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1601,7 +1610,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:16:58.161093+00:00",
+      "last_attempt_at": "2026-12-09T20:02:15.622434+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1638,7 +1647,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:17.136045+00:00",
+      "last_attempt_at": "2026-12-09T20:02:03.677873+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1681,8 +1690,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:05.601848+00:00",
-      "public_job_records": 7,
+      "last_attempt_at": "2026-12-09T20:01:22.176924+00:00",
+      "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1758,13 +1767,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:25.730540+00:00",
+      "last_attempt_at": "2026-12-09T20:02:09.868795+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1800,7 +1809,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:16:43.057490+00:00",
+      "last_attempt_at": "2026-12-09T20:02:16.910757+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1917,7 +1926,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:28.209577+00:00",
+      "last_attempt_at": "2026-12-09T20:01:20.781846+00:00",
       "public_job_records": 129,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2100,7 +2109,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:09.802547+00:00",
+      "last_attempt_at": "2026-12-09T20:02:06.242700+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2225,7 +2234,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T19:17:05.601848+00:00",
+      "last_attempt_at": "2026-12-09T20:01:22.176924+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
