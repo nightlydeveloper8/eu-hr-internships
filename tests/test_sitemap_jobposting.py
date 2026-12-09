@@ -185,6 +185,12 @@ class SitemapJobPostingTest(unittest.TestCase):
         self.assertEqual([record['url'] for record in collect_records(source(), client)], [url])
         self.assertFalse(candidate('STAGE - Compensation d’une rotation par traitement IA'))
         self.assertTrue(candidate('Intern Compensation & Benefits'))
+        # SAP Bucharest, 9 Dec 2026: an HR internship titled without 'HR' or 'recruit'.
+        self.assertTrue(candidate('talent discovery internship 6 months contract'))
+        self.assertTrue(candidate('SAP iXp Intern - People & Culture Business Partner'))
+        self.assertFalse(candidate('Talent Discovery Graduate Programme'))
+        self.assertFalse(candidate('Marketing Intern'))
+        self.assertFalse(candidate('People Manager - Sales'))
 
     def test_phenom_publication_needs_matching_external_job_and_route(self):
         route = 'https://example.wd3.myworkdayjobs.com/Careers/job/Paris/Stage-HR_R0344574-1/apply'

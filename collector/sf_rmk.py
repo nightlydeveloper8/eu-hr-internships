@@ -20,7 +20,9 @@ STAGE = re.compile(INTERNSHIP + '|' + CONTEXTUAL_NORWEGIAN_PLACEMENT + '|' + POL
 NON_STAGE = re.compile(r'\b(?:werkstudent\w*|working student|trainee\w*|alternance|apprentissage|alternant\w*)\b')
 HR = re.compile('|'.join(regex for _, regex in CATEGORIES.values()) +
                 r'|\b(?:personal(?:betreuung|entwicklung|management|marketing|bereich|auswahl\w*|abteilung)'
-                r'|entgeltabrechnung|employer branding|kadr\w*|seleccio\w*|recursos humans|hrpersonal)\b')
+                r'|entgeltabrechnung|employer branding|kadr\w*|seleccio\w*|recursos humans|hrpersonal)\b'
+                # URL-title triage only: the job page is still classified in full afterwards.
+                r'|\b(?:talent (?:discovery|management|development)|people|human capital)\b')
 
 
 def path_match(url):
