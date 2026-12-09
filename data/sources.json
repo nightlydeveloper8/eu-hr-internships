@@ -59836,5 +59836,125 @@
       "https://www.teamtailor.com/en/terms-and-conditions/",
       "https://www.thejobsmap.com/job/b1d8edcd-6af5-4391-aa35-06d4c45195ef"
     ]
+  },
+  {
+    "id": "held-employer-signify",
+    "company_id": "signify",
+    "employer": "Signify",
+    "career_url": "https://www.careers.signify.com/global/en/home",
+    "sitemaps": [
+      "https://www.careers.signify.com/global/en/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://www\\.careers\\.signify\\.com/global/en/job/\\d+/[^/?#]+/?$",
+    "allowed_hosts": [
+      "www.careers.signify.com"
+    ],
+    "employer_tokens": [
+      "signify"
+    ],
+    "target_countries": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IE",
+      "IT",
+      "LV",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "CH",
+      "GB"
+    ],
+    "permission_basis": "Official Signify Phenom career site; robots allows the job paths and declares the public sitemap; public schema.org JobPosting; reviewed terms and accessible career footer contain no explicit automated access or reuse prohibition.",
+    "review_notes": "2026-12-09: robots permits reviewed job and sitemap paths; sitemap contains individual job URLs and sampled JobPosting links to the same Workday vacancy. Signify corporate terms section 6 restricts disproportionate load and section 9 reserves rights; they do not explicitly prohibit scraping, crawling or reuse. Those terms state that other Signify websites may have their own terms; no separate terms link was identified in the accessible career-page footer. Existing held-sitemap-jobposting-www-careers-signify-com uses the same host and remains disabled: avoid duplicate activation and assess historical identities before rollout. Staging replay 2026-12-09: 4 GET, 6.67 seconds, one open Global Employer Branding Intern in the Netherlands; the public job page requires student status throughout the internship.",
+    "review_urls": [
+      "https://www.careers.signify.com/robots.txt",
+      "https://www.careers.signify.com/global/en/sitemap.xml",
+      "https://www.careers.signify.com/global/en/job/364282/Global-Product-Management-Intern",
+      "https://www.signify.com/global/legal/terms-of-use"
+    ],
+    "adapter": "employer-sitemap",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "url_slug_prefilter": true,
+    "collection_seconds": 240,
+    "collection_delay": 2,
+    "max_requests": 80,
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-09",
+    "status": "held-census-review"
+  },
+  {
+    "id": "held-employer-circle-k",
+    "company_id": "circle-k",
+    "employer": "Circle K",
+    "career_url": "https://workwithus.circlek.com/lv/lv",
+    "sitemaps": [
+      "https://workwithus.circlek.com/be/fr/sitemap.xml",
+      "https://workwithus.circlek.com/pl/pl/sitemap.xml",
+      "https://workwithus.circlek.com/se/sv/sitemap.xml",
+      "https://workwithus.circlek.com/dk/da/sitemap.xml",
+      "https://workwithus.circlek.com/de/de/sitemap.xml",
+      "https://workwithus.circlek.com/ee/et/sitemap.xml",
+      "https://workwithus.circlek.com/lt/lt/sitemap.xml",
+      "https://workwithus.circlek.com/lv/lv/sitemap.xml",
+      "https://workwithus.circlek.com/nl/nl/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://workwithus\\.circlek\\.com/(?:be/fr|pl/pl|se/sv|dk/da|de/de|ee/et|lt/lt|lv/lv|nl/nl)/job/[^/]+/[^/?#]+/?$",
+    "allowed_hosts": [
+      "workwithus.circlek.com"
+    ],
+    "employer_tokens": [
+      "circle k"
+    ],
+    "target_countries": [
+      "LV"
+    ],
+    "permission_basis": "Official Circle K Phenom Latvian careers site; robots permits the sitemap and job paths, schema.org JobPosting is public; no explicit scraping or reuse restriction found in the accessible career footer or applicable candidate notice.",
+    "review_notes": "2026-12-09: robots permits the reviewed sitemap and job paths; Latvian sitemap lists individual vacancies, sampled JobPosting links to the same Workday vacancy. Career footer links the candidate privacy notice and no terms-of-use link was found. Circle K US website terms restrict reuse but explicitly define their scope as the US website where posted; their application to this separate Latvian careers site is not established. The reviewed sitemap is Latvian only and is not a complete global inventory. 2026-12-09 (integration): extended from lv/lv to all European locale sitemaps declared in robots.txt; job_id_pattern keeps one URL per posting across locales.",
+    "review_urls": [
+      "https://workwithus.circlek.com/be/fr/sitemap.xml",
+      "https://workwithus.circlek.com/de/de/sitemap.xml",
+      "https://workwithus.circlek.com/dk/da/sitemap.xml",
+      "https://workwithus.circlek.com/ee/et/sitemap.xml",
+      "https://workwithus.circlek.com/lt/lt/sitemap.xml",
+      "https://workwithus.circlek.com/lv/lv/job/R634174/Fuel-Pricing-Consultant",
+      "https://workwithus.circlek.com/lv/lv/privacy-notice-for-international-candidates",
+      "https://workwithus.circlek.com/lv/lv/sitemap.xml",
+      "https://workwithus.circlek.com/nl/nl/sitemap.xml",
+      "https://workwithus.circlek.com/pl/pl/sitemap.xml",
+      "https://workwithus.circlek.com/robots.txt",
+      "https://workwithus.circlek.com/se/sv/sitemap.xml",
+      "https://www.circlek.com/terms-of-use"
+    ],
+    "adapter": "employer-sitemap",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "url_slug_prefilter": true,
+    "collection_seconds": 420,
+    "collection_delay": 2,
+    "max_requests": 160,
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-09",
+    "status": "held-census-review",
+    "job_id_pattern": "/job/(?P<id>[^/]+)/"
   }
 ]
