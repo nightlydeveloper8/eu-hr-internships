@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T16:08:23.341033+00:00",
+  "generated_at": "2026-12-09T16:31:32.679828+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,16 +20,16 @@
     "configured": 13,
     "attempted_recently": 12,
     "collection_states": {
-      "partial": 6,
-      "discovery-incomplete": 3,
+      "partial": 7,
       "unconfigured": 27,
       "not-recently-checked": 1,
+      "discovery-incomplete": 2,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 5,
-      "discovery-incomplete": 2,
+      "partial": 6,
       "unconfigured": 18,
+      "discovery-incomplete": 1,
       "collected": 2
     },
     "verified_hr_internships": 2,
@@ -138,7 +138,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -177,9 +177,9 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 3,
+        "partial": 2,
         "unconfigured": 3,
-        "partial": 1
+        "discovery-incomplete": 2
       },
       "company_ids": [
         "doc-kaas-b-v",
@@ -323,7 +323,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:25.682440+00:00",
+      "last_attempt_at": "2026-12-09T16:27:14.469300+00:00",
       "public_job_records": 27,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -365,13 +365,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:03:54.830927+00:00",
+      "last_attempt_at": "2026-12-09T16:27:02.433000+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-landal",
-          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-marketing-en-communicatie/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -417,15 +417,15 @@
       "source_ids": [
         "auto-royal-a-ware"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:21.621337+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-09T16:26:59.970159+00:00",
+      "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-royal-a-ware",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://werkenbijaware.com/vacatures/stage-hr-heerenveen-req2679', 'error': 'Vacancy verification: Current page does not identify the same vacancy'}, {'url': 'https://werkenbijaware.com/vacatures/manager-maintenance-req2157', 'error': 'A-ware reviewed title, workplace, description or application form missing'}, {'url': 'https://werkenbijaware.com/vacatures/operator-rijping-req1420', 'error': 'A-ware workplace country requires review: Woerden'}]"
         }
       ]
     },
@@ -532,8 +532,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:30.071405+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-09T16:27:06.217666+00:00",
+      "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -726,7 +726,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:03:50.666970+00:00",
+      "last_attempt_at": "2026-12-09T16:26:57.759881+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1081,10 +1081,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:23.349581+00:00",
-      "public_job_records": 10,
+      "last_attempt_at": "2026-12-09T16:27:35.135224+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-unigarant",
+          "message": "[{'url': 'https://werkenbijunigarant.nl', 'error': '<urlopen error [Errno -3] Temporary failure in name resolution>'}]"
+        }
+      ]
     },
     {
       "company_id": "wilhelmina-ziekenhuis-assen",
@@ -1415,7 +1420,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:25.682440+00:00",
+      "last_attempt_at": "2026-12-09T16:27:14.469300+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1454,7 +1459,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:30.071405+00:00",
+      "last_attempt_at": "2026-12-09T16:27:06.217666+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1496,7 +1501,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:12.981207+00:00",
+      "last_attempt_at": "2026-12-09T16:27:01.878949+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "95dca55a4e83f8016444"
@@ -1571,7 +1576,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:04:12.981207+00:00",
+      "last_attempt_at": "2026-12-09T16:27:01.878949+00:00",
       "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1891,7 +1896,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:03:44.438850+00:00",
+      "last_attempt_at": "2026-12-09T16:27:04.249760+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": []
