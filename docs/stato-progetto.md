@@ -1,5 +1,8 @@
 # Stato di ripresa — People Placement
 
+## 9 dicembre 2026 — Attivazione di Engelhart
+Su autorizzazione del maintainer: attiva `held-greenhouse-engelhart` (GB), con lo stage «People Analyst Intern (HR sandwich placement year)» a Londra verificato al replay. Tolto l'hold da fonte e datore.
+
 ## 9 dicembre 2026 — Prefiltro delle sitemap e fonte Engelhart dalla diagnosi
 La diagnosi del 9/12 ha individuato perdite su annunci reali. Prefiltro (`sf_rmk.HR`, usato da `sitemap-jobposting` e `sf-rmk`): ora ammette anche talent discovery/management/development, people e human capital; la scheda resta classificata per intero. Prova su 48 fonti attive (352 GET): 20 URL in più, **1 stage HR nuovo** (SAP, Talent Discovery Internship, Bucarest, aperto e verificato), gli altri scartati in lettura (paese fuori perimetro o ruolo non HR).
 Nuova fonte in hold `held-greenhouse-engelhart` (GB): replay 4 GET, «People Analyst Intern (HR sandwich placement year)», Londra, aperto e verificato. 5 test nuovi sul prefiltro (positivi e negativi).
