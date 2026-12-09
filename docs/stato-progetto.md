@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 9 dicembre 2026 — Vocabolario polacco «zarządzanie talentami» e fonte ING
+Ricerca a ritroso da annunci reali: ING pubblica stage HR su `careers.ing.com` (Radancy, sitemap pubblica, JobPosting), percorso alternativo al tenant Workday wd3 in hold. Nuova fonte in hold `held-employer-ing` (`employer-sitemap`), collegata al datore esistente. Replay: 15 GET, **6 stage HR aperti** (DE 2, LU 2, FR 1, PL 1).
+Lo stage di Varsavia richiedeva le forme polacche di «gestione dei talenti» in `learning-development`; aggiunti 2 esempi positivi e 2 negativi, evaluate a zero errori. P&G e JW Marriott Bucarest, Thermo Fisher e Lufthansa Technik Sofia: annunci non più pubblicati (risultati di aggregatori vecchi), nessuna perdita nelle fonti attive.
+
 ## 9 dicembre 2026 — Attivazione di Engelhart
 Su autorizzazione del maintainer: attiva `held-greenhouse-engelhart` (GB), con lo stage «People Analyst Intern (HR sandwich placement year)» a Londra verificato al replay. Tolto l'hold da fonte e datore.
 
