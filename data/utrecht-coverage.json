@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T16:31:32.814108+00:00",
+  "generated_at": "2026-12-09T19:20:53.088624+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,20 +20,19 @@
     "configured": 20,
     "attempted_recently": 16,
     "collection_states": {
-      "partial": 12,
-      "unconfigured": 31,
       "discovery-incomplete": 1,
+      "unconfigured": 31,
+      "partial": 12,
       "not-recently-checked": 4,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 6,
+      "partial": 7,
       "unconfigured": 10,
-      "discovery-incomplete": 1,
       "not-recently-checked": 2,
       "collected": 1
     },
-    "verified_hr_internships": 1,
+    "verified_hr_internships": 0,
     "verified_hr_internships_qualified_employers": 0
   },
   "municipalities": [
@@ -210,7 +209,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "not-recently-checked": 1
       },
       "company_ids": [
@@ -293,10 +292,8 @@
       ]
     },
     {
-      "verified_hr_internship_ids": [
-        "4f1b149f7c7d6bd1b6fe"
-      ],
-      "verified_hr_internships": 1,
+      "verified_hr_internship_ids": [],
+      "verified_hr_internships": 0,
       "code": "GM0339",
       "name": "Renswoude",
       "settlements": 1,
@@ -381,8 +378,9 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 4,
-        "unconfigured": 4
+        "discovery-incomplete": 1,
+        "unconfigured": 4,
+        "partial": 3
       },
       "company_ids": [
         "bcn",
@@ -554,15 +552,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:34.092257+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-09T19:17:32.267337+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'Explicit workplace country outside scope or missing'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/internship-campus-recruitment-employer-branding-29000-en-us.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stage-charge-e-de-formation-projets-rh-janvier-2027-h-f-29216-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -634,7 +632,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:26:59.970159+00:00",
+      "last_attempt_at": "2026-12-09T19:16:44.261568+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -863,8 +861,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:35.135224+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-09T19:17:05.601848+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -939,10 +937,10 @@
       "source_ids": [
         "auto-gemeente-leusden"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:06.217666+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-09T19:16:46.622065+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1297,8 +1295,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:26:57.759881+00:00",
-      "public_job_records": 29,
+      "last_attempt_at": "2026-12-09T19:17:17.136045+00:00",
+      "public_job_records": 30,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1524,13 +1522,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:01.878949+00:00",
+      "last_attempt_at": "2026-12-09T19:17:25.461576+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-defabrique-holding",
-          "message": "[{'url': 'https://www.defabriqueholding.nl/vacatures/stage-hrm-defabrique-holding', 'error': 'Vacancy verification: The read operation timed out'}, {'url': 'https://www.defabriqueholding.nl/vacatures/assistent-horecamanager-parque-west', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://www.defabriqueholding.nl/vacatures/banqueting-co-rdinator-kartfabrique', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://www.defabriqueholding.nl/vacatures/stage-hrm-defabrique-holding', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.defabriqueholding.nl/vacatures/assistent-horecamanager-parque-west', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://www.defabriqueholding.nl/vacatures/banqueting-co-rdinator-kartfabrique', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1566,7 +1564,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:18.873491+00:00",
+      "last_attempt_at": "2026-12-09T19:16:58.161093+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1603,7 +1601,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:18.873491+00:00",
+      "last_attempt_at": "2026-12-09T19:16:58.161093+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1640,12 +1638,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:26:57.759881+00:00",
+      "last_attempt_at": "2026-12-09T19:17:17.136045+00:00",
       "public_job_records": 1,
-      "verified_hr_internship_ids": [
-        "4f1b149f7c7d6bd1b6fe"
-      ],
-      "errors": []
+      "verified_hr_internship_ids": [],
+      "errors": [
+        {
+          "source_id": "auto-as-watson-benelux",
+          "message": "[{'url': 'https://www.werkenbijaswatson.nl/banen/renswoude/stage-hr-business-partner-kruidvat/3560/46386869952', 'error': 'Vacancy verification: Watson application title differs from vacancy'}]"
+        }
+      ]
     },
     {
       "company_id": "sopra-steria",
@@ -1680,7 +1681,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:35.135224+00:00",
+      "last_attempt_at": "2026-12-09T19:17:05.601848+00:00",
       "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1757,13 +1758,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:37.070599+00:00",
+      "last_attempt_at": "2026-12-09T19:17:25.730540+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1799,7 +1800,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:31.185388+00:00",
+      "last_attempt_at": "2026-12-09T19:16:43.057490+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1916,7 +1917,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:14.469300+00:00",
+      "last_attempt_at": "2026-12-09T19:17:28.209577+00:00",
       "public_job_records": 129,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2099,7 +2100,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:26:57.637809+00:00",
+      "last_attempt_at": "2026-12-09T19:17:09.802547+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2224,7 +2225,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T16:27:35.135224+00:00",
+      "last_attempt_at": "2026-12-09T19:17:05.601848+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -2477,9 +2478,7 @@
       "errors": []
     }
   ],
-  "verified_hr_internship_ids": [
-    "4f1b149f7c7d6bd1b6fe"
-  ],
+  "verified_hr_internship_ids": [],
   "research_opportunities": [
     {
       "employer": "AS Watson Benelux",
