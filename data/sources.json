@@ -58772,6 +58772,71 @@
     "review_notes": "Activated by the maintainer on 2026-12-09 (PR #212). Found from a real UK HR placement (diagnosis 9 Dec 2026): People Analyst Intern (HR sandwich placement year), London, Greenhouse ID 8416622. Replay with the production collector 2026-12-09: 4 GET, 7 jobs, 1 HR placement open and verified, 6 technical internships rejected."
   },
   {
+    "id": "held-employer-ing",
+    "company_id": "ing",
+    "employer": "ING",
+    "adapter": "employer-sitemap",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://careers.ing.com/en",
+    "sitemaps": [
+      "https://careers.ing.com/sitemap.xml"
+    ],
+    "job_url_pattern": "^https://careers\\.ing\\.com/en/job/[^/]+/[^/]+/3121/\\d+$",
+    "url_slug_prefilter": true,
+    "allowed_hosts": [
+      "careers.ing.com"
+    ],
+    "employer_tokens": [
+      "ing"
+    ],
+    "target_countries": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IE",
+      "IT",
+      "LV",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "CH",
+      "GB"
+    ],
+    "collection_seconds": 600,
+    "collection_delay": 2,
+    "max_requests": 120,
+    "access_review": "allowed",
+    "reviewed_on": "2026-12-09",
+    "status": "held-census-review",
+    "permission_basis": "Official ING careers site (Radancy); robots.txt (User-agent: *) disallows only /search-jobs/; sitemap public; schema.org JobPosting on each job page; robots checked every run",
+    "discovery_scope": "Phase 3 (JobPosting only): every job URL in the reviewed sitemap is listed, but only pages whose URL title already names an HR internship are read; each page is then classified on its JobPosting title and description. Internships whose URL title lacks the HR or placement term are a coverage gap. Sitemap absence never closes a posting.",
+    "review_notes": "Found while tracing real CEE HR internships (9 Dec 2026). No terms of use restricting automated access on the careers site (legal page and footer checked). Replay 2026-12-09: 13 GET, 5 HR internships open (DE 2, LU 2, FR 1); the Warsaw talent-management internship needs the Polish vocabulary added in the same PR.",
+    "review_urls": [
+      "https://careers.ing.com/robots.txt",
+      "https://careers.ing.com/sitemap.xml",
+      "https://careers.ing.com/en/legal-corporate-governance"
+    ]
+  },
+  {
     "id": "held-census-workday-delo",
     "company_id": "delo-industrie-klebstoffe-gmbh-co-kgaa",
     "employer": "DELO Industrie Klebstoffe GmbH & Co. KGaA",
