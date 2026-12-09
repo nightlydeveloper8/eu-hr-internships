@@ -58750,6 +58750,29 @@
     "review_notes": "East Europe point A (2026-12-08): held CEE employer on a supported platform from the ATS census of 2026-12-07 (run 47893990424); robots read, no automation prohibition found on the career site. Replay 2026-12-08: 26 jobs, 0 HR internships; prior HR internship evidence in the census; board slug from apply links on wargaming.com/en/careers."
   },
   {
+    "id": "held-greenhouse-engelhart",
+    "company_id": "engelhart",
+    "employer": "Engelhart",
+    "adapter": "greenhouse",
+    "board": "engelhart",
+    "enabled": false,
+    "collection_activation_hold": true,
+    "career_url": "https://job-boards.greenhouse.io/engelhart",
+    "allowed_hosts": [
+      "boards.greenhouse.io",
+      "job-boards.greenhouse.io",
+      "careers.adyen.com"
+    ],
+    "target_countries": [
+      "GB",
+      "CH"
+    ],
+    "permission_basis": "Documented unauthenticated public ATS GET API; listed jobs only; robots checked at runtime",
+    "reviewed_on": "2026-12-09",
+    "status": "held-census-review",
+    "review_notes": "Found from a real UK HR placement (diagnosis 9 Dec 2026): People Analyst Intern (HR sandwich placement year), London, Greenhouse ID 8416622. Replay with the production collector 2026-12-09: 4 GET, 7 jobs, 1 HR placement open and verified, 6 technical internships rejected."
+  },
+  {
     "id": "held-census-workday-delo",
     "company_id": "delo-industrie-klebstoffe-gmbh-co-kgaa",
     "employer": "DELO Industrie Klebstoffe GmbH & Co. KGaA",

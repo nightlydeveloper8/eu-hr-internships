@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 9 dicembre 2026 — Prefiltro delle sitemap e fonte Engelhart dalla diagnosi
+La diagnosi del 9/12 ha individuato perdite su annunci reali. Prefiltro (`sf_rmk.HR`, usato da `sitemap-jobposting` e `sf-rmk`): ora ammette anche talent discovery/management/development, people e human capital; la scheda resta classificata per intero. Prova su 48 fonti attive (352 GET): 20 URL in più, **1 stage HR nuovo** (SAP, Talent Discovery Internship, Bucarest, aperto e verificato), gli altri scartati in lettura (paese fuori perimetro o ruolo non HR).
+Nuova fonte in hold `held-greenhouse-engelhart` (GB): replay 4 GET, «People Analyst Intern (HR sandwich placement year)», Londra, aperto e verificato. 5 test nuovi sul prefiltro (positivi e negativi).
+
 ## 8 dicembre 2026 — Est Europa, punto A: 164 datori CEE in hold
 Tutti già nel censimento ATS del 7/12: 89 siti propri, 21 robots, 17 Workday (wd3), 15 su piattaforme supportate, 6 Oracle, 10 non supportate. Replay delle supportate e sonda di robots e sitemap dei siti propri (~345 GET): **zero stage HR oggi**. Aggiunte 6 fonti in hold (KBC, Trivium, LEO, Kemira su SuccessFactors; JIT su Traffit; Wargaming su Greenhouse).
 Allegro (prova HR) usa SuccessFactors classico non supportato; ESET (prova HR) è su Workday wd3. [Dossier](est-europa-punto-a-2026-12-08.md). Prossimo passo: verifica wd3 il 14/12 e attivazione a febbraio con misura stagionale.
