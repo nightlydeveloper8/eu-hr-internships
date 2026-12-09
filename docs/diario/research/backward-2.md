@@ -1,0 +1,3 @@
+## 9 dicembre 2026 — Ricerca a ritroso, secondo giro (RO, SK, BG)
+Tracciati dagli annunci reali: ING Hubs Slovakia (pubblica su `careers.ing.com`, coperto dalla fonte ING attiva; stage HR del 2025 chiusi), Lenovo Bratislava (stage Talent Acquisition ricorrenti su Avature, sitemap senza schede: serve un adattatore), Celestica Oradea (SuccessFactors RMK con microdati incompleti: parser da adattare; nessuno stage HR europeo oggi), Trendyol Bucarest (Lever, 30 annunci, 0 HR oggi). Nuova fonte in hold `held-lever-trendyol`.
+Lettura: in RO, SK e BG gli stage HR restano aperti poche settimane e i risultati degli aggregatori sono per lo più chiusi; il valore sta nel seguire i datori che ne pubblicano ripetutamente.
