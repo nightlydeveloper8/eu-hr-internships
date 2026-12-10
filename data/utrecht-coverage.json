@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T20:59:31.854888+00:00",
+  "generated_at": "2026-12-10T22:41:30.422759+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -18,20 +18,22 @@
     "municipalities": 26,
     "municipalities_with_qualified_employers": 17,
     "configured": 20,
-    "attempted_recently": 15,
+    "attempted_recently": 17,
     "collection_states": {
-      "partial": 12,
+      "discovery-incomplete": 3,
       "unconfigured": 31,
-      "not-recently-checked": 5,
+      "partial": 11,
+      "not-recently-checked": 3,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 6,
+      "partial": 5,
       "unconfigured": 10,
-      "not-recently-checked": 3,
+      "not-recently-checked": 2,
+      "discovery-incomplete": 2,
       "collected": 1
     },
-    "verified_hr_internships": 0,
+    "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 0
   },
   "municipalities": [
@@ -136,7 +138,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "not-recently-checked": 1
+        "partial": 1
       },
       "company_ids": [
         "gemeente-de-ronde-venen",
@@ -208,8 +210,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
-        "not-recently-checked": 1
+        "discovery-incomplete": 2
       },
       "company_ids": [
         "afas-software",
@@ -291,8 +292,10 @@
       ]
     },
     {
-      "verified_hr_internship_ids": [],
-      "verified_hr_internships": 0,
+      "verified_hr_internship_ids": [
+        "4f1b149f7c7d6bd1b6fe"
+      ],
+      "verified_hr_internships": 1,
       "code": "GM0339",
       "name": "Renswoude",
       "settlements": 1,
@@ -377,8 +380,9 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 4,
-        "unconfigured": 4
+        "discovery-incomplete": 1,
+        "unconfigured": 4,
+        "partial": 3
       },
       "company_ids": [
         "bcn",
@@ -550,15 +554,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:06.557410+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-10T22:37:22.751533+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'Explicit workplace country outside scope or missing'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/internship-campus-recruitment-employer-branding-29000-en-us.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stage-charge-e-de-formation-projets-rh-janvier-2027-h-f-29216-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -630,8 +634,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:55:31.194814+00:00",
-      "public_job_records": 66,
+      "last_attempt_at": "2026-12-10T22:37:06.656865+00:00",
+      "public_job_records": 67,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -854,15 +858,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:55:56.750248+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-10T22:37:35.977953+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-houten",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-ijsselstein",
@@ -930,10 +929,10 @@
       "source_ids": [
         "auto-gemeente-leusden"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:55:30.694701+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-10T22:37:10.613003+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1288,15 +1287,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:03.963994+00:00",
+      "last_attempt_at": "2026-12-10T22:37:28.966990+00:00",
       "public_job_records": 30,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-vijfheerenlanden",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1520,7 +1514,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:55:30.736399+00:00",
+      "last_attempt_at": "2026-12-10T22:37:09.065774+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1562,7 +1556,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:02.600900+00:00",
+      "last_attempt_at": "2026-12-10T22:37:28.445637+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1599,8 +1593,8 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:02.600900+00:00",
-      "public_job_records": 6,
+      "last_attempt_at": "2026-12-10T22:37:28.445637+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1636,15 +1630,12 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:03.963994+00:00",
+      "last_attempt_at": "2026-12-10T22:37:28.966990+00:00",
       "public_job_records": 1,
-      "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-as-watson-benelux",
-          "message": "[{'url': 'https://www.werkenbijaswatson.nl/banen/renswoude/stage-hr-business-partner-kruidvat/3560/46386869952', 'error': 'Vacancy verification: Watson application title differs from vacancy'}]"
-        }
-      ]
+      "verified_hr_internship_ids": [
+        "4f1b149f7c7d6bd1b6fe"
+      ],
+      "errors": []
     },
     {
       "company_id": "sopra-steria",
@@ -1679,8 +1670,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:55:56.750248+00:00",
-      "public_job_records": 11,
+      "last_attempt_at": "2026-12-10T22:37:35.977953+00:00",
+      "public_job_records": 14,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1756,13 +1747,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:15.280414+00:00",
+      "last_attempt_at": "2026-12-10T22:37:13.120265+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}]"
         }
       ]
     },
@@ -1798,7 +1789,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:55:38.812765+00:00",
+      "last_attempt_at": "2026-12-10T22:37:35.079227+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1839,12 +1830,17 @@
       "source_ids": [
         "auto-afas-software"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-04T12:12:10.446286+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-10T22:37:43.071022+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-afas-software",
+          "message": "[{'url': 'https://www.afas.nl', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}, {'url': 'https://www.werkenbijafas.nl/job/afstudeer-stages-bim', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijafas.nl/job/allround-geluidstechnicus', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "hso",
@@ -1915,8 +1911,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:07.522495+00:00",
-      "public_job_records": 129,
+      "last_attempt_at": "2026-12-10T22:37:43.071022+00:00",
+      "public_job_records": 105,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -2098,7 +2094,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:56:06.748248+00:00",
+      "last_attempt_at": "2026-12-10T22:37:14.356746+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2223,8 +2219,8 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-09T20:55:56.750248+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-10T22:37:35.977953+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -2294,12 +2290,17 @@
       "source_ids": [
         "auto-van-walraven"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-04T12:12:07.841598+00:00",
-      "public_job_records": 0,
+      "state": "partial",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-10T22:37:06.656865+00:00",
+      "public_job_records": 17,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-van-walraven",
+          "message": "[{'url': 'https://app.teamtailor.com/companies/of4jPZyuqjY/jobs/5789759/edit/06%20%E2%80%93%2042%2056%2047%2063', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}, {'url': 'https://www.vanwalraven.com', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://app.teamtailor.com/companies/of4jPZyuqjY@eu/dashboard', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}]"
+        }
+      ]
     },
     {
       "company_id": "eemhart",
@@ -2476,7 +2477,9 @@
       "errors": []
     }
   ],
-  "verified_hr_internship_ids": [],
+  "verified_hr_internship_ids": [
+    "4f1b149f7c7d6bd1b6fe"
+  ],
   "research_opportunities": [
     {
       "employer": "AS Watson Benelux",
