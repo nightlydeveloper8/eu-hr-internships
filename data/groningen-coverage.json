@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T22:41:30.178417+00:00",
+  "generated_at": "2026-12-11T23:31:25.773282+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -24,7 +24,7 @@
       "collected": 1,
       "partial": 3,
       "not-recently-checked": 2,
-      "blocked-or-failed": 1
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
@@ -32,8 +32,8 @@
       "partial": 3,
       "not-recently-checked": 2
     },
-    "verified_hr_internships": 1,
-    "verified_hr_internships_qualified_employers": 1
+    "verified_hr_internships": 0,
+    "verified_hr_internships_qualified_employers": 0
   },
   "municipalities": [
     {
@@ -57,10 +57,8 @@
       ]
     },
     {
-      "verified_hr_internship_ids": [
-        "9f900cc9419de8ce264a"
-      ],
-      "verified_hr_internships": 1,
+      "verified_hr_internship_ids": [],
+      "verified_hr_internships": 0,
       "code": "GM0014",
       "name": "Groningen",
       "settlements": 16,
@@ -195,7 +193,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -420,11 +418,9 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-10T22:37:06.656865+00:00",
+      "last_attempt_at": "2026-12-11T23:27:19.100116+00:00",
       "public_job_records": 2,
-      "verified_hr_internship_ids": [
-        "9f900cc9419de8ce264a"
-      ],
+      "verified_hr_internship_ids": [],
       "errors": []
     },
     {
@@ -459,7 +455,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-10T22:37:22.751533+00:00",
+      "last_attempt_at": "2026-12-11T23:27:13.141916+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -501,7 +497,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-10T22:37:28.445637+00:00",
+      "last_attempt_at": "2026-12-11T23:27:10.045300+00:00",
       "public_job_records": 16,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1049,15 +1045,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-10T22:37:14.356746+00:00",
+      "last_attempt_at": "2026-12-11T23:27:11.491140+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1422,17 +1413,12 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-10T22:37:35.079227+00:00",
+      "last_attempt_at": "2026-12-11T23:27:42.439394+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",
@@ -1505,9 +1491,7 @@
       "errors": []
     }
   ],
-  "verified_hr_internship_ids": [
-    "9f900cc9419de8ce264a"
-  ],
+  "verified_hr_internship_ids": [],
   "research_opportunities": [
     {
       "employer": "Belsimpel | Gomibo Group",
