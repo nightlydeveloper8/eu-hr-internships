@@ -146,6 +146,14 @@ def vocabulary_categories(title, text):
 
 
 def excluded_german_title(title):
+    # German staffing titles can put a gender marker before "intern" (in-house).
+    # Match the entire role, preserving explicit internship or study variants.
+    if re.fullmatch(
+            r'personal(?:disponent|sachbearbeiter|referent)(?:in)?\s*'
+            r'(?:\([mwdxf](?:\s*[/|]\s*[mwdxf]){1,3}\)\s*)?intern'
+            r'(?:\s*\(personal(?:sachbearbeiter|disponent|referent)(?:/in)?\))?',
+            fold(plain(title))):
+        return True
     return bool(re.search(
         r'\b(?:werk[ -]?stud(?:ent|ierende)\w*|freiwilligendienst\w*|bundesfreiwilligendienst|'
         r'freiwilliges soziales jahr|freiwilliges okologisches jahr|volontariat\w*|fsj|bfd)\b',

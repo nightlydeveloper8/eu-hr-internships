@@ -64,6 +64,7 @@ def main():
         tmp = STATE.with_suffix('.tmp')
         tmp.write_text(json.dumps(state))
         tmp.replace(STATE)
+        report.update(requests=client.requests, bytes=client.bytes, seconds=round(time.monotonic() - start, 3))
         print(json.dumps(report, indent=2))
     finally:
         import sys
