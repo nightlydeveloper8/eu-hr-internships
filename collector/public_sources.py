@@ -402,6 +402,41 @@ def rotate_eures_queries(queries, cursor):
     return queries[index:] + queries[:index]
 
 
+# Reuse reviewed title pairs. Country filters change ranking, never eligibility.
+EURES_LOCAL_TITLES = {
+    'AT': 'praktikum personal', 'BE': 'stage rh', 'BG': 'стаж hr',
+    'CH': 'praktikum hr', 'CY': 'πρακτική άσκηση hr', 'CZ': 'stáž hr',
+    'DE': 'praktikum personal', 'DK': 'praktik hr', 'EE': 'praktika hr',
+    'ES': 'prácticas recursos humanos', 'FI': 'harjoittelu hr', 'FR': 'stage rh',
+    'GR': 'πρακτική άσκηση hr', 'HR': 'praksa hr', 'HU': 'gyakornok hr',
+    'IE': 'intern human resources', 'IT': 'tirocinio risorse umane',
+    'LT': 'praktika personalo', 'LU': 'stage ressources humaines', 'LV': 'prakse hr',
+    'MT': 'internship riżorsi umani', 'NL': 'stage hrm', 'NO': 'praksis hr',
+    'PL': 'staż hr', 'PT': 'estágio recursos humanos', 'RO': 'stagiu resurse umane',
+    'SE': 'praktik hr', 'SI': 'praksa hr', 'SK': 'stáž hr',
+}
+
+
+def country_rotation(countries, queries, history):
+    """Least recently attempted country first, alternating local and English titles."""
+    last = {}
+    for entry in history:
+        for country, result in entry.get('country_searches', {}).items():
+            last[country] = (entry['checked_at'], result['query'])
+    for country in sorted(set(countries).intersection(EURES_LOCAL_TITLES),
+                          key=lambda code: (last.get(code, ('', ''))[0], code)):
+        titles = [q for q in (EURES_LOCAL_TITLES[country], 'internship hr') if q in queries]
+        if titles:
+            yield country, titles[-1] if last.get(country, ('', ''))[1] == titles[0] else titles[0]
+
+
+def cold_continuation(query, history):
+    """Require four previous complete observations with no new candidate."""
+    return len(history) >= 4 and all(
+        query in entry['queries'] and entry['queries'][query][1] == 0
+        for entry in history[-4:])
+
+
 def eures_records(source, client):
     from .classify import classify_role
     records, requests, truncated, errors = {}, 0, [], []
@@ -410,6 +445,8 @@ def eures_records(source, client):
     cursor = source.get('query_cursor')
     history = eures_query_history(source.get('query_yield_history', []), stamp) if stamp else []
     query_yield = {}
+    country_searches = {}
+    full_first_pages = set()
     queries_executed = []
     known_urls = set(source.get('historical_job_urls', source.get('known_job_urls', [])))
     priority_urls = [] if mode == 'search' else list(dict.fromkeys(
@@ -453,6 +490,8 @@ def eures_records(source, client):
                 return
             if page == 1:
                 queries_executed.append(label)
+                if track_yield and len(jvs) == EURES_PAGE:
+                    full_first_pages.add(label)
             if track_yield:
                 counts = query_yield.setdefault(label, [0, 0])
                 counts[0] += 1
@@ -573,11 +612,40 @@ def eures_records(source, client):
                 continuations[query] = pages
         if not budget_stop:
             offering_scan()
+        countries = country_rotation(source.get('target_countries', []), queries, history)
+        cold_pages = 0
         for query in ranked:
             if budget_stop:
                 break
-            if query in continuations:
-                guarded(query, continuations[query])
+            if query not in continuations:
+                continue
+            # Only replace a page the original generator would actually fetch.
+            # Keep alternate cold pages as controls and protect productive searches.
+            if (query in full_first_pages and query_yield[query][1] == 0
+                    and query not in productive and cold_continuation(query, history)):
+                cold_pages += 1
+                target = next(countries, None) if cold_pages % 2 == 0 else None
+                if target:
+                    country, title = target
+                    criteria = eures_criteria(keywords=[title])
+                    criteria['locationCodes'] = ['EL' if country == 'GR' else country]
+                    label = f'{country}: {title}'
+                    try:
+                        rows, matches = read(criteria)
+                    except Exception as exc:
+                        if type(exc).__name__ == 'CollectionBudgetExceeded':
+                            budget_stop.append(label)
+                            truncated.append(label)
+                            break
+                        if _fatal(exc):
+                            raise
+                        errors.append(dict(query=label, page=1, error=str(exc)[:160]))
+                        country_searches[country] = dict(query=title, failed=True)
+                    else:
+                        country_searches[country] = dict(query=title, rows=len(rows),
+                                                         new_candidates=matches)
+                    continue
+            guarded(query, continuations[query])
     elif mode == 'combined':
         offering_scan()
         for query in ranked:
@@ -586,7 +654,7 @@ def eures_records(source, client):
     for identifier, record in rechecked.items():
         records.setdefault(identifier, record)
     if stamp and query_yield:
-        history.append(dict(checked_at=stamp, queries=query_yield))
+        history.append(dict(checked_at=stamp, queries=query_yield, country_searches=country_searches))
     weekly_reached = {q for entry in history for q in entry['queries']}.intersection(queries)
     if errors and not (records or closed or queries_executed or successful_rechecks):
         raise ValueError('EURES search unavailable: ' + errors[0]['error'])
@@ -608,6 +676,7 @@ def eures_records(source, client):
         query_coverage=dict(configured=len(queries), reached_7d=len(weekly_reached),
                             productive_due_today=len(productive_due),
                             productive_remaining_today=len(productive_due.difference(query_yield))),
+        country_searches=country_searches,
         lookup_attempts=lookup_attempts, successful_rechecks=successful_rechecks, lookup_queue_size=len(priority_urls),
         published_records=len(records), verified_closed_urls=closed, snapshot_kind='public-api-query-inventory',
         discovery_scope=source.get('discovery_scope')))
