@@ -1,5 +1,14 @@
 # Stato di ripresa — People Placement
 
+## 11 dicembre 2026 — Diagnosi della copertura e prima prova IE, RO, SK
+In produzione il 10/12: 650 stage correnti, 30 candidature dirette, 313 annunci da servizi pubblici. Nove paesi UE e la Norvegia a zero; 4 dei 141 nuovi ID correnti dal 3/12 nei 16 paesi con al massimo tre stage. [Run](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/48663751313).
+Copertura effettiva: 121/2.115 datori letti con esito completo. EURES ha 308 stage correnti e zero nel gruppo con al massimo tre. [Issue #126](https://github.com/nightlydeveloper8/eu-hr-internships/issues/126).
+Primo [campione IE/RO/SK](staging/ie-ro-sk-vacancy-pilot-2026-12-11.md): 12 casi, tre match esatti al catalogo (due lead Lilly e un annuncio corrente SAP), zero nuovi stage verificati, zero nuove candidature dirette.
+Lilly wd115 attiva con esito parziale. SAP ha una CTA SmartRecruiters fuori scope della fonte. Lactalis ha un annuncio recente su Hipo con login. Lenovo Benefits 83398 emerso da un rinvio alla vacancy ufficiale; sito non leggibile nel controllo.
+Confronto offline sul catalogo pubblicato e lettura pubblica puntuale. Costo HTTP del collector non misurato; zero cicli lanciati. PR documentale, catalogo e fonti esclusi dal diff.
+Prossimo passo: verifica mirata dei due ID Lilly sul runner autorizzato, poi controllo del percorso ufficiale Lactalis e dell’inventario Avature Lenovo.
+Confronto successivo a pari richieste durante la stessa finestra. Misurare nuovi stage, v2 dirette, tempo di intercettazione, byte e secondi. Obiettivo: +5 correnti in almeno due paesi, di cui almeno 2 con candidatura diretta.
+
 ## 8 dicembre 2026 — Est Europa, punto B: Romania da ABSL
 Elenchi verificati: ABSL Romania (70 soci, usato), AIBEST BG (pagina soci non raggiungibile), AmCham BSCF SK (solo loghi), Invest Lithuania (9 nomi). Romania: ~55 soci assenti dal registro, 38 censiti (114 GET): 5 SuccessFactors, 2 Workday, 1 Phenom, 1 softgarden, 1 iCIMS, 15 siti propri, 13 robots o challenge. Replay Worldline, Wipro, OpenText: 0 stage HR.
 Nessuna fonte aggiunta. [Dossier](est-europa-punto-b-2026-12-08.md). Prossimo passo: ripetere il replay a febbraio.
