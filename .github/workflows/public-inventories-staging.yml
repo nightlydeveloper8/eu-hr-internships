@@ -1,0 +1,57 @@
+name: Public inventory staging
+on:
+  schedule:
+    - cron: '43 4 * * *'
+    - cron: '43 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-inventories-staging
+  cancel-in-progress: false
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main' && vars.PP_INVENTORY_STAGING == 'enabled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        source: ${{ fromJSON(github.event.schedule == '43 16 * * *' && '["pass"]' || '["pass","nl"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mkdir -p .staging
+      - uses: actions/cache/restore@v4
+        if: matrix.source == 'pass'
+        with:
+          path: .staging/pass-state.json
+          key: pass-fingerprints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pass-fingerprints-v1-
+      - name: Read French public internships
+        if: matrix.source == 'pass'
+        run: python -m scripts.pass_inventory --details 10 > .staging/report.json
+      - name: Read Dutch public internships
+        if: matrix.source == 'nl'
+        run: python -m scripts.nl_public_inventory > .staging/report.json
+      - name: Summarize staging evidence
+        run: |
+          jq '{inventory, candidates, shortlisted, inspected, deferred, requests, bytes, seconds,
+              current_listings: [.observations[] | select(.listing != null)] | length,
+              matching_details: [.observations[] | select(.result == "matched-detail")] | length}' .staging/report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v4
+        if: matrix.source == 'pass'
+        with:
+          path: .staging/pass-state.json
+          key: pass-fingerprints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inventory-${{ matrix.source }}
+          path: .staging/report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2

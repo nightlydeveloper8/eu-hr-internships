@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 12 dicembre 2026 — Inventari pubblici NL e FR in staging
+Produzione bfca18b verificata sul sito, 638 correnti, 29 dirette. Il solo ID nuovo è un ruolo interno DE, escluso nel replay con tutti gli ID conservati.
+Due stage HBO NL correnti in staging su 1.243 voci. Tutti i 92 riferimenti del portale parallelo già coperti dalla prima sitemap.
+Flusso NL e PASS a sola lettura proposto, disattivato. Nessun nuovo record pubblicato.
+[Prove, limiti e costi](inventari-pubblici-2026-12-12.md). Lanbide e Karriere.NRW sospesi, nessun accesso alternativo.
+Prossimo passo autorizzare separatamente il monitoraggio di staging e misurare la resa incrementale per sette giorni.
+
 ## 12 dicembre 2026 — Integrazione e verifica della resa nazionale
 Integrate #211, #217, #218, #219 e #220 in 47f48c3. CI di validazione riuscita. Nessuna attivazione PASS.
 [Prove di staging](resa-inventari-2026-12-12.md). EURES, 12 ricerche in sei paesi, 377 righe prima della deduplicazione e zero URL nuovi fra i candidati.
