@@ -11,7 +11,7 @@ SOURCE = 'public-fr-pass'
 DC = '{http://purl.org/dc/elements/1.1/}'
 
 
-def candidates(body):
+def candidates(body, *, include_unclassified=False):
     # PASS embeds raw HTML with non-XML entities. Discard it before parsing XML.
     if len(body) >= 20_000_000 or re.search(br'<!DOCTYPE|<!ENTITY', body, re.I):
         raise ValueError('Unsafe or oversized RSS')
@@ -33,7 +33,7 @@ def candidates(body):
             raise ValueError('Untrusted or duplicate internship identity')
         ids.add(ref)
         urls.add(url)
-        if not ref.startswith('S-') or not classify_role('Stage – ' + title):
+        if not ref.startswith('S-') or (not include_unclassified and not classify_role('Stage – ' + title)):
             continue
         rows.append(dict(id=stable_id(SOURCE, ref), ref=ref, title=title, url=url,
                          digest=hashlib.sha256(block[0]).hexdigest()))

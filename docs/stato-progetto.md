@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 12 dicembre 2026 — Integrazione e verifica della resa nazionale
+Integrate #211, #217, #218, #219 e #220 in 47f48c3. CI di validazione riuscita. Nessuna attivazione PASS.
+[Prove di staging](resa-inventari-2026-12-12.md). EURES, 12 ricerche in sei paesi, 377 righe prima della deduplicazione e zero URL nuovi fra i candidati.
+PASS, 24 schede nella categoria, 19 comuni al filtro sui titoli. Due dei cinque casi aggiuntivi meritano verifica.
+Nessuna nuova diretta dimostrata. Requisiti rilevati, scadenze incerte. Prossimo passo confrontare feed indipendenti.
+
 ## 11 dicembre 2026 — Diagnosi della copertura e prima prova IE, RO, SK
 In produzione il 10/12: 650 stage correnti, 30 candidature dirette, 313 annunci da servizi pubblici. Nove paesi UE e la Norvegia a zero; 4 dei 141 nuovi ID correnti dal 3/12 nei 16 paesi con al massimo tre stage. [Run](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/48663751313).
 Copertura effettiva: 121/2.115 datori letti con esito completo. EURES ha 308 stage correnti e zero nel gruppo con al massimo tre. [Issue #126](https://github.com/nightlydeveloper8/eu-hr-internships/issues/126).
