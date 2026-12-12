@@ -441,6 +441,36 @@ class EuresBudgetTests(unittest.TestCase):
                              collection_stamp='2026-12-06T21:17:00Z'), Search()).stats
         self.assertEqual(later['queries_executed'], queries[1:] + queries[:1] + ['positionOffering=internship'])
 
+    def test_search_rescue_caps_details_and_rejects_stale_search_hit(self):
+        known = ['https://europa.eu/eures/portal/jv-se/jv-details/' + key + '?lang=en'
+                 for key in ('QkUtSFItMQ', 'A', 'B', 'C', 'D', 'E')]
+        client = FakeEuresClient()
+        rows = collect(eures_source(eures_mode='search', priority_recheck_urls=known,
+                                    collection_stamp='2026-12-06T09:17:00Z'), client)
+        self.assertEqual(len(client.gets), 5)
+        self.assertEqual(rows.stats['verified_closed_urls'], known[:5])
+        self.assertNotIn('QkUtSFItMQ', [row['external_id'] for row in rows])
+        self.assertEqual(rows.stats['rotation_attempts'], 1)
+
+    def test_search_budget_protects_rotation_before_rescue(self):
+        from collector.runtime import CollectionBudgetExceeded
+
+        class Limited(FakeEuresClient):
+            def json(self, url):
+                self.gets.append(url)
+                raise CollectionBudgetExceeded('Budget exhausted')
+
+        client = Limited()
+        rows = collect(eures_source(eures_mode='search', priority_recheck_urls=['https://europa.eu/A'],
+                                    queries=['HR intern', 'stage RH'],
+                                    collection_stamp='2026-12-06T09:17:00Z'), client)
+        self.assertEqual(len(client.posts), 2)
+        self.assertEqual(len(client.gets), 1)
+        self.assertEqual(rows.stats['successful_rechecks'], 0)
+        self.assertEqual(rows.stats['verified_closed_urls'], [])
+        self.assertEqual(rows.stats['status'], 'partial')
+        self.assertTrue(list(rows))
+
     def test_dedicated_recheck_closes_only_404_and_ignores_combined_reserve(self):
         class Recheck(FakeEuresClient):
             def json(self, url):
