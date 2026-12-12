@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 12 dicembre 2026 — PASS Francia e prova di scala
+Autorizzati ricerca ad alto volume nei 30 paesi, adattatori in staging e revisione architetturale. Merge e rollout esclusi.
+PASS live, 749 record, 20 titoli HR, 19 schede coerenti, 1 in revisione, nessuna candidatura diretta confermata.
+Ripetizione senza variazioni in 2 GET. Prototipo con 20.000 e 60.000 record sintetici, ID e conteggi conservati.
+[Esiti, accesso e costi](pass-inventari-2026-12.md). Catalogo invariato. Nessuna attivazione o pianificazione.
+Prossimo passo verificare idoneità e scadenze, confrontare inventari multi-datore nazionali a pari costo.
+
 ## 12 dicembre 2026 — Crescita netta e rotazione nazionale EURES
 Dal 6 all'11 dicembre 585→648 correnti, 141 nuovi ID ancora correnti, due nuove dirette fra questi, zero ID persi.
 EURES 321→312 malgrado 88 nuovi ID. Aggiunto il confronto per fonte e paese con scripts/catalog_growth.mjs.
