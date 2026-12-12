@@ -120,7 +120,7 @@ def workday_sources(sources):
     return [source for source in sources if source.get('enabled') and source.get('adapter')=='workday']
 
 
-def eures_rechecks(jobs, source_id, lookups, stamp):
+def eures_rechecks(jobs, source_id, lookups, stamp, *, overdue_open_only=False):
     cutoff = collection_time(stamp) - timedelta(hours=36)
     candidates = []
     for job in jobs:
@@ -132,6 +132,8 @@ def eures_rechecks(jobs, source_id, lookups, stamp):
             checked = collection_time(observed)
         except ValueError:
             checked = datetime.min.replace(tzinfo=timezone.utc)
+        if overdue_open_only and (job['status'] != 'open' or checked >= cutoff):
+            continue
         # Clear overdue work first, then verify new discoveries before the next publish.
         priority = 0 if checked < cutoff else 2 if lookup else 1
         candidates.append((priority, checked, job['url']))
@@ -289,8 +291,10 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
             queue = {job['url']: job for job in jobs if job['source_id'] == source['id']}
             queue.update({job['url']: job for job in pending_part.get('jobs', [])})
             closed_urls = set(prior.get('verified_closed_urls', []))
-            source.update(priority_recheck_urls=eures_rechecks(
-                              [job for url, job in queue.items() if url not in closed_urls], source['id'], lookups, stamp),
+            priority = eures_rechecks(
+                [job for url, job in queue.items() if url not in closed_urls],
+                source['id'], lookups, stamp, overdue_open_only=eures_mode == 'search')
+            source.update(priority_recheck_urls=priority,
                           historical_job_urls=list(queue),
                           lookup_checked_at=lookups, query_yield_history=prior.get('query_yield_history',[]),
                           query_cursor=prior.get('query_cursor'), eures_mode=eures_mode,

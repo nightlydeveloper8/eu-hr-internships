@@ -144,6 +144,15 @@ class SlowHostStateTests(unittest.TestCase):
         self.assertEqual(eures_rechecks(jobs, self.eures['id'], {'checked': self.stamp}, self.stamp),
                          ['unverified', 'open', 'checked'])
 
+    def test_search_rescue_only_overdue_open_oldest_first(self):
+        jobs = [dict(url=url, source_id=self.eures['id'], status=status,
+                     first_discovered_at=f'2026-11-23T{hour}:30:00Z')
+                for url, hour, status in [('boundary', 18, 'open'), ('newer', 17, 'open'),
+                                          ('checked', 12, 'open'), ('oldest', 13, 'open'),
+                                          ('lead', 11, 'unverified'), ('gone', 10, 'closed')]]
+        self.assertEqual(eures_rechecks(jobs, self.eures['id'], {'checked': self.snapshot_time},
+                                        self.stamp, overdue_open_only=True), ['oldest', 'newer'])
+
     def test_consecutive_eures_runs_carry_unimported_observations(self):
         older = {
             'report': {'checked_at': self.snapshot_time, 'verified_closed_urls': ['404', 'reappeared']},
