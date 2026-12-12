@@ -412,8 +412,11 @@ def eures_records(source, client):
     query_yield = {}
     queries_executed = []
     known_urls = set(source.get('historical_job_urls', source.get('known_job_urls', [])))
-    priority_urls = [] if mode == 'search' else list(dict.fromkeys(
+    priority_urls = list(dict.fromkeys(
         source.get('priority_recheck_urls', source.get('known_job_urls', []))))
+    if mode == 'search':
+        # Only the explicit overdue queue from daily, never all known URLs.
+        priority_urls = list(dict.fromkeys(source.get('priority_recheck_urls', [])))[:5]
     seen_urls = known_urls.union(priority_urls)
     previous_lookups = source.get('lookup_checked_at', {})
     lookup_checked_at = {
@@ -511,25 +514,30 @@ def eures_records(source, client):
         record_lookup(url)
         return eures_record(source, eures_detail_summary(jv, identifier))
 
-    for index, url in enumerate(priority_urls):
-        if mode == 'combined':
-            # Preserve the discovery reserve for the standalone combined adapter.
-            used = getattr(client, 'requests', initial_requests + index) - initial_requests
-            if max(index, used) + (2 if index == 0 else 1) > max_lookups:
-                break
-        lookup_attempts += 1
-        try:
-            record = lookup(url)
-        except Exception as exc:
-            if type(exc).__name__ == 'CollectionBudgetExceeded':
-                budget_stop.append('priority-vacancy-recheck')
-                break
-            if _fatal(exc):
-                raise
-            errors.append(dict(query='priority-vacancy-recheck', error=str(exc)[:160]))
-            continue
-        if record:
-            rechecked[record['external_id']] = record
+    def run_lookups():
+        nonlocal lookup_attempts
+        for index, url in enumerate(priority_urls):
+            if mode == 'combined':
+                # Preserve the discovery reserve for the standalone combined adapter.
+                used = getattr(client, 'requests', initial_requests + index) - initial_requests
+                if max(index, used) + (2 if index == 0 else 1) > max_lookups:
+                    break
+            lookup_attempts += 1
+            try:
+                record = lookup(url)
+            except Exception as exc:
+                if type(exc).__name__ == 'CollectionBudgetExceeded':
+                    budget_stop.append('priority-vacancy-recheck')
+                    break
+                if _fatal(exc):
+                    raise
+                errors.append(dict(query='priority-vacancy-recheck', error=str(exc)[:160]))
+                continue
+            if record:
+                rechecked[record['external_id']] = record
+
+    if mode != 'search':
+        run_lookups()
 
     queries = list(dict.fromkeys(q for q in source.get('queries', EURES_PAIR_QUERIES)
                                  if not EURES_EXCLUDED_SEARCH_TERMS.search(fold(q))))
@@ -571,6 +579,9 @@ def eures_records(source, client):
                 pages = title_pages(query)
                 guarded(query, pages, first_page_only=True)
                 continuations[query] = pages
+        # Protect first-page rotation. Only deeper pages share the remaining budget.
+        if not budget_stop and priority_urls:
+            run_lookups()
         if not budget_stop:
             offering_scan()
         for query in ranked:
@@ -582,6 +593,10 @@ def eures_records(source, client):
         offering_scan()
         for query in ranked:
             guarded(query, title_pages(query))
+    if mode == 'search':
+        # A detail 404 supersedes even a stale hit in the search index.
+        for url in closed:
+            records.pop(urlsplit(url).path.rstrip('/').split('/')[-1], None)
     closed = [url for url in closed if urlsplit(url).path.rstrip('/').split('/')[-1] not in records]
     for identifier, record in rechecked.items():
         records.setdefault(identifier, record)
