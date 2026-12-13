@@ -532,6 +532,20 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         LOG.error('%s failed; previous data retained: %s',source['id'],exc)
     return dict(report=report,jobs=current,closure_eligible=sorted(closure_eligible))
 
+def reviewed_universal_form(source, job):
+    """Retain a universal Personio proof only while its exact feed is reviewed."""
+    if not source or not source.get('enabled') or source.get('adapter') != 'universal-employer':
+        return False
+    host = urlsplit(job['url']).hostname or ''
+    posting = str(job.get('source_posting_id') or '')
+    vacancy = f'https://{host}/job/{posting}'
+    return (host in source['allowed_hosts'] and host.endswith('.jobs.personio.de')
+            and source.get('reviewed_personio_feed') == f'https://{host}/xml'
+            and posting.isascii() and posting.isdigit() and job.get('external_id') == posting
+            and job['url'] == vacancy
+            and job['application_verification'].get('url') == vacancy + '/apply')
+
+
 def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     reports=[p['report'] for p in parts];current=[j for p in parts for j in p['jobs']]
     successful={r['id'] for r in reports if r['status'] in ('ok','partial') and (r.get('records_inspected',0) or r.get('explicit_empty') or r['status']=='ok')}
@@ -582,10 +596,12 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     apply_withdrawal_checks(jobs, reports, report_by_id)
     result={'schema_version':1,'updated_at':stamp if successful else prior.get('updated_at'),'last_attempt_at':stamp,'update_status':'ok' if len(successful)==len(selected) and selected and not partial_sources else 'partial' if successful else 'failed','countries':COUNTRIES,'languages':LANGUAGES,'categories':{k:v[0] for k,v in CATEGORIES.items()},'jobs':jobs}
     from .verification import expired, PERSONIO_STATIC_FORM
+    form_reviews = {s['id']: s for s in registry if s.get('reviewed_personio_feed')}
     static_form_sources={s['id'] for s in registry if s.get('application_check')==PERSONIO_STATIC_FORM}
     for job in jobs:
         if (job.get('application_verification',{}).get('method')==PERSONIO_STATIC_FORM
-                and job['source_id'] not in static_form_sources):
+                and job['source_id'] not in static_form_sources
+                and not reviewed_universal_form(form_reviews.get(job['source_id']), job)):
             job.pop('application_verification')
             if job['status']=='open':
                 job.update(status='unverified',link_status='review-required',
