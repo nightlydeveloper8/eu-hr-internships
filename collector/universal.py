@@ -248,6 +248,7 @@ class Crawler:
         if (not is_job and urlsplit(final).hostname in self.source['allowed_hosts']
                 and urlsplit(final).hostname == urlsplit(url).hostname):
             from .ats_channel_discovery import identify_channel
+            from .enterprise_identity import board_hint
             for href in [row[0] for row in doc.links] + doc.frames:
                 if len(self.observed_boards) >= 20:
                     break
@@ -256,6 +257,10 @@ class Crawler:
                 board = identify_channel(href)
                 if board and board['gate'] == 'review-required':
                     self.observed_boards.add(board['channel_key'])
+                elif not board:
+                    hint = board_hint(href)
+                    if hint:
+                        self.observed_boards.add(hint)
         # This is a fresh GET of the original vacancy URL, not a cached page,
         # search-result disappearance, redirect or unrelated job notice.
         if is_job and canonical_url(final)==canonical_url(url) and named_vacancy_closed(doc,self.known_job_titles.get(url)):

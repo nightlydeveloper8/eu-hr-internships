@@ -21,7 +21,9 @@ concurrency:
   group: employer-catalog
   cancel-in-progress: false
 env:
-  COLLECTOR_RUN_ID: ${{ github.run_id }}/${{ github.run_attempt }}
+  # Failed-job retries share the same workflow run and immutable checkout.
+  # Keep the attempt number only on caches. Merge still checks age and registry.
+  COLLECTOR_RUN_ID: ${{ github.run_id }}/${{ github.sha }}
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -66,7 +68,12 @@ jobs:
       - name: Install public-page reader
         run: |
           pip install -r requirements-collector.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
+          # Only install OS dependencies if the runner cannot launch Chromium.
+          if ! python scripts/check_browser.py; then
+            python -m playwright install-deps chromium
+            python scripts/check_browser.py
+          fi
       - name: Restore employer page checkpoints
         uses: actions/cache/restore@v4
         with:

@@ -160,6 +160,7 @@ def jobtech_record(source, hit):
 
 
 def jobtech_records(source, client):
+    from .public_board_hints import aggregate, unresolved_hr_ids
     base = 'https://jobsearch.api.jobtechdev.se'
     records, queries, partial, errors = {}, 0, [], []
     for query in source.get('queries', JOBTECH_QUERIES):
@@ -211,6 +212,8 @@ def jobtech_records(source, client):
         raise ValueError('JobTech search unavailable: ' + errors[0]['error'])
     return PublicInventory(records.values(), dict(
         status='partial' if errors else 'ok', search_errors=errors[:20], complete=False, closure_complete=False, queries=queries,
+        jobtech_board_hints=aggregate(records.values()),
+        jobtech_unresolved_hr_ids=unresolved_hr_ids(records.values()),
         truncated_queries=partial, published_records=len(records), verified_closed_urls=closed,
         snapshot_kind='public-api-query-inventory',
         discovery_scope=source.get('discovery_scope')))

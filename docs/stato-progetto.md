@@ -1,5 +1,22 @@
 # Stato di ripresa — People Placement
 
+## 13 dicembre 2026 — Bacheche ATS dagli annunci dei servizi pubblici
+Prova JobTech su 224 ID svedesi e 138 nomi di datore. 34 chiavi di bacheca, una associata per titolo a uno stage HR già presente (Laholm). Zero nuovi stage e zero candidature dirette dimostrate.
+La modifica riutilizza le risposte già lette. Nessuna ricerca aggiuntiva in produzione. Incrocio offline provato con 50.000 chiavi sintetiche.
+[Metodo e costi](ats-scale-2026-12-13.md). Verificare l'identità delle bacheche ricorrenti con titoli HR prima di valutare qualsiasi estensione. Nessuna attivazione.
+
+## 13 dicembre 2026 — Recupero dei gruppi e scoperta ATS
+Il [ciclo](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/49128840506) dopo d9b20c5 si è fermato per un errore APT e poi per gli identificativi dei tentativi. Pubblico invariato a 639 correnti, 29 dirette.
+Simulazione con copie dei 16 gruppi e identità stabile per run e commit, senza corsie separate. 637 correnti, 30 dirette, 368 lead. Dieci rinnovi PL, modulo Mynaric, zero ID persi.
+Quattro bacheche storiche aggiuntive, zero attivazioni. Dei 51 scaduti su fonti parziali, 12 con errore 404/410 sullo stesso URL.
+[Costi e prove](recupero-gruppi-2026-12-13.md). Verificare installazione e pubblicazione dopo integrazione, poi misurare le nuove bacheche osservate.
+
+## 13 dicembre 2026 — Rinnovi e filtro PASS
+Integrate #224–227 in d9b20c5. Sito con catalogo identico a 31dee41 al controllo, 639 correnti, 29 dirette, 370 lead. Verificare [raccolta](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/49128840506).
+Su 101 verifiche scadute, 28 dipendono da fonti fallite, 51 da parziali e 22 da fonti con ultimo esito positivo. Bosch ancora indisponibile.
+PASS in staging da 20 a 23 candidati, nessuna nuova candidatura provata. Cinque indizi ATS storici aggiuntivi, nessuna attivazione.
+[Costi e prove](rinnovi-2026-12-13.md). Confrontare gli ID Randstad PL e Mynaric dopo il ciclo e riesaminare le 22 assenze.
+
 ## 13 dicembre 2026 — Rinnovo delle verifiche Gi Group Italia
 Su 31dee41, 60 lead Adecco Group FR (restrizioni in [audit](audit-lead-2026-12.md)) e 37 Gi Group IT, 36 senza scadenza registrata. Nessuna nuova richiesta alle fonti.
 Corsia lenta a lotto pieno, fino a 5 dei 15 dettagli riservati a verifiche già positive dopo 20 ore, solo se ancora in sitemap. Restano almeno 10 posti in ordine ordinario.
