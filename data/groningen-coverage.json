@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T18:01:48.167942+00:00",
+  "generated_at": "2026-12-13T21:33:21.692687+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,15 +21,13 @@
     "attempted_recently": 5,
     "collection_states": {
       "unconfigured": 24,
-      "collected": 1,
-      "partial": 3,
+      "partial": 4,
       "not-recently-checked": 2,
       "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "collected": 1,
-      "partial": 3,
+      "partial": 4,
       "not-recently-checked": 2
     },
     "verified_hr_internships": 0,
@@ -68,8 +66,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "collected": 1,
-        "partial": 2,
+        "partial": 3,
         "not-recently-checked": 1
       },
       "company_ids": [
@@ -416,12 +413,17 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "collected",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T17:57:58.320287+00:00",
+      "last_attempt_at": "2026-12-13T21:29:39.560551+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-hanos",
+          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
+        }
+      ]
     },
     {
       "company_id": "ikea-ingka-group",
@@ -455,7 +457,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T17:58:10.473055+00:00",
+      "last_attempt_at": "2026-12-13T21:29:26.821459+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -497,8 +499,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T17:58:02.738377+00:00",
-      "public_job_records": 16,
+      "last_attempt_at": "2026-12-13T21:29:34.894364+00:00",
+      "public_job_records": 15,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1045,7 +1047,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T17:58:05.559747+00:00",
+      "last_attempt_at": "2026-12-13T21:29:37.223703+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1420,15 +1422,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T17:57:54.827131+00:00",
+      "last_attempt_at": "2026-12-13T21:29:27.173063+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",
