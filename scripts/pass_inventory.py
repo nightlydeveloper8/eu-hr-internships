@@ -1,14 +1,28 @@
 """Run with python -m scripts.pass_inventory. No catalog writes or application requests."""
 import argparse
+import re
 import json
 import time
 from pathlib import Path
 
-from collector.classify import fold
+from collector.classify import fold, classify_role
 from collector.pass_fr import FEED, candidates, inspect_detail
 from collector.runtime import BudgetClient
 
 STATE = Path('.staging/pass-state.json')
+
+
+def shortlist(body):
+    """Expand staging only. Government HR terminology is not application proof."""
+    total, rows = candidates(body, include_unclassified=True)
+    selected = []
+    for row in rows:
+        title = fold(row['title'])
+        if classify_role('Stage – ' + row['title']):
+            selected.append(row)
+        elif re.search(r'\b(?:pfrh|gestionnaire du personnel|egalite professionnelle)\b', title):
+            selected.append(dict(row, sector_review=True))
+    return total, selected
 
 
 def plan(rows, state, now):
@@ -35,7 +49,7 @@ def run(client, state, limit, catalog):
             raise ValueError('Unexpected response')
         return body
 
-    total, rows = candidates(get(FEED))
+    total, rows = shortlist(get(FEED))
     titles = {fold(j['title']) for j in catalog}
     urls = {j['url'] for j in catalog}
     queue = plan(rows, state, time.time())
@@ -46,6 +60,7 @@ def run(client, state, limit, catalog):
     return dict(inventory=total, candidates=len(rows), due=len(queue),
                 deferred=max(0, len(queue)-limit), inspected=min(limit, len(queue)),
                 observations=[dict(ref=r['ref'], url=r['url'],
+                                   sector_review=r.get('sector_review', False),
                                    possible_duplicate=r['url'] in urls or fold(r['title']) in titles,
                                    result=state[r['id']]['result'] if r in queue[:limit] else 'not-read')
                               for r in rows])
