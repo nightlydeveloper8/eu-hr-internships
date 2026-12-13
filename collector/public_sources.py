@@ -420,17 +420,30 @@ EURES_LOCAL_TITLES = {
 }
 
 
+# Use only terms already in the reviewed rotation, within the same page budget.
+EURES_SECOND_TITLES = {
+    'AT': 'praktikum recruiting', 'BE': 'stage recrutement', 'CH': 'stage ressources humaines',
+    'CZ': 'stáž nábor', 'DE': 'praktikum recruiting', 'DK': 'praktik rekruttering',
+    'ES': 'prácticas selección', 'FI': 'harjoittelija henkilöstö', 'FR': 'stage recrutement',
+    'HU': 'gyakornok toborzás', 'IT': 'stage selezione personale', 'NL': 'stage recruitment',
+    'PL': 'praktyki kadry', 'PT': 'estágio recrutamento', 'SE': 'praktik rekrytering',
+}
+
+
 def country_rotation(countries, queries, history):
-    """Least recently attempted country first, alternating local and English titles."""
+    """Least recently attempted country first, rotating configured local and English titles."""
     last = {}
     for entry in history:
         for country, result in entry.get('country_searches', {}).items():
             last[country] = (entry['checked_at'], result['query'])
     for country in sorted(set(countries).intersection(EURES_LOCAL_TITLES),
                           key=lambda code: (last.get(code, ('', ''))[0], code)):
-        titles = [q for q in (EURES_LOCAL_TITLES[country], 'internship hr') if q in queries]
+        options = (EURES_LOCAL_TITLES[country], EURES_SECOND_TITLES.get(country), 'internship hr')
+        titles = [q for q in options if q and q in queries]
         if titles:
-            yield country, titles[-1] if last.get(country, ('', ''))[1] == titles[0] else titles[0]
+            previous = last.get(country, ('', ''))[1]
+            index = titles.index(previous) + 1 if previous in titles else 0
+            yield country, titles[index % len(titles)]
 
 
 def cold_continuation(query, history):
@@ -464,7 +477,12 @@ def eures_records(source, client):
         if url in seen_urls
     }
 
-    def read(criteria):
+    # A repost may precede the known copy on a later page. Adjust only
+    # yield accounting after scanning, never the data used for verification.
+    credits = {}
+    observed_known = set()
+
+    def read(criteria, label):
         nonlocal requests
         data = _retry_once(lambda: client.post_json(EURES_API + '/jv-search/search', criteria))
         requests += 1
@@ -476,10 +494,13 @@ def eures_records(source, client):
             record = eures_record(source, jv)
             if not record:
                 continue
+            if record['url'] in known_urls:
+                observed_known.add(eures_fingerprint(record))
             if record['url'] not in seen_urls:
                 seen_urls.add(record['url'])
                 role = classify_role(record['title'], record['text'], record['employment'])
                 if role and role['internship_type'] == 'internship':
+                    credits.setdefault(eures_fingerprint(record), []).append(label)
                     matches += 1
             records.setdefault(record['external_id'], record)
         return jvs, matches
@@ -488,7 +509,7 @@ def eures_records(source, client):
         empty = 0
         for page in range(1, max_pages + 1):
             try:
-                jvs, matches = read(criteria_for(page))
+                jvs, matches = read(criteria_for(page), label)
             except Exception as exc:
                 if _fatal(exc):
                     raise
@@ -645,7 +666,7 @@ def eures_records(source, client):
                     criteria['locationCodes'] = ['EL' if country == 'GR' else country]
                     label = f'{country}: {title}'
                     try:
-                        rows, matches = read(criteria)
+                        rows, matches = read(criteria, label)
                     except Exception as exc:
                         if type(exc).__name__ == 'CollectionBudgetExceeded':
                             budget_stop.append(label)
@@ -671,6 +692,15 @@ def eures_records(source, client):
     closed = [url for url in closed if urlsplit(url).path.rstrip('/').split('/')[-1] not in records]
     for identifier, record in rechecked.items():
         records.setdefault(identifier, record)
+    duplicate_credits = 0
+    for fingerprint, labels in credits.items():
+        for label in labels[0 if fingerprint in observed_known else 1:]:
+            if label in query_yield:
+                query_yield[label][1] -= 1
+                duplicate_credits += 1
+            elif label.partition(':')[0] in country_searches:
+                country_searches[label.partition(':')[0]]['new_candidates'] -= 1
+                duplicate_credits += 1
     if stamp and query_yield:
         history.append(dict(checked_at=stamp, queries=query_yield, country_searches=country_searches))
     weekly_reached = {q for entry in history for q in entry['queries']}.intersection(queries)
@@ -684,7 +714,7 @@ def eures_records(source, client):
     folded = len(records) - len(newest)
     records = {r['external_id']: r for r in newest.values()}
     return PublicInventory(records.values(), dict(
-        republished_duplicates_folded=folded,
+        republished_duplicates_folded=folded, duplicate_candidate_credits_removed=duplicate_credits,
         status='partial' if errors or budget_stop or detail_errors else 'ok', search_errors=errors[:20],
         **({'detail_errors': detail_errors[:20]} if detail_errors else {}),
         budget_stopped_at=budget_stop[0] if budget_stop else None,

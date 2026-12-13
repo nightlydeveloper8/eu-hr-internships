@@ -136,6 +136,16 @@ def eures_rechecks(jobs, source_id, lookups, stamp, *, overdue_open_only=False):
             continue
         # Clear overdue work first, then verify new discoveries before the next publish.
         priority = 0 if checked < cutoff else 2 if lookup else 1
+        # A completed lookup is not necessarily fresh publication evidence.
+        # Within the overdue group protect open listings nearest to expiry.
+        if priority == 0 and job['status'] == 'open':
+            try:
+                proof = collection_time((job.get('verification') or {}).get('checked_at'))
+            except ValueError:
+                proof = None
+            if proof and proof < cutoff:
+                priority = -2 if proof >= cutoff - timedelta(hours=12) else -1
+                checked = proof
         candidates.append((priority, checked, job['url']))
     return list(dict.fromkeys(url for _, _, url in sorted(candidates)))
 
