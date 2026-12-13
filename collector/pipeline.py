@@ -226,6 +226,29 @@ def record_countries(record):
         return sorted({code for c in record['countries'] for code in country_codes('',c)})
     return country_codes(record['location'],record.get('country'))
 
+def migration_snapshot(source, records, snapshot):
+    """Retry unpublished URL migrations. Slugs never establish job identity."""
+    if source['id'] != 'held-randstad-pl-jobposting':
+        return snapshot
+    known = set(source.get('known_job_urls', []))
+    def suffix(url):
+        parsed = urlsplit(url)
+        if parsed.scheme != 'https' or parsed.netloc != 'www.randstad.pl' or parsed.query or parsed.fragment:
+            return '', ''
+        stem, _, token = parsed.path.rstrip('/').split('/')[-1].rpartition('_')
+        return stem, token
+    old = {stem for stem, token in map(suffix, known) if stem and token.isdigit()}
+    result = snapshot.copy()
+    for row in records:
+        url = row['url']
+        if url in known or not row.get('agency_sitemap_current'):
+            continue
+        stem, token = suffix(url)
+        if stem in old and re.fullmatch(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}', token, re.I):
+            result.pop(url, None)
+    return result
+
+
 def agency_sitemap_due(records,state,known,stamp):
     """Keep sitemap hints separate from fresh vacancy observations."""
     ordered=[]
@@ -240,9 +263,9 @@ def agency_sitemap_due(records,state,known,stamp):
             ordered.append((0 if modified or not last_seen else 1,last_seen or '',url,record))
     return [record for _,_,_,record in sorted(ordered,key=lambda entry:entry[:3])]
 
-def slow_listing_queue(records, due, state, renewals, stamp, limit):
+def slow_listing_queue(records, due, state, renewals, stamp, limit, expired_urls=()):
     """Reserve at most one third of an already full batch for listing renewals."""
-    if not renewals or not limit or len(due) < limit or limit < 3:
+    if not limit or limit < 3 or len(due) < limit or not (renewals or expired_urls):
         return due
     now_ts = observation_time({'last_seen_at': stamp})
     eligible = []
@@ -255,6 +278,13 @@ def slow_listing_queue(records, due, state, renewals, stamp, limit):
         if now_ts - checked >= 20 * 3600:
             eligible.append((checked, url, record))
     first = [item[2] for item in sorted(eligible, key=lambda x:x[:2])[:limit//3]]
+    # Move one already due, still indexed detail ahead of the time cutoff.
+    # Preserve the renewal prefix and leave the discovery budget unchanged.
+    stale = set(expired_urls) - renewals
+    if stale:
+        recovery = next((r for r in due if r['url'] in stale and r.get('agency_sitemap_current')), None)
+        if recovery:
+            first.append(recovery)
     selected = {record['url'] for record in first}
     return first + [record for record in due if record['url'] not in selected]
 
@@ -296,9 +326,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         if agency_sitemap:
             previous=cache.state().get('agency_sitemap',{})
             snapshot={r['url']:previous[r['url']] for r in records if r['url'] in previous}
+            snapshot=migration_snapshot(source,records,snapshot)
             due=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp)
             records=(slow_listing_queue(records,due,snapshot,set(source.get('renewal_urls',[])),
-                                        stamp,source.get('agency_details_per_cycle'))
+                                        stamp,source.get('agency_details_per_cycle'),source.get('expired_urls', ()))
                      if source.get('slow_collection_lane') else due)
         elif cache:
             known=set(source.get('known_job_urls',[]))

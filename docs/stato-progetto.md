@@ -1,5 +1,26 @@
 # Stato di ripresa — People Placement
 
+## 13 dicembre 2026 — Recupero delle verifiche scadute
+381 lead classificati, 110 scaduti. Dal 10 dicembre 2 delle 92 scadute sono tornate aperte su Gi Group, 2 chiuse. Sono recuperi precedenti alla modifica.
+Proposta una precedenza per una sola scheda scaduta già dovuta in coda piena, dopo i rinnovi. Dieci candidati RMK solo per revisione. Nessun nuovo recupero live dimostrato.
+[Metodo e prove](recupero-scadute-2026-12-13.md). Misurare recuperi e scoperte rinviate per ID. Nessuna attivazione.
+
+## 13 dicembre 2026 — Indici web in sei mercati poco coperti
+[Prova](search-index-2026-12-13.md) su 25 ricerche e 94 risultati. Tre occorrenze Oracle corrispondono a un solo ID Honeywell a Bucarest assente dal catalogo. Zero nuove candidature dimostrate.
+Raggruppamento offline senza richieste aggiuntive in produzione. Verificare prima le condizioni di accesso del tenant, poi inventario e modulo per lo stesso ID.
+
+## 13 dicembre 2026 — Rinnovi EURES e verifica di inventari nazionali
+Su 20 snapshot, 148 → 195 controlli su prove fra 36 e 48 ore nei primi 313 posti cumulati delle code simulate. Nessun recupero live attribuito alla modifica.
+EURES, 12 paesi, 461 righe, 56 ID pertinenti. L'unico ID sconosciuto è una ripubblicazione confermata. Proposta una seconda variante locale in 15 paesi senza aumentare le richieste.
+In staging riconfermate due offerte NL, cinque schede FR da esaminare. Nessuna nuova fonte attivata. Catalogo di partenza 53853c9, 623 correnti, 30 dirette e 381 lead.
+[Prove e costi](recupero-eures-2026-12-13.md). Confrontare i prossimi esiti di ricerca con i rinnovi effettivi e verificare la candidatura PASS. #231 separata.
+
+## 13 dicembre 2026 — Pubblicazione 53853c9, priorità e cambio URL in Polonia
+Integrate #228–230 in 381db44, validazione e raccolta riuscite. Catalogo del sito verificato, 623 correnti, 30 dirette, 381 lead, 1.593 ID. Dieci verifiche PL scadute.
+Prova live su Randstad PL con cache ricostruita, quattro rinnovi su dieci, sei timeout, 17 GET. Simulazione locale 627 correnti, nessuna nuova diretta.
+Classifica offline, tre confronti storici e 283 URL in tre sitemap. Due stage già noti. Riepilogo Common Crawl disponibile, inventario originale non recuperato.
+[Prove e costi](indice-stage-2026-12-13.md). Verificare i sei timeout PL nel prossimo ciclo dopo integrazione e reperire un export autorizzato delle chiavi.
+
 ## 13 dicembre 2026 — Bacheche ATS dagli annunci dei servizi pubblici
 Prova JobTech su 224 ID svedesi e 138 nomi di datore. 34 chiavi di bacheca, una associata per titolo a uno stage HR già presente (Laholm). Zero nuovi stage e zero candidature dirette dimostrate.
 La modifica riutilizza le risposte già lette. Nessuna ricerca aggiuntiva in produzione. Incrocio offline provato con 50.000 chiavi sintetiche.
