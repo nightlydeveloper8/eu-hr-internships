@@ -152,6 +152,7 @@ class Crawler:
         self.source=source;self.known_urls=set(source.get('known_job_urls',[]));self.known_job_titles=source.get('known_job_titles',{});self.client=client;self.scan_deadline=time.monotonic()+client.remaining()*.82 if hasattr(client,'remaining') else float('inf');self.cache=PageCache(source['id'],revision=4 if source.get('ownership_scope')=='reviewed-hosts' else 3);self.state=self.cache.state();
         if source.get('ownership_scope')=='reviewed-hosts' and self.state.get('ownership_policy_version')!=1:self.state={}
         self.state['ownership_policy_version']=1
+        self.observed_boards = set()
         self.allowed=set(source['allowed_hosts'])
         if source.get('ownership_scope')!='reviewed-hosts':self.allowed.update(self.state.get('allowed_hosts',[]))
         self.records={};self.errors=[];self.pages=0;self.rendered=0;self.inventory=False;self.empty=False;self.incomplete=False;self.feeds=set();self.completed_feeds=set();self.urls_seen=set();self.job_candidates=set();self.used_methods=set();self.sitemap_origins=set();self.sitemaps_read=0;self.closed_urls=set();self.custom_recruitee=set();self.structured_identity_mismatches=0
@@ -192,6 +193,9 @@ class Crawler:
         if host=='jobs.eu.lever.co':s['region']='eu'
         if host=='boards.eu.greenhouse.io':s['api_host']='boards-api.eu.greenhouse.io'
         if feed:s['feed_url']=feed
+        if adapter == 'personio-xml' and feed == self.source.get('reviewed_personio_feed'):
+            from .verification import PERSONIO_STATIC_FORM
+            s['application_check'] = PERSONIO_STATIC_FORM
         try:
             rows=collect(s,self.client)
             for r in rows:
@@ -239,6 +243,19 @@ class Crawler:
         doc=Document(body,final)
         if CHALLENGE.search(doc.text[:3000]) or (re.search(br'http-equiv=["\']refresh["\']',body,re.I) and b'/.well-known/sgcaptcha/' in body):
             raise ValueError('Access challenge; no bypass attempted')
+        # Observe tenant identifiers on declared employer pages only. Do not follow
+        # links, persist query strings or expand the allowlist for this diagnostic.
+        if (not is_job and urlsplit(final).hostname in self.source['allowed_hosts']
+                and urlsplit(final).hostname == urlsplit(url).hostname):
+            from .ats_channel_discovery import identify_channel
+            for href in [row[0] for row in doc.links] + doc.frames:
+                if len(self.observed_boards) >= 20:
+                    break
+                if not href or not href.startswith('https://'):
+                    continue
+                board = identify_channel(href)
+                if board and board['gate'] == 'review-required':
+                    self.observed_boards.add(board['channel_key'])
         # This is a fresh GET of the original vacancy URL, not a cached page,
         # search-result disappearance, redirect or unrelated job notice.
         if is_job and canonical_url(final)==canonical_url(url) and named_vacancy_closed(doc,self.known_job_titles.get(url)):
@@ -355,6 +372,8 @@ class Crawler:
         unresolved=sum(bool(r.get('geography_unresolved')) for r in self.records.values())
         complete=(bool(self.completed_feeds) and self.inventory or self.empty) and not self.incomplete and not self.errors and not remaining and not unresolved
         stats=dict(status='ok' if complete else 'partial' if self.records or self.pages else 'failed',inventory_kind='bounded-public-career-crawl',complete=complete,closure_complete=complete and bool(self.completed_feeds),verified_closed_urls=sorted(self.closed_urls),pages_read=self.pages,sitemaps_read=self.sitemaps_read,rendered_pages=self.rendered,job_urls_discovered=len(self.job_candidates),pending_urls=len(remaining),records_inspected=len(self.records),unresolved_geography=unresolved,explicit_empty=self.empty,methods=sorted(self.used_methods),cache_hits=self.cache.hits,page_failures=len(self.errors),page_errors=self.errors[:30],allowed_hosts=sorted(self.allowed),structured_identity_mismatches=self.structured_identity_mismatches,explicit_known_closures=len(self.closed_urls.intersection(self.known_job_titles)))
+        if self.observed_boards:
+            stats['observed_ats_boards'] = sorted(self.observed_boards)
         if not self.inventory and not self.empty:stats['error']='No verified job inventory or explicit empty vacancy list found; discovery continues automatically'
         if not self.inventory and not self.empty and self.errors and all(
             re.search(r'Access challenge|robots\.txt disallows|HTTP Error: (?:401|403|429|451)',e['error'],re.I)

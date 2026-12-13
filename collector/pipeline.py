@@ -240,6 +240,25 @@ def agency_sitemap_due(records,state,known,stamp):
             ordered.append((0 if modified or not last_seen else 1,last_seen or '',url,record))
     return [record for _,_,_,record in sorted(ordered,key=lambda entry:entry[:3])]
 
+def slow_listing_queue(records, due, state, renewals, stamp, limit):
+    """Reserve at most one third of an already full batch for listing renewals."""
+    if not renewals or not limit or len(due) < limit or limit < 3:
+        return due
+    now_ts = observation_time({'last_seen_at': stamp})
+    eligible = []
+    for record in records:
+        url = record['url']
+        if url not in renewals or not record.get('agency_sitemap_current'):
+            continue
+        checked = observation_time({'last_seen_at': state.get(url, {}).get('checked_at')})
+        # Allow daily schedule jitter without waiting for the 48-hour cutoff.
+        if now_ts - checked >= 20 * 3600:
+            eligible.append((checked, url, record))
+    first = [item[2] for item in sorted(eligible, key=lambda x:x[:2])[:limit//3]]
+    selected = {record['url'] for record in first}
+    return first + [record for record in due if record['url'] not in selected]
+
+
 def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,staging=False):
     from .sitemap_jobposting import ADAPTERS as SITEMAP_JOBPOSTING_ADAPTERS
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
@@ -277,7 +296,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         if agency_sitemap:
             previous=cache.state().get('agency_sitemap',{})
             snapshot={r['url']:previous[r['url']] for r in records if r['url'] in previous}
-            records=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp)
+            due=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp)
+            records=(slow_listing_queue(records,due,snapshot,set(source.get('renewal_urls',[])),
+                                        stamp,source.get('agency_details_per_cycle'))
+                     if source.get('slow_collection_lane') else due)
         elif cache:
             known=set(source.get('known_job_urls',[]))
             records=sorted(records,key=lambda r:(0 if r['url'] in known else 1 if classify_role(r.get('title','')) else 3 if r.get('needs_page') and cache.exists(r['url']) else 2,cache.timestamp(r['url'])))
@@ -532,6 +554,20 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         LOG.error('%s failed; previous data retained: %s',source['id'],exc)
     return dict(report=report,jobs=current,closure_eligible=sorted(closure_eligible))
 
+def reviewed_universal_form(source, job):
+    """Retain a universal Personio proof only while its exact feed is reviewed."""
+    if not source or not source.get('enabled') or source.get('adapter') != 'universal-employer':
+        return False
+    host = urlsplit(job['url']).hostname or ''
+    posting = str(job.get('source_posting_id') or '')
+    vacancy = f'https://{host}/job/{posting}'
+    return (host in source['allowed_hosts'] and host.endswith('.jobs.personio.de')
+            and source.get('reviewed_personio_feed') == f'https://{host}/xml'
+            and posting.isascii() and posting.isdigit() and job.get('external_id') == posting
+            and job['url'] == vacancy
+            and job['application_verification'].get('url') == vacancy + '/apply')
+
+
 def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     reports=[p['report'] for p in parts];current=[j for p in parts for j in p['jobs']]
     successful={r['id'] for r in reports if r['status'] in ('ok','partial') and (r.get('records_inspected',0) or r.get('explicit_empty') or r['status']=='ok')}
@@ -582,10 +618,12 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     apply_withdrawal_checks(jobs, reports, report_by_id)
     result={'schema_version':1,'updated_at':stamp if successful else prior.get('updated_at'),'last_attempt_at':stamp,'update_status':'ok' if len(successful)==len(selected) and selected and not partial_sources else 'partial' if successful else 'failed','countries':COUNTRIES,'languages':LANGUAGES,'categories':{k:v[0] for k,v in CATEGORIES.items()},'jobs':jobs}
     from .verification import expired, PERSONIO_STATIC_FORM
+    form_reviews = {s['id']: s for s in registry if s.get('reviewed_personio_feed')}
     static_form_sources={s['id'] for s in registry if s.get('application_check')==PERSONIO_STATIC_FORM}
     for job in jobs:
         if (job.get('application_verification',{}).get('method')==PERSONIO_STATIC_FORM
-                and job['source_id'] not in static_form_sources):
+                and job['source_id'] not in static_form_sources
+                and not reviewed_universal_form(form_reviews.get(job['source_id']), job)):
             job.pop('application_verification')
             if job['status']=='open':
                 job.update(status='unverified',link_status='review-required',

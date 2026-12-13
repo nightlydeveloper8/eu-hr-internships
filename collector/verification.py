@@ -379,4 +379,14 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
 
 def verify_vacancy(record, source, client, stamp, observation=None):
     from .dynamic_ats import verify_with_fallback
+    feed = source.get('reviewed_personio_feed')
+    if (source.get('adapter') == 'universal-employer' and feed
+            and record.get('inventory_evidence') == 'current-employer-feed'
+            and record.get('personio_feed_url') == feed
+            and urlsplit(feed).hostname in source['allowed_hosts']):
+        from .classify import explicitly_admits_enrolled_students
+        if not explicitly_admits_enrolled_students(record.get('text', '')):
+            raise ValueError('Explicit student eligibility required for reviewed Personio form')
+        source = dict(source, adapter='personio-xml', feed_url=feed,
+                      application_check=PERSONIO_STATIC_FORM, allowed_hosts=[urlsplit(feed).hostname])
     return verify_with_fallback(_verify_vacancy,record,source,client,stamp,observation)

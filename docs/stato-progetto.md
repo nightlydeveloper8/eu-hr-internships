@@ -1,5 +1,30 @@
 # Stato di ripresa — People Placement
 
+## 13 dicembre 2026 — Rinnovo delle verifiche Gi Group Italia
+Su 31dee41, 60 lead Adecco Group FR (restrizioni in [audit](audit-lead-2026-12.md)) e 37 Gi Group IT, 36 senza scadenza registrata. Nessuna nuova richiesta alle fonti.
+Corsia lenta a lotto pieno, fino a 5 dei 15 dettagli riservati a verifiche già positive dopo 20 ore, solo se ancora in sitemap. Restano almeno 10 posti in ordine ordinario.
+Simulazione con i 39 URL Gi Group non chiusi, tutti ipotizzati presenti, checked_at del catalogo al posto della cache e lastmod invariato. Il 13/12 alle 03:17 UTC il rinnovo passa da posizione 29 a 1, alle 18 da zero a due nei primi 15.
+Catalogo invariato, 639 correnti, 29 dirette, 370 da verificare. Zero recuperi dimostrati. Test offline e build, nessuna attivazione.
+Confrontare il prossimo artefatto slow-hosts con il catalogo per misurare rinnovi effettivi e nuovi annunci differiti.
+
+## 13 dicembre 2026 — Segnali di inventario e verifica Mynaric
+La simulazione su 30 snapshot segnala il cambio polacco circa 23 ore prima della scadenza delle dieci verifiche. La correzione è nella PR #225.
+Dieci bacheche candidate nell'ultimo confronto. Due controllate, una candidatura diretta recuperata con lo stesso ID tedesco, nessuna aggiunta per Berenschot.
+Replay a pari orologio da 623 a 624 correnti, da 29 a 30 dirette, da 346 a 345 lead, tutti i 1.593 ID conservati. Nessun nuovo datore attivato.
+[Prove, costi e limiti](inventory-signals-2026-12-13.md). Dopo integrazione verificare Mynaric e il rapporto nel ciclo ordinario.
+
+## 13 dicembre 2026 — Ripristino Randstad Polonia e quattro candidature dirette in staging
+Nuovi URL UUID nelle due sitemap. Dieci ID numerici confermati nelle schede, dieci correnti recuperati nel replay e nessun nuovo ID PL.
+Quattro nuove fonti disabilitate con hold. Kickmaker, IMAP, Nunatak e O My Bag hanno un modulo v2 ciascuna.
+A parità di orologio 623 → 633 correnti con la sola riparazione, 637 e 33 dirette simulando anche le quattro fonti. Zero ID persi.
+[Misure e limiti](ats-polonia-2026-12-13.md). Dopo integrazione verificare il prossimo ciclo PL e decidere separatamente sul rollout ATS.
+
+## 12 dicembre 2026 — Quanti annunci sono presenti insieme?
+Integrate #221, #222 e #223 in 773c7fa. Validazione GitHub riuscita. Il sito al controllo espone ancora il catalogo bfca18b con 638 correnti e 29 dirette.
+Su 20 snapshot, picco di 669 ID simultanei e 1.091 distinti nel periodo. Dieci paesi senza correnti nel campione.
+Nuova coda offline con quattro canali in hold, zero attivazioni. Bosch 404 e due pulsanti Synergie senza prova sufficiente. Nessun nuovo ID pubblicato da questa analisi.
+[Misure per 30 paesi, costi e metodo](finestra-mercato-2026-12-12.md). Prossimo passo misurare la sovrapposizione delle fonti francesi su un campione di datori ufficiali.
+
 ## 12 dicembre 2026 — Simulazione di ammissione NL e resa delle agenzie
 Con le stesse quattro GET del pilota NL, il catalogo temporaneo passa da 637 a 639 correnti, NL da 214 a 216. Dirette ferme a 29, zero ID persi.
 Nessuna pubblicazione. Staging disattivato. I due stage sono quelli già individuati nella PR #222.

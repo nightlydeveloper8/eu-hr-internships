@@ -154,6 +154,9 @@ jobs:
       - name: Per-country metric (job summary and artifact)
         if: always()
         run: python scripts/country_metric.py --compare .staging/metrics/country-metric-before.json --json .staging/metrics/country-metric-after.json --summary
+      - name: Review inventory changes and ATS signals offline
+        continue-on-error: true
+        run: python -m scripts.inventory_signals >> "$GITHUB_STEP_SUMMARY"
       - name: Retain catalog and per-employer outcomes
         if: always()
         uses: actions/upload-artifact@v4

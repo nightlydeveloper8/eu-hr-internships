@@ -144,6 +144,8 @@ def decompress_sitemap(body):
 
 
 def sitemap_records(source,client):
+    observed = 0
+    uuid_suffixes = 0
     pending=list(source['sitemaps']);seen=set();job_urls=set();pattern=re.compile(source['job_url_pattern'])
     prefilter=source.get('url_slug_prefilter')==True;listed=0
     # Locale sitemaps of one career site may list the same posting under several
@@ -176,7 +178,12 @@ def sitemap_records(source,client):
             if not fields.get('loc'):continue
             target=fields['loc'].strip()
             if tag=='sitemapindex':pending.append(approved(target,source))
-            elif pattern.search(target):
+            else:
+                observed += 1
+                if not pattern.search(target):
+                    if re.search(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}/?$', target, re.I):
+                        uuid_suffixes += 1
+                    continue
                 listed+=1
                 if prefilter and not agency_triage and not matches_slug(target):continue
                 url=approved(target,source)
@@ -187,7 +194,8 @@ def sitemap_records(source,client):
                 if not prefilter or matches_slug(target):job_urls.add(url)
                 if agency_triage:lastmods[url]=fields.get('lastmod')
         if len(job_urls)>source.get('max_job_urls',20000):raise ValueError('Job URL safety limit; snapshot incomplete')
-    if not listed:raise ValueError('No matching job URLs; source layout needs review')
+    if not listed:
+        raise ValueError(f'No matching job URLs; source layout needs review (entries={observed}, unmatched_uuid={uuid_suffixes})')
     # Missing old links on a sitemap alone must never close a posting.
     if agency_triage and not source.get('slow_collection_lane'):
         # Periodically recheck previously collected postings even if the sitemap
@@ -205,7 +213,9 @@ def sitemap_records(source,client):
             identity = withdrawal_identity(source_id, record['url'])
             if identity is not None:
                 record['agency_sitemap_identity_present'] = identity in sitemap_ids
-    return records
+    from .universal import Inventory
+    return Inventory(records, dict(sitemap_entries=observed, sitemap_matches=listed,
+                                   unmatched_uuid=uuid_suffixes))
 
 def walk_json(value):
     if isinstance(value,list):
