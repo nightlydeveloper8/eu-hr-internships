@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from .pipeline import ROOT,read,write,now,process_source,finalize,deduplicate,validate_catalog
+from .pipeline import ROOT,read,write,now,process_source,finalize,deduplicate,validate_catalog,observation_time
 from .classify import COUNTRIES,canonical_url
 from .runtime import BudgetClient,PageCache,WorkdayRequestQueue
 LOG=logging.getLogger(__name__)
@@ -288,6 +288,12 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
                     known_job_titles=known_titles.get(source['id'],{}))
         if source.get('slow_collection_lane'):
             source['renewal_urls']=sorted(open_urls.get(source['id'],set()))
+            source['expired_urls'] = [
+                j['url'] for j in jobs if j['source_id'] == source['id']
+                and j['status'] == 'unverified' and j.get('link_status') == 'stale'
+                and 0 < observation_time({'last_verified_at': j.get('last_verified_at')})
+                < observation_time({'last_seen_at': stamp}) - 48 * 3600
+            ]
         if eures_lane:
             prior=previous.get(source['id'],{})
             pending_part = pending.get(source['id'], {})
