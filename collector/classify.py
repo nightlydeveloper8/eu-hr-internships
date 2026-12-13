@@ -211,6 +211,17 @@ def classify_role(title, text='', employment=''):
             and not NON_HR_DOMAIN.search(title)
             and re.search(r'\b(?:hr-projekte|hr-teilprojekte|personalstammdaten|employee records)\b', text)):
         cats = ['people-operations']
+    # A French talent scout can also work in entertainment or sales.
+    if (not cats and re.search(r'\bchasseu(?:r|se) de talents?\b', title)
+            and not re.search(r'\b(?:sales|commercial|vente)\b', title)
+            and re.search(r'\brecrutement\b', text)
+            and re.search(r'\b(?:sourcing|viviers? de talents?)\b', text)
+            and re.search(r'\b(?:rh|ressources humaines)\b', text)):
+        cats = ['talent-acquisition']
+    if ('organisationsentwicklung' in title and 'evaluation' in title
+            and 'beteiligung' in title
+            and not re.search(r'\b(?:personalentwicklung|fuhrungskrafteentwicklung|hr|human resources)\b', title + ' ' + text)):
+        return None
     if not cats and re.fullmatch(r'praktikum (?:im bereich )?personal', title):cats=['hr-generalist']
     if not cats and re.search(r'people (?:&|and) events',title) and re.search(r'personalbetreuung|personalentwicklung|human resources|hr administration',text):cats=['hr-generalist']
     # A People & Organisation internship is HR only when the description
@@ -571,6 +582,9 @@ def extract_metadata(text, work_mode=None):
 def explicitly_admits_enrolled_students(text):
     return bool(re.search(
         r'\b(?:currently pursuing|enrolled in|currently enrolled|current(?:ly)?(?: full-time)? students?|'
+        r'laufendes (?:oder abgeschlossenes )?studium|'
+        r"stage de fin d['’]études dans le cadre d['’]un cursus|"
+        r'volg je een hbo- of wo-opleiding|'
         r'immatrikuliert\w*|eingeschrieben\w*|du studierst|'
         r'du absolvierst (?:aktuell |derzeit )?ein studium)\b',
         plain(text), re.I))
@@ -579,6 +593,7 @@ def explicitly_admits_enrolled_students(text):
 def also_open_to_recent_graduates(text):
     """Require an explicit alternative to current study in the same statement."""
     patterns = (
+        r'\blaufendes oder abgeschlossenes studium\b',
         r'(?:currently pursuing|enrolled in)\b[^.!?]{0,100}\bor\s+recently (?:completed|graduated)',
         r'\b(?:recent graduates?|recent graduate)\s+or\s+(?:an?\s+)?students?\b',
         r'\bdu studierst\b[^.!?]{0,160}\boder hast dein studium bereits\b[^.!?]{0,55}\babgeschlossen\b',
