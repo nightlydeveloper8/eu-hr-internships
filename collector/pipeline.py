@@ -226,6 +226,29 @@ def record_countries(record):
         return sorted({code for c in record['countries'] for code in country_codes('',c)})
     return country_codes(record['location'],record.get('country'))
 
+def migration_snapshot(source, records, snapshot):
+    """Retry unpublished URL migrations. Slugs never establish job identity."""
+    if source['id'] != 'held-randstad-pl-jobposting':
+        return snapshot
+    known = set(source.get('known_job_urls', []))
+    def suffix(url):
+        parsed = urlsplit(url)
+        if parsed.scheme != 'https' or parsed.netloc != 'www.randstad.pl' or parsed.query or parsed.fragment:
+            return '', ''
+        stem, _, token = parsed.path.rstrip('/').split('/')[-1].rpartition('_')
+        return stem, token
+    old = {stem for stem, token in map(suffix, known) if stem and token.isdigit()}
+    result = snapshot.copy()
+    for row in records:
+        url = row['url']
+        if url in known or not row.get('agency_sitemap_current'):
+            continue
+        stem, token = suffix(url)
+        if stem in old and re.fullmatch(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}', token, re.I):
+            result.pop(url, None)
+    return result
+
+
 def agency_sitemap_due(records,state,known,stamp):
     """Keep sitemap hints separate from fresh vacancy observations."""
     ordered=[]
@@ -296,6 +319,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         if agency_sitemap:
             previous=cache.state().get('agency_sitemap',{})
             snapshot={r['url']:previous[r['url']] for r in records if r['url'] in previous}
+            snapshot=migration_snapshot(source,records,snapshot)
             due=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp)
             records=(slow_listing_queue(records,due,snapshot,set(source.get('renewal_urls',[])),
                                         stamp,source.get('agency_details_per_cycle'))
