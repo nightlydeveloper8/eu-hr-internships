@@ -237,6 +237,7 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     counts={sid:r.get('collected',0) for sid,r in previous.items()}
     known={}
     known_titles={}
+    open_urls={}
     stamp=now()
     jobs=read(ROOT/'data/catalog.json',{}).get('jobs',[])
     pending = {}
@@ -246,6 +247,8 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
             lane='EURES', max_duration=EURES_MAX_DURATION)}
     for job in jobs:
         if job.get('status')!='closed':
+            if job.get('status')=='open' and job.get('verification',{}).get('state')=='verified':
+                open_urls.setdefault(job['source_id'],set()).add(job['url'])
             known.setdefault(job['source_id'],[]).append(job['url'])
             known_titles.setdefault(job['source_id'],{})[job['url']]=job['title']
     rotated = rotation_ids()
@@ -283,6 +286,8 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     def work(source):
         source=dict(reviewed_source(source,identity_reviews),known_job_urls=known.get(source['id'],[]),
                     known_job_titles=known_titles.get(source['id'],{}))
+        if source.get('slow_collection_lane'):
+            source['renewal_urls']=sorted(open_urls.get(source['id'],set()))
         if eures_lane:
             prior=previous.get(source['id'],{})
             pending_part = pending.get(source['id'], {})

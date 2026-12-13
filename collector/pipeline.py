@@ -240,6 +240,25 @@ def agency_sitemap_due(records,state,known,stamp):
             ordered.append((0 if modified or not last_seen else 1,last_seen or '',url,record))
     return [record for _,_,_,record in sorted(ordered,key=lambda entry:entry[:3])]
 
+def slow_listing_queue(records, due, state, renewals, stamp, limit):
+    """Reserve at most one third of an already full batch for listing renewals."""
+    if not renewals or not limit or len(due) < limit or limit < 3:
+        return due
+    now_ts = observation_time({'last_seen_at': stamp})
+    eligible = []
+    for record in records:
+        url = record['url']
+        if url not in renewals or not record.get('agency_sitemap_current'):
+            continue
+        checked = observation_time({'last_seen_at': state.get(url, {}).get('checked_at')})
+        # Allow daily schedule jitter without waiting for the 48-hour cutoff.
+        if now_ts - checked >= 20 * 3600:
+            eligible.append((checked, url, record))
+    first = [item[2] for item in sorted(eligible, key=lambda x:x[:2])[:limit//3]]
+    selected = {record['url'] for record in first}
+    return first + [record for record in due if record['url'] not in selected]
+
+
 def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,staging=False):
     from .sitemap_jobposting import ADAPTERS as SITEMAP_JOBPOSTING_ADAPTERS
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
@@ -277,7 +296,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         if agency_sitemap:
             previous=cache.state().get('agency_sitemap',{})
             snapshot={r['url']:previous[r['url']] for r in records if r['url'] in previous}
-            records=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp)
+            due=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp)
+            records=(slow_listing_queue(records,due,snapshot,set(source.get('renewal_urls',[])),
+                                        stamp,source.get('agency_details_per_cycle'))
+                     if source.get('slow_collection_lane') else due)
         elif cache:
             known=set(source.get('known_job_urls',[]))
             records=sorted(records,key=lambda r:(0 if r['url'] in known else 1 if classify_role(r.get('title','')) else 3 if r.get('needs_page') and cache.exists(r['url']) else 2,cache.timestamp(r['url'])))
