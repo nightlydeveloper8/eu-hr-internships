@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T21:33:21.880540+00:00",
+  "generated_at": "2026-12-13T23:28:19.189525+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -18,18 +18,21 @@
     "municipalities": 26,
     "municipalities_with_qualified_employers": 17,
     "configured": 20,
-    "attempted_recently": 17,
+    "attempted_recently": 15,
     "collection_states": {
-      "discovery-incomplete": 1,
+      "discovery-incomplete": 2,
       "unconfigured": 31,
-      "partial": 13,
-      "not-recently-checked": 3,
+      "partial": 9,
+      "not-recently-checked": 5,
+      "blocked-or-failed": 1,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 7,
+      "partial": 4,
       "unconfigured": 10,
-      "not-recently-checked": 2,
+      "not-recently-checked": 3,
+      "blocked-or-failed": 1,
+      "discovery-incomplete": 1,
       "collected": 1
     },
     "verified_hr_internships": 1,
@@ -173,7 +176,8 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 2
+        "blocked-or-failed": 1,
+        "partial": 1
       },
       "company_ids": [
         "gemeente-houten",
@@ -209,7 +213,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "discovery-incomplete": 1,
         "not-recently-checked": 1
       },
       "company_ids": [
@@ -285,7 +289,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "gemeente-woerden"
@@ -361,7 +365,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -477,7 +481,7 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "collected": 1
       },
       "company_ids": [
@@ -556,7 +560,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:26.821459+00:00",
+      "last_attempt_at": "2026-12-13T23:24:50.275788+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -634,7 +638,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:39.560551+00:00",
+      "last_attempt_at": "2026-12-13T23:24:37.821566+00:00",
       "public_job_records": 67,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -856,10 +860,10 @@
       "source_ids": [
         "auto-gemeente-houten"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:25.347423+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-13T23:24:36.674025+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -934,10 +938,10 @@
       "source_ids": [
         "auto-gemeente-leusden"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:40.619822+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-13T23:24:36.195020+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1183,10 +1187,10 @@
       "source_ids": [
         "auto-gemeente-stichtse-vecht"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-11T23:27:11.940362+00:00",
-      "public_job_records": 23,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1292,7 +1296,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:30.266136+00:00",
+      "last_attempt_at": "2026-12-13T23:24:41.324707+00:00",
       "public_job_records": 30,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1378,10 +1382,10 @@
       "source_ids": [
         "auto-gemeente-woerden"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-11T23:27:13.322125+00:00",
-      "public_job_records": 17,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1524,7 +1528,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:28.041890+00:00",
+      "last_attempt_at": "2026-12-13T23:24:33.364896+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1566,7 +1570,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:34.894364+00:00",
+      "last_attempt_at": "2026-12-13T23:24:38.141033+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1603,7 +1607,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:34.894364+00:00",
+      "last_attempt_at": "2026-12-13T23:24:38.141033+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1640,7 +1644,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:30.266136+00:00",
+      "last_attempt_at": "2026-12-13T23:24:41.324707+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1680,8 +1684,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:25.347423+00:00",
-      "public_job_records": 19,
+      "last_attempt_at": "2026-12-13T23:24:36.674025+00:00",
+      "public_job_records": 14,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1757,13 +1761,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:30.112362+00:00",
+      "last_attempt_at": "2026-12-13T23:24:50.462848+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1799,7 +1803,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:27.173063+00:00",
+      "last_attempt_at": "2026-12-13T23:24:30.769099+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1916,7 +1920,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:39.183879+00:00",
+      "last_attempt_at": "2026-12-13T23:24:33.685864+00:00",
       "public_job_records": 117,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2099,7 +2103,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:37.223703+00:00",
+      "last_attempt_at": "2026-12-13T23:24:39.586479+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2224,7 +2228,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-13T21:29:25.347423+00:00",
+      "last_attempt_at": "2026-12-13T23:24:36.674025+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
