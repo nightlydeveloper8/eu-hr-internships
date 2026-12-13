@@ -257,6 +257,38 @@ def _employer_sitemap_listing(record, source, doc, matching_posts, identifiers, 
     return None
 
 
+ENTRY_LABEL = re.compile(
+    r"(?:apply(?: now)?|solliciteer(?: nu)?|solliciteren|(?:jetzt )?bewerben|"
+    r"postuler(?: maintenant)?|je postule|candidati(?: ora)?|candidarsi|"
+    r"candidatar-me|inscribirme|aplikuj(?: teraz)?|ansok(?: nu)?)"
+)
+
+
+def alternate_entry(doc, observation):
+    """Use only an observed child of this exact vacancy on the same host."""
+    links = getattr(doc, 'entry_links', ())
+    hint = 'no-recognized-control'
+    for href, label in links:
+        if not ENTRY_LABEL.fullmatch(fold(label.strip())):
+            continue
+        hint = 'link-outside-exact-child'
+        try:
+            url = urlsplit(urljoin(doc.url, href))
+            if (url.query or url.fragment or url.netloc != urlsplit(doc.url).netloc
+                    or url.scheme != 'https' or urlsplit(doc.url).query):
+                continue
+            target = canonical_url(url.geturl())
+        except ValueError:
+            continue
+        if same_requisition(doc.url, target):
+            return target
+    if observation is not None:
+        if any(ENTRY_LABEL.fullmatch(fold(label.strip())) for label in getattr(doc, 'buttons', ())):
+            hint = 'button-without-verified-link'
+        observation['entry_hint'] = hint
+    return None
+
+
 def _verify_vacancy(record, source, client, stamp, observation=None):
     """No successful HEAD, cached page or JSON-LD alone establishes an opening."""
     if observation is not None:
@@ -338,6 +370,11 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
         if not re.search(r'\bapply\b|solliciteer|solliciteren|bewerben|postuler|candidati|candidarsi|candidatar', fold(label)): continue
         target = canonical_url(urljoin(doc.url, href))
         if urlsplit(target).hostname in source['allowed_hosts'] and target != canonical_url(doc.url): targets.append(target)
+    alternate = None
+    if not targets:
+        alternate = alternate_entry(doc, observation)
+        if alternate:
+            targets.append(alternate)
     if not targets:
         # Preserve the existing dynamic-ATS fallback for non-Personio hosts.
         # Personio already exposes candidate fields, so rendering a disabled
@@ -368,7 +405,9 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
     if expected_ids and application_ids and expected_ids!=application_ids:raise ValueError('Application requisition differs from vacancy')
     if not same_title(application, record['title']) and (application.jobposts() or any(classify_role(h) for h in application.h1)):raise ValueError('Application identifies a different vacancy')
     if not same_title(application, record['title']) and not same_requisition(doc.url,application.url): raise ValueError('Application page does not identify the same vacancy')
-    if not applicant_form(app_body):
+    if alternate and not same_title(application, record['title']):
+        raise ValueError('Application page does not identify the same vacancy')
+    if not applicant_form(app_body, strict=bool(alternate)):
         if (urlsplit(application.url).hostname or '').endswith('.jobs.personio.de') and disabled_submit_applicant_form(app_body):
             raise ValueError('Applicant fields visible but submit disabled in initial HTML; availability unverified')
         from .dynamic_ats import MissingDynamicForm

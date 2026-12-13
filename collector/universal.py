@@ -50,6 +50,7 @@ def safe_url(url):
 class Document(HTMLParser):
     def __init__(self,body,url):
         super().__init__(convert_charrefs=True);self.url=url;self.links=[];self.frames=[];self.buttons=[];self.h1=[];self.main=[];self.body=[];self.locations=[];self.stack=[];self.anchor=None;self.heading=None;self.button=None;self.meta={};self.canonical_links=[]
+        self.entry_links = []
         self.structured=PageParser();self.structured.feed(body.decode('utf-8','replace'));self.feed(body.decode('utf-8','replace'))
     def handle_starttag(self,tag,attrs):
         # HTMLParser represents valueless attributes as None. Presentation hints
@@ -64,7 +65,12 @@ class Document(HTMLParser):
                     ancestor['location']=True;break
         node=dict(tag=tag,**{'class':a.get('class','')},ignored=ignored,main=main,footer=footer,location=location or (parent.get('location',False) and not footer))
         if tag not in ('meta','link','input','br','hr','img','source','wbr','area','base','embed','param'):self.stack.append(node)
-        if tag=='a' and a.get('href'):self.anchor=[a['href'],'',a.get('rel','')]
+        if tag=='a' and a.get('href'):
+            self.anchor=[a['href'],'',a.get('rel','')]
+            self.anchor_label = None
+            if (not ignored and not footer and 'hidden' not in a and 'disabled' not in a
+                    and a.get('aria-disabled', '').lower() != 'true' and a.get('aria-hidden', '').lower() != 'true'):
+                self.anchor_label = a.get('aria-label', '').strip()
         if tag=='h1':self.heading=[]
         if tag=='button':self.button=[]
         if tag=='iframe' and a.get('src'):self.frames.append(a['src'])
@@ -82,7 +88,11 @@ class Document(HTMLParser):
         if self.heading is not None:self.heading.append(data)
         if self.button is not None:self.button.append(data)
     def handle_endtag(self,tag):
-        if tag=='a' and self.anchor is not None:self.links.append(self.anchor);self.anchor=None
+        if tag=='a' and self.anchor is not None:
+            if self.anchor_label is not None:
+                self.entry_links.append((self.anchor[0], self.anchor[1].strip() or self.anchor_label))
+            self.links.append(self.anchor)
+            self.anchor=None
         if tag=='h1' and self.heading is not None:self.h1.append(plain(' '.join(self.heading)));self.heading=None
         if tag=='button' and self.button is not None:self.buttons.append(plain(' '.join(self.button)));self.button=None
         for i in range(len(self.stack)-1,-1,-1):

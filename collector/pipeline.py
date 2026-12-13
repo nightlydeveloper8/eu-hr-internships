@@ -508,6 +508,9 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     verification.update(state='verified',reason=application['method'])
                 except Exception as exc:
                     closed=isinstance(exc,ApplicationClosed)
+                    if hint := observation.get('entry_hint'):
+                        hints = report.setdefault('application_entry_hints', {})
+                        hints[hint] = hints.get(hint, 0) + 1
                     if stage := observation.get('proof_stage'):
                         verification['failure_stage'] = stage
                     listing=observation.get('current_listing')
