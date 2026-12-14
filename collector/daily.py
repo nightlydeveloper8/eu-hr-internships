@@ -264,6 +264,21 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
                 listing_proofs.setdefault(job['source_id'], {})[job['url']] = job['last_verified_at']
             known.setdefault(job['source_id'],[]).append(job['url'])
             known_titles.setdefault(job['source_id'],{})[job['url']]=job['title']
+    # The replacement can prioritize a historical URL only if it appears in
+    # its own inventory. Never expand host scope or carry verification proof.
+    historical_known = {sid: tuple(urls) for sid, urls in known.items()}
+    for source in enabled:
+        if source.get('adapter') != 'sitemap-jobposting':
+            continue
+        for old in source.get('replaces_source_ids', []):
+            if old == source['id']:
+                continue
+            for url in historical_known.get(old, ()):
+                if urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in source.get('allowed_hosts', []):
+                    continue
+                target = known.setdefault(source['id'], [])
+                if url not in target:
+                    target.append(url)
     rotated = rotation_ids()
     deferred = ([s for s in selected if not rotation_due(s, stamp, rotated, jobs, previous)]
                 if not (slow_lane or eures_lane or workday_lane or source_ids) else [])
