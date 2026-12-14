@@ -38,10 +38,55 @@ class ByteBudgetClient(BudgetClient):
         super().__init__(seconds=seconds, max_requests=max_requests, delay=delay)
         self.max_bytes = max_bytes
 
+    @property
+    def response_read_limit(self):
+        # Read at most one byte past the remaining budget, so an oversized
+        # body is detected without downloading the rest of it.
+        return max(0, self.max_bytes - self.bytes) + 1
+
+    def _send(self, *args, **kwargs):
+        # The collector's Client reads up to 20 MB per response. Only for this
+        # staging client, cap each read at the remaining byte budget. The
+        # production collector is untouched.
+        from collector import adapters
+        original = adapters.build_opener
+        limit = self.response_read_limit
+
+        class Capped:
+            def __init__(self, response):
+                self._response = response
+            def __getattr__(self, name):
+                return getattr(self._response, name)
+            def __enter__(self):
+                self._response.__enter__()
+                return self
+            def __exit__(self, *exc):
+                return self._response.__exit__(*exc)
+            def read(self, amount=-1):
+                return self._response.read(limit if amount is None or amount < 0 else min(amount, limit))
+
+        class Opener:
+            def __init__(self, opener):
+                self._opener = opener
+            def open(self, *a, **k):
+                return Capped(self._opener.open(*a, **k))
+
+        adapters.build_opener = lambda *a, **k: Opener(original(*a, **k))
+        try:
+            return super()._send(*args, **kwargs)
+        finally:
+            adapters.build_opener = original
+
     def check(self):
         super().check()
         if self.bytes >= self.max_bytes:
             raise CollectionBudgetExceeded('Byte budget exhausted; checkpoint retained')
+
+    def request(self, *args, **kwargs):
+        result = super().request(*args, **kwargs)
+        if self.bytes > self.max_bytes:
+            raise CollectionBudgetExceeded('Byte budget exceeded by a response; body discarded')
+        return result
 
 
 def admit(entry, registry_by_id):
@@ -95,11 +140,25 @@ def block_reason(report, statuses):
 
 
 def summarize(source, report, jobs, catalog_jobs, client, seconds, stamp):
+    from collector.classify import fold
+    from collector.pipeline import identity_keys
     from collector.verification import verified_job
-    ids = {j['id'] for j in catalog_jobs}
-    urls = {canonical_url(j['url']) for j in catalog_jobs}
-    present = [j for j in jobs if j['id'] in ids or canonical_url(j['url']) in urls]
-    exclusive = [j for j in jobs if j not in present]
+    known = set()
+    for j in catalog_jobs:
+        known |= identity_keys(j)
+    titles = {(fold(j.get('employer', '')), fold(j.get('title', ''))) for j in catalog_jobs}
+
+    def reconcile(job):
+        if identity_keys(job) & known:
+            return 'certain-match'
+        if (fold(job.get('employer', '')), fold(job.get('title', ''))) in titles:
+            return 'probable-duplicate'
+        return 'unreconciled'
+
+    states = {j['id']: reconcile(j) for j in jobs}
+    present = [j for j in jobs if states[j['id']] == 'certain-match']
+    probable = [j for j in jobs if states[j['id']] == 'probable-duplicate']
+    exclusive = [j for j in jobs if states[j['id']] == 'unreconciled']
     statuses = dict(client.http_statuses)
     reason = block_reason(report, statuses)
     error = report.get('error') or ''
@@ -117,8 +176,10 @@ def summarize(source, report, jobs, catalog_jobs, client, seconds, stamp):
         open_verified=sum(verified_job(j, stamp) for j in jobs),
         leads=sum(not verified_job(j, stamp) for j in jobs),
         application_proofs=sum(bool(j.get('application_verification')) and verified_job(j, stamp) for j in jobs),
-        already_in_catalog=len(present), potentially_exclusive=len(exclusive),
-        exclusive_sample=[dict(id=j['id'], title=j['title'], url=j['url'], country=j.get('country'),
+        already_in_catalog=len(present), probable_duplicates=len(probable),
+        potentially_exclusive=len(exclusive),
+        exclusivity_note='unreconciled candidates, not demonstrated exclusivity',
+        unreconciled_sample=[dict(id=j['id'], title=j['title'], url=j['url'], country=j.get('country'),
                                workplace_languages=j.get('workplace_languages'),
                                language_requirements=j.get('language_requirements')) for j in exclusive[:20]],
         requests=client.requests, bytes=client.bytes, seconds=round(seconds, 3),
@@ -127,19 +188,32 @@ def summarize(source, report, jobs, catalog_jobs, client, seconds, stamp):
 
 
 def markdown(rows):
-    head = ('| Fonte | Robots | HTTP | Inventario | Vacancy | HR stage | Aperti verificati | Lead | Candidature v2 | '
-            'In catalogo | Esclusivi | GET | Byte | s | Blocco |\n|' + '---|' * 15)
-    lines = [head]
+    """Self-contained summary: every indicator needed to judge a source."""
+    out = []
     for r in rows:
-        if 'blocked_reason' not in r or 'inventory_vacancies' not in r:
-            lines.append(f"| {r['source_id']} | – | – | – | – | – | – | – | – | – | – | 0 | 0 | 0 | {r['blocked_reason']} |")
+        out.append(f"### {r['source_id']}\n")
+        if 'inventory_vacancies' not in r:
+            out.append(f"- **Esito:** non eseguita — `{r['blocked_reason']}`; 0 GET\n")
             continue
-        lines.append('| ' + ' | '.join(str(x) for x in (
-            r['source_id'], r['robots'], ','.join(f'{k}×{v}' for k, v in r['http_statuses'].items()) or '–',
-            'sì' if r['inventory_readable'] else 'no', r['inventory_vacancies'], r['hr_internship_candidates'],
-            r['open_verified'], r['leads'], r['application_proofs'], r['already_in_catalog'],
-            r['potentially_exclusive'], r['requests'], r['bytes'], r['seconds'], r['blocked_reason'] or '–')) + ' |')
-    return '\n'.join(lines) + '\n'
+        http = ', '.join(f'{k}×{v}' for k, v in r['http_statuses'].items()) or 'nessuna'
+        reasons = ', '.join(f'{k} {v}' for k, v in sorted(r['filter_reasons'].items())) or 'nessuno'
+        eligibility = r['student_eligibility']
+        out.append('\n'.join([
+            f"- **Esito:** {r['status']}; blocco: `{r['blocked_reason'] or 'nessuno'}`" + (f" — {r['error']}" if r['error'] else ''),
+            f"- **Accesso:** host {', '.join(r['hosts'])}; robots {r['robots']}; termini rivisti il {r['terms_review']['reviewed_on']}; HTTP {http}",
+            f"- **Inventario:** leggibile {'sì' if r['inventory_readable'] else 'no'}; vacancy {r['inventory_vacancies']}; ispezionate {r['inspected']}",
+            f"- **Scarti:** {reasons}",
+            f"- **Stage HR candidati:** {r['hr_internship_candidates']} (idoneità confermata {eligibility['confirmed']}, non indicata {eligibility['not_stated']})",
+            f"- **Annunci aperti verificati:** {r['open_verified']}",
+            f"- **Candidature dirette verificate (policy v2):** {r['application_proofs']}",
+            f"- **Lead non verificati:** {r['leads']}",
+            f"- **Riconciliazione:** match certo {r['already_in_catalog']}; probabile duplicato {r['probable_duplicates']}; "
+            f"non riconciliati (potenzialmente esclusivi, non dimostrati) {r['potentially_exclusive']}",
+            f"- **Costo:** {r['requests']} GET, {r['bytes']} byte, {r['seconds']} s",
+        ]) + '\n')
+        for job in r['unreconciled_sample'][:10]:
+            out.append(f"  - non riconciliato: {job['title']} — {job['url']}\n")
+    return '\n'.join(out) if out else 'Nessuna fonte nell\'elenco revisionato.\n'
 
 
 def run(entries, registry, catalog_jobs, process, client_factory, clock=time.monotonic):

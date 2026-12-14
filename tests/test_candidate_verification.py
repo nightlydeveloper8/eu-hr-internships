@@ -4,6 +4,7 @@ import unittest
 from urllib.error import HTTPError
 
 from collector.pipeline import process_source
+from collector.runtime import CollectionBudgetExceeded
 from scripts.candidate_verification import ByteBudgetClient, admit, markdown, run
 from test_softgarden import HOST, feed, job
 
@@ -73,6 +74,53 @@ class Admission(unittest.TestCase):
         self.assertEqual(client.requests, 2)
 
 
+class Bytes(unittest.TestCase):
+    def opener(self, body):
+        reads = []
+
+        class Response:
+            status, url, headers = 200, 'https://acme.career.softgarden.de/jobs.feed.json', {}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, limit): reads.append(limit); return body[:limit]
+
+        class Opener:
+            def open(self, request, timeout): return Response()
+        return reads, (lambda *a, **k: Opener())
+
+    def client(self, max_bytes, body):
+        from unittest import mock
+        reads, factory = self.opener(body)
+        client = ByteBudgetClient(30, 4, max_bytes, delay=0)
+        patch = mock.patch('collector.adapters.build_opener', factory)
+        return client, reads, patch
+
+    def test_single_response_larger_than_budget_is_cut_and_rejected(self):
+        client, reads, patch = self.client(100, b'x' * 10_000)
+        with patch, self.assertRaises(CollectionBudgetExceeded):
+            client.request('https://acme.career.softgarden.de/jobs.feed.json', robots=False)
+        self.assertEqual(reads, [101])  # 20 MB request capped to the remaining budget + 1
+        self.assertEqual(client.bytes, 101)
+
+    def test_last_request_overflow_is_rejected(self):
+        client, reads, patch = self.client(150, b'y' * 100)
+        url = 'https://acme.career.softgarden.de/jobs.feed.json'
+        with patch:
+            client.request(url, robots=False)
+            with self.assertRaises(CollectionBudgetExceeded):
+                client.request(url, robots=False)
+        self.assertEqual(reads, [151, 51])
+        self.assertEqual(client.bytes, 151)
+
+    def test_production_client_keeps_its_default_limit(self):
+        from collector.adapters import Client
+        from collector.runtime import BudgetClient
+        self.assertFalse(hasattr(Client, 'response_read_limit'))
+        self.assertFalse(hasattr(BudgetClient(5, 1), 'response_read_limit'))
+        from collector import adapters
+        self.assertEqual(adapters.build_opener.__module__, 'urllib.request')
+
+
 class Live(unittest.TestCase):
     def test_hr_internship_counts_and_catalog_overlap(self):
         client = Fake(feed(job(11, 'Praktikum Personalmanagement (m/w/d)'), job(12, 'Servicetechniker (m/w/d)', description='Vollzeit.'),
@@ -81,11 +129,21 @@ class Live(unittest.TestCase):
         self.assertEqual((first['inventory_vacancies'], first['hr_internship_candidates']), (3, 2))
         known = [dict(id='x', url=f'https://{HOST}/jobs/11/Slug/')]
         row, = go(Fake(client.payload), catalog=known)
-        self.assertEqual((row['already_in_catalog'], row['potentially_exclusive']), (1, 1))
+        self.assertEqual((row['already_in_catalog'], row['probable_duplicates'], row['potentially_exclusive']), (1, 0, 1))
         self.assertIsNone(row['blocked_reason'])
         self.assertEqual(row['requests'], 2)
-        self.assertNotIn('text', json.dumps(row['exclusive_sample']))
-        self.assertIn('staging-softgarden-acme', markdown([row]))
+        self.assertNotIn('Pflichtpraktikum im Rahmen', json.dumps(row))
+        summary = markdown([row])
+        for label in ('Annunci aperti verificati', 'Candidature dirette verificate', 'Lead non verificati',
+                      'non riconciliati (potenzialmente esclusivi, non dimostrati) 1', 'robots read', '2 GET'):
+            self.assertIn(label, summary)
+
+    def test_title_and_employer_match_is_only_a_probable_duplicate(self):
+        payload = feed(job(13, 'Pflichtpraktikum Recruiting (m/w/d)'))
+        known = [dict(id='y', url='https://other.example/job/9', employer='Acme GmbH',
+                      title='Pflichtpraktikum Recruiting (m/w/d)')]
+        row, = go(Fake(payload), catalog=known)
+        self.assertEqual((row['already_in_catalog'], row['probable_duplicates'], row['potentially_exclusive']), (0, 1, 0))
 
     def test_robots_disallow_stops_before_feed(self):
         client = Fake(feed(), robots=(200, b'User-agent: *\nDisallow: /jobs.feed.json\n'))
