@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T07:15:37.391523+00:00",
+  "generated_at": "2026-12-14T14:03:25.117586+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,15 +20,15 @@
     "configured": 13,
     "attempted_recently": 12,
     "collection_states": {
-      "partial": 6,
-      "discovery-incomplete": 3,
+      "partial": 7,
+      "discovery-incomplete": 2,
       "unconfigured": 27,
       "not-recently-checked": 1,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 4,
-      "discovery-incomplete": 3,
+      "partial": 5,
+      "discovery-incomplete": 2,
       "unconfigured": 18,
       "collected": 2
     },
@@ -138,7 +138,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -177,10 +177,10 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 2,
+        "partial": 2,
         "unconfigured": 3,
-        "partial": 1,
-        "not-recently-checked": 1
+        "not-recently-checked": 1,
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "doc-kaas-b-v",
@@ -324,7 +324,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:11:48.448569+00:00",
+      "last_attempt_at": "2026-12-14T14:00:20.163520+00:00",
       "public_job_records": 27,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -366,7 +366,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:11:57.592165+00:00",
+      "last_attempt_at": "2026-12-14T14:00:32.200573+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -418,15 +418,15 @@
       "source_ids": [
         "auto-royal-a-ware"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:11:58.992824+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-14T14:00:32.410940+00:00",
+      "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-royal-a-ware",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://werkenbijaware.com/vacatures/stage-hr-heerenveen-req2679', 'error': 'Vacancy verification: Current page does not identify the same vacancy'}, {'url': 'https://werkenbijaware.com/vacatures/manager-maintenance-req2157', 'error': 'A-ware reviewed title, workplace, description or application form missing'}, {'url': 'https://werkenbijaware.com/vacatures/operator-rijping-req1420', 'error': 'A-ware workplace country requires review: Woerden'}]"
         }
       ]
     },
@@ -533,13 +533,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:12:01.559891+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-14T14:00:31.459199+00:00",
+      "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -727,10 +727,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:12:04.097515+00:00",
+      "last_attempt_at": "2026-12-14T14:00:22.390411+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-meppel",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-midden-drenthe",
@@ -1087,7 +1092,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:11:50.922637+00:00",
+      "last_attempt_at": "2026-12-14T14:00:33.188218+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1416,7 +1421,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:11:48.448569+00:00",
+      "last_attempt_at": "2026-12-14T14:00:20.163520+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1455,7 +1460,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:12:01.559891+00:00",
+      "last_attempt_at": "2026-12-14T14:00:31.459199+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1497,7 +1502,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:12:02.764103+00:00",
+      "last_attempt_at": "2026-12-14T14:00:24.952781+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "95dca55a4e83f8016444"
@@ -1572,7 +1577,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:12:02.764103+00:00",
+      "last_attempt_at": "2026-12-14T14:00:24.952781+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1892,7 +1897,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T07:11:45.638909+00:00",
+      "last_attempt_at": "2026-12-14T14:00:26.188244+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": []
