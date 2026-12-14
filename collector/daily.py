@@ -248,6 +248,7 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     known={}
     known_titles={}
     open_urls={}
+    listing_proofs={}
     stamp=now()
     jobs=read(ROOT/'data/catalog.json',{}).get('jobs',[])
     pending = {}
@@ -259,6 +260,8 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
         if job.get('status')!='closed':
             if job.get('status')=='open' and job.get('verification',{}).get('state')=='verified':
                 open_urls.setdefault(job['source_id'],set()).add(job['url'])
+            if (job.get('status') == 'open' or job.get('link_status') == 'stale') and job.get('last_verified_at'):
+                listing_proofs.setdefault(job['source_id'], {})[job['url']] = job['last_verified_at']
             known.setdefault(job['source_id'],[]).append(job['url'])
             known_titles.setdefault(job['source_id'],{})[job['url']]=job['title']
     rotated = rotation_ids()
@@ -296,6 +299,9 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     def work(source):
         source=dict(reviewed_source(source,identity_reviews),known_job_urls=known.get(source['id'],[]),
                     known_job_titles=known_titles.get(source['id'],{}))
+        if source['adapter'] == 'employer-sitemap' and not source.get('slow_collection_lane'):
+            source['listing_proofs'] = listing_proofs.get(source['id'], {})
+            source['published_check'] = previous.get(source['id'], {}).get('checked_at')
         if source.get('slow_collection_lane'):
             source['renewal_urls']=sorted(open_urls.get(source['id'],set()))
             source['expired_urls'] = [

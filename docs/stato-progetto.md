@@ -1,5 +1,20 @@
 # Stato di ripresa — People Placement
 
+## 14 dicembre 2026 — Rinnovi dopo una pubblicazione fallita
+Ricostruita la perdita di freschezza di 116 ID fra 3358cb4 e 38bba36. Nella raccolta fallita 115 annunci presenti dopo riconciliazione, uno Synergie 404. Gli otto gruppi di raccolta successivi hanno ripristinato la cache della raccolta fallita.
+Il replay sulla coda delle 17:58 passa da 0 a 115 rinnovi dovuti per i dettagli saltati. Nessuna promozione senza nuove prove, nessun aumento dei limiti. Canale lento invariato.
+[Prove e costi](rinnovi-agenzie-2026-12-14.md). Dopo integrazione misurare conferme reali sugli stessi ID, richieste e nuove scoperte rinviate.
+
+## 14 dicembre 2026 — Identità di annuncio e candidatura
+Su 44 ID iniziali, tre Accor riconfermati dalla sitemap prima della modifica, uno Yobbers passato a budget esaurito, 40 ancora irrisolti. Due nuovi casi sintetici superati, nessun nuovo recupero live dimostrato.
+Il codice confronta il numero pubblico e l’identificativo strutturato separatamente e verifica titolo e identificativo del modulo. Nessun nuovo host attivato.
+[Prove](identita-posizioni-2026-12-14.md). Misurare i recuperi diretti sugli stessi ID. Priorità separata alle 116 verifiche scadute nel passaggio da 3358cb4 a 38bba36.
+
+## 14 dicembre 2026 — Percorsi di candidatura non riconosciuti
+127 URL su 37 host. Su otto pagine archiviate, cinque senza comando riconosciuto, due con pulsante ma senza link verificabile, una con rimando interno. Nessuna nuova candidatura live accertata.
+Controllo aggiuntivo per link locali e icone, solo sullo stesso percorso e con titolo e modulo verificati. Quattro casi sintetici positivi su quattro, prima zero.
+[Prove e limiti](percorsi-candidatura-2026-12-14.md). Misurare gli esiti per fonte e ID dopo integrazione, separando pulsanti dinamici e assenza di controlli riconosciuti.
+
 ## 13 dicembre 2026 — Recupero delle verifiche scadute
 381 lead classificati, 110 scaduti. Dal 10 dicembre 2 delle 92 scadute sono tornate aperte su Gi Group, 2 chiuse. Sono recuperi precedenti alla modifica.
 Proposta una precedenza per una sola scheda scaduta già dovuta in coda piena, dopo i rinnovi. Dieci candidati RMK solo per revisione. Nessun nuovo recupero live dimostrato.

@@ -257,6 +257,38 @@ def _employer_sitemap_listing(record, source, doc, matching_posts, identifiers, 
     return None
 
 
+ENTRY_LABEL = re.compile(
+    r"(?:apply(?: now)?|solliciteer(?: nu)?|solliciteren|(?:jetzt )?bewerben|"
+    r"postuler(?: maintenant)?|je postule|candidati(?: ora)?|candidarsi|"
+    r"candidatar-me|inscribirme|aplikuj(?: teraz)?|ansok(?: nu)?)"
+)
+
+
+def alternate_entry(doc, observation):
+    """Use only an observed child of this exact vacancy on the same host."""
+    links = getattr(doc, 'entry_links', ())
+    hint = 'no-recognized-control'
+    for href, label in links:
+        if not ENTRY_LABEL.fullmatch(fold(label.strip())):
+            continue
+        hint = 'link-outside-exact-child'
+        try:
+            url = urlsplit(urljoin(doc.url, href))
+            if (url.query or url.fragment or url.netloc != urlsplit(doc.url).netloc
+                    or url.scheme != 'https' or urlsplit(doc.url).query):
+                continue
+            target = canonical_url(url.geturl())
+        except ValueError:
+            continue
+        if same_requisition(doc.url, target):
+            return target
+    if observation is not None:
+        if any(ENTRY_LABEL.fullmatch(fold(label.strip())) for label in getattr(doc, 'buttons', ())):
+            hint = 'button-without-verified-link'
+        observation['entry_hint'] = hint
+    return None
+
+
 def _verify_vacancy(record, source, client, stamp, observation=None):
     """No successful HEAD, cached page or JSON-LD alone establishes an opening."""
     if observation is not None:
@@ -338,6 +370,11 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
         if not re.search(r'\bapply\b|solliciteer|solliciteren|bewerben|postuler|candidati|candidarsi|candidatar', fold(label)): continue
         target = canonical_url(urljoin(doc.url, href))
         if urlsplit(target).hostname in source['allowed_hosts'] and target != canonical_url(doc.url): targets.append(target)
+    alternate = None
+    if not targets:
+        alternate = alternate_entry(doc, observation)
+        if alternate:
+            targets.append(alternate)
     if not targets:
         # Preserve the existing dynamic-ATS fallback for non-Personio hosts.
         # Personio already exposes candidate fields, so rendering a disabled
@@ -357,6 +394,11 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
     # page and the requisition's own application). Follow the first one that
     # carries this vacancy's identity; the identity rule itself is unchanged.
     matching=[target for target in dict.fromkeys(targets) if same_requisition(doc.url,target) or shares_identifier(identity_record,target)]
+    from .application_identity import consistent_form, jid_link, named_form
+    routed_by_jid = False
+    if not matching and len(doc.jobposts()) == 1:
+        matching = [url for url in dict.fromkeys(targets) if jid_link(doc.url, url, identifiers)]
+        routed_by_jid = bool(matching)
     if not matching:raise ValueError('Application link lacks a matching vacancy identifier')
     target=matching[0]
     app_body, application = checked_document(target, source, client)
@@ -366,9 +408,21 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
     application_ids=structured_identifiers(application,record['title'])
     expected_ids=identifiers or ({str(record['posting_identifier'])} if record.get('posting_identifier') else set())
     if expected_ids and application_ids and expected_ids!=application_ids:raise ValueError('Application requisition differs from vacancy')
+    if routed_by_jid:
+        if (len(application.jobposts()) != 1 or identifiers != application_ids
+                or not application.h1 or any(fold(plain(h)) != fold(plain(record['title'])) for h in application.h1)
+                or not consistent_form(app_body, identifiers) or not applicant_form(app_body, strict=True)):
+            raise ValueError('Application page does not identify the same vacancy')
+    elif (not same_title(application, record['title']) and not same_requisition(doc.url, application.url)
+          and len(doc.jobposts()) == 1 and named_form(app_body, application, record['title'], identifiers)
+          and applicant_form(app_body, strict=True)):
+        return dict(url=target, method='linked-same-vacancy-applicant-form', valid_through=fresh_deadline,
+                    vacancy_match='form-title-and-id', inventory=record.get('inventory_evidence', 'not-established'))
     if not same_title(application, record['title']) and (application.jobposts() or any(classify_role(h) for h in application.h1)):raise ValueError('Application identifies a different vacancy')
     if not same_title(application, record['title']) and not same_requisition(doc.url,application.url): raise ValueError('Application page does not identify the same vacancy')
-    if not applicant_form(app_body):
+    if alternate and not same_title(application, record['title']):
+        raise ValueError('Application page does not identify the same vacancy')
+    if not applicant_form(app_body, strict=bool(alternate)):
         if (urlsplit(application.url).hostname or '').endswith('.jobs.personio.de') and disabled_submit_applicant_form(app_body):
             raise ValueError('Applicant fields visible but submit disabled in initial HTML; availability unverified')
         from .dynamic_ats import MissingDynamicForm
