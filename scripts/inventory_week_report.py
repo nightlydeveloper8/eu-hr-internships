@@ -1,15 +1,30 @@
 """Summarize staging report JSON files without assuming missing days succeeded."""
 import argparse
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from scripts.inventory_comparison import clean_url
 
 
 def summarize(reports, start):
-    days = {(start + timedelta(days=n)).isoformat(): {} for n in range(7)}
+    days = {(start + timedelta(days=n)).isoformat(): {'pass:04:43': [], 'pass:16:43': [], 'nl:04:43': []} for n in range(7)}
+    unassigned = []
+    for report in reports:
+        day, source, slot = report.get('day'), report.get('source'), report.get('slot')
+        key = f'{source}:{slot}'
+        if day not in days or key not in days[day]:
+            unassigned.append(report)
+        else:
+            days[day][key].append(report)
+    slots = {day: {key: ('missing' if not entries else 'duplicate' if len(entries) > 1 else
+                          'succeeded' if entries[0].get('status') == 'succeeded' else 'failed'
+                          if entries[0].get('status') == 'failed' else 'unknown')
+                   for key, entries in values.items()} for day, values in days.items()}
+    reports = [entries[0] for day, values in days.items() for key, entries in values.items()
+               if slots[day][key] == 'succeeded']
+    days = {day: {} for day in days}
     seen, urls, references = {}, {}, {}
-    totals = dict(new_ids=0, exact_duplicates=0, renewals=0, absences=0, confirmed_closures=0)
+    totals = dict(new_ids=0, exact_duplicates=0, attempts=0, inconclusive=0, renewals=0, absences=0, confirmed_closures=0)
     evidence = []
     for report in sorted(reports, key=lambda x: (x['day'], x.get('generated_at', ''), x['source'])):
         day, source = report['day'], report['source']
@@ -25,7 +40,7 @@ def summarize(reports, start):
         current['identity_certain'] = sum(item.get('identity') == 'certain' for item in comparisons)
         current['identity_probable'] = sum(item.get('identity') == 'probable' for item in comparisons)
         current['identity_unresolved'] = sum(item.get('identity') == 'unresolved' for item in comparisons)
-        events = dict(new_ids=0, exact_duplicates=0, renewals=0, absences=0, confirmed_closures=0)
+        events = dict.fromkeys(totals, 0)
         for item in report.get('observations', []):
             local_id = item.get('id') or item.get('ref')
             if not local_id:
@@ -35,14 +50,30 @@ def summarize(reports, start):
             issuer = item.get('identifier_issuer')
             reference = item.get('posting_identifier')
             ref = (issuer, reference) if issuer and reference else None
+            attempted = bool(item.get('checked_at') or item.get('result') in ('matched-detail', 'review'))
+            listing = item.get('listing') or {}
+            try:
+                checked = datetime.fromisoformat(item['checked_at'])
+                if checked.tzinfo is None:
+                    raise ValueError('Missing timezone')
+                checked_day = checked.astimezone(timezone.utc).date()
+                deadline = date.fromisoformat(listing['valid_through'][:10])
+                verified = (checked_day == date.fromisoformat(day) and deadline > checked_day and
+                            listing.get('method') == 'official-sitemap-live-jobposting')
+            except (KeyError, TypeError, ValueError):
+                verified = False
+            if attempted:
+                events['attempts'] += 1
+                if not verified:
+                    events['inconclusive'] += 1
             if key in seen:
-                if item.get('checked_at') or item.get('result') in ('matched-detail', 'review'):
+                if attempted and verified and seen[key] and checked > seen[key]:
                     events['renewals'] += 1
             else:
                 events['new_ids'] += 1
                 if (url and url in urls) or (ref and ref in references):
                     events['exact_duplicates'] += 1
-            seen[key] = True
+            seen[key] = checked if verified else seen.get(key)
             if url:
                 urls[url] = key
             if ref:
@@ -61,7 +92,8 @@ def summarize(reports, start):
         current['events'] = events
         days[day].setdefault(source, []).append(current)
     return {'start': start.isoformat(), 'days': days,
-            'complete': all(all(source in day for source in ('pass', 'nl')) for day in days.values()),
+            'complete': all(status == 'succeeded' for day in slots.values() for status in day.values()) and not unassigned,
+            'slots': slots, 'unassigned_reports': len(unassigned),
             'totals': totals, 'distinct_observed_ids': len(seen), 'evidence': evidence,
             'distinct_verified_internships': None,
             'note': 'IDs are source-scoped; unresolved aliases may duplicate jobs. Verified distinct internships are unknown. Missing days are unknown; absence is not closure.'}

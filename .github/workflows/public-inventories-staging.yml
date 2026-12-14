@@ -38,17 +38,23 @@ jobs:
         if: matrix.source == 'nl'
         run: python -m scripts.promotion_preview > .staging/report.json
       - name: Summarize staging evidence
+        if: always()
         run: |
-          jq --arg day "$(date -u +%F)" --arg source '${{ matrix.source }}' '. + {day: $day, source: $source}' .staging/report.json > .staging/tagged.json
+          mkdir -p .staging
+          jq -e . .staging/report.json >/dev/null 2>&1 || printf '{}' > .staging/report.json
+          schedule='${{ github.event.schedule }}'
+          case "$schedule" in '43 4 * * *') slot='04:43' ;; '43 16 * * *') slot='16:43' ;; *) slot='manual' ;; esac
+          jq --arg day "$(date -u +%F)" --arg source '${{ matrix.source }}' --arg slot "$slot" --arg jobstatus '${{ job.status }}' '. + {day: $day, source: $source, slot: $slot, status: (if $jobstatus == "success" then "succeeded" else "failed" end)}' .staging/report.json > .staging/tagged.json
           mv .staging/tagged.json .staging/report.json
           jq '{inventory, candidates, shortlisted, inspected, deferred, preview, rejected, requests, bytes, seconds,
-              current_listings: [.observations[] | select(.listing != null)] | length,
-              matching_details: [.observations[] | select(.result == "matched-detail")] | length}' .staging/report.json >> "$GITHUB_STEP_SUMMARY"
+              current_listings: [(.observations // [])[] | select(.listing != null)] | length,
+              matching_details: [(.observations // [])[] | select(.result == "matched-detail")] | length}' .staging/report.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/cache/save@v4
         with:
           path: .staging/${{ matrix.source }}-state.json
           key: public-inventory-${{ matrix.source }}-v2-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: inventory-${{ matrix.source }}
           path: .staging/report.json

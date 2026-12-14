@@ -111,6 +111,12 @@ def run(client, jobs, state=None, clock=None):
     tree = ET.fromstring(sitemap_body)
     versions = {el.findtext(NS + 'loc', ''): el.findtext(NS + 'lastmod', '')
                 for el in tree.findall(NS + 'url')}
+    snapshot_rows = [dict(id=stable_id('staging-nl-public', url), url=url,
+                          digest=versions.get(url) or None) for url in hits]
+    comparison = compare(snapshot_rows, state.get('_inventory_snapshot', {}), jobs)
+    for item, row in zip(comparison['rows'], snapshot_rows):
+        if row['digest'] is None and item['change'] == 'unchanged':
+            item['change'] = 'unknown'
     observed = []
     known = {j['url'] for j in jobs}
     titles = {fold(j['title']) for j in jobs if 'NL' in j['countries']}
@@ -135,9 +141,10 @@ def run(client, jobs, state=None, clock=None):
         if row:
             row['possible_duplicate'] = url in known or fold(row['title']) in titles
             observed.append(row)
+    state['_inventory_snapshot'] = {row['id']: {'digest': row['digest']} for row in snapshot_rows}
     return dict(inventory=total, shortlisted=len(hits), due=len(queue),
                 deferred=max(0, len(queue)-10),
-                comparison=compare([dict(row, digest='observed') for row in observed], {}, jobs),
+                comparison=comparison,
                 observations=observed)
 
 

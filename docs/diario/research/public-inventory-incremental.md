@@ -1,8 +1,7 @@
-## 14 dicembre 2026 — Confronto preliminare degli inventari pubblici
-PASS: aggiunto confronto incrementale offline; variazioni e assenze non rinnovano prove né chiudono offerte.
-Archivi: 20 PASS e due NL, zero URL identici nel catalogo; identità alternative e candidature non dimostrate.
+## 14 dicembre 2026 — Confronto incrementale degli inventari pubblici
+PASS e NL in staging: snapshot e cache distinti; assenze non equivalgono a chiusure.
+Rapporto offline: 21 slot, errori e duplicati distinti; rinnovi separati da tentativi inconcludenti.
+Simulazione sintetica di sette giorni; nessun incremento live né ID perso.
+Archivi: 20 PASS e due NL; idoneità, duplicati e candidature restano in parte sconosciuti.
 Riuso dei metadati PASS non accertato; nessuna pubblicazione o attivazione.
-Test offline e controlli CI; nessuna richiesta alle fonti e nessun incremento live.
-Cache NL, confronto prudente e riepilogo settimanale preparati; nessun pilota eseguito.
-Rapporto offline: ID, duplicati certi, rinnovi, assenze e chiusure esplicite separati; prove mancanti sconosciute.
-Restano prove individuali e chiusure live; nessun pilota o attivazione.
+Prossimo passo: revisione della PR e decisione separata sul pilota di sette giorni.
