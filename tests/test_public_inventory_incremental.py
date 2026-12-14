@@ -57,3 +57,26 @@ class Incremental(unittest.TestCase):
         result = summarize([{'day': '2026-12-12', 'source': 'nl', 'requests': 4}], date(2026, 12, 12))
         self.assertFalse(result['complete'])
         self.assertEqual(result['days']['2026-12-13'], {})
+
+    def test_week_reconciles_aliases_and_closure_separately(self):
+        start = date(2026, 12, 12)
+        reports = [
+            {'day': '2026-12-12', 'source': 'pass', 'observations': [
+                {'ref': 'S-123', 'url': 'https://example.org/one',
+                 'identifier_issuer': 'public', 'posting_identifier': '123'}]},
+            {'day': '2026-12-13', 'source': 'nl', 'observations': [
+                {'id': 'other', 'url': 'https://example.org/alternate',
+                 'identifier_issuer': 'public', 'posting_identifier': '123'}]},
+            {'day': '2026-12-14', 'source': 'pass', 'observations': [
+                {'ref': 'S-123', 'url': 'https://example.org/one',
+                 'result': 'matched-detail',
+                 'closure_evidence': {'same_vacancy': True, 'explicit_closed': True}}],
+             'comparison': {'missing_ids': ['S-456']}},
+        ]
+        result = summarize(reports, start)
+        self.assertEqual(result['totals'], dict(new_ids=2, exact_duplicates=1,
+                         renewals=1, absences=1, confirmed_closures=1))
+        self.assertEqual(result['evidence'][0]['university'], 'unknown')
+        self.assertEqual(result['evidence'][0]['application'], 'unknown')
+        reports[-1]['observations'][0]['closure_evidence']['same_vacancy'] = False
+        self.assertEqual(summarize(reports, start)['totals']['confirmed_closures'], 0)
