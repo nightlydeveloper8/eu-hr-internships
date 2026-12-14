@@ -455,6 +455,22 @@ def cold_continuation(query, history):
 
 def eures_records(source, client):
     from .classify import classify_role
+    try:
+        from .eures_telemetry import Telemetry, registered_hosts
+        telemetry = Telemetry(registered_hosts())
+    except Exception:
+        telemetry = None
+
+    def observe(stage, rows, fallback=None):
+        nonlocal telemetry
+        if telemetry is None:
+            return
+        try:
+            telemetry.responses[stage] += 1
+            for row in rows:
+                telemetry.observe(stage, row, fallback)
+        except Exception:
+            telemetry = None
     records, requests, truncated, errors = {}, 0, [], []
     stamp = source.get('collection_stamp')
     mode = source.get('eures_mode', 'combined')
@@ -487,6 +503,7 @@ def eures_records(source, client):
         data = _retry_once(lambda: client.post_json(EURES_API + '/jv-search/search', criteria))
         requests += 1
         jvs = data.get('jvs')
+        observe('search', jvs if isinstance(jvs, list) else [])
         if not isinstance(jvs, list):
             raise ValueError('Malformed EURES search page')
         matches = 0
@@ -571,6 +588,7 @@ def eures_records(source, client):
             closed.append(url)
             record_lookup(url)
             return None
+        observe('detail', [jv], identifier)
         if str(jv.get('id')) != identifier:
             detail_errors.append(dict(url=url, error='EURES detail returned a different vacancy identifier'))
             return None
@@ -713,7 +731,12 @@ def eures_records(source, client):
         newest.setdefault(eures_fingerprint(record), record)
     folded = len(records) - len(newest)
     records = {r['external_id']: r for r in newest.values()}
+    try:
+        telemetry_result = telemetry.result() if telemetry is not None else {'status': 'unavailable'}
+    except Exception:
+        telemetry_result = {'status': 'unavailable'}
     return PublicInventory(records.values(), dict(
+        _internal_eures_telemetry=telemetry_result,
         republished_duplicates_folded=folded, duplicate_candidate_credits_removed=duplicate_credits,
         status='partial' if errors or budget_stop or detail_errors else 'ok', search_errors=errors[:20],
         **({'detail_errors': detail_errors[:20]} if detail_errors else {}),

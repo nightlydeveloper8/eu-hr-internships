@@ -1,5 +1,31 @@
 # Stato di ripresa — People Placement
 
+## 14 dicembre 2026 — Telemetria passiva EURES
+Conteggi aggregati per stadio e paese prima della riduzione, solo negli artefatti interni degli shard.
+Nessuna richiesta aggiuntiva; nessun dominio, identificativo, payload o dato personale esportato.
+Replay offline: catalogo e richieste invariati; errore telemetria non interrompe la raccolta.
+Cinque cicli sintetici: circa 126 ms aggiuntivi per ciclo, misura locale non produttiva.
+I percorsi dei campi sono espliciti; varianti non osservate e alias di dominio restano limiti.
+Prossimo passo: revisione e lettura dei conteggi nel primo ciclo autorizzato dopo integrazione.
+
+## 14 dicembre 2026 — Priorità dopo sostituzione di fonte
+
+Preparato il passaggio della priorità degli URL storici sullo stesso host ammesso alle sitemap sostitutive: otto record candidati, nessun rinnovo dimostrato.
+La priorità non trasferisce prove, non allarga host e non visita URL assenti dall'inventario; SAP su SmartRecruiters resta escluso.
+[Metodo e limiti](migrazione-priorita-2026-12-14.md). Bosch: inventario alternativo e continuità ID non dimostrati.
+Prossimo passo: misurare i dettagli realmente riconfermati e gli eventuali rinvii dopo integrazione autorizzata.
+
+## 14 dicembre 2026 — Confronto offline dei rinnovi distribuiti
+Stress test su 116 ID storici e corsia lenta sintetica: picco ordinario 111→106 GET, senza scadenze osservate nel modello; risultati non predittivi.
+Lo scheduler reale parte giornalmente: la simulazione a sei ore assume esecuzioni supplementari e non dimostra sicurezza né riduzione dei costi in produzione.
+Nessuna modifica alla raccolta o attivazione. [Metodo e limiti](rinnovi-distribuiti-stress-2026-12-14.md).
+Prossimo passo: ottenere code per ciclo, costi marginali e frequenza reale prima di decidere sulla strategia.
+
+## 14 dicembre 2026 — Esito dei rinnovi e monitoraggio
+Nel run riuscito 49232653196, 115 dei 116 ID scaduti sono tornati aperti, uno chiuso per scadenza. Il catalogo passa da 519 a 628 aperti, 30 candidature dirette e 1.593 ID invariati.
+Bosch ancora 404 nella raccolta, robots non leggibile dal controllo esterno. Il monitor prevede un recupero, ma il suo funzionamento automatico non è dimostrato per il mancato avvio segnalato.
+[Misure](esito-rinnovi-2026-12-14.md). Verificare continuità delle raccolte e recupero Bosch quando il percorso tornerà accessibile.
+
 ## 14 dicembre 2026 — Rinnovi dopo una pubblicazione fallita
 Ricostruita la perdita di freschezza di 116 ID fra 3358cb4 e 38bba36. Nella raccolta fallita 115 annunci presenti dopo riconciliazione, uno Synergie 404. Gli otto gruppi di raccolta successivi hanno ripristinato la cache della raccolta fallita.
 Il replay sulla coda delle 17:58 passa da 0 a 115 rinnovi dovuti per i dettagli saltati. Nessuna promozione senza nuove prove, nessun aumento dei limiti. Canale lento invariato.

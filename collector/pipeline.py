@@ -318,6 +318,7 @@ def slow_listing_queue(records, due, state, renewals, stamp, limit, expired_urls
 
 
 def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,staging=False):
+    internal_telemetry = None
     from .sitemap_jobposting import ADAPTERS as SITEMAP_JOBPOSTING_ADAPTERS
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
     live_sitemap_detail = source['adapter']=='sf-rmk' or sitemap_jobposting
@@ -329,7 +330,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
     try:
         ownership_source=source
         records=collect(source,client,staging=True) if staging else collect(source,client)
-        inventory_stats=getattr(records,'stats',{})
+        inventory_stats=dict(getattr(records,'stats',{}))
+        internal_telemetry=inventory_stats.pop('_internal_eures_telemetry',None)
         source=dict(source,allowed_hosts=sorted(set(source['allowed_hosts'])|set(inventory_stats.get('allowed_hosts',[]))))
         bulk_disappearance=prev_count>=20 and len(records)<prev_count*0.4 and inventory_stats.get('complete',True)
         if bulk_disappearance:
@@ -617,7 +619,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         from .verification import blocked_error
         report.update(status='failed',access_state='blocked' if blocked_error(exc) else 'error',error=str(exc)[:400])
         LOG.error('%s failed; previous data retained: %s',source['id'],exc)
-    return dict(report=report,jobs=current,closure_eligible=sorted(closure_eligible))
+    part = dict(report=report,jobs=current,closure_eligible=sorted(closure_eligible))
+    if internal_telemetry is not None:
+        part['internal_eures_telemetry'] = internal_telemetry
+    return part
 
 def reviewed_universal_form(source, job):
     """Retain a universal Personio proof only while its exact feed is reviewed."""
