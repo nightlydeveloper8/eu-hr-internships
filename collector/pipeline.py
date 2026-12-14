@@ -249,19 +249,47 @@ def migration_snapshot(source, records, snapshot):
     return result
 
 
-def agency_sitemap_due(records,state,known,stamp):
+def agency_sitemap_due(records,state,known,stamp,proofs=None,published_check=None):
     """Keep sitemap hints separate from fresh vacancy observations."""
     ordered=[]
+    clock = observation_time({'last_seen_at': stamp})
+    published = observation_time({'last_seen_at': published_check})
+    proofs = proofs or {}
     for record in records:
         url=record['url']
         previous=state.get(url,{})
         last_seen=previous.get('checked_at')
         modified=previous.get('lastmod')!=record.get('sitemap_lastmod')
         interval=86400 if url in known else 7*86400
-        elapsed=observation_time({'last_seen_at':stamp})-observation_time({'last_seen_at':last_seen})
-        if not last_seen or modified or elapsed>=interval:
-            ordered.append((0 if modified or not last_seen else 1,last_seen or '',url,record))
+        checked = observation_time({'last_seen_at': last_seen})
+        elapsed = clock - checked
+        proof = observation_time({'last_verified_at': proofs.get(url)})
+        age = clock - proof
+        # A cached read may have failed or never reached the published catalog.
+        # Allow schedule jitter, then one early retry per proof near expiry.
+        renewable = url in known and proof > 0 and 20*3600 <= age <= 72*3600
+        urgent = renewable and age >= 36*3600
+        # Shards can save their checks even when publication fails.
+        cooldown = 3600 if 0 < published < checked else 6*3600
+        retry = (urgent and elapsed >= cooldown
+                 and previous.get('renewal_retry_for') != proofs[url])
+        if not last_seen or modified or elapsed >= interval or (renewable and elapsed >= 20*3600) or retry:
+            priority = -1 if urgent else 0 if modified or not last_seen else 1
+            ordered.append((priority, proof if urgent else checked, url, record))
     return [record for _,_,_,record in sorted(ordered,key=lambda entry:entry[:3])]
+
+def agency_checkpoint(record, stamp, proofs, previous):
+    url = record['url']
+    item = dict(lastmod=record.get('sitemap_lastmod'), checked_at=stamp)
+    proof = proofs.get(url)
+    if proof:
+        checked = observation_time({'last_seen_at': stamp})
+        verified = observation_time({'last_verified_at': proof})
+        prior = observation_time({'last_seen_at': previous.get('checked_at')})
+        if checked - verified >= 36*3600 and 0 < checked - prior < 20*3600:
+            item['renewal_retry_for'] = proof
+    return item
+
 
 def slow_listing_queue(records, due, state, renewals, stamp, limit, expired_urls=()):
     """Reserve at most one third of an already full batch for listing renewals."""
@@ -327,7 +355,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
             previous=cache.state().get('agency_sitemap',{})
             snapshot={r['url']:previous[r['url']] for r in records if r['url'] in previous}
             snapshot=migration_snapshot(source,records,snapshot)
-            due=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp)
+            proofs = source.get('listing_proofs', {})
+            due=agency_sitemap_due(records,snapshot,set(source.get('known_job_urls',[])),stamp,proofs,source.get('published_check'))
+            if proofs:
+                report['agency_renewals_due'] = sum(row['url'] in proofs for row in due)
             records=(slow_listing_queue(records,due,snapshot,set(source.get('renewal_urls',[])),
                                         stamp,source.get('agency_details_per_cycle'),source.get('expired_urls', ()))
                      if source.get('slow_collection_lane') else due)
@@ -352,7 +383,6 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
             text_observation=record.get('_text_observation',dict(kind='feed',checked_at=stamp))
             if record.get('needs_page'):
                 try:
-                    hint=record.get('sitemap_lastmod')
                     cached=cache.get(record['url'],max_age_hours=12 if record['url'] in source.get('known_job_urls',[]) else 48) if cache and not agency_sitemap and not live_sitemap_detail else None
                     if not cached:detail_attempts+=1
                     if withdrawal_checks is not None and record['url'] in withdrawal_candidates:
@@ -360,7 +390,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     record=cached or enrich(record,source,client,defer_expiry=True)
                     text_observation=record.get('_text_observation',dict(kind='live',checked_at=stamp))
                     record=dict(record,_text_observation=text_observation)
-                    if agency_sitemap:snapshot[record['url']]=dict(lastmod=hint,checked_at=stamp)
+                    if agency_sitemap:
+                        snapshot[record['url']] = agency_checkpoint(record, stamp, proofs, snapshot.get(record['url'], {}))
                     elif cache and not cached and not live_sitemap_detail:cache.put(record['url'],record)
                 except Exception as exc:
                     from .applications import ApplicationClosed
@@ -371,8 +402,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     page_errors.append(dict(url=record['url'],error=str(exc)[:180]))
                     from .runtime import CollectionBudgetExceeded
                     if isinstance(exc,CollectionBudgetExceeded):break
-                    if agency_sitemap and detail_limit:
-                        snapshot[record['url']]=dict(lastmod=hint,checked_at=stamp)
+                    if agency_sitemap and (detail_limit or record['url'] in proofs):
+                        snapshot[record['url']] = agency_checkpoint(record, stamp, proofs, snapshot.get(record['url'], {}))
                     continue
             else:
                 role=classify_role(record['title'],record['text'],record.get('employment',''))
