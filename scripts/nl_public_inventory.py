@@ -12,6 +12,7 @@ from collector.runtime import BudgetClient
 from collector.sitemap_jobposting import candidate
 from collector.universal import Document
 from collector.verification import verify_vacancy, POLICY_VERSION
+from scripts.inventory_comparison import compare
 
 HOST = 'www.werkenvoornederland.nl'
 ROOT = 'https://' + HOST
@@ -92,7 +93,9 @@ def inspect(url, body, stamp):
                 listing=listing, direct=False)
 
 
-def run(client, jobs):
+def run(client, jobs, state=None, clock=None):
+    state = state if state is not None else {}
+    clock = clock or (lambda: datetime.now(timezone.utc))
     client.redirect_scope_allowed = lambda _: False
 
     def get(url):
@@ -103,22 +106,45 @@ def run(client, jobs):
             raise ValueError('Unexpected response')
         return body
 
-    total, hits = shortlist(get(MAP))
+    sitemap_body = get(MAP)
+    total, hits = shortlist(sitemap_body)
+    tree = ET.fromstring(sitemap_body)
+    versions = {el.findtext(NS + 'loc', ''): el.findtext(NS + 'lastmod', '')
+                for el in tree.findall(NS + 'url')}
+    snapshot_rows = [dict(id=stable_id('staging-nl-public', url), url=url,
+                          digest=versions.get(url) or None) for url in hits]
+    comparison = compare(snapshot_rows, state.get('_inventory_snapshot', {}), jobs)
+    for item, row in zip(comparison['rows'], snapshot_rows):
+        if row['digest'] is None and item['change'] == 'unchanged':
+            item['change'] = 'unknown'
     observed = []
     known = {j['url'] for j in jobs}
     titles = {fold(j['title']) for j in jobs if 'NL' in j['countries']}
-    # Rotate the daily window when the shortlist exceeds the detail budget.
-    if len(hits) > 10:
-        hits.sort()
-        offset = (datetime.now(timezone.utc).date().toordinal() * 10) % len(hits)
-        hits = hits[offset:] + hits[:offset]
-    for url in hits[:10]:
+    def due(url):
+        previous = state.get(url, {})
+        try:
+            checked = datetime.fromisoformat(previous['checked_at'])
+            age = (clock() - checked).total_seconds()
+        except (KeyError, ValueError, TypeError):
+            return True
+        return (age < 0 or age >= 36 * 3600 or not versions.get(url)
+                or versions[url] != previous.get('lastmod'))
+
+    queue = sorted((url for url in hits if due(url)),
+                   key=lambda url: state.get(url, {}).get('checked_at', ''))
+    for url in queue[:10]:
         body = get(url)
-        row = inspect(url, body, datetime.now(timezone.utc).isoformat())
+        stamp = clock().isoformat()
+        row = inspect(url, body, stamp)
+        state[url] = {'checked_at': stamp, 'lastmod': versions.get(url, ''),
+                      'result': 'current' if row else 'review'}
         if row:
             row['possible_duplicate'] = url in known or fold(row['title']) in titles
             observed.append(row)
-    return dict(inventory=total, shortlisted=len(hits), deferred=max(0, len(hits)-10),
+    state['_inventory_snapshot'] = {row['id']: {'digest': row['digest']} for row in snapshot_rows}
+    return dict(inventory=total, shortlisted=len(hits), due=len(queue),
+                deferred=max(0, len(queue)-10),
+                comparison=comparison,
                 observations=observed)
 
 

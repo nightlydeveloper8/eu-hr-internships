@@ -10,8 +10,32 @@ concurrency:
   group: public-inventories-staging
   cancel-in-progress: false
 jobs:
+  # Both variables must be set for any runner to start. After the seven-day
+  # window the gate still starts (about 10 seconds, no source requests) until
+  # PP_INVENTORY_STAGING is removed; set it to anything else to stop early.
+  window:
+    if: github.ref == 'refs/heads/main' && vars.PP_INVENTORY_STAGING == 'enabled' && vars.PP_INVENTORY_PILOT_START != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+      pilot: ${{ steps.gate.outputs.pilot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/pilot_window.py
+          sparse-checkout-cone-mode: false
+      - id: gate
+        env:
+          PP_INVENTORY_STAGING: ${{ vars.PP_INVENTORY_STAGING }}
+          PP_INVENTORY_PILOT_START: ${{ vars.PP_INVENTORY_PILOT_START }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: python3 scripts/pilot_window.py | tee -a "$GITHUB_STEP_SUMMARY"
   sample:
-    if: github.ref == 'refs/heads/main' && vars.PP_INVENTORY_STAGING == 'enabled'
+    needs: window
+    if: needs.window.outputs.run == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     strategy:
@@ -27,11 +51,12 @@ jobs:
           python-version: '3.12'
       - run: mkdir -p .staging
       - uses: actions/cache/restore@v4
-        if: matrix.source == 'pass'
         with:
-          path: .staging/pass-state.json
-          key: pass-fingerprints-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: pass-fingerprints-v1-
+          path: |
+            .staging/${{ matrix.source }}-state.json
+            .staging/${{ matrix.source }}-pilot-ledger.json
+          key: public-inventory-${{ matrix.source }}-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-inventory-${{ matrix.source }}-v3-
       - name: Read French public internships
         if: matrix.source == 'pass'
         run: python -m scripts.pass_inventory --details 10 > .staging/report.json
@@ -39,19 +64,34 @@ jobs:
         if: matrix.source == 'nl'
         run: python -m scripts.promotion_preview > .staging/report.json
       - name: Summarize staging evidence
+        if: always()
         run: |
+          mkdir -p .staging
+          jq -e . .staging/report.json >/dev/null 2>&1 || printf '{}' > .staging/report.json
+          schedule='${{ github.event.schedule }}'
+          case "$schedule" in '43 4 * * *') slot='04:43' ;; '43 16 * * *') slot='16:43' ;; *) slot='manual' ;; esac
+          jq --arg day "$(date -u +%F)" --arg source '${{ matrix.source }}' --arg slot "$slot" --arg jobstatus '${{ job.status }}' '. + {day: $day, source: $source, slot: $slot, status: (if $jobstatus == "success" then "succeeded" else "failed" end)}' .staging/report.json > .staging/tagged.json
+          mv .staging/tagged.json .staging/report.json
+          PILOT_DECISION='${{ needs.window.outputs.pilot }}' python3 scripts/pilot_window.py record '${{ matrix.source }}' \
+            '${{ github.event_name == 'schedule' }}' "$(jq -r .status .staging/report.json)" '${{ github.run_id }}' \
+            .staging/report.json .staging/${{ matrix.source }}-pilot-ledger.json
+          jq '.pilot' .staging/report.json >> "$GITHUB_STEP_SUMMARY"
           jq '{inventory, candidates, shortlisted, inspected, deferred, preview, rejected, requests, bytes, seconds,
-              current_listings: [.observations[] | select(.listing != null)] | length,
-              matching_details: [.observations[] | select(.result == "matched-detail")] | length}' .staging/report.json >> "$GITHUB_STEP_SUMMARY"
+              current_listings: [(.observations // [])[] | select(.listing != null)] | length,
+              matching_details: [(.observations // [])[] | select(.result == "matched-detail")] | length}' .staging/report.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/cache/save@v4
-        if: matrix.source == 'pass'
         with:
-          path: .staging/pass-state.json
-          key: pass-fingerprints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .staging/${{ matrix.source }}-state.json
+            .staging/${{ matrix.source }}-pilot-ledger.json
+          key: public-inventory-${{ matrix.source }}-v3-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: inventory-${{ matrix.source }}
-          path: .staging/report.json
+          path: |
+            .staging/report.json
+            .staging/${{ matrix.source }}-pilot-ledger.json
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 2
+          retention-days: 14
