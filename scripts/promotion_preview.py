@@ -112,7 +112,13 @@ if __name__ == '__main__':
     prior = json.loads(Path('data/catalog.json').read_text())
     client = Capture()
     start = time.monotonic()
-    report = nl.run(client, prior['jobs'])
+    state_path = Path('.staging/nl-state.json')
+    state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    report = nl.run(client, prior['jobs'], state)
+    state_path.parent.mkdir(exist_ok=True)
+    temporary = state_path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(state))
+    temporary.replace(state_path)
     stamp = now()
     rows = report['observations']
     jobs = screen(rows, client.pages, prior['jobs'], stamp)

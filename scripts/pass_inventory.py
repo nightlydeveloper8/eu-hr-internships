@@ -8,6 +8,7 @@ from pathlib import Path
 from collector.classify import fold, classify_role
 from collector.pass_fr import FEED, candidates, inspect_detail
 from collector.runtime import BudgetClient
+from scripts.inventory_comparison import compare
 
 STATE = Path('.staging/pass-state.json')
 
@@ -50,14 +51,17 @@ def run(client, state, limit, catalog):
         return body
 
     total, rows = shortlist(get(FEED))
+    previous = state.get('_inventory_snapshot', {})
+    comparison = compare(rows, previous, catalog)
     titles = {fold(j['title']) for j in catalog}
     urls = {j['url'] for j in catalog}
     queue = plan(rows, state, time.time())
     for row in queue[:limit]:
         result = inspect_detail(row, get(row['url']).decode('utf-8'))
         state[row['id']] = dict(at=time.time(), digest=row['digest'], result=result)
+    state['_inventory_snapshot'] = {row['id']: {'digest': row['digest']} for row in rows}
     # Do not interpret a missing RSS row as proof of closure.
-    return dict(inventory=total, candidates=len(rows), due=len(queue),
+    return dict(inventory=total, candidates=len(rows), due=len(queue), comparison=comparison,
                 deferred=max(0, len(queue)-limit), inspected=min(limit, len(queue)),
                 observations=[dict(ref=r['ref'], url=r['url'],
                                    sector_review=r.get('sector_review', False),
