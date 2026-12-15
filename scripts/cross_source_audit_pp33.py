@@ -56,15 +56,15 @@ def pair(a, b):
         return None
     # Date/location differences and original requisition IDs are reported for
     # review, never interpreted as an automatic cross-system ID match.
-    return {'public_id': public['id'], 'direct_id': employer['id'],
+    return {'left_id': public['id'], 'right_id': employer['id'],
             'classification': 'exact-url-candidate' if is_cross_public and one_way_exact_url(public, employer) else 'possible',
-            'public_source': public.get('source_id'), 'direct_source': employer.get('source_id'),
-            'employer': public.get('employer'), 'public_title': public.get('title'),
-            'direct_title': employer.get('title'), 'public_city': public.get('city'),
-            'direct_city': employer.get('city'), 'public_published': public.get('published_at'),
-            'direct_published': employer.get('published_at'),
-            'public_external_id': public.get('external_id'), 'direct_posting_id': employer.get('source_posting_id'),
-            'public_status': public.get('status'), 'direct_status': employer.get('status')}
+            'left_source': public.get('source_id'), 'right_source': employer.get('source_id'),
+            'employer': public.get('employer'), 'left_title': public.get('title'),
+            'right_title': employer.get('title'), 'left_city': public.get('city'),
+            'right_city': employer.get('city'), 'left_published': public.get('published_at'),
+            'right_published': employer.get('published_at'),
+            'left_external_id': public.get('external_id'), 'right_posting_id': employer.get('source_posting_id'),
+            'left_status': public.get('status'), 'right_status': employer.get('status')}
 
 
 def audit(jobs):
@@ -80,11 +80,11 @@ def audit(jobs):
                 match = pair(first, second)
                 if match:
                     candidates.append(match)
-    counts = Counter((x['classification'], x['public_status'], x['direct_status']) for x in candidates)
+    counts = Counter((x['classification'], x['left_status'], x['right_status']) for x in candidates)
     return {'catalog_records': len(jobs), 'candidate_pairs': len(candidates),
-            'status_counts': [{'classification': c, 'public_status': p, 'direct_status': d, 'pairs': n}
+            'status_counts': [{'classification': c, 'left_status': p, 'right_status': d, 'pairs': n}
                               for (c,p,d), n in sorted(counts.items())],
-            'pairs': sorted(candidates, key=lambda x:(x['public_id'], x['direct_id']))}
+            'pairs': sorted(candidates, key=lambda x:(x['left_id'], x['right_id']))}
 
 
 def main():
