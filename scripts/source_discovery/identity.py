@@ -87,9 +87,23 @@ def strict_name(name):
     return ' '.join(tokens(name))
 
 
+MORE_LEGAL = frozenset({'oyj', 'aps', 'sro', 'kft', 'zrt', 'doo', 'eood', 'ood', 'asbl', 'vzw', 'sl', 'slu', 'sau', 'sasu', 'eurl', 'publ', 'spzoo', 'ek'})
+DOTTED = re.compile(r'\b(?:[a-z]\.[ ]?){2,}(?:[a-z]\b)?')
+SPZOO = re.compile(r'\bsp\.? ?z\.? ?o\.? ?o\b\.?')
+
+
 @lru_cache(maxsize=200000)
 def loose_name(name):
-    return name_key(name or '')
+    """Registry name key that also reads dotted legal forms: ``S.p.A.``, ``B.V.``, ``Sp. z o.o.``.
+
+    The PP-24 ``name_key`` splits them into single letters, which made one
+    company look like two. Registry ids built with ``name_key`` are untouched.
+    """
+    value = SPZOO.sub(' spzoo ', fold(str(name or '')))
+    value = DOTTED.sub(lambda m: re.sub(r'[. ]', '', m.group(0)) + ' ', value)
+    key = name_key(value)
+    kept = [w for w in key.split('-') if w not in MORE_LEGAL]
+    return '-'.join(kept) or key
 
 
 def branch_base(name, rules):
@@ -123,7 +137,7 @@ class Registry:
         self.by_channel, self.by_host, self.by_domain = defaultdict(set), defaultdict(set), defaultdict(set)
         self.by_name, self.by_prefix = defaultdict(set), defaultdict(set)
         self.company_sources, self.names, self.company_domains = defaultdict(set), defaultdict(set), defaultdict(set)
-        self.excluded_domains = {}
+        self.excluded_domains, self.dossier_exclusions = {}, {}
         for item in self.excluded:
             self.excluded_domains.setdefault(self.rules.registrable(item['host']), item)
         for c in companies:
@@ -163,8 +177,20 @@ class Registry:
             return json.loads(Path(path).read_text()) if Path(path).exists() else default
         local = Path(directory) / 'excluded-hosts.json'
         excluded = read(local if local.exists() else DEFAULT_DIR / 'excluded-hosts.json', {'hosts': []})['hosts']
-        return cls(read(root / 'data/sources.json', []), read(root / 'data/companies.json', []),
-                   read(root / 'data/catalog.json', {}).get('jobs', []), excluded, rules)
+        # The weekly production discovery keeps a longer list: honour the union.
+        from collector.weekly_discovery import EXCLUDED
+        from collector.workday import excluded_hosts
+        listed = {x['host'] for x in excluded}
+        excluded = excluded + [dict(host=h, type='exclusion', reason='production discovery exclusion list')
+                               for h in sorted((EXCLUDED | set(excluded_hosts())) - listed)]
+        registry = cls(read(root / 'data/sources.json', []), read(root / 'data/companies.json', []),
+                       read(root / 'data/catalog.json', {}).get('jobs', []), excluded, rules)
+        for path in registry.rules.data.get('reviewed_dossiers', []):
+            for row in read(root / path, {}).get('audit', []):
+                if row.get('esito') == 'escluso':
+                    for name in {row['datore'], *row.get('denominazioni', [])}:
+                        registry.dossier_exclusions[loose_name(name)] = path
+        return registry
 
     def _company_of(self, source):
         """Registered company with both the name and the domain of an unlinked source."""
@@ -219,6 +245,8 @@ class Registry:
             reason = self.rules.excluded_name(name, countries)
             if reason:
                 return dict(kind='exclusion', reason=reason, basis='group-name')
+            if loose_name(name) in self.dossier_exclusions:
+                return dict(kind='exclusion', reason='reviewed and excluded: ' + self.dossier_exclusions[loose_name(name)], basis='dossier')
         return None
 
     def source_exclusion(self, source_ids):

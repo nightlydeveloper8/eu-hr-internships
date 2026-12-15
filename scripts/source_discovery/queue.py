@@ -106,7 +106,7 @@ def classify(e, registry):
                     or (registry.source_exclusion(match['source_ids']) if match['basis'] not in WEAK else None))
     sources = [registry.sources[s] for s in match['source_ids'] if s in registry.sources]
     active = [s for s in sources if s.get('enabled')]
-    known = {ch for ch, pairs in registry.by_channel.items() if ch in e['channels'] and pairs}
+    known = {ch for ch in e['channels'] if registry.by_channel.get(ch)}
     e['active_source_ids'] = sorted(s['id'] for s in active)
     e['proven_inventory'] = sum(registry.direct_jobs.get(s, 0) for s in match['source_ids']) if match['basis'] not in WEAK else 0
     e['failed_sources'] = [s['id'] for s in sources if not s.get('enabled') and str(s.get('status')) in ('endpoint-review-required', 'reviewed-disabled')]
@@ -212,7 +212,7 @@ def fingerprint(e):
 def review_state(e, review, config, as_of):
     """Closed reviews reopen only for new evidence or a justified seasonal re-examination."""
     if e['blocked']:
-        # Only an explicit, later human review may lift a block; evidence alone never does.
+        # Lifted only by editing the documented exclusions or the source registry, never by evidence or review here.
         return 'blocked', e['blocked']['reason']
     if not review or review['state'] == 'reopened':
         return 'pending', (review or {}).get('reason')
