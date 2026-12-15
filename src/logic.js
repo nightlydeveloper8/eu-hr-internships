@@ -12,8 +12,22 @@ export function corporateListingMetadata(job, source) {
   return {title: job.title, employer: job.employer, city: job.city,
           countries: job.countries || [], publishedAt: job.published_at, url: safeUrl(job.url)};
 }
+// The assessment explains the published value; it never hides a vacancy.
 export function studentEligibilityLabel(job) {
+  const {state, level} = job.student_requirement || {};
+  const stated = state === 'required' || state === 'admitted';
+  if (stated && level === 'vocational_only') return 'Stated for vocational (MBO) students – check with the employer';
+  if (stated && job.student_eligibility === 'confirmed') return {
+    university: 'Open to university students (stated in the posting)',
+    university_and_vocational: 'Open to university and vocational students (stated in the posting)',
+  }[level] || 'Open to enrolled students (stated in the posting, study level not named)';
+  if (state === 'excluded') return 'Posting may not admit enrolled students – check with the employer';
+  if (state === 'conflicting') return 'Student requirements conflict in the posting – check with the employer';
+  if (state === 'preferred') return 'Student enrolment preferred, not stated as required – check with the employer';
   return job.student_eligibility === 'not_stated' ? 'Student eligibility not stated – check with the employer' : '';
+}
+export function studentEnrolmentEvidence(job) {
+  return job.student_requirement?.evidence || job.enrollment || '';
 }
 export function languageInfo(job) {
   const explicit = (job.workplace_languages || []).filter(l => l.confidence === 'confirmed' && ['required','required-or-working','working','alternative'].includes(l.requirement));

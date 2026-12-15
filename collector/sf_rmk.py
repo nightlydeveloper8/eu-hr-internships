@@ -300,7 +300,7 @@ def job_record(record, source, client):
     cta=any(urlsplit(urljoin(final,href)).hostname==urlsplit(final).hostname and
             re.fullmatch(r'/(?:talentcommunity/apply|applybutton)/'+final_id+r'/?',
                          urlsplit(urljoin(final,href)).path) for href,_,_ in doc.links)
-    return dict(record,**{key:result[key] for key in ('title','text','city','countries','location','employment')},
+    return dict(record,**{key:result[key] for key in ('title','text','city','countries','location','employment','education_levels') if key in result},
                 external_id=final_id,posting_identifier=final_id,url=canonical_url(final),apply_url=canonical_url(final),
                 published_at=post['datePosted'],valid_through=post['validThrough'],needs_page=False,
                 sf_rmk_listing=bool(cta and canonicals))

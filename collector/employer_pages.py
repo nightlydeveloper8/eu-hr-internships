@@ -12,6 +12,7 @@ import re
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
 from .classify import canonical_url, plain, country_codes
+from .eligibility import education_fields
 
 UNDISCLOSED_AGENCY_CLIENT = re.compile(
     r"\b(?:azienda cliente|cliente)(?:\s*[:–-]\s*|\s+)(?:non indicat[oa]|non dichiarat[oa]|riservat[oa])\b",
@@ -330,6 +331,7 @@ def page_record(record,source,client,clock=None,defer_expiry=False):
                                 if isinstance(value,str) and value.strip())
         elif not isinstance(employment,str):employment=''
         result.update(title=plain(data.get('title')),text=plain(data.get('description')),location='; '.join(cities+countries),city='; '.join(cities) or None,country=countries[0] if len(set(countries))==1 else None,published_at=published_at,employment=employment,work_mode='remote' if data.get('jobLocationType')=='TELECOMMUTE' else None)
+        if levels:=education_fields(data):result['education_levels']=levels
     else:raise ValueError('No supported JobPosting structured data; no page-text guessing')
     if data and data.get('inLanguage'):
         result['language']=data['inLanguage']

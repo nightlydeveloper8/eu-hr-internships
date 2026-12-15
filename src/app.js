@@ -1,4 +1,4 @@
-import { corporateListingMetadata, agencyClientLabel, studentEligibilityLabel, adLanguageLabel, adLanguageName, languageCardSummary, START_WINDOW, LONG_ENOUGH, STUDENT_PLACEMENT, durationCompatibility, showDurationFilter, readFilterParams, publishedStart, applicationDeadline, evidenceSummary, matches, rankJobs, stale, safeUrl, languageInfo, verifiedJob, verificationMessage, applicationConfirmed, publicEmploymentListing, evidenceLevel, opportunityCounts, unverifiedFallback, shareableFilterParams, countryCounts, countryLanguageCounts, catalogueAdLanguages, languageBreakdown, PERMIT_NOTES } from './logic.js';
+import { corporateListingMetadata, agencyClientLabel, studentEligibilityLabel, studentEnrolmentEvidence, adLanguageLabel, adLanguageName, languageCardSummary, START_WINDOW, LONG_ENOUGH, STUDENT_PLACEMENT, durationCompatibility, showDurationFilter, readFilterParams, publishedStart, applicationDeadline, evidenceSummary, matches, rankJobs, stale, safeUrl, languageInfo, verifiedJob, verificationMessage, applicationConfirmed, publicEmploymentListing, evidenceLevel, opportunityCounts, unverifiedFallback, shareableFilterParams, countryCounts, countryLanguageCounts, catalogueAdLanguages, languageBreakdown, PERMIT_NOTES } from './logic.js';
 import { drawMap, describeCountry, describeLanguages, countryFacts } from './map.js';
 
 const $ = id => document.getElementById(id);
@@ -147,7 +147,7 @@ function card(job) {
   for (const lang of langs) row(catalog.languages[lang.code],`“${lang.evidence}” · ${requirementLabel(lang.requirement)}`,'evidence');
   for (const excerpt of info.unnamed_language_evidence || []) row('Other language requirements', `“${excerpt}”`, 'evidence');
   if (!langs.length) row('Workplace language','No explicit statement extracted. Check the original posting.');
-  row('Student enrolment',job.enrollment || 'Unspecified. Check the employer’s requirements.');
+  row('Student enrolment',studentEnrolmentEvidence(job) || 'Unspecified. Check the employer’s requirements.');
   row('Source',`${job.source_name} · ${job.source_type}`);
   row('Last seen on board',date(job.last_seen_at));
   row('Last verification attempt',date(job.verification?.checked_at));
