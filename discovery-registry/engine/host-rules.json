@@ -1,0 +1,330 @@
+{
+ "version": 1,
+ "note": "Lists are partial and only change how a host is interpreted. They never grant access. Exclusions live in ../excluded-hosts.json.",
+ "shared_ats": [
+  "myworkdayjobs.com",
+  "myworkdaysite.com",
+  "greenhouse.io",
+  "lever.co",
+  "teamtailor.com",
+  "successfactors.com",
+  "successfactors.eu",
+  "sapsf.eu",
+  "sapsf.com",
+  "jobs2web.com",
+  "recruitee.com",
+  "personio.de",
+  "personio.com",
+  "softgarden.io",
+  "softgarden.de",
+  "smartrecruiters.com",
+  "ashbyhq.com",
+  "workable.com",
+  "join.com",
+  "oraclecloud.com",
+  "taleo.net",
+  "avature.net",
+  "csod.com",
+  "icims.com",
+  "phenompeople.com",
+  "varbi.com",
+  "reachmee.com",
+  "homerun.co",
+  "traffit.com",
+  "talent-soft.com",
+  "umantis.com",
+  "rexx-systems.com",
+  "concludis.de",
+  "bamboohr.com",
+  "jobvite.com",
+  "breezy.hr",
+  "pinpointhq.com",
+  "onlyfy.jobs",
+  "prescreenapp.io",
+  "mytalentplug.com",
+  "erecruiter.pl",
+  "hr-manager.net"
+ ],
+ "intermediaries": [
+  "indeed.com",
+  "linkedin.com",
+  "glassdoor.com",
+  "glassdoor.de",
+  "europa.eu",
+  "jooble.org",
+  "stepstone.de",
+  "stepstone.be",
+  "monster.de",
+  "monster.com",
+  "xing.com",
+  "jobs.ch",
+  "jobup.ch",
+  "arbeitsagentur.de",
+  "make-it-in-germany.com",
+  "vdab.be",
+  "leforem.be",
+  "actiris.brussels",
+  "francetravail.fr",
+  "werk.nl",
+  "nationalevacaturebank.nl",
+  "jobteaser.com",
+  "talent.com",
+  "adzuna.com",
+  "infojobs.net",
+  "pracuj.pl",
+  "praca.gov.pl"
+ ],
+ "generic": [
+  "facebook.com",
+  "instagram.com",
+  "youtube.com",
+  "google.com",
+  "goo.gl",
+  "bit.ly",
+  "linktr.ee",
+  "gmail.com",
+  "outlook.com",
+  "gmx.de",
+  "web.de",
+  "t-online.de",
+  "example.com",
+  "example.org"
+ ],
+ "multi_tenant": [
+  "wixsite.com",
+  "jimdo.com",
+  "jimdofree.com",
+  "jimdosite.com",
+  "wordpress.com",
+  "github.io",
+  "business.site",
+  "webnode.com",
+  "weebly.com",
+  "squarespace.com",
+  "blogspot.com",
+  "site123.me",
+  "webflow.io",
+  "notion.site",
+  "chayns.site"
+ ],
+ "university_labels": [
+  "uni",
+  "university",
+  "universiteit",
+  "universitaet",
+  "hochschule",
+  "unibo",
+  "unimi",
+  "fh",
+  "tu",
+  "hs"
+ ],
+ "second_level_labels": [
+  "co",
+  "com",
+  "org",
+  "net",
+  "gov",
+  "gob",
+  "gouv",
+  "ac",
+  "edu",
+  "asso",
+  "or",
+  "go",
+  "nom"
+ ],
+ "agency_name_terms": [
+  "personalberatung",
+  "personalmanagement",
+  "personaldienstleistung",
+  "personaldienstleistungen",
+  "zeitarbeit",
+  "agenzia per il lavoro",
+  "interim",
+  "uitzendbureau",
+  "travail temporaire",
+  "staffing",
+  "recruitment agency",
+  "gi group",
+  "randstad",
+  "manpower",
+  "ferchau",
+  "openjobmetis",
+  "synergie",
+  "ok job"
+ ],
+ "branch_terms": [
+  "niederlassung",
+  "zweigniederlassung",
+  "filiale",
+  "hauptverwaltung",
+  "haupverwaltung",
+  "geschaftsstelle",
+  "agence",
+  "succursale",
+  "vestiging",
+  "sede",
+  "standort"
+ ],
+ "blocked_platforms": {
+  "smartrecruiters": "AGENTS.md section 4: robots.txt disallows",
+  "ashby": "AGENTS.md section 4: robots.txt 401",
+  "workday-wd3": "AGENTS.md section 4: wd3 cluster on hold (HTTP 429)"
+ },
+ "excluded_names": [
+  {
+   "name": "hays",
+   "countries": null,
+   "reason": "Hays/Tessero group sites prohibit scraping (3 December 2026)"
+  },
+  {
+   "name": "tessero",
+   "countries": null,
+   "reason": "Hays/Tessero group sites prohibit scraping (3 December 2026)"
+  },
+  {
+   "name": "adecco",
+   "countries": null,
+   "reason": "adecco.com whole domain excluded (2 December 2026)"
+  },
+  {
+   "name": "manpower",
+   "countries": [
+    "BE",
+    "IT",
+    "PL",
+    "RO"
+   ],
+   "reason": "manpower.be, .it, .ro excluded; manpower.pl terms (docs/agenzie-est-2026-12.md)"
+  },
+  {
+   "name": "start people",
+   "countries": [
+    "BE"
+   ],
+   "reason": "startpeople.be excluded"
+  },
+  {
+   "name": "michael page",
+   "countries": [
+    "PL",
+    "PT"
+   ],
+   "reason": "michaelpage.pl and michaelpage.pt excluded"
+  },
+  {
+   "name": "synergie",
+   "countries": [
+    "BE"
+   ],
+   "reason": "synergiejobs.be excluded"
+  },
+  {
+   "name": "randstad",
+   "countries": [
+    "CZ",
+    "ES"
+   ],
+   "reason": "randstad.cz and randstad.es excluded"
+  },
+  {
+   "name": "morgan mckinley",
+   "countries": null,
+   "reason": "morganmckinley.com excluded"
+  },
+  {
+   "name": "kering",
+   "countries": null,
+   "reason": "Kering terms"
+  },
+  {
+   "name": "ryanair",
+   "countries": null,
+   "reason": "Ryanair terms"
+  },
+  {
+   "name": "hubspot",
+   "countries": null,
+   "reason": "HubSpot terms"
+  },
+  {
+   "name": "novartis",
+   "countries": null,
+   "reason": "Novartis terms"
+  },
+  {
+   "name": "fresenius medical care",
+   "countries": null,
+   "reason": "Fresenius Medical Care terms"
+  },
+  {
+   "name": "british american tobacco",
+   "countries": null,
+   "reason": "BAT terms"
+  },
+  {
+   "name": "l oreal",
+   "countries": null,
+   "reason": "maintainer request, 3 December 2026"
+  },
+  {
+   "name": "loreal",
+   "countries": null,
+   "reason": "maintainer request, 3 December 2026"
+  },
+  {
+   "name": "abn amro",
+   "countries": null,
+   "reason": "werkenbijabnamro.nl terms"
+  },
+  {
+   "name": "richemont",
+   "countries": null,
+   "reason": "hold: vacancy detail HTTP 403"
+  },
+  {
+   "name": "grafton",
+   "countries": null,
+   "reason": "Grafton terms (production discovery exclusion list)"
+  },
+  {
+   "name": "vestas",
+   "countries": null,
+   "reason": "Vestas terms (production discovery exclusion list)"
+  },
+  {
+   "name": "umicore",
+   "countries": null,
+   "reason": "Umicore terms (production discovery exclusion list)"
+  },
+  {
+   "name": "wartsila",
+   "countries": null,
+   "reason": "Wartsila terms (production discovery exclusion list)"
+  },
+  {
+   "name": "carlsberg",
+   "countries": null,
+   "reason": "Carlsberg terms (production discovery exclusion list)"
+  },
+  {
+   "name": "neste",
+   "countries": null,
+   "reason": "Neste terms (production discovery exclusion list)"
+  },
+  {
+   "name": "barry callebaut",
+   "countries": null,
+   "reason": "Barry Callebaut terms (production discovery exclusion list)"
+  },
+  {
+   "name": "essilorluxottica",
+   "countries": null,
+   "reason": "EssilorLuxottica exclusion (production discovery exclusion list)"
+  }
+ ],
+ "reviewed_dossiers": [
+  "docs/staging/proven-hr-hirers-activation-20261207.json"
+ ]
+}
