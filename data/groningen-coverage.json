@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T01:38:25.524640+00:00",
+  "generated_at": "2026-12-15T20:13:17.249291+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,14 +21,12 @@
     "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
-      "collected": 1,
-      "partial": 3,
+      "partial": 4,
       "discovery-incomplete": 3
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "collected": 1,
-      "partial": 3,
+      "partial": 4,
       "discovery-incomplete": 2
     },
     "verified_hr_internships": 0,
@@ -67,8 +65,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "collected": 1,
-        "partial": 2,
+        "partial": 3,
         "discovery-incomplete": 1
       },
       "company_ids": [
@@ -415,12 +412,17 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "collected",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-15T01:35:22.352931+00:00",
+      "last_attempt_at": "2026-12-15T20:09:26.325739+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-hanos",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "ikea-ingka-group",
@@ -454,13 +456,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-15T01:35:25.104356+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-15T20:09:21.689537+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-ikea-ingka-group",
-          "message": "[{'url': 'https://jobs.ikea.com/en/job/groningen/hr-stagiair-e-rcmp-ikea/24107/102759645920', 'error': 'Vacancy verification: robots.txt disallows https://ikea.avature.net/nl_NL/External/JobDetail?jobId=375629&source=Talent+Brew+Career+Page'}, {'url': 'https://jobs.ikea.com/en/job/groningen/teamleader-sales-keukenverkoop/24107/99171135488', 'error': 'No supported JobPosting structured data; no page-text guessing'}, {'url': 'https://jobs.ikea.com/en/job/groningen/traineeship/24107/97141074352', 'error': 'No supported JobPosting structured data; no page-text guessing'}]"
+          "message": "[{'url': 'https://jobs.ikea.com/en/job/groningen/teamleader-sales-keukenverkoop/24107/99171135488', 'error': 'No supported JobPosting structured data; no page-text guessing'}, {'url': 'https://jobs.ikea.com/en/job/groningen/traineeship/24107/97141074352', 'error': 'No supported JobPosting structured data; no page-text guessing'}]"
         }
       ]
     },
@@ -496,8 +498,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-15T01:35:19.621378+00:00",
-      "public_job_records": 16,
+      "last_attempt_at": "2026-12-15T20:09:36.507071+00:00",
+      "public_job_records": 15,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -621,7 +623,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-15T01:35:19.208976+00:00",
+      "last_attempt_at": "2026-12-15T20:09:09.912503+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -972,7 +974,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-15T01:35:19.779319+00:00",
+      "last_attempt_at": "2026-12-15T20:09:22.710488+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1044,7 +1046,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-15T01:35:36.659377+00:00",
+      "last_attempt_at": "2026-12-15T20:09:28.116998+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1419,7 +1421,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-15T01:35:31.099515+00:00",
+      "last_attempt_at": "2026-12-15T20:09:04.940711+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
