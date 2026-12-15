@@ -21,7 +21,7 @@ from scripts import discovery_registry as dr
 from scripts.source_discovery import handoff, observe, report, vault
 from scripts.source_discovery.__main__ import main
 from scripts.source_discovery.backtest import History, rankings
-from scripts.source_discovery.identity import Registry, Rules, loose_name, strict_name
+from scripts.source_discovery.identity import Registry, Rules, alias_review, loose_name, strict_name
 from scripts.source_discovery.queue import build, evidence_snapshot, load_config
 from scripts.source_discovery.store import Store, private_path
 from scripts.source_discovery.stress import corrupt, rows
@@ -113,6 +113,12 @@ class Tap(unittest.TestCase):
         self.assertTrue(sink.observations())
         self.assertIs(public_sources.collect_public, collect_public)
 
+    def test_repeated_rows_are_classified_once_per_cycle(self):
+        sink = Sink('c', DAY, 0)
+        for _ in range(3):
+            sink.see(observe.eures, Observation.RAW, 'search', None)
+        self.assertEqual((len(sink.rows), sink.stats['repeated_rows']), (1, 2))
+
     def test_jobtech_unchanged(self):
         class Client:
             def __init__(self):
@@ -179,6 +185,17 @@ class Identity(unittest.TestCase):
             self.assertEqual(loose_name(a), loose_name(b))
         self.assertNotEqual(strict_name('Foo GmbH'), strict_name('Foo AG'))
         self.assertEqual(dr.name_key('GI GROUP S.P.A.'), 'gi-group-s-p-a')  # PP-24 ids are not rewritten
+
+    def test_alias_candidates_are_sorted_not_merged(self):
+        pp24 = dr.empty_registry()
+        for key, name in (('a', 'Delta'), ('b', 'Delta s.r.o.'), ('c', 'Delta Kitchens')):
+            pp24['companies']['company:' + key] = dict(name=name, aliases=[name])
+        for i, pair in enumerate((('a', 'b'), ('a', 'c'))):
+            pp24['review_queue'][str(i)] = dict(reason='alias-candidate', entities=['company:' + x for x in pair])
+        before = copy.deepcopy(pp24)
+        result = alias_review(pp24, self.reg)['pairs']
+        self.assertEqual({k: len(v) for k, v in result.items()}, {'legal-form-only': 1, 'text-only': 1})
+        self.assertEqual(pp24, before)
 
     def test_shared_platforms_are_not_collapsed(self):
         rules = Rules.load()

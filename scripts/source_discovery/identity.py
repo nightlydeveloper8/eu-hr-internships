@@ -324,3 +324,30 @@ class Registry:
             if base:
                 found |= self.by_name.get(base, set())
         return found if len(found) <= 10 else set()
+
+
+def alias_review(pp24, registry):
+    """Sort the alias candidates of a PP-24 registry by independent evidence. Nothing is merged."""
+    domains = defaultdict(set)
+    for item in pp24['inventories'].values():
+        host = host_of(clean_site(item['url']))
+        for cid in item.get('company_ids', []) if host else ():
+            domains[cid].add(registry.rules.registrable(host))
+
+    def facts(key):
+        name = (pp24['companies'].get(key) or {}).get('name') or key.partition(':')[2].replace('-', ' ')
+        found = set(domains.get(key, ()))
+        for cid in registry.by_name.get(loose_name(name), ()):
+            found |= registry.company_domains.get(cid, set())
+        return loose_name(name), found
+    out = defaultdict(list)
+    for item in pp24['review_queue'].values():
+        if item['reason'] != 'alias-candidate':
+            continue
+        (a, x), (b, y) = (facts(k) for k in item['entities'])
+        labels = {d.split('.')[0] for d in x} & {d.split('.')[0] for d in y}
+        kind = ('legal-form-only' if a == b else 'shared-domain' if x & y else 'national-domains' if labels
+                else 'different-domains' if x and y else 'text-only')
+        out[kind].append(item['entities'])
+    case_only = sum(len(c.get('aliases', [])) > 1 and len({fold(n) for n in c['aliases']}) == 1 for c in pp24['companies'].values())
+    return dict(pairs=dict(out), companies_with_spelling_variants_only=case_only)

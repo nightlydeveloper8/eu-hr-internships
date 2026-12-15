@@ -24,11 +24,17 @@ class Sink:
 
     def __init__(self, cycle, observed_on, min_level=1):
         self.cycle, self.observed_on, self.min_level = cycle, observed_on, min_level
-        self.rows, self.stats = {}, Counter()
+        self.rows, self.stats, self.ids = {}, Counter(), set()
 
     def see(self, extractor, payload, stage, source):
         self.stats['payload_rows'] += 1
         try:
+            # Overlapping queries return the same row many times: classify it once per cycle.
+            key = (getattr(extractor, '__name__', ''), stage, str(payload['id'])) if payload.get('id') else None
+            if key and key in self.ids:
+                self.stats['repeated_rows'] += 1
+                return
+            self.ids.add(key)
             obs = extractor(payload, stage=stage, cycle=self.cycle, observed_on=self.observed_on, source=source)
         except Exception:
             self.stats['unreadable_rows'] += 1

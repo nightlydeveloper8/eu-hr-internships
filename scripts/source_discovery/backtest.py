@@ -129,12 +129,17 @@ def evaluate(pool, label, gain=None):
     return out
 
 
-def temporal(history, cutoff):
+def temporal(history, cutoff, mirrors=False):
+    """Upper bound by default: any new title counts. With ``mirrors`` a title containing, or contained
+    in, an earlier one of the same employer is treated as the same vacancy: a lower bound."""
     last = max(history.days)
     queue = history.queue(cutoff)
     pool = [e for e in enrich(queue, history.store(cutoff)) if e['level'] >= 3 and e['class'] not in NO_SOURCE]
     known_ids = {j['id'] for d in history.days if d <= cutoff for j in history.jobs(d)}
-    old_fp = {(loose_name(j['employer']), title_key(j['title'])) for d in history.days if d <= cutoff for j in history.jobs(d)}
+    old = defaultdict(set)
+    for d in history.days:
+        for j in history.jobs(d) if d <= cutoff else ():
+            old[loose_name(j['employer'])].add(frozenset(title_key(j['title']).split()))
     later, reposts, own, seen = defaultdict(set), Counter(), defaultdict(set), set()
     for d in sorted(history.days):
         if d <= cutoff:
@@ -143,7 +148,9 @@ def temporal(history, cutoff):
             if j['id'] in known_ids or j.get('internship_type') != 'internship':
                 continue
             key = loose_name(j['employer'])
-            if (key, title_key(j['title'])) in old_fp:
+            words = frozenset(title_key(j['title']).split())
+            # A repost or the employer's own copy of a known advertisement is not a new vacancy.
+            if any(words == known or (mirrors and (words <= known or known <= words)) for known in old.get(key, ())):
                 reposts[key] += j['id'] not in seen
                 seen.add(j['id'])
                 continue
@@ -156,7 +163,7 @@ def temporal(history, cutoff):
     final = history.registry(last)
     activated = [e for e in pool if any(final.sources[s].get('enabled') for s in final.resolve(e['names'], [], [])['source_ids'])]
     result.update(cutoff=cutoff, last_day=last, horizon_days=(len([d for d in history.days if d > cutoff])),
-                  same_title_reposts_excluded=sum(reposts[loose_name(n)] for e in pool for n in e['names']),
+                  reposts_excluded=sum(reposts[loose_name(n)] for e in pool for n in e['names']),
                   later_vacancies_from_an_own_source=sum(len(own[loose_name(n)]) for e in pool for n in e['names']),
                   source_activated_after_cutoff=len(activated), classes=dict(Counter(e['class'] for e in pool)))
     return result
@@ -244,7 +251,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     history = History(args.ref)
     result = dict(ref=git('rev-parse', args.ref).decode().strip(), supply=supply(history),
-                  temporal=[temporal(history, c) for c in args.cutoffs.split(',')], labelled=labelled(history))
+                  temporal=[dict(temporal(history, c), positives_lower_bound=temporal(history, c, True)['positives']) for c in args.cutoffs.split(',')], labelled=labelled(history))
     text = json.dumps(result, indent=1, sort_keys=True, ensure_ascii=False)
     if args.output:
         Path(args.output).write_text(text + '\n')

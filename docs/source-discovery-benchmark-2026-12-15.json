@@ -1,0 +1,510 @@
+{
+ "note": "Aggregates only. real = project history; synthetic = invented data, performance only.",
+ "real": {
+  "labelled": {
+   "admitted": {
+    "k": {
+     "10": {
+      "A random": {
+       "high": 0.3,
+       "low": 0.0,
+       "mean": 0.126
+      },
+      "B frequency": {
+       "precision": 0.1,
+       "productive": 1
+      },
+      "C university HR evidence": {
+       "precision": 0.2,
+       "productive": 2
+      },
+      "D proposed": {
+       "precision": 0.1,
+       "productive": 1
+      }
+     },
+     "25": {
+      "A random": {
+       "high": 0.24,
+       "low": 0.04,
+       "mean": 0.126
+      },
+      "B frequency": {
+       "precision": 0.2,
+       "productive": 5
+      },
+      "C university HR evidence": {
+       "precision": 0.12,
+       "productive": 3
+      },
+      "D proposed": {
+       "precision": 0.12,
+       "productive": 3
+      }
+     },
+     "50": {
+      "A random": {
+       "high": 0.18,
+       "low": 0.06,
+       "mean": 0.126
+      },
+      "B frequency": {
+       "precision": 0.14,
+       "productive": 7
+      },
+      "C university HR evidence": {
+       "precision": 0.1,
+       "productive": 5
+      },
+      "D proposed": {
+       "precision": 0.14,
+       "productive": 7
+      }
+     }
+    },
+    "pool": 95,
+    "positives": 12
+   },
+   "cost": {
+    "bytes": 54341351,
+    "get": 497,
+    "get_per_prepared_source": 38.2,
+    "get_per_reviewed_employer": 4.83,
+    "http_seconds": 232.1
+   },
+   "cutoff": "2026-12-06",
+   "direct_now": 2,
+   "excluded_in_top": {
+    "B frequency": {
+     "10": 3,
+     "25": 3,
+     "50": 6
+    },
+    "C university HR evidence": {
+     "10": 2,
+     "25": 4,
+     "50": 6
+    },
+    "D proposed": {
+     "10": 3,
+     "25": 4,
+     "50": 7
+    }
+   },
+   "first_seen_after_activation_day": 0,
+   "not_visible_at_cutoff": 8,
+   "open_in_both_channels_today": 4,
+   "open_now": 6,
+   "outcomes": {
+    "ammesso_hold": 12,
+    "escluso": 12,
+    "incerto": 69,
+    "rinviato_integrita_id": 2
+   },
+   "prepared_sources": 13,
+   "produced_hr": {
+    "k": {
+     "10": {
+      "A random": {
+       "high": 0.2,
+       "low": 0.0,
+       "mean": 0.074
+      },
+      "B frequency": {
+       "later_vacancies": 0,
+       "precision": 0.0,
+       "productive": 0
+      },
+      "C university HR evidence": {
+       "later_vacancies": 2,
+       "precision": 0.1,
+       "productive": 1
+      },
+      "D proposed": {
+       "later_vacancies": 0,
+       "precision": 0.0,
+       "productive": 0
+      }
+     },
+     "25": {
+      "A random": {
+       "high": 0.16,
+       "low": 0.0,
+       "mean": 0.074
+      },
+      "B frequency": {
+       "later_vacancies": 4,
+       "precision": 0.12,
+       "productive": 3
+      },
+      "C university HR evidence": {
+       "later_vacancies": 2,
+       "precision": 0.04,
+       "productive": 1
+      },
+      "D proposed": {
+       "later_vacancies": 3,
+       "precision": 0.08,
+       "productive": 2
+      }
+     },
+     "50": {
+      "A random": {
+       "high": 0.12,
+       "low": 0.02,
+       "mean": 0.074
+      },
+      "B frequency": {
+       "later_vacancies": 6,
+       "precision": 0.1,
+       "productive": 5
+      },
+      "C university HR evidence": {
+       "later_vacancies": 3,
+       "precision": 0.04,
+       "productive": 2
+      },
+      "D proposed": {
+       "later_vacancies": 4,
+       "precision": 0.06,
+       "productive": 3
+      }
+     }
+    },
+    "pool": 95,
+    "positives": 7
+   },
+   "reviewed": 103,
+   "same_vacancy_seen_in_feed": 9,
+   "sources_with_hr_vacancy": 8,
+   "vacancies": 9
+  },
+  "ref": "38a324f7edfa4201dcc00b9bce0d12ae2ee0a0fe",
+  "supply": {
+   "feed_records": 661,
+   "feed_records_without_employer": 404,
+   "first_day": "2026-11-18",
+   "named_employers": 136,
+   "new_by_iso_week": {
+    "47": 13,
+    "48": 10,
+    "49": 9,
+    "50": 19
+   },
+   "single_vacancy_employers": 110,
+   "visible_first_day": 85
+  },
+  "temporal": [
+   {
+    "classes": {
+     "candidate-to-review": 3,
+     "new-company": 75
+    },
+    "cutoff": "2026-11-20",
+    "horizon_days": 25,
+    "k": {
+     "10": {
+      "A random": {
+       "high": 0.3,
+       "low": 0.0,
+       "mean": 0.103
+      },
+      "B frequency": {
+       "later_vacancies": 0,
+       "precision": 0.0,
+       "productive": 0
+      },
+      "C university HR evidence": {
+       "later_vacancies": 2,
+       "precision": 0.1,
+       "productive": 1
+      },
+      "D proposed": {
+       "later_vacancies": 0,
+       "precision": 0.0,
+       "productive": 0
+      }
+     },
+     "25": {
+      "A random": {
+       "high": 0.2,
+       "low": 0.0,
+       "mean": 0.103
+      },
+      "B frequency": {
+       "later_vacancies": 1,
+       "precision": 0.04,
+       "productive": 1
+      },
+      "C university HR evidence": {
+       "later_vacancies": 4,
+       "precision": 0.12,
+       "productive": 3
+      },
+      "D proposed": {
+       "later_vacancies": 1,
+       "precision": 0.04,
+       "productive": 1
+      }
+     },
+     "50": {
+      "A random": {
+       "high": 0.16,
+       "low": 0.06,
+       "mean": 0.103
+      },
+      "B frequency": {
+       "later_vacancies": 5,
+       "precision": 0.1,
+       "productive": 5
+      },
+      "C university HR evidence": {
+       "later_vacancies": 6,
+       "precision": 0.1,
+       "productive": 5
+      },
+      "D proposed": {
+       "later_vacancies": 5,
+       "precision": 0.08,
+       "productive": 4
+      }
+     }
+    },
+    "last_day": "2026-12-15",
+    "later_vacancies_from_an_own_source": 6,
+    "pool": 78,
+    "positives": 8,
+    "positives_lower_bound": 1,
+    "reposts_excluded": 20,
+    "source_activated_after_cutoff": 13
+   },
+   {
+    "classes": {
+     "candidate-to-review": 5,
+     "disabled-source-to-reassess": 2,
+     "new-company": 78
+    },
+    "cutoff": "2026-11-27",
+    "horizon_days": 18,
+    "k": {
+     "10": {
+      "A random": {
+       "high": 0.2,
+       "low": 0.0,
+       "mean": 0.071
+      },
+      "B frequency": {
+       "later_vacancies": 0,
+       "precision": 0.0,
+       "productive": 0
+      },
+      "C university HR evidence": {
+       "later_vacancies": 2,
+       "precision": 0.1,
+       "productive": 1
+      },
+      "D proposed": {
+       "later_vacancies": 0,
+       "precision": 0.0,
+       "productive": 0
+      }
+     },
+     "25": {
+      "A random": {
+       "high": 0.16,
+       "low": 0.0,
+       "mean": 0.071
+      },
+      "B frequency": {
+       "later_vacancies": 4,
+       "precision": 0.12,
+       "productive": 3
+      },
+      "C university HR evidence": {
+       "later_vacancies": 4,
+       "precision": 0.12,
+       "productive": 3
+      },
+      "D proposed": {
+       "later_vacancies": 2,
+       "precision": 0.04,
+       "productive": 1
+      }
+     },
+     "50": {
+      "A random": {
+       "high": 0.12,
+       "low": 0.02,
+       "mean": 0.071
+      },
+      "B frequency": {
+       "later_vacancies": 5,
+       "precision": 0.08,
+       "productive": 4
+      },
+      "C university HR evidence": {
+       "later_vacancies": 5,
+       "precision": 0.08,
+       "productive": 4
+      },
+      "D proposed": {
+       "later_vacancies": 3,
+       "precision": 0.04,
+       "productive": 2
+      }
+     }
+    },
+    "last_day": "2026-12-15",
+    "later_vacancies_from_an_own_source": 5,
+    "pool": 85,
+    "positives": 6,
+    "positives_lower_bound": 0,
+    "reposts_excluded": 15,
+    "source_activated_after_cutoff": 12
+   },
+   {
+    "classes": {
+     "candidate-to-review": 8,
+     "disabled-source-to-reassess": 3,
+     "new-company": 86
+    },
+    "cutoff": "2026-12-04",
+    "horizon_days": 11,
+    "k": {
+     "10": {
+      "A random": {
+       "high": 0.2,
+       "low": 0.0,
+       "mean": 0.052
+      },
+      "B frequency": {
+       "later_vacancies": 2,
+       "precision": 0.1,
+       "productive": 1
+      },
+      "C university HR evidence": {
+       "later_vacancies": 2,
+       "precision": 0.1,
+       "productive": 1
+      },
+      "D proposed": {
+       "later_vacancies": 2,
+       "precision": 0.1,
+       "productive": 1
+      }
+     },
+     "25": {
+      "A random": {
+       "high": 0.12,
+       "low": 0.0,
+       "mean": 0.052
+      },
+      "B frequency": {
+       "later_vacancies": 4,
+       "precision": 0.12,
+       "productive": 3
+      },
+      "C university HR evidence": {
+       "later_vacancies": 3,
+       "precision": 0.08,
+       "productive": 2
+      },
+      "D proposed": {
+       "later_vacancies": 2,
+       "precision": 0.04,
+       "productive": 1
+      }
+     },
+     "50": {
+      "A random": {
+       "high": 0.1,
+       "low": 0.02,
+       "mean": 0.052
+      },
+      "B frequency": {
+       "later_vacancies": 6,
+       "precision": 0.1,
+       "productive": 5
+      },
+      "C university HR evidence": {
+       "later_vacancies": 4,
+       "precision": 0.06,
+       "productive": 3
+      },
+      "D proposed": {
+       "later_vacancies": 3,
+       "precision": 0.04,
+       "productive": 2
+      }
+     }
+    },
+    "last_day": "2026-12-15",
+    "later_vacancies_from_an_own_source": 5,
+    "pool": 97,
+    "positives": 5,
+    "positives_lower_bound": 0,
+    "reposts_excluded": 10,
+    "source_activated_after_cutoff": 12
+   }
+  ]
+ },
+ "synthetic": [
+  {
+   "corrupt_rows_rejected": 50,
+   "entities": 357,
+   "import_seconds": 0.048,
+   "next_cycle_5_percent_seconds": 0.004,
+   "next_cycle_new_vacancies": 0,
+   "observations": 1000,
+   "peak_rss_mb": 74.3,
+   "queue_seconds": 0.064,
+   "queued": 54,
+   "reimport_changes": 0,
+   "reimport_full_dedup_seconds": 0.046,
+   "reimport_same_file_seconds": 0.0,
+   "reimport_same_file_skipped": true,
+   "reimport_state_identical": true,
+   "shuffled_duplicated_corrupt_state_identical": true,
+   "state_bytes": 442368,
+   "state_bytes_after_reimport": 442368
+  },
+  {
+   "corrupt_rows_rejected": 500,
+   "entities": 3585,
+   "import_seconds": 0.483,
+   "next_cycle_5_percent_seconds": 0.027,
+   "next_cycle_new_vacancies": 0,
+   "observations": 10000,
+   "peak_rss_mb": 111.1,
+   "queue_seconds": 0.727,
+   "queued": 567,
+   "reimport_changes": 0,
+   "reimport_full_dedup_seconds": 0.451,
+   "reimport_same_file_seconds": 0.004,
+   "reimport_same_file_skipped": true,
+   "reimport_state_identical": true,
+   "shuffled_duplicated_corrupt_state_identical": true,
+   "state_bytes": 4030464,
+   "state_bytes_after_reimport": 4030464
+  },
+  {
+   "corrupt_rows_rejected": 5000,
+   "entities": 35569,
+   "import_seconds": 4.866,
+   "next_cycle_5_percent_seconds": 0.26,
+   "next_cycle_new_vacancies": 0,
+   "observations": 100000,
+   "peak_rss_mb": 581.2,
+   "queue_seconds": 8.633,
+   "queued": 5758,
+   "reimport_changes": 0,
+   "reimport_full_dedup_seconds": 4.564,
+   "reimport_same_file_seconds": 0.034,
+   "reimport_same_file_skipped": true,
+   "reimport_state_identical": true,
+   "shuffled_duplicated_corrupt_state_identical": true,
+   "state_bytes": 40747008,
+   "state_bytes_after_reimport": 40747008
+  }
+ ]
+}

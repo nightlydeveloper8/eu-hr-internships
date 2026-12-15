@@ -11,7 +11,7 @@ from pathlib import Path
 from scripts.discovery_registry import ROOT
 
 from . import handoff, observe, report, vault
-from .identity import Registry, strict_name
+from .identity import Registry, alias_review, strict_name
 from .queue import build, evidence_snapshot, load_config
 from .store import REVIEW_STATES, Store, private_path, write_batch
 from .tap import Sink, installed
@@ -127,6 +127,9 @@ def main(argv=None):
     p = sub.add_parser('import-dossier', help='record earlier manual outcomes so the same employers are not proposed again')
     p.add_argument('--state', required=True)
     p.add_argument('dossier')
+    p = sub.add_parser('alias-review', help='sort the alias candidates of a PP-24 registry by independent evidence')
+    p.add_argument('registry')
+    p.add_argument('--output', help='private file with the pairs')
     for name in ('seal', 'unseal'):
         p = sub.add_parser(name)
         p.add_argument('source')
@@ -211,6 +214,11 @@ def main(argv=None):
                              'manual review: %s%s' % (row['esito'], ' (%s)' % missing if missing else ''), evidence_snapshot(e))
                 done += 1
         show(dict(reviews=done, dossier_rows=len(data['audit'])))
+    elif args.cmd == 'alias-review':
+        result = alias_review(json.loads(Path(args.registry).read_text()), Registry.load())
+        if args.output:
+            write_private(args.output, handoff.dump(result))
+        show(dict(result, pairs={k: len(v) for k, v in result['pairs'].items()}))
     elif args.cmd == 'expire':
         store = Store(args.state)
         show(dict(expired_vacancies=store.expire(args.as_of, load_config()['retention']['observations_days'])))
