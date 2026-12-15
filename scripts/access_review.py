@@ -326,7 +326,7 @@ def run_host(entry: dict, client: AccessReviewClient) -> dict:
     CHALLENGE, response_policy, _, policy = _robots_tools()
     start_requests, start_bytes, started = client.requests, client.bytes_read, time.monotonic()
     host_report = dict(employer=entry['employer'], host=host, source_evidence=entry['source_evidence'],
-                       review_status='human-review-required', access_review='not-set',
+                       status='completed', review_status='human-review-required', access_review='not-set',
                        candidate_paths=[], legal_documents=[], sitemaps=[], robots=None)
     robots = client.get(host, '/robots.txt', allowed_paths=set(), robots_request=True)
     host_report['robots'] = {k: v for k, v in robots.items() if k != 'body'}
@@ -412,9 +412,14 @@ def run(manifest: dict, client: AccessReviewClient | None = None) -> dict:
         try:
             reports.append(run_host(entry, client))
         except RuntimeError as exc:
+            stats = client.host_stats.get(entry['host'], {})
             reports.append(dict(employer=entry['employer'], host=entry['host'], status='budget-stopped',
-                                reason=str(exc), requests=client.host_stats.get(entry['host'], {}).get('requests', 0),
-                                bytes_read=client.host_stats.get(entry['host'], {}).get('bytes_read', 0),
+                                reason=str(exc),
+                                requests=stats.get('requests', 0), bytes_read=stats.get('bytes_read', 0),
+                                cost=dict(requests=stats.get('requests', 0),
+                                          bytes_read=stats.get('bytes_read', 0),
+                                          seconds=round(stats.get('seconds', 0.0), 3)),
+                                robots_statuses=list(stats.get('statuses', [])),
                                 human_review_required=True, access_review='not-set'))
     return dict(status='completed', hosts=reports,
                 cost=dict(requests=client.requests, bytes_read=client.bytes_read,
@@ -433,6 +438,11 @@ def markdown(report: dict) -> str:
              '', 'Le sitemap sono registrate ma non scaricate. I percorsi candidati sono valutati contro robots.txt ma non richiesti.', '']
     for host in report.get('hosts', []):
         lines.extend([f"## {host.get('employer', 'N/D')} — `{host.get('host', 'N/D')}`", ''])
+        if host.get('status') == 'budget-stopped':
+            lines.append(f"Interrotto per budget: `{host.get('reason')}`; costo parziale {host.get('cost', {}).get('requests', 0)} GET, {host.get('cost', {}).get('bytes_read', 0)} byte.")
+            lines.append('Revisione umana obbligatoria; `access_review` non viene impostato.')
+            lines.append('')
+            continue
         if host.get('status') in ('pending-maintainer-review', 'rejected'):
             lines.extend([f"Non eseguito: `{host.get('reason')}`; 0 richieste.", ''])
             continue
@@ -447,7 +457,8 @@ def markdown(report: dict) -> str:
             lines.append(f"- Documento `{doc['path']}`: HTTP {doc.get('status')}; {doc.get('reason')}; {doc.get('bytes_read', 0)} byte.")
             for clause in doc.get('clauses', []):
                 lines.append(f"  - Evidenza da revisionare: “{clause}”")
-        lines.append('Revisione umana obbligatoria; `access_review` non viene impostato.', '')
+        lines.append('Revisione umana obbligatoria; `access_review` non viene impostato.')
+        lines.append('')
     return '\n'.join(lines).rstrip() + '\n'
 
 

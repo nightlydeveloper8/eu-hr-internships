@@ -1,5 +1,6 @@
 import io
 import json
+import tempfile
 import time
 from unittest.mock import patch
 from pathlib import Path
@@ -8,7 +9,7 @@ from email.message import Message
 from urllib.error import HTTPError
 
 from scripts.access_review import (
-    AccessReviewClient, clause_evidence, run, run_host, text_from_document,
+    AccessReviewClient, clause_evidence, main, markdown, run, run_host, text_from_document,
     validate_entry,
 )
 
@@ -237,6 +238,126 @@ class NetworkGuardTests(unittest.TestCase):
         self.assertNotIn('inputs:', workflow)
         self.assertIn('contents: read', workflow)
         self.assertNotIn('contents: write', workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("github.actor == 'nightlydeveloper8'", workflow)
+        self.assertIn("vars.PP_ACCESS_REVIEW == 'enabled'", workflow)
+        self.assertIn('cat .staging/access-review/summary.md >> "$GITHUB_STEP_SUMMARY"', workflow)
+        self.assertIn('retention-days: 14', workflow)
+        self.assertEqual(6, len(__import__('scripts.access_review', fromlist=['PILOT_HOSTS']).PILOT_HOSTS))
+
+
+
+class EndToEndOfflineTests(unittest.TestCase):
+    def _invoke_main(self, entries, client):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        manifest_path = root / 'manifest.json'
+        output_path = root / 'summary'
+        manifest_path.write_text(json.dumps({'hosts': entries}), encoding='utf-8')
+        with patch('scripts.access_review.MANIFEST', manifest_path), \
+             patch('scripts.access_review.OUTPUT', output_path), \
+             patch('scripts.access_review.AccessReviewClient', return_value=client), \
+             patch('sys.stdout', new=io.StringIO()):
+            code = main()
+        return code, json.loads((output_path / 'report.json').read_text(encoding='utf-8')), \
+            (output_path / 'summary.md').read_text(encoding='utf-8'), client
+
+    def test_approved_host_writes_json_markdown_and_step_summary(self):
+        code, report, summary, client = self._invoke_main([approved()], NoNetwork())
+        self.assertEqual(0, code)
+        self.assertEqual(2, report['cost']['requests'])
+        self.assertEqual('not-set', report['access_review'])
+        self.assertIn('Bürkert Fluid Control Systems', summary)
+        self.assertIn('Revisione umana obbligatoria', summary)
+        self.assertIn('non richiesto', summary)
+        self.assertEqual(['/robots.txt', '/de/impressum'], [call[1] for call in client.calls])
+
+    def test_absent_legal_document_and_http_error_are_reported(self):
+        class Absent(NoNetwork):
+            def get(self, host, path, **kwargs):
+                if path == '/de/impressum':
+                    self.calls.append((host, path, kwargs)); self.requests += 1
+                    return {'status': 404, 'body': b'', 'bytes_read': 0, 'elapsed': .01, 'truncated': False}
+                return super().get(host, path, **kwargs)
+        code, report, summary, _ = self._invoke_main([approved()], Absent())
+        self.assertEqual(0, code)
+        doc = report['hosts'][0]['legal_documents'][0]
+        self.assertEqual(404, doc['status'])
+        self.assertEqual('document-not-http-200', doc['reason'])
+        self.assertIn('HTTP 404', summary)
+
+    def test_robots_allowed_and_denied_candidate_are_never_requested(self):
+        class Robots(NoNetwork):
+            def __init__(self, body): super().__init__(); self.body = body
+            def get(self, host, path, **kwargs):
+                self.calls.append((host, path, kwargs)); self.requests += 1
+                if path == '/robots.txt':
+                    return {'status': 200, 'body': self.body, 'bytes_read': len(self.body), 'elapsed': .01, 'truncated': False}
+                return super().get(host, path, **kwargs)
+        for body, expected in ((b'User-agent: *\nAllow: /\n', 'allowed'),
+                               (b'User-agent: *\nDisallow: /\n', 'disallowed')):
+            with self.subTest(expected=expected):
+                client = Robots(body)
+                code, report, summary, _ = self._invoke_main([approved()], client)
+                self.assertEqual(0, code)
+                self.assertEqual(expected, report['hosts'][0]['candidate_paths'][0]['robots'])
+                self.assertNotIn(approved()['candidate_paths'][0], [c[1] for c in client.calls])
+                self.assertIn('non richiesto', summary)
+
+    def test_robots_http_error_stops_before_legal_document(self):
+        class RobotsError(NoNetwork):
+            def get(self, host, path, **kwargs):
+                self.calls.append((host, path, kwargs)); self.requests += 1
+                return {'status': 503 if path == '/robots.txt' else 200, 'body': b'', 'bytes_read': 0, 'truncated': False}
+        code, report, summary, client = self._invoke_main([approved()], RobotsError())
+        self.assertEqual(0, code)
+        self.assertEqual('stop', report['hosts'][0]['robots']['decision'])
+        self.assertEqual(['/robots.txt'], [c[1] for c in client.calls])
+        self.assertIn('HTTP 503', summary)
+
+    def test_budget_exhaustion_preserves_partial_host_cost_and_summary(self):
+        class Exhaust(NoNetwork):
+            def get(self, host, path, **kwargs):
+                if path == '/de/impressum':
+                    raise RuntimeError('global-request-budget-exhausted')
+                return super().get(host, path, **kwargs)
+        code, report, summary, _ = self._invoke_main([approved()], Exhaust())
+        host = report['hosts'][0]
+        self.assertEqual(0, code)
+        self.assertEqual('budget-stopped', host['status'])
+        self.assertEqual(1, host['cost']['requests'])
+        self.assertIn('Interrotto per budget', summary)
+
+    def test_mixed_approval_skips_unreviewed_host(self):
+        second = approved(host='www.wuerth.de', employer='Würth',
+                          source_evidence='https://www.wuerth.de/', candidate_paths=['/jobs'])
+        second.update(review_status='unreviewed', approved_by=None, reviewed_on=None)
+        client = NoNetwork()
+        code, report, summary, _ = self._invoke_main([approved(), second], client)
+        self.assertEqual(0, code)
+        self.assertEqual(2, client.requests)
+        self.assertEqual('pending-maintainer-review', report['hosts'][0]['status'])
+        self.assertEqual('completed', report['hosts'][1]['status'])
+        self.assertEqual('human-review-required', report['hosts'][1]['review_status'])
+        self.assertIn('Non eseguito', summary)
+
+    def test_six_approved_hosts_complete_and_render(self):
+        employers = [
+            ('www.buerkert.de', 'Bürkert', '/jobs'), ('www.wuerth.de', 'Würth', '/jobs'),
+            ('new.diehl.com', 'Diehl', '/jobs'), ('www.tk.de', 'TK', '/jobs'),
+            ('hr.storck.com', 'Storck', '/jobs'), ('karriere.beurer.com', 'Beurer', '/jobs')]
+        entries = [approved(host=h, employer=n, source_evidence=f'https://{h}{p}',
+                            candidate_paths=[p], legal_document_paths=[])
+                   for h,n,p in employers]
+        client = NoNetwork()
+        code, report, summary, _ = self._invoke_main(entries, client)
+        self.assertEqual(0, code)
+        self.assertEqual(6, len(report['hosts']))
+        self.assertEqual(6, sum(1 for h in report['hosts'] if h.get('robots')))
+        self.assertEqual(6, client.requests)
+        self.assertNotIn('access_review: `allowed`', summary)
+        self.assertTrue(all(h['access_review'] == 'not-set' for h in report['hosts']))
 
 
 if __name__ == '__main__':
