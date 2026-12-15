@@ -156,7 +156,7 @@ Celle: giorni-annuncio conservati · nuovi trovati. C (esclusività) coincide co
 
 ## 6. Decisioni
 
-1. **1.000 aperti con le fonti conosciute?** Non dimostrato. Anche sommando 588 distinti, 92 annunci restituiti ma senza prova, 36 mai verificati e 197 segnali al tasso osservato 0,49 si arriva a circa 810. È una somma generosa, non una previsione.
+1. **1.000 aperti con le fonti conosciute?** Non dimostrato. Anche sommando 588 distinti, 92 annunci restituiti ma senza prova, 36 mai verificati e 188 segnali al tasso osservato 0,49 si arriva a circa 810. È una somma generosa, non una previsione.
 2. **Famiglia con più potenziale:** agenzie nazionali con inventario leggibile per resa dimostrata; feed pubblici per volume. Nessun altro feed è stato misurato.
 3. **Dieci implementazioni:** diagnosi scadenza Gi Group; regole di idoneità su tutti gli adattatori; PP-16 per `employer-sitemap`; PP-30 oltre i sei host; decisione su Randstad Belgio; termini Openjobmetis; adattatori dedicati Sopra Steria e 3DS; sblocco ENGIE/BASF/Zurich/Fresenius; letture incrementali Adecco Francia (10.287 GET per 1 nuovo); tipo di richiesta nei report.
 4. **Da ridurre:** crawler generici muti (a rotazione, non zero), ricerca Amazon (3.940 GET, 0 aperti), ricerca di singole aziende piccole.
