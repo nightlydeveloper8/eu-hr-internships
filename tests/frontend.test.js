@@ -436,3 +436,22 @@ test('language card summary never contradicts an explicit requirement', async ()
   const text = languageCardSummary(job,{en:'English'});
   assert.ok(!text.includes('No language requirement stated'), text);
 });
+
+test('student requirement explains the published value and never hides a vacancy', async () => {
+  const {studentEligibilityLabel,studentEnrolmentEvidence,evidenceLevel} = await import('../src/logic.js');
+  const job = (state, level, student_eligibility) => ({...base,student_eligibility,student_requirement:{version:1,state,level,evidence:'Je volgt een opleiding.'}});
+  assert.equal(studentEligibilityLabel(job('required','university','confirmed')), 'Open to university students (stated in the posting)');
+  assert.equal(studentEligibilityLabel(job('admitted','university_and_vocational','confirmed')), 'Open to university and vocational students (stated in the posting)');
+  assert.equal(studentEligibilityLabel(job('required','unspecified','confirmed')), 'Open to enrolled students (stated in the posting, study level not named)');
+  assert.match(studentEligibilityLabel(job('required','vocational_only','not_stated')), /vocational \(MBO\) students/);
+  assert.match(studentEligibilityLabel(job('preferred','university','not_stated')), /preferred, not stated as required/);
+  assert.match(studentEligibilityLabel(job('conflicting','university','not_stated')), /conflict/);
+  assert.equal(studentEligibilityLabel(job('not_stated','unspecified','not_stated')), 'Student eligibility not stated – check with the employer');
+  const observed = job('excluded','unspecified',undefined);
+  assert.match(studentEligibilityLabel(observed), /check with the employer/);
+  assert.equal(opportunityCounts([observed]).total, opportunityCounts([base]).total);
+  assert.equal(evidenceLevel(observed), evidenceLevel(base));
+  assert.equal(studentEnrolmentEvidence(observed), 'Je volgt een opleiding.');
+  assert.equal(studentEnrolmentEvidence({enrollment:'Enrolled.'}), 'Enrolled.');
+  assert.equal(studentEnrolmentEvidence({}), '');
+});

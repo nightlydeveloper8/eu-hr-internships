@@ -1,0 +1,518 @@
+{
+ "catalog_updated_at": "2026-12-15T20:12:52.680631+00:00",
+ "labelled": {
+  "existing national rules on every adapter": {
+   "total": {
+    "false_negative": 71,
+    "true_positive": 73,
+    "true_negative": 66,
+    "false_positive": 4
+   },
+   "by_country": {
+    "AT": {
+     "true_negative": 2,
+     "false_negative": 1
+    },
+    "BE": {
+     "false_negative": 1,
+     "true_positive": 2,
+     "true_negative": 2
+    },
+    "CH": {
+     "false_negative": 4,
+     "true_negative": 2
+    },
+    "DE": {
+     "false_negative": 12,
+     "true_positive": 17,
+     "true_negative": 12
+    },
+    "DK": {
+     "true_negative": 2
+    },
+    "ES": {
+     "false_negative": 1,
+     "true_positive": 3,
+     "true_negative": 4
+    },
+    "FI": {
+     "true_negative": 2,
+     "true_positive": 1
+    },
+    "FR": {
+     "true_positive": 10,
+     "false_negative": 1,
+     "true_negative": 8
+    },
+    "GB": {
+     "false_negative": 2,
+     "true_negative": 5
+    },
+    "HU": {
+     "true_negative": 2
+    },
+    "IE": {
+     "false_negative": 1,
+     "true_negative": 2
+    },
+    "IT": {
+     "false_negative": 3,
+     "false_positive": 1,
+     "true_positive": 1,
+     "true_negative": 3
+    },
+    "LU": {
+     "true_negative": 2,
+     "false_negative": 1
+    },
+    "MT": {
+     "true_negative": 1
+    },
+    "NL": {
+     "false_negative": 43,
+     "true_positive": 38,
+     "false_positive": 3,
+     "true_negative": 11
+    },
+    "PL": {
+     "false_negative": 1,
+     "true_negative": 2,
+     "true_positive": 1
+    },
+    "PT": {
+     "true_negative": 2
+    },
+    "SE": {
+     "true_negative": 2
+    }
+   },
+   "wrong": 75
+  },
+  "shared assessment": {
+   "total": {
+    "true_positive": 144,
+    "true_negative": 70
+   },
+   "by_country": {
+    "AT": {
+     "true_negative": 2,
+     "true_positive": 1
+    },
+    "BE": {
+     "true_positive": 3,
+     "true_negative": 2
+    },
+    "CH": {
+     "true_positive": 4,
+     "true_negative": 2
+    },
+    "DE": {
+     "true_positive": 29,
+     "true_negative": 12
+    },
+    "DK": {
+     "true_negative": 2
+    },
+    "ES": {
+     "true_positive": 4,
+     "true_negative": 4
+    },
+    "FI": {
+     "true_negative": 2,
+     "true_positive": 1
+    },
+    "FR": {
+     "true_positive": 11,
+     "true_negative": 8
+    },
+    "GB": {
+     "true_positive": 2,
+     "true_negative": 5
+    },
+    "HU": {
+     "true_negative": 2
+    },
+    "IE": {
+     "true_positive": 1,
+     "true_negative": 2
+    },
+    "IT": {
+     "true_positive": 4,
+     "true_negative": 4
+    },
+    "LU": {
+     "true_negative": 2,
+     "true_positive": 1
+    },
+    "MT": {
+     "true_negative": 1
+    },
+    "NL": {
+     "true_positive": 81,
+     "true_negative": 14
+    },
+    "PL": {
+     "true_positive": 2,
+     "true_negative": 2
+    },
+    "PT": {
+     "true_negative": 2
+    },
+    "SE": {
+     "true_negative": 2
+    }
+   },
+   "wrong": []
+  },
+  "exact_state_and_level": 214,
+  "scored": 214,
+  "ambiguous": [
+   {
+    "title": "Praktikum - Human Relations (Assistent/in - Personalwesen)",
+    "expected": "not_stated",
+    "got": "not_stated",
+    "note": "A field of study without saying whether it is in progress."
+   },
+   {
+    "title": "Praktikant Personalentwicklung (w/m/d) (Personalentwickler/in)",
+    "expected": "required",
+    "got": "required",
+    "note": "Enrolment under a heading that can mean a wish."
+   },
+   {
+    "title": "HR Stagiair(e)",
+    "expected": "required",
+    "got": "required",
+    "note": "A wish list that states a study year."
+   },
+   {
+    "title": "Stagiair Recruitment",
+    "expected": "required",
+    "got": "required",
+    "note": "Secondary level or higher."
+   },
+   {
+    "title": "HR Intern",
+    "expected": "required",
+    "got": "required",
+    "note": "The public text is cut inside the requirement."
+   }
+  ]
+ },
+ "replay": {
+  "open": 604,
+  "before": {
+   "missing": 318,
+   "confirmed": 60,
+   "not_stated": 226
+  },
+  "after": {
+   "not_stated": 452,
+   "confirmed": 151,
+   "missing": 1
+  },
+  "moves": {
+   "missing -> not_stated": 240,
+   "confirmed -> confirmed": 60,
+   "not_stated -> not_stated": 212,
+   "missing -> confirmed": 77,
+   "not_stated -> confirmed": 14,
+   "missing -> missing": 1
+  },
+  "levels_of_confirmed": {
+   "not stored": 35,
+   "university": 59,
+   "unspecified": 44,
+   "university_and_vocational": 13
+  },
+  "without_stored_excerpt": 513,
+  "direct": {
+   "before": {
+    "missing": 31
+   },
+   "after": {
+    "not_stated": 18,
+    "confirmed": 13
+   }
+  },
+  "by_country": {
+   "NL": {
+    "open": 195,
+    "confirmed_before": 11,
+    "confirmed_after": 67,
+    "missing_before": 167,
+    "missing_after": 0
+   },
+   "FR": {
+    "open": 102,
+    "confirmed_before": 5,
+    "confirmed_after": 8,
+    "missing_before": 37,
+    "missing_after": 1
+   },
+   "IT": {
+    "open": 97,
+    "confirmed_before": 20,
+    "confirmed_after": 20,
+    "missing_before": 0,
+    "missing_after": 0
+   },
+   "DE": {
+    "open": 70,
+    "confirmed_before": 8,
+    "confirmed_after": 28,
+    "missing_before": 30,
+    "missing_after": 0
+   },
+   "ES": {
+    "open": 32,
+    "confirmed_before": 10,
+    "confirmed_after": 11,
+    "missing_before": 5,
+    "missing_after": 0
+   },
+   "BE": {
+    "open": 28,
+    "confirmed_before": 1,
+    "confirmed_after": 9,
+    "missing_before": 24,
+    "missing_after": 0
+   },
+   "CH": {
+    "open": 22,
+    "confirmed_before": 0,
+    "confirmed_after": 2,
+    "missing_before": 21,
+    "missing_after": 0
+   },
+   "PL": {
+    "open": 17,
+    "confirmed_before": 2,
+    "confirmed_after": 2,
+    "missing_before": 3,
+    "missing_after": 0
+   },
+   "HU": {
+    "open": 7,
+    "confirmed_before": 3,
+    "confirmed_after": 3,
+    "missing_before": 2,
+    "missing_after": 0
+   },
+   "DK": {
+    "open": 7,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 7,
+    "missing_after": 0
+   },
+   "SE": {
+    "open": 5,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 5,
+    "missing_after": 0
+   },
+   "AT": {
+    "open": 5,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 4,
+    "missing_after": 0
+   },
+   "FI": {
+    "open": 5,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 5,
+    "missing_after": 0
+   },
+   "PT": {
+    "open": 4,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 3,
+    "missing_after": 0
+   },
+   "LU": {
+    "open": 2,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 2,
+    "missing_after": 0
+   },
+   "GB": {
+    "open": 2,
+    "confirmed_before": 0,
+    "confirmed_after": 1,
+    "missing_before": 2,
+    "missing_after": 0
+   },
+   "MT": {
+    "open": 1,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 1,
+    "missing_after": 0
+   },
+   "CZ": {
+    "open": 1,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 0,
+    "missing_after": 0
+   },
+   "LT": {
+    "open": 1,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 0,
+    "missing_after": 0
+   },
+   "RO": {
+    "open": 1,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 0,
+    "missing_after": 0
+   }
+  },
+  "by_adapter": {
+   "eures-search": {
+    "open": 272,
+    "confirmed_before": 7,
+    "confirmed_after": 67,
+    "missing_before": 251,
+    "missing_after": 1
+   },
+   "employer-sitemap": {
+    "open": 207,
+    "confirmed_before": 28,
+    "confirmed_after": 34,
+    "missing_before": 31,
+    "missing_after": 0
+   },
+   "sitemap-jobposting": {
+    "open": 57,
+    "confirmed_before": 20,
+    "confirmed_after": 27,
+    "missing_before": 0,
+    "missing_after": 0
+   },
+   "sf-rmk": {
+    "open": 32,
+    "confirmed_before": 5,
+    "confirmed_after": 10,
+    "missing_before": 0,
+    "missing_after": 0
+   },
+   "recruitee": {
+    "open": 14,
+    "confirmed_before": 0,
+    "confirmed_after": 8,
+    "missing_before": 14,
+    "missing_after": 0
+   },
+   "employer-index": {
+    "open": 7,
+    "confirmed_before": 0,
+    "confirmed_after": 3,
+    "missing_before": 7,
+    "missing_after": 0
+   },
+   "jobtech-search": {
+    "open": 5,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 5,
+    "missing_after": 0
+   },
+   "personio-xml": {
+    "open": 4,
+    "confirmed_before": 0,
+    "confirmed_after": 1,
+    "missing_before": 4,
+    "missing_after": 0
+   },
+   "lever": {
+    "open": 2,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 2,
+    "missing_after": 0
+   },
+   "greenhouse": {
+    "open": 2,
+    "confirmed_before": 0,
+    "confirmed_after": 1,
+    "missing_before": 2,
+    "missing_after": 0
+   },
+   "universal-employer": {
+    "open": 2,
+    "confirmed_before": 0,
+    "confirmed_after": 0,
+    "missing_before": 2,
+    "missing_after": 0
+   }
+  },
+  "observed_not_enforced": [
+   {
+    "id": "fda9b5c368b207beb4cc",
+    "title": "Chargé de recrutement - Stage évolutif vers alternance H/F",
+    "countries": [
+     "FR"
+    ],
+    "state": "excluded"
+   }
+  ],
+  "earlier_confirmations_contradicted": []
+ },
+ "cost": {
+  "postings": 600,
+  "characters": 6000,
+  "cpu_ms_per_posting": 5.25,
+  "peak_kb": 127,
+  "http_requests": 0
+ },
+ "history": {
+  "snapshots": 166,
+  "listings": 380,
+  "distinct_texts": 296,
+  "listing_texts": 396,
+  "states": {
+   "required": 306,
+   "not_stated": 27,
+   "excluded": 54,
+   "admitted": 9
+  },
+  "levels": {
+   "university": 233,
+   "unspecified": 43,
+   "university_and_vocational": 35,
+   "vocational_only": 4
+  },
+  "confirmed_by_existing_rules": 132,
+  "confirmed_by_assessment": 311,
+  "existing_rules_only": [
+   [
+    "Human Resources Management Internship - Cat. Protette (L. 68/99)",
+    "are enrolled in “Categorie Protette” (L.68/99); .",
+    "not_stated",
+    "unspecified"
+   ],
+   [
+    "Stage Recruitment MBO",
+    "Maar je brengt meer mee: - Je volgt een MBO opleiding in de richting van HRM en bent op zoek naar een uitdagende en veelzijdige meewerkstage",
+    "required",
+    "vocational_only"
+   ],
+   [
+    "Stagiair Recruitment",
+    "- Binnen 2 minuten ben je ingeschreven - Geen cv of motivatie verplicht - Wij vinden de baan die bij je past Vind nu snel jouw droombaan bij",
+    "not_stated",
+    "unspecified"
+   ]
+  ]
+ }
+}

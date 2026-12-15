@@ -21,7 +21,7 @@ export function studentEligibilityLabel(job) {
     university: 'Open to university students (stated in the posting)',
     university_and_vocational: 'Open to university and vocational students (stated in the posting)',
   }[level] || 'Open to enrolled students (stated in the posting, study level not named)';
-  if (state === 'excluded') return 'Posting may not admit enrolled students – check with the employer';
+  if (state === 'excluded') return 'May fall outside student internships – check with the employer';
   if (state === 'conflicting') return 'Student requirements conflict in the posting – check with the employer';
   if (state === 'preferred') return 'Student enrolment preferred, not stated as required – check with the employer';
   return job.student_eligibility === 'not_stated' ? 'Student eligibility not stated – check with the employer' : '';
