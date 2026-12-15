@@ -118,7 +118,8 @@ class RegistryTests(unittest.TestCase):
         p = write(self.dir, [{'title': 'x'}, {'employer': 'Alfa AG', 'original_source_url': 'ftp://bad'},
                              {'employer': 'Alfa AG', 'original_source_url': 'n/a', 'title': 'ok'}])
         res = run(reg, p)
-        self.assertEqual(res['rejected'], {'invalid-url': 1, 'missing-employer-and-url': 1})
+        self.assertEqual(res['rejected'], {'missing-employer-and-url': 1})
+        self.assertEqual(res['warnings'], {'invalid-url-dropped': 1})
         self.assertEqual(list(reg['companies']), ['company:alfa'])
         bad = run(self.reg(), write(self.dir, [{'employer': 'Alfa AG'}], 'd.csv'), date='bad')
         self.assertEqual(bad['rejected'], {'invalid-observed-on': 1})
@@ -225,6 +226,76 @@ class RepoSafetyTests(unittest.TestCase):
             tmp = Path(tempfile.mkdtemp()) / 'p.json'
             tmp.write_text(json.dumps({'kind': 'csv', 'fields': {'pilot_authorized': 'x'}}))
             dr.load_profile(tmp)
+
+
+EXCL = json.loads((ROOT / 'discovery-registry/excluded-hosts.json').read_text())['hosts']
+
+
+class PP27Tests(unittest.TestCase):
+    def test_exclusions_keep_their_exact_scope(self):
+        hit = lambda h: dr.host_excluded(h, EXCL) is not None
+        self.assertTrue(hit('careers.bat.com'))
+        self.assertFalse(hit('www.bat.com'))
+        self.assertTrue(hit('www.michaelpage.pl'))
+        self.assertFalse(hit('www.michaelpage.com'))
+        self.assertFalse(hit('www.randstad.com'))
+        self.assertTrue(hit('www.randstad.cz'))
+        self.assertTrue(hit('jobs.adecco.com'))
+        self.assertFalse(hit('careers.kering.com'))
+        self.assertFalse(hit('www.fuchs.com'))
+        self.assertTrue(hit('acme.wd3.myworkdayjobs.com'))
+        self.assertFalse(hit('acme.wd5.myworkdayjobs.com'))
+
+    def test_sensitive_url_params_removed(self):
+        u = dr.canon('https://jobs.example.com/p/1?token=abc&email=a@b.example&session=1&q=hr&x=' + 'A' * 40 + '#frag')
+        self.assertEqual(u, 'https://jobs.example.com/p/1?q=hr')
+
+    def test_stored_urls_are_sanitized(self):
+        reg = dr.empty_registry()
+        tmp = tempfile.mkdtemp()
+        p = write(tmp, [{'employer': 'Alfa AG', 'original_source_url': 'https://jobs.lever.co/alfa/z-1?token=secret&utm_source=x'}])
+        run(reg, p)
+        self.assertNotIn('secret', json.dumps(reg))
+
+    def test_external_dir_and_in_repo_guard(self):
+        reg = dr.empty_registry()
+        reg['companies']['company:x'] = {}
+        with tempfile.TemporaryDirectory() as d:
+            dr.save_registry(reg, d)
+            self.assertEqual(dr.load_registry(d)['companies'], {'company:x': {}})
+        with self.assertRaises(SystemExit):
+            dr.save_registry(reg, dr.DEFAULT_DIR)
+        with self.assertRaises(SystemExit):
+            dr.save_registry(reg, ROOT / 'docs')
+
+    def test_ephemeral_cli_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = write(d, [{'employer': 'Alfa AG'}])
+            before = (dr.DEFAULT_DIR / 'registry.json').read_text()
+            prof = ROOT / 'discovery-registry/profiles/pp13-germany.json'
+            dr.main(['--dir', d, 'import', str(p), '--profile', str(prof), '--search-id', 's', '--origin', 'o',
+                     '--observed-on', '2026-12-15', '--ephemeral'])
+            self.assertFalse((Path(d) / 'registry.json').exists())
+            self.assertEqual(before, (dr.DEFAULT_DIR / 'registry.json').read_text())
+
+    def test_queue_json_profile_with_nested_rows(self):
+        prof = dr.load_profile(ROOT / 'discovery-registry/profiles/discovery-queue-json.json')
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'q.json'
+            f.write_text(json.dumps({'candidates': [
+                {'employer_name': 'Alfa AG', 'job_title': 'Praktikum HR', 'country_code': 'de',
+                 'apply_url': 'https://jobs.lever.co/alfa/q-1', 'origin': 'eures-queue'}, 'junk']}))
+            reg = dr.empty_registry()
+            res = dr.import_file(reg, KN, f, prof, search_id='eures', origin='x', observed_on='2026-12-15')
+        self.assertEqual(res['new_identities']['vacancies'], 1)
+        self.assertEqual(next(iter(reg['vacancies'].values()))['first_origin'], 'eures-queue')
+        self.assertEqual(reg['authorizations'], {})
+
+    def test_real_profiles_load_and_gitignore_protects_private_data(self):
+        for name in ('pp13-germany', 'cee-members', 'discovery-queue-json'):
+            dr.load_profile(ROOT / ('discovery-registry/profiles/%s.json' % name))
+        self.assertIn('discovery-registry/private/', (ROOT / '.gitignore').read_text())
+        self.assertEqual(dr.load_registry()['companies'], {})
 
 
 if __name__ == '__main__':

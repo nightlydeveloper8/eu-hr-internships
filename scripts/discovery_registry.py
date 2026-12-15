@@ -45,11 +45,15 @@ LEGAL = {'gmbh', 'mbh', 'ag', 'se', 'kg', 'co', 'ug', 'ev', 'bv', 'nv', 'sa', 's
          'ltd', 'llc', 'inc', 'plc', 'oy', 'ab', 'as', 'zoo', 'sp', 'kgaa', 'gbr', 'ohg', 'cv', 'vof'}
 MISSING = {'', 'n/a', 'na', 'none', 'null', 'not shown', 'not found', 'not located', 'not identified',
            'non dimostrato', 'unknown', '-'}
+SENSITIVE_PARAMS = {'token', 'access_token', 'id_token', 'refresh_token', 'auth', 'authorization', 'key', 'apikey',
+                    'api_key', 'session', 'sessionid', 'sid', 'jsessionid', 'password', 'pwd', 'secret', 'signature', 'sig',
+                    'code', 'email', 'mail', 'phone', 'user', 'username', 'uid', 'candidate', 'applicant', 'otp', 'jwt'}
 MIRROR_PARAMS = {'l', 'lang', 'locale', 'language', 'ref', 'source', 'src', 'jid_source'}
 FIELDS = ('employer', 'title', 'country', 'city', 'url', 'inventory_url', 'ats', 'ats_id', 'ats_namespace',
           'observed_on', 'hr_evidence', 'open_state', 'application_state', 'terms_review', 'robots_review',
           'exclusion_reason', 'qualification_state', 'search_id', 'origin', 'record_kind', 'alias')
 PRIVATE = re.compile(r'[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d ()/.-]{7,}\d')
+TOKENISH = re.compile(r'^(?:[A-Za-z0-9_-]{32,}|eyJ[\w-]+\.[\w-]+\.[\w-]+)$')
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 
@@ -80,7 +84,8 @@ def canon(url):
         p = urlsplit(canonical_url(url.strip()))
     except ValueError:
         return None
-    query = [(k, v) for k, v in parse_qsl(p.query) if k.lower() not in MIRROR_PARAMS]
+    query = [(k, v) for k, v in parse_qsl(p.query) if k.lower() not in MIRROR_PARAMS and k.lower() not in SENSITIVE_PARAMS
+             and not PRIVATE.search(v) and not TOKENISH.search(v)]
     return urlunsplit(('https', p.netloc, p.path, urlencode(sorted(query)), ''))
 
 
@@ -180,25 +185,32 @@ class Knowledge:
     def load(cls, root=ROOT, directory=DEFAULT_DIR):
         def read(path, default):
             return json.loads(path.read_text()) if path.exists() else default
-        excl = read(Path(directory) / 'excluded-hosts.json', {'hosts': []})['hosts']
+        local = Path(directory) / 'excluded-hosts.json'
+        excl = read(local if local.exists() else DEFAULT_DIR / 'excluded-hosts.json', {'hosts': []})['hosts']
         return cls(read(root / 'data/catalog.json', {}).get('jobs', []), read(root / 'data/sources.json', []),
                    read(root / 'data/companies.json', []), excl)
 
 
 def empty_registry():
     return dict(schema_version=SCHEMA_VERSION, imports={}, companies={}, tenants={}, inventories={},
-                vacancies={}, observations={}, review_queue={}, authorizations={})
+                vacancies={}, observations={}, review_queue={}, authorizations={}, hosts={})
 
 
 def load_registry(directory=DEFAULT_DIR):
     path = Path(directory) / 'registry.json'
     reg = json.loads(path.read_text()) if path.exists() else empty_registry()
+    reg.setdefault('hosts', {})
     if reg.get('schema_version') != SCHEMA_VERSION:
         raise SystemExit('Unsupported registry schema_version')
     return reg
 
 
-def save_registry(reg, directory=DEFAULT_DIR):
+def save_registry(reg, directory=DEFAULT_DIR, allow_in_repo=False):
+    inside = ROOT in Path(directory).resolve().parents or Path(directory).resolve() == ROOT
+    if inside and Path(directory).resolve() != DEFAULT_DIR.resolve() and not allow_in_repo:
+        raise SystemExit('Refusing to write registry data inside the repository: use an external --dir')
+    if inside and Path(directory).resolve() == DEFAULT_DIR.resolve() and reg != empty_registry() and not allow_in_repo:
+        raise SystemExit('Refusing to write non-empty registry data into the committed directory: use an external --dir')
     path = Path(directory) / 'registry.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(reg, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
@@ -278,7 +290,11 @@ def map_row(row, profile, defaults):
         if rec.get(field):
             c = canon(rec[field])
             if not c:
-                return None, warnings, 'invalid-' + field.replace('_', '-')
+                if not rec.get('employer'):
+                    return None, warnings, 'invalid-' + field.replace('_', '-')
+                warnings.append('invalid-%s-dropped' % field.replace('_', '-'))
+                rec.pop(field)
+                continue
             rec[field + '_canonical'] = c
     kind = rec.get('record_kind') or 'auto'
     if kind == 'auto':
@@ -289,7 +305,7 @@ def map_row(row, profile, defaults):
     rec['record_kind'] = kind
     if not rec.get('employer') and not rec.get('url'):
         return None, warnings, 'missing-employer-and-url'
-    if kind == 'vacancy' and not (rec.get('url') or rec.get('ats_id')):
+    if kind == 'vacancy' and not (rec.get('url') or (rec.get('ats_id') and rec.get('employer'))):
         return None, warnings, 'vacancy-without-url-or-id'
     for field in ('title', 'employer', 'city', 'alias', 'hr_evidence', 'exclusion_reason'):
         if rec.get(field):
@@ -312,7 +328,7 @@ def classify(rec, ident, kn, reg, company_id):
     key = name_key(rec['employer'])
     employer_known = key in kn.employers or ('company:' + key) in reg['companies']
     tenant_known = bool(ident) and (ident['ns'] in kn.tenants or ('tenant:' + ident['ns']) in reg['tenants']
-                                    or (ident['adapter'] == 'own-site' and ident['host'] in kn.hosts))
+                                    or (ident['adapter'] == 'own-site' and (ident['host'] in kn.hosts or ident['host'] in reg.get('hosts', {}))))
     if rec['record_kind'] == 'company':
         return ('known-employer', 'known') if employer_known else ('new-employer', 'unknown employer')
     if rec['record_kind'] == 'vacancy':
@@ -337,7 +353,9 @@ def vacancy_id(rec, ident):
     ns = rec.get('ats_namespace') or (ident or {}).get('ns')
     if vid and ns:
         return 'vacancy:%s:%s' % (ns, vid)
-    return 'vacancy:url:' + rec['url_canonical'] if rec.get('url_canonical') else None
+    if rec.get('url_canonical'):
+        return 'vacancy:url:' + rec['url_canonical']
+    return 'vacancy:name:%s:%s' % (name_key(rec['employer']), rec['ats_id'])
 
 
 def add_review(reg, batch, reason, entities, detail):
@@ -357,7 +375,7 @@ def apply_record(reg, kn, rec, batch):
     ident_url = ats_identity(rec['url']) if rec.get('url') else ident
     cls, basis = classify(rec, ident_url or ident, kn, reg, None)
     stamp = dict(first_batch=batch, first_seen_on=rec['observed_on'], first_search_id=rec.get('search_id'),
-                 first_origin=rec.get('origin'))
+                 first_origin=rec.get('origin'), first_classification=cls)
     cid = None
     review = []
     if rec.get('employer'):
@@ -374,7 +392,7 @@ def apply_record(reg, kn, rec, batch):
             if other != cid and ot != tokens and (ot[:len(tokens)] == tokens or tokens[:len(ot)] == ot):
                 review.append(add_review(reg, batch, 'alias-candidate', [cid, other], 'one name extends the other; not merged'))
     tid = None
-    if ident and ident['adapter'] != 'own-site' or (ident and rec['record_kind'] != 'company'):
+    if ident and ident['adapter'] != 'own-site':
         tid = 'tenant:' + ident['ns']
         t = reg['tenants'].setdefault(tid, dict(adapter=ident['adapter'], tenant=ident['tenant'], namespace=ident['ns'], **stamp))
         merge_list(t, 'hosts', [ident['host']])
@@ -384,6 +402,8 @@ def apply_record(reg, kn, rec, batch):
                 review.append(add_review(reg, batch, 'tenant-collision', [tid] + t['company_ids'], 'one tenant, several employers'))
         if rec.get('ats') and rec['ats'].lower() not in (ident['adapter'], 'unknown'):
             merge_list(t, 'reported_ats', [scrub(rec['ats'])])
+    if ident and ident['adapter'] == 'own-site':
+        reg.setdefault('hosts', {}).setdefault(ident['host'], batch)
     inv = rec.get('inventory_url_canonical') or (rec.get('url_canonical') if rec['record_kind'] == 'inventory' else None)
     iid = None
     if inv:
@@ -398,13 +418,13 @@ def apply_record(reg, kn, rec, batch):
     if rec['record_kind'] == 'vacancy':
         vid = vacancy_id(rec, ident_url)
         entity = vid
-        v = reg['vacancies'].setdefault(vid, dict(first_classification=cls, first_class_basis=basis, identity_status='certain',
+        v = reg['vacancies'].setdefault(vid, dict(first_class_basis=basis, identity_status='certain',
                                                   company_id=cid, tenant_id=tid, **stamp))
         keys = {'url:' + rec['url_canonical']} if rec.get('url_canonical') else set()
         if ident_url and (rec.get('ats_id') or ident_url['vid']):
             keys.add('id:%s:%s' % (ident_url['ns'], rec.get('ats_id') or ident_url['vid']))
         merge_list(v, 'keys', keys)
-        merge_list(v, 'urls', [rec.get('url')])
+        merge_list(v, 'urls', [rec.get('url_canonical')])
         merge_list(v, 'titles', [rec.get('title')])
         if v.get('company_id') and cid and v['company_id'] != cid:
             uncertain = True
@@ -426,9 +446,14 @@ def apply_record(reg, kn, rec, batch):
             v['identity_status'] = 'uncertain'
         elif not any(reg['review_queue'][r]['status'] == 'open' and vid in reg['review_queue'][r]['entities'] for r in reg['review_queue']):
             v['identity_status'] = 'certain'
+    for ent_id, table in ((cid, 'companies'), (iid, 'inventories')):
+        if ent_id and ((ent_id == cid and rec['record_kind'] == 'company') or (ent_id == iid and rec['record_kind'] == 'inventory')):
+            e = reg[table][ent_id]
+            if (rec['observed_on'], rec['search_id'] or '') >= (e.get('qual_on', ''), e.get('qual_search', '')):
+                e.update(qualification_state=rec['qualification_state'], qual_on=rec['observed_on'], qual_search=rec.get('search_id') or '')
     if entity:
         obs = dict(entity=entity, search_id=rec.get('search_id'), origin=rec.get('origin'),
-                   observed_on=rec['observed_on'], original_url=rec.get('url') or rec.get('inventory_url'),
+                   observed_on=rec['observed_on'], original_url=rec.get('url_canonical') or rec.get('inventory_url_canonical'),
                    ats_id=rec.get('ats_id'), ats_namespace=(ident_url or {}).get('ns'),
                    country=rec.get('country'), city=rec.get('city'), hr_evidence=rec.get('hr_evidence'),
                    open_state=rec['open_state'], application_state=rec['application_state'],
@@ -454,6 +479,7 @@ def import_file(reg, kn, path, profile, *, search_id, origin, observed_on=None, 
     if batch in reg['imports'] and not force:
         return dict(batch=batch, skipped=True, rows=len(rows))
     classes, rejects, warnings = Counter(), Counter(), Counter()
+    before = {k: len(reg[k]) for k in ('companies', 'tenants', 'inventories', 'vacancies')}
     for row in rows:
         rec, warns, reason = map_row(row, profile, defaults)
         warnings.update(warns)
@@ -464,7 +490,8 @@ def import_file(reg, kn, path, profile, *, search_id, origin, observed_on=None, 
         classes[cls] += 1
     reg['imports'][batch] = dict(file=Path(path).name, search_id=search_id, origin=origin, rows=len(rows),
                                  profile=profile.get('name'), observed_on=observed_on)
-    return dict(batch=batch, skipped=False, rows=len(rows), classes=dict(sorted(classes.items())),
+    new = {k: len(reg[k]) - before[k] for k in before}
+    return dict(batch=batch, skipped=False, rows=len(rows), new_identities=new, classes=dict(sorted(classes.items())),
                 rejected=dict(sorted(rejects.items())), warnings=dict(sorted(warnings.items())))
 
 
@@ -521,7 +548,7 @@ def report(reg, *, batch=None, since=None):
     out = {}
     for kind in ('companies', 'tenants', 'inventories', 'vacancies'):
         items = {k: v for k, v in reg[kind].items() if selected(v)}
-        ats = Counter(v.get('adapter') or (reg['tenants'].get(v.get('tenant_id'), {}).get('adapter')) or 'unknown'
+        ats = Counter(v.get('adapter') or (reg['tenants'].get(v.get('tenant_id'), {}).get('adapter')) or ('own-site' if kind != 'companies' else 'n/a')
                       for v in items.values())
         countries = Counter()
         for k, v in items.items():
@@ -534,7 +561,36 @@ def report(reg, *, batch=None, since=None):
     vac = {k: v for k, v in reg['vacancies'].items() if selected(v)}
     out['vacancy_classes'] = dict(sorted(Counter(v['first_classification'] for v in vac.values()).items()))
     out['open_reviews'] = sum(r['status'] == 'open' for r in reg['review_queue'].values())
+    out['duplicates'] = duplicates(reg)
+    out['to_qualify'] = to_qualify(reg)
     return out
+
+
+def duplicates(reg):
+    reasons = Counter(r['reason'] for r in reg['review_queue'].values())
+    seen = {}
+    for o in reg['observations'].values():
+        seen.setdefault(o['entity'], set()).add(o['search_id'])
+    multi = Counter(e.split(':', 1)[0] for e, ss in seen.items() if len(ss) > 1)
+    return dict(entities_seen_in_several_searches=dict(sorted(multi.items())),
+                companies_with_aliases=sum(len(c.get('aliases', [])) > 1 for c in reg['companies'].values()),
+                tenants_with_several_companies=sum(len(t.get('company_ids', [])) > 1 for t in reg['tenants'].values()),
+                review_by_reason=dict(sorted(reasons.items())))
+
+
+def to_qualify(reg):
+    """Entities still needing qualification: new identities, not excluded, not already reviewed."""
+    open_cls = ('new-employer', 'new-vacancy-known-employer', 'new-tenant-known-employer', 'candidate-to-verify')
+
+    def pending(e):
+        return e.get('first_classification') in open_cls and e.get('qualification_state', 'new') in ('new', 'to-verify')
+    with_channel = {c for t in reg['tenants'].values() for c in t.get('company_ids', [])}
+    with_channel |= {c for i in reg['inventories'].values() for c in i.get('company_ids', [])}
+    return dict(
+        vacancies=sum(pending(e) for e in reg['vacancies'].values()),
+        inventories=sum(pending(e) for e in reg['inventories'].values()),
+        employers_with_channel=sum(pending(e) and k in with_channel for k, e in reg['companies'].items()),
+        employers_without_careers_url=sum(pending(e) and k not in with_channel for k, e in reg['companies'].items()))
 
 
 def compact(reg, kn, *, countries=None, include_production=True):
@@ -561,7 +617,8 @@ def compact(reg, kn, *, countries=None, include_production=True):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--dir', default=str(DEFAULT_DIR))
+    ap.add_argument('--dir', default=str(DEFAULT_DIR), help='registry directory; use one outside the repository for real data')
+    ap.add_argument('--allow-in-repo', action='store_true')
     sub = ap.add_subparsers(dest='cmd', required=True)
     imp = sub.add_parser('import')
     imp.add_argument('file')
@@ -570,7 +627,8 @@ def main(argv=None):
     imp.add_argument('--origin', required=True)
     imp.add_argument('--observed-on')
     imp.add_argument('--force', action='store_true')
-    imp.add_argument('--dry-run', action='store_true')
+    imp.add_argument('--dry-run', '--ephemeral', dest='dry_run', action='store_true',
+                     help='process in memory only; nothing is written')
     au = sub.add_parser('authorize')
     au.add_argument('review_file')
     ex = sub.add_parser('export-pp16')
@@ -590,11 +648,11 @@ def main(argv=None):
         result = import_file(reg, kn, args.file, profile, search_id=args.search_id, origin=args.origin,
                              observed_on=args.observed_on, force=args.force)
         if not args.dry_run and not result['skipped']:
-            save_registry(reg, directory)
+            save_registry(reg, directory, args.allow_in_repo)
         print(json.dumps(result, indent=1, ensure_ascii=False))
     elif args.cmd == 'authorize':
         done, refused = authorize(reg, json.loads(Path(args.review_file).read_text()))
-        save_registry(reg, directory)
+        save_registry(reg, directory, args.allow_in_repo)
         print(json.dumps(dict(authorized=done, refused=refused), indent=1))
     elif args.cmd == 'export-pp16':
         listing, skipped = export_pp16(reg, json.loads((ROOT / 'data/sources.json').read_text()), kn)
