@@ -319,6 +319,9 @@ def slow_listing_queue(records, due, state, renewals, stamp, limit, expired_urls
 
 def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,staging=False):
     internal_telemetry = None
+    from . import agency_deadlines
+    deadline_telemetry = (dict(schema_version=1, rows=[], omitted=0, errors=0)
+                          if verify and agency_deadlines.enabled(source) else None)
     from .sitemap_jobposting import ADAPTERS as SITEMAP_JOBPOSTING_ADAPTERS
     sitemap_jobposting = source['adapter'] in SITEMAP_JOBPOSTING_ADAPTERS
     live_sitemap_detail = source['adapter']=='sf-rmk' or sitemap_jobposting
@@ -558,6 +561,12 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                         link_status=state
                         if not closed:page_errors.append(dict(url=apply,error='Vacancy verification: '+str(exc)[:150]))
                         LOG.warning('Vacancy %s %s: %s',url,state,str(exc)[:150])
+            if deadline_telemetry is not None:
+                try:
+                    agency_deadlines.append_event(deadline_telemetry, stable_id(source['id'], record['external_id']),
+                                                  observation, verification, application)
+                except Exception:
+                    deadline_telemetry['errors'] += 1
             from .dynamic_ats import PILOTS
             if source.get('id') in PILOTS and observation.get('dynamic_ats'):
                 report.setdefault('dynamic_ats',[]).append(dict(url=url,**observation['dynamic_ats']))
@@ -622,6 +631,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
     part = dict(report=report,jobs=current,closure_eligible=sorted(closure_eligible))
     if internal_telemetry is not None:
         part['internal_eures_telemetry'] = internal_telemetry
+    if deadline_telemetry is not None:
+        part['internal_agency_deadlines'] = deadline_telemetry
     return part
 
 def reviewed_universal_form(source, job):

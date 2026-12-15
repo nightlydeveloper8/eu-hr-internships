@@ -307,6 +307,14 @@ def _verify_vacancy(record, source, client, stamp, observation=None):
     matching_dates=[jobposting_dates(post,source) for post in matching_posts]
     fresh_deadline=matching_dates[0][1] if matching_dates else None
     identifiers=structured_identifiers(doc,record['title'])
+    if observation is not None:
+        from . import agency_deadlines
+        if agency_deadlines.enabled(source):
+            try:
+                observation['agency_deadline_diagnostics'] = agency_deadlines.observe(
+                    record, doc, matching_posts, matching_dates, identifiers, stamp)
+            except Exception:
+                observation['agency_deadline_diagnostics'] = {'observation': 'diagnostic-error'}
     if len(identifiers)>1 or (source.get('application_check') != PERSONIO_STATIC_FORM and record.get('posting_identifier') and identifiers and str(record['posting_identifier']) not in identifiers):raise ValueError('Vacancy identifier differs from collected position')
     # Capture the identified vacancy independently of application success. A
     # current page with no start supersedes an older feed/cache start as well.
