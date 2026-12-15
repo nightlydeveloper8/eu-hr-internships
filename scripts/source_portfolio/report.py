@@ -32,6 +32,7 @@ def build(ledger, *, start=START, scan=None, registry=None, splits=()):
     exclusive = {i for i, j in ledger.last.items() if j['status'] == 'open' and i not in twins and not j.get('duplicate_source_ids')}
     matrix = agencies.matrix(ledger, value, evidence)
     hosts = {r['host'].split('/')[0] for r in matrix if r.get('host')}
+    hosts |= {h for h, e in evidence['employer_hosts'].items() if e['access'] in ('excluded', 'blocked')}
     found = groups.signals(scan, ledger, registry, hosts) if scan else None
     reserve = quality.reservoir(ledger)
     producers = groups.producers(ledger, evidence)
@@ -43,7 +44,7 @@ def build(ledger, *, start=START, scan=None, registry=None, splits=()):
                     producing_sources=len({j['source_id'] for j in live}), ids=len(ledger.last)),
         sources=rows, families=economics.per_family(ledger, rows, moves), request_types=economics.request_types(ledger, start), passes=economics.passes(ledger, start, moves), flows=economics.flows(ledger, start),
         exclusivity=value['sources'], agencies=agencies.profile(ledger.last, [s for s in AGENCIES if s in ledger.sources], ledger.last_day), matrix=matrix,
-        interventions=agencies.interventions(matrix, found['hosts'] if found else []), groups=producers, sectors=groups.by_sector(producers), scan=groups.scan_traits(scan) if scan else None, signals=found,
+        interventions=agencies.interventions(matrix, found['hosts'] if found else [], evidence['employer_hosts']), groups=producers, sectors=groups.by_sector(producers), scan=groups.scan_traits(scan) if scan else None, signals=found,
         eligibility=quality.eligibility(ledger.last, ledger.sources, exclusive), reservoir=reserve, headroom=headroom(value['opportunities']['likely'], reserve, found),
         allocation=[allocation.backtest(ledger, start, split, end, FRACTIONS) for split, end in splits])
     value['relations'] = relations

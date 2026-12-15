@@ -1220,5 +1220,35 @@
    "inventory_on": null,
    "note": null
   }
- ]
+ ],
+ "employer_hosts": {
+  "jobs.vodafone.com": {
+   "access": "blocked",
+   "note": "HTTP 403 documented in docs/ats-discovery-pilot.md"
+  },
+  "www.careers.jnj.com": {
+   "access": "uncertain",
+   "note": "Signals are worldwide and multilingual; terms not reviewed"
+  },
+  "www.rohde-schwarz.com": {
+   "access": "uncertain",
+   "note": "Signals repeat per language; terms not reviewed"
+  },
+  "careers.soprasteria.com": {
+   "access": "uncertain",
+   "note": "Generic crawler active, no dedicated adapter; vacancy links use a jid, records a UUID"
+  },
+  "www.3ds.com": {
+   "access": "uncertain",
+   "note": "Generic crawler active, no dedicated adapter; four listings lack an application identifier"
+  },
+  "axslogistiek.nl": {
+   "access": "uncertain",
+   "note": "Generic crawler active; four listings lack an application identifier"
+  },
+  "technicum.nl": {
+   "access": "uncertain",
+   "note": "Staffing agency read by the generic crawler only"
+  }
+ }
 }

@@ -88,20 +88,23 @@ def matrix(ledger, value, evidence):
     return rows + extra
 
 
-def interventions(rows, signals):
+def interventions(rows, signals, known=None):
     """Order admissible expansions by demonstrated evidence. Exclusions never enter.
 
     Key: an earlier dedicated source without any listing goes last, then HR
     internship addresses read on the host, HR precedents in the public feeds and
     a prepared source. Belonging to a productive group gives no position.
     """
-    out = []
+    known, out = known or {}, []
     for r in rows:
         if r['access'] in ('excluded', 'blocked') or r.get('active_sources') or not r.get('host') or r['host'].endswith('mirror'):
             continue
         out.append(dict(target='%s %s' % (r['group'], r['country']), host=r['host'], kind='agency', hr_signals=r.get('hr_slug_candidates'), feed_precedents=r['feed_hr_listings_ever'],
                         prepared=bool(r.get('disabled_sources')), tried_without_yield=False, next_step='PP-30 access check' if r['pp30'] else 'PP-16 staging', note=r.get('note') or r['reason']))
     for s in signals:
-        out.append(dict(target=s['host'], host=s['host'], kind='employer', hr_signals=s['candidates'], feed_precedents=0, prepared=s['prepared'], tried_without_yield=s['tried_without_yield'], next_step=s['next_step'], note=s['reason']))
+        extra = known.get(s['host'], {})
+        if extra.get('access') in ('excluded', 'blocked'):
+            continue
+        out.append(dict(target=s['host'], host=s['host'], kind='employer', hr_signals=s['candidates'], feed_precedents=0, prepared=s['prepared'], tried_without_yield=s['tried_without_yield'], next_step=s['next_step'], note=extra.get('note') or s['reason']))
     out.sort(key=lambda x: (x['tried_without_yield'], -min(x['hr_signals'] or 0, 10), -x['feed_precedents'], -x['prepared'], x['target']))
     return out
