@@ -1,0 +1,145 @@
+{
+ "source": "AGENTS.md section 4; each entry covers only the named host or domain. Hays/Tessero group sites are named without hosts and are not listed: add hosts only with evidence.",
+ "hosts": [
+  {
+   "host": "www.kering.com",
+   "type": "exclusion",
+   "reason": "Kering terms (deep-link/scrape clause)",
+   "decided_on": "2026-11-24",
+   "scope": "exact host"
+  },
+  {
+   "host": "careers.richemont.com",
+   "type": "hold",
+   "reason": "vacancy detail HTTP 403; re-verify before readmission",
+   "decided_on": "2026-11-24",
+   "scope": "exact host, CORPORATE and WORKDAY lots"
+  },
+  {
+   "host": "careers.ryanair.com",
+   "type": "exclusion",
+   "reason": "screen scraping prohibited",
+   "decided_on": "2026-11-24",
+   "scope": "exact host"
+  },
+  {
+   "host": "www.hubspot.com",
+   "type": "exclusion",
+   "reason": "automated systems prohibited",
+   "decided_on": "2026-11-24",
+   "scope": "exact host"
+  },
+  {
+   "host": "sebgroup.com",
+   "type": "exclusion",
+   "reason": "private use only",
+   "decided_on": "2026-11-24",
+   "scope": "domain and subdomains as named"
+  },
+  {
+   "host": "www.werkenbijabnamro.nl",
+   "type": "exclusion",
+   "reason": "commercial/public use prohibited",
+   "decided_on": "2026-11-24",
+   "scope": "exact host"
+  },
+  {
+   "host": "jobs.freseniusmedicalcare.com",
+   "type": "exclusion",
+   "reason": "any further use prohibited",
+   "decided_on": "2026-11-24",
+   "scope": "exact host"
+  },
+  {
+   "host": "www.novartis.com",
+   "type": "exclusion",
+   "reason": "republication prohibited",
+   "decided_on": "2026-11-24",
+   "scope": "exact host"
+  },
+  {
+   "host": "jobs.fuchs.com",
+   "type": "exclusion",
+   "reason": "automation and TDM prohibited (group)",
+   "decided_on": "2026-11-24",
+   "scope": "exact host"
+  },
+  {
+   "host": "careers.bat.com",
+   "type": "exclusion",
+   "reason": "scraping/crawling clause in site terms",
+   "decided_on": "2026-12-02",
+   "scope": "exact host"
+  },
+  {
+   "host": "careers.loreal.com",
+   "type": "exclusion",
+   "reason": "maintainer request: TDM/scraping restriction reported; terms text unavailable",
+   "decided_on": "2026-12-03",
+   "scope": "exact host"
+  },
+  {
+   "host": "adecco.com",
+   "type": "exclusion",
+   "reason": "extraction and reuse clauses (PL, PT, BE-NL)",
+   "decided_on": "2026-12-02",
+   "scope": "whole domain, as stated"
+  },
+  {
+   "host": "synergiejobs.be",
+   "type": "exclusion",
+   "reason": "personal use only",
+   "decided_on": "2026-12-02",
+   "scope": "domain"
+  },
+  {
+   "host": "manpower.be",
+   "type": "exclusion",
+   "reason": "scraping prohibited",
+   "decided_on": "2026-12-02",
+   "scope": "domain"
+  },
+  {
+   "host": "startpeople.be",
+   "type": "exclusion",
+   "reason": "publication and linking prohibited",
+   "decided_on": "2026-12-02",
+   "scope": "domain"
+  },
+  {
+   "host": "michaelpage.pl",
+   "type": "exclusion",
+   "reason": "network storage limitation",
+   "decided_on": "2026-12-02",
+   "scope": "Polish domain only, not other michaelpage domains"
+  },
+  {
+   "host": "manpower.ro",
+   "type": "exclusion",
+   "reason": "scraping and republication",
+   "decided_on": "2026-12-03",
+   "scope": "Romanian domain only"
+  },
+  {
+   "host": "morganmckinley.com",
+   "type": "exclusion",
+   "reason": "personal use only",
+   "decided_on": "2026-12-03",
+   "scope": "domain"
+  },
+  {
+   "host": "randstad.cz",
+   "type": "exclusion",
+   "reason": "automatic search and reuse",
+   "decided_on": "2026-12-03",
+   "scope": "Czech domain only"
+  },
+  {
+   "host": "wd3.myworkdayjobs.com",
+   "type": "hold",
+   "reason": "systematic HTTP 429 on robots.txt from GitHub runners 3-4 Dec 2026; re-verify",
+   "decided_on": "2026-12-04",
+   "scope": "wd3 cluster only, other Workday clusters not affected"
+  }
+ ]
+}

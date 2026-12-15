@@ -1,0 +1,33 @@
+{
+ "name": "pp13-germany",
+ "kind": "csv",
+ "fields": {
+  "employer": "employer",
+  "title": "title",
+  "country": "country",
+  "city": "city",
+  "url": "original_source_url",
+  "inventory_url": "inventory_url",
+  "ats": "ats",
+  "ats_id": "ats_id",
+  "hr_evidence": "university_evidence",
+  "open_state": "official_posting_open_now",
+  "application_state": "direct_application_verified"
+ },
+ "value_maps": {
+  "open_state": {
+   "open": "open",
+   "closed": "closed",
+   "not proven": "unknown"
+  },
+  "application_state": {
+   "verified": "verified",
+   "no": "not-verified",
+   "yes": "verified"
+  }
+ },
+ "constants": {
+  "record_kind": "auto",
+  "country": "DE"
+ }
+}
