@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 15 dicembre 2026 — Funnel anonimo di discovery EURES
+Misurati livelli dopo normalizzazione, per paese e per search/detail, senza nuove richieste.
+La metrica primaria conta website nuovi con stage HR non esplicitamente esclusi; non prova apertura o candidature.
+Solo aggregati, impronte in memoria; nessun dominio, identificativo o payload esportato.
+Replay offline e test; ricerca e dettaglio possono sovrapporsi, assenza dal catalogo non dimostrata.
+Prossimo passo: verificare i conteggi nel primo ciclo ordinario dopo integrazione autorizzata.
+
 ## 14 dicembre 2026 — Verifica tecnica delle fonti candidate
 Punto d'ingresso in staging che riusa process_source(staging=True), robots, host ammessi e verifica policy v2; elenco revisionato vuoto, workflow spento senza PP_CANDIDATE_VERIFICATION.
 Limiti per fonte 12 GET, 180 s, 5 MB; ogni lettura dello script è troncata al budget residuo più un byte e respinta; collector invariato.

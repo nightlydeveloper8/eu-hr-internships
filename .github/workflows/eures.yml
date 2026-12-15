@@ -59,3 +59,5 @@ jobs:
             "Queries executed: \((.queries_executed // []) | length); rotation cursor: \(.query_cursor // "-")",
             (.query_coverage | tostring),
             (.recheck_coverage | tostring)' .staging/eures/state.json >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.parts[].internal_eures_telemetry.funnel[]? |
+            "Funnel \(.stage) \(.country): HR internship \(.ids.hr_internship // 0); qualified new domains \(.qualified_new_domains // 0); eligibility not stated \(.ids.eligibility_not_stated // 0)"' .staging/eures/state.json >> "$GITHUB_STEP_SUMMARY"

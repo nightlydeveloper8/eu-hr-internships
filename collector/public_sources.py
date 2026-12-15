@@ -456,8 +456,8 @@ def cold_continuation(query, history):
 def eures_records(source, client):
     from .classify import classify_role
     try:
-        from .eures_telemetry import Telemetry, registered_hosts
-        telemetry = Telemetry(registered_hosts())
+        from .eures_telemetry import Telemetry, registered_hosts, catalog_eures_ids
+        telemetry = Telemetry(registered_hosts(), catalog_eures_ids())
     except Exception:
         telemetry = None
 
@@ -487,6 +487,16 @@ def eures_records(source, client):
         # Only the explicit overdue queue from daily, never all known URLs.
         priority_urls = list(dict.fromkeys(source.get('priority_recheck_urls', [])))[:5]
     seen_urls = known_urls.union(priority_urls)
+
+    def classify_observation(stage, payload, record):
+        nonlocal telemetry
+        if telemetry is None:
+            return
+        try:
+            baseline = known_urls if ('historical_job_urls' in source or 'known_job_urls' in source) else None
+            telemetry.classify(stage, payload, record, baseline)
+        except Exception:
+            telemetry = None
     previous_lookups = source.get('lookup_checked_at', {})
     lookup_checked_at = {
         url: checked for url, checked in previous_lookups.items()
@@ -509,6 +519,7 @@ def eures_records(source, client):
         matches = 0
         for jv in jvs:
             record = eures_record(source, jv)
+            classify_observation('search', jv, record)
             if not record:
                 continue
             if record['url'] in known_urls:
@@ -593,7 +604,12 @@ def eures_records(source, client):
             detail_errors.append(dict(url=url, error='EURES detail returned a different vacancy identifier'))
             return None
         record_lookup(url)
-        return eures_record(source, eures_detail_summary(jv, identifier))
+        summary = eures_detail_summary(jv, identifier)
+        record = eures_record(source, summary)
+        profiles = jv.get('jvProfiles') or {}
+        profile = profiles.get(jv.get('preferredLanguage')) or next(iter(profiles.values()), {})
+        classify_observation('detail', profile, record)
+        return record
 
     def run_lookups():
         nonlocal lookup_attempts
