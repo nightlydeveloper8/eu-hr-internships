@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T14:03:25.025915+00:00",
+  "generated_at": "2026-12-15T01:38:25.524640+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -18,17 +18,18 @@
     "municipalities": 10,
     "municipalities_with_qualified_employers": 10,
     "configured": 7,
-    "attempted_recently": 5,
+    "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
-      "partial": 4,
-      "not-recently-checked": 2,
-      "discovery-incomplete": 1
+      "collected": 1,
+      "partial": 3,
+      "discovery-incomplete": 3
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "partial": 4,
-      "not-recently-checked": 2
+      "collected": 1,
+      "partial": 3,
+      "discovery-incomplete": 2
     },
     "verified_hr_internships": 0,
     "verified_hr_internships_qualified_employers": 0
@@ -66,8 +67,9 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "partial": 3,
-        "not-recently-checked": 1
+        "collected": 1,
+        "partial": 2,
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -211,7 +213,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "not-recently-checked": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -413,17 +415,12 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:32.410940+00:00",
+      "last_attempt_at": "2026-12-15T01:35:22.352931+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-hanos",
-          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "ikea-ingka-group",
@@ -457,13 +454,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:13.365793+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-15T01:35:25.104356+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-ikea-ingka-group",
-          "message": "[{'url': 'https://jobs.ikea.com/en/job/groningen/hr-stagiair-e-rcmp-ikea/24107/102759645920', 'error': 'Vacancy verification: robots.txt disallows https://ikea.avature.net/nl_NL/External/JobDetail?jobId=375629&source=Talent+Brew+Career+Page'}, {'url': 'https://jobs.ikea.com/en/job/groningen/traineeship/24107/97141074352', 'error': 'No supported JobPosting structured data; no page-text guessing'}]"
+          "message": "[{'url': 'https://jobs.ikea.com/en/job/groningen/hr-stagiair-e-rcmp-ikea/24107/102759645920', 'error': 'Vacancy verification: robots.txt disallows https://ikea.avature.net/nl_NL/External/JobDetail?jobId=375629&source=Talent+Brew+Career+Page'}, {'url': 'https://jobs.ikea.com/en/job/groningen/teamleader-sales-keukenverkoop/24107/99171135488', 'error': 'No supported JobPosting structured data; no page-text guessing'}, {'url': 'https://jobs.ikea.com/en/job/groningen/traineeship/24107/97141074352', 'error': 'No supported JobPosting structured data; no page-text guessing'}]"
         }
       ]
     },
@@ -499,7 +496,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:33.162792+00:00",
+      "last_attempt_at": "2026-12-15T01:35:19.621378+00:00",
       "public_job_records": 16,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -622,9 +619,9 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-08T20:38:53.622925+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-15T01:35:19.208976+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -973,9 +970,9 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-08T20:38:44.118693+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-15T01:35:19.779319+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1047,7 +1044,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:15.799849+00:00",
+      "last_attempt_at": "2026-12-15T01:35:36.659377+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1422,7 +1419,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:16.845592+00:00",
+      "last_attempt_at": "2026-12-15T01:35:31.099515+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []

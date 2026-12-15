@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T14:03:25.117586+00:00",
+  "generated_at": "2026-12-15T01:38:25.646132+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -21,15 +21,15 @@
     "attempted_recently": 12,
     "collection_states": {
       "partial": 7,
-      "discovery-incomplete": 2,
       "unconfigured": 27,
       "not-recently-checked": 1,
+      "discovery-incomplete": 2,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 5,
-      "discovery-incomplete": 2,
+      "partial": 6,
       "unconfigured": 18,
+      "discovery-incomplete": 1,
       "collected": 2
     },
     "verified_hr_internships": 2,
@@ -47,7 +47,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -179,8 +179,7 @@
       "collection_states": {
         "partial": 2,
         "unconfigured": 3,
-        "not-recently-checked": 1,
-        "discovery-incomplete": 1
+        "discovery-incomplete": 2
       },
       "company_ids": [
         "doc-kaas-b-v",
@@ -242,7 +241,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -324,7 +323,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:20.163520+00:00",
+      "last_attempt_at": "2026-12-15T01:35:19.779319+00:00",
       "public_job_records": 27,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -364,15 +363,15 @@
       "source_ids": [
         "auto-landal"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:32.200573+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-15T01:35:17.939415+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-landal",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
         }
       ]
     },
@@ -420,7 +419,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:32.410940+00:00",
+      "last_attempt_at": "2026-12-15T01:35:22.352931+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -533,8 +532,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:31.459199+00:00",
-      "public_job_records": 6,
+      "last_attempt_at": "2026-12-15T01:35:37.968334+00:00",
+      "public_job_records": 5,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -727,7 +726,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:22.390411+00:00",
+      "last_attempt_at": "2026-12-15T01:35:36.191864+00:00",
       "public_job_records": 6,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -802,17 +801,12 @@
       "source_ids": [
         "auto-gemeente-noordenveld"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-12T22:08:54.239532+00:00",
-      "public_job_records": 59,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-noordenveld",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-tynaarlo",
@@ -1092,7 +1086,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:33.188218+00:00",
+      "last_attempt_at": "2026-12-15T01:35:28.741959+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1312,12 +1306,17 @@
       "source_ids": [
         "auto-doc-kaas-b-v"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-08T20:39:45.073535+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-15T01:35:19.621378+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-doc-kaas-b-v",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "forbo-novilon",
@@ -1421,7 +1420,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:20.163520+00:00",
+      "last_attempt_at": "2026-12-15T01:35:19.779319+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1460,7 +1459,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:31.459199+00:00",
+      "last_attempt_at": "2026-12-15T01:35:37.968334+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1502,7 +1501,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:24.952781+00:00",
+      "last_attempt_at": "2026-12-15T01:35:25.491733+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "95dca55a4e83f8016444"
@@ -1577,7 +1576,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:24.952781+00:00",
+      "last_attempt_at": "2026-12-15T01:35:25.491733+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1897,7 +1896,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-14T14:00:26.188244+00:00",
+      "last_attempt_at": "2026-12-15T01:35:19.208976+00:00",
       "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": []
