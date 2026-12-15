@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 15 dicembre 2026 — PP-29, affidabilità delle Actions
+Audit repository-wide main dal 9/12 00:00 al 15/12 09:54 UTC: 13/26 avvii EURES, 6/7 Workday, 6/7 slow-hosts, 6/7 collect, 10/154 monitor orario. I ritardi non identificano univocamente gli eventi cron originali; limite del connettore sullo storico specifico. PASS/NL delle 04:43 non osservato; ultimo run 49398369729, precedente al pilota, saltato. Nessun recupero PASS/NL.
+Gap massimo tra completamenti riusciti: monitor 21,375 h, EURES (anche recuperi) 25,167 h, Workday 25,827 h, slow-hosts 25,528 h, collect 25,700 h. Issue #191 registra sei slot mancanti. Il difetto riproducibile del recupero collect è l'uso dell'ultimo avvio anche se fallito, senza guardia degli avvii attivi.
+Proposta: monitor anche dopo completamento collect su main, senza nuovo cron; recupero per collect e corsie lente oltre 26h dall'ultimo avvio riuscito, guardia sui run non completati e nuova lettura immediatamente prima del dispatch. Marker persistito prima della chiamata, attesa di 24h per tentativi ripetuti; massimo un dispatch a invocazione, priorità EURES preesistente. Concorrenza esistente serializza le raccolte, ma un cron molto tardivo può ancora produrre lavoro sequenziale duplicato. Nessuna modifica a eures.yml o al pilota, nessuna raccolta o attivazione. Test mirati di decisione in ambiente locale isolato; suite completa demandata alla CI di branch (checkout completo non disponibile). Misurare dopo eventuale merge autorizzato ritardi, recuperi, duplicati e minuti aggiuntivi; nessuna garanzia contro un disservizio totale del provider.
+
 ## 14 dicembre 2026 — Verifica tecnica delle fonti candidate
 Punto d'ingresso in staging che riusa process_source(staging=True), robots, host ammessi e verifica policy v2; elenco revisionato vuoto, workflow spento senza PP_CANDIDATE_VERIFICATION.
 Limiti per fonte 12 GET, 180 s, 5 MB; ogni lettura dello script è troncata al budget residuo più un byte e respinta; collector invariato.

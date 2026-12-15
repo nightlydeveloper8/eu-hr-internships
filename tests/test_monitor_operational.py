@@ -46,14 +46,41 @@ class MonitorTests(unittest.TestCase):
         runs['eures.yml'] = [{'event': 'schedule', 'createdAt': '2026-12-06T22:30:00Z'}]
         self.assertNotIn(('eures.yml', m.parse('2026-12-06T21:17:00Z')), m.missing_slots(runs, now))
 
-    def test_collect_recovery_only_once_per_outage(self):
-        now = m.parse('2026-12-07T10:00:00Z')
-        last = m.parse('2026-12-06T06:17:00Z')
-        marker = '<!-- dispatch collect 2026-12-07T06:17:00+00:00 -->'
-        self.assertTrue(m.recovery_due(last, [], now))
-        self.assertFalse(m.recovery_due(last, [marker], now))
-        self.assertFalse(m.recovery_due(None, [], now))
-        self.assertFalse(m.recovery_due(m.parse('2026-12-06T08:00:00Z'), [], now))
+    def test_daily_recovery_uses_success_and_bounds_retries(self):
+        now = m.parse('2026-12-15T10:00:00Z')
+        for workflow in ('collect.yml', 'workday-hosts.yml', 'slow-hosts.yml'):
+            with self.subTest(workflow=workflow):
+                old = {'createdAt': (now - 27 * m.HOUR).isoformat(), 'status': 'completed', 'conclusion': 'success', 'event': 'schedule'}
+                failed = {'createdAt': (now - m.HOUR).isoformat(), 'status': 'completed', 'conclusion': 'failure', 'event': 'schedule'}
+                self.assertTrue(m.daily_recovery_due([old, failed], [], now, workflow))
+                self.assertFalse(m.daily_recovery_due([failed], [], now, workflow))
+                self.assertFalse(m.daily_recovery_due([old, dict(failed, conclusion='success')], [], now, workflow))
+                for status in ('queued', 'in_progress', 'waiting', 'pending'):
+                    self.assertFalse(m.daily_recovery_due([old, dict(failed, status=status)], [], now, workflow))
+                marker = f"<!-- dispatch {workflow.removesuffix('.yml')} {now.isoformat()} -->"
+                self.assertFalse(m.daily_recovery_due([old, failed], [marker], now, workflow))
+                self.assertTrue(m.daily_recovery_due([old, failed], [marker], now + 24 * m.HOUR, workflow))
+                self.assertFalse(m.daily_recovery_due([old, dict(failed, event='workflow_dispatch')], [], now, workflow))
+                self.assertFalse(m.daily_recovery_due([dict(old, createdAt=(now - 26 * m.HOUR).isoformat())], [], now, workflow))
+
+    def test_daily_dispatch_refreshes_and_persists_intent_before_call(self):
+        import json
+        now = m.parse('2026-12-15T10:00:00Z')
+        old = {'createdAt': (now - 27 * m.HOUR).isoformat(), 'status': 'completed', 'conclusion': 'success', 'event': 'schedule'}
+        active = {'createdAt': now.isoformat(), 'status': 'queued', 'event': 'schedule'}
+        with patch.object(m, 'gh', return_value=json.dumps([old, active])) as gh, patch.object(m, 'sync_issue') as sync:
+            self.assertFalse(m.dispatch_daily('a/b', 'slow-hosts.yml', [old], [], now, [], [], 'link'))
+            self.assertEqual(gh.call_count, 1)
+            sync.assert_not_called()
+        events, markers = [], []
+        def fake_gh(*args):
+            events.append(args[:2])
+            return json.dumps([old])
+        with patch.object(m, 'gh', side_effect=fake_gh), patch.object(m, 'sync_issue', side_effect=lambda *args: events.append(('issue', list(args[2])))):
+            self.assertTrue(m.dispatch_daily('a/b', 'slow-hosts.yml', [old], markers, now, [], [], 'link'))
+            self.assertFalse(m.dispatch_daily('a/b', 'slow-hosts.yml', [old], markers, now, [], [], 'link'))
+        self.assertEqual([e[0] for e in events], ['run', 'issue', 'workflow'])
+        self.assertIn(markers[0], events[1][1])
 
     def test_eures_recovery_is_once_per_outage_and_never_overlaps(self):
         now = m.parse('2026-12-07T12:00:00Z')

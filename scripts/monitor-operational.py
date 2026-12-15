@@ -102,10 +102,41 @@ def missing_slots(runs, now):
     return missing
 
 
-def recovery_due(last, markers, now):
+def daily_recovery_due(runs, markers, now, workflow):
+    """One bounded recovery per daily lane; never treat a failure as fresh."""
+    if any(run.get('status') != 'completed' for run in runs):
+        return False
+    last = max((parse(run['createdAt']) for run in runs
+                if run.get('conclusion') == 'success'), default=None)
     if last is None or now - last <= 26 * HOUR:
         return False
-    return not any(parse(marker.removeprefix('<!-- dispatch collect ').removesuffix(' -->')) >= last for marker in markers)
+    key = workflow.removesuffix('.yml')
+    attempts = [parse(run['createdAt']) for run in runs
+                if run.get('event') == 'workflow_dispatch']
+    for marker in markers:
+        match = re.fullmatch(r'<!-- dispatch ' + re.escape(key) + r' ([^ ]+) -->', marker)
+        if match:
+            attempts.append(parse(match.group(1)))
+    # Persisted intents include ambiguous API failures. Allow a bounded retry
+    # on the following day, not an unlimited sequence of requests.
+    return not any(stamp >= last and now - stamp < 24 * HOUR for stamp in attempts)
+
+
+def dispatch_daily(repo, workflow, runs, markers, now, lines, issues, link):
+    if not daily_recovery_due(runs, markers, now, workflow):
+        return False
+    # Refresh immediately before dispatch; a delayed scheduled run may have appeared.
+    latest = json.loads(gh('run', 'list', '--repo', repo, '--workflow', workflow,
+                           '--branch', 'main', '--limit', '100', '--json',
+                           'databaseId,createdAt,event,conclusion,status'))
+    if not daily_recovery_due(latest, markers, now, workflow):
+        return False
+    marker = f"<!-- dispatch {workflow.removesuffix('.yml')} {now.isoformat()} -->"
+    markers.append(marker)
+    lines.extend([f'- Avvio di recupero {workflow} richiesto.', *markers, f'Run: {link}'])
+    sync_issue(repo, TITLES['runs'], lines, issues)
+    gh('workflow', 'run', workflow, '--repo', repo, '--ref', 'main')
+    return True
 
 
 def eures_recovery(reports, runs, markers, now):
@@ -216,24 +247,18 @@ def main():
     if eures_lines or complete:
         sync_issue(repo, TITLES['eures'], eures_lines + ([f'Run: {link}'] if eures_lines else []), issues)
     lines = [f'- {wf}: slot {slot.isoformat()}' for wf, slot in missing]
-    # Dispatch only once per missing slot: persist the marker before the API call.
+    # Persist recovery intents before the API call; bound retries per daily lane.
     existing = next((i for i in issues if i['title'] == TITLES['runs'] and not i.get('pull_request')), None)
     old_body = (existing or {}).get('body') or ''
-    markers = re.findall(r'<!-- dispatch (?:collect|eures (?:search|recheck)) [^>]+ -->', old_body)
-    # A slot can age past 26h after leaving the 24h reporting window: inspect the previous day too.
-    all_collect = runs['collect.yml']
-    last = max((parse(r['createdAt']) for r in all_collect), default=None)
-    if recovery_due(last, [m for m in markers if m.startswith('<!-- dispatch collect ')], now):
-        today = dt.datetime.combine(now.date(), dt.time(6, 17), UTC)
-        slot = today if today <= now else today - 24 * HOUR
-        marker = f'<!-- dispatch collect {slot.isoformat()} -->'
-        markers.append(marker)
-        lines.extend([f'- Avvio di recupero collect richiesto per {slot.isoformat()}.', *markers, f'Run: {link}'])
-        sync_issue(repo, TITLES['runs'], lines, issues)
-        gh('workflow', 'run', 'collect.yml', '--repo', repo, '--ref', 'main')
+    markers = re.findall(r'<!-- dispatch (?:collect|workday-hosts|slow-hosts|eures (?:search|recheck)) [^>]+ -->', old_body)
+    if dispatch_daily(repo, 'collect.yml', runs['collect.yml'], markers, now, lines, issues, link):
         return
     if artifacts_complete and dispatch_eures(repo, reports, runs['eures.yml'], markers, now, lines, issues, link):
         return
+    # Preserve existing EURES priority. At most one dispatch per monitor invocation.
+    for workflow in ('workday-hosts.yml', 'slow-hosts.yml'):
+        if dispatch_daily(repo, workflow, runs[workflow], markers, now, lines, issues, link):
+            return
     if lines:
         lines.extend(markers + [f'Run: {link}'])
     sync_issue(repo, TITLES['runs'], lines, issues)

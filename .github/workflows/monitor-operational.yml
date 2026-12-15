@@ -2,6 +2,10 @@ name: Operational monitoring
 on:
   schedule:
     - cron: '37 * * * *'
+  workflow_run:
+    workflows: ['Daily employer collection']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
