@@ -13,7 +13,7 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -25,7 +25,7 @@ from collector.runtime import BudgetClient, CollectionBudgetExceeded  # noqa: E4
 
 LIST_PATH = ROOT / 'docs/staging/candidate-verification.json'
 # Adapters whose disabled sources the collector already reads in staging.
-STAGING_ADAPTERS = ('sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor')
+STAGING_ADAPTERS = ('sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor', 'recruitee')
 CAPS = dict(max_requests=12, max_seconds=180, max_bytes=5_000_000)
 REVIEW_FIELDS = ('permission_basis', 'review_notes', 'reviewed_on')
 HOST = re.compile(r'^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$')
@@ -89,7 +89,7 @@ class ByteBudgetClient(BudgetClient):
         return result
 
 
-def admit(entry, registry_by_id):
+def admit(entry, registry_by_id, held_company_ids=frozenset(), held_source_ids=frozenset()):
     """Return (source, None) for an admissible entry, else (None, reason)."""
     if not isinstance(entry, dict) or entry.get('pilot_authorized') is not True:
         return None, 'not-authorized'
@@ -105,6 +105,9 @@ def admit(entry, registry_by_id):
             return None, 'missing-source'
         if source['id'] in registry_by_id:
             return None, 'inline-id-collides-with-registry'
+    if (source.get('collection_activation_hold') or source.get('company_id') in held_company_ids
+            or source['id'] in held_source_ids):
+        return None, 'collection-activation-hold'
     if source.get('enabled') is not False:
         return None, 'source-not-disabled'
     if source.get('adapter') not in STAGING_ADAPTERS:
@@ -116,6 +119,25 @@ def admit(entry, registry_by_id):
     hosts = source.get('allowed_hosts')
     if not hosts or not all(isinstance(h, str) and HOST.match(h) for h in hosts):
         return None, 'invalid-allowed-hosts'
+    if source.get('adapter') == 'recruitee':
+        if source.get('feed_format') != 'recruitee-public-xml' or source.get('application_check') != 'recruitee-linked':
+            return None, 'recruitee-review-config-required'
+        try:
+            feed = urlsplit(source.get('feed_url', ''))
+            evidence = urlsplit(source.get('ownership_evidence_url', ''))
+            if (feed.scheme != 'https' or feed.hostname not in hosts or feed.port not in (None, 443)
+                    or feed.username or feed.password or feed.path != '/api/feeds/offers.xml'
+                    or feed.query or feed.fragment):
+                return None, 'invalid-recruitee-feed'
+            if (source.get('ownership_scope') != 'reviewed-hosts' or evidence.scheme != 'https'
+                    or not evidence.hostname or evidence.username or evidence.password
+                    or evidence.port not in (None, 443) or not source.get('ownership_review_notes')):
+                return None, 'ownership-review-incomplete'
+            if any(date.fromisoformat(source.get(key, '')) > datetime.now(timezone.utc).date()
+                   for key in ('ownership_reviewed_on', 'reviewed_on')):
+                return None, 'ownership-review-incomplete'
+        except (ValueError, TypeError):
+            return None, 'ownership-review-incomplete'
     for key, cap in CAPS.items():
         value = entry.get(key)
         if not isinstance(value, int) or not 0 < value <= cap:
@@ -216,11 +238,12 @@ def markdown(rows):
     return '\n'.join(out) if out else 'Nessuna fonte nell\'elenco revisionato.\n'
 
 
-def run(entries, registry, catalog_jobs, process, client_factory, clock=time.monotonic):
+def run(entries, registry, catalog_jobs, process, client_factory, clock=time.monotonic,
+        held_company_ids=frozenset(), held_source_ids=frozenset()):
     by_id = {s['id']: s for s in registry}
     rows, seen = [], set()
     for entry in entries:
-        source, reason = admit(entry, by_id)
+        source, reason = admit(entry, by_id, held_company_ids, held_source_ids)
         label = (source or {}).get('id') or (entry or {}).get('source_id') or ((entry or {}).get('source') or {}).get('id') or '?'
         if source and source['id'] in seen:
             source, reason = None, 'duplicate-entry'
@@ -229,6 +252,9 @@ def run(entries, registry, catalog_jobs, process, client_factory, clock=time.mon
             continue
         seen.add(source['id'])
         client = client_factory(entry)
+        if source['adapter'] == 'recruitee':
+            # Never follow uncounted redirects, including robots redirects. Fail closed.
+            client.redirect_scope_allowed = lambda url: False
         stamp = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         start = clock()
         try:
@@ -249,15 +275,20 @@ def main(argv=None):
     listing = json.loads(Path(args.list).read_text())
     registry = json.loads((ROOT / 'data/sources.json').read_text())
     catalog = json.loads((ROOT / 'data/catalog.json').read_text())
+    companies = json.loads((ROOT / 'data/companies.json').read_text())
+    held = {c['id'] for c in companies if c.get('collection_activation_hold')}
+    held_sources = {sid for c in companies if c.get('collection_activation_hold')
+                    for sid in c.get('source_ids', [])}
     entries = listing.get('candidates', [])
     if args.offline:
         by_id = {s['id']: s for s in registry}
-        rows = [dict(source_id=(e.get('source_id') or (e.get('source') or {}).get('id')), blocked_reason=admit(e, by_id)[1])
+        rows = [dict(source_id=(e.get('source_id') or (e.get('source') or {}).get('id')), blocked_reason=admit(e, by_id, held, held_sources)[1])
                 for e in entries]
     else:
         from collector.pipeline import process_source
         rows = run(entries, registry, catalog['jobs'], process_source,
-                   lambda e: ByteBudgetClient(e['max_seconds'], e['max_requests'], e['max_bytes']))
+                   lambda e: ByteBudgetClient(e['max_seconds'], e['max_requests'], e['max_bytes']),
+                   held_company_ids=held, held_source_ids=held_sources)
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     result = dict(generated_at=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
