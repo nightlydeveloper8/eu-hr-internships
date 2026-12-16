@@ -1,9 +1,5 @@
 # Stato di ripresa — People Placement
 
-## 16 dicembre 2026 — PP-43, verifica parziale
-
-Base `d536cac`, 1.661 ID; [rapporto PP-43](pp43-vacancy-recovery.md). WZA: scheda ufficiale HR/HBO ID 302, candidatura su host distinto non verificato, fonte generica disabilitata dopo 14 cicli vuoti. O My Bag: fonte nata in hold, scheda e URL form HTTP 200, prova collector non ripetuta. Nessuna nuova opportunità policy v2 o inventario riutilizzabile dimostrato; altri otto candidati da verificare. Nessuna fonte attivata. Prossimo passo: revisione accesso e termini nei gate, supporto staging idoneo e verifica collector con budget.
-
 ## 15 dicembre 2026 — Motore offline di discovery delle fonti (PP-31)
 Pipeline da vacancy EURES/JobTech già ricevute a coda di revisione privata: identità, esclusioni bloccanti, priorità spiegata, riapertura solo con nuove prove. [Architettura](source-discovery-engine.md).
 Storia reale: 136 datori nominati in quattro settimane, 132 entità, 11 da rivedere. In Germania 10 domini nuovi legati a stage HR noti, contro 349 totali.
