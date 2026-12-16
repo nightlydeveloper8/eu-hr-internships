@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 import re
 from urllib.error import HTTPError
 from urllib.parse import unquote, urljoin, urlsplit
-from urllib.robotparser import RobotFileParser
+from .robots_access import ConservativeRobotFileParser as RobotFileParser
 import xml.etree.ElementTree as ET
 
 from .adapters import AGENT

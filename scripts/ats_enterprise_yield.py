@@ -21,6 +21,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from collector.adapters import AGENT
+from collector.robots_access import RFCPolicy
 from collector.ats_channel_discovery import safe_url
 from collector.classify import classify_role, plain
 from collector.pipeline import record_countries
@@ -35,6 +36,10 @@ REVIEWED = {"workday", "avature", "icims", "cornerstone"}
 class StopRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
+
+
+class _LegacyRules(list):
+    pass
 
 
 def robots_policy(text):
@@ -62,10 +67,14 @@ def robots_policy(text):
     best = max((score for score, _ in matches), default=-1)
     rules = [rule for score, rs in matches if score == best for rule in rs]
     delays = [float(v) for n, v in rules if n == "crawl-delay" and re.fullmatch(r"\d+(?:\.\d+)?", v)]
-    return rules, sitemaps, max([2.0, *delays])
+    rules = _LegacyRules(rules)
+    rules.rfc_policy = RFCPolicy(text)
+    return rules, sitemaps, max([2.0, rules.rfc_policy.crawl_delay(AGENT), *delays])
 
 
 def robots_allows(rules, path):
+    if hasattr(rules, 'rfc_policy') and not rules.rfc_policy.can_fetch(AGENT, path):
+        return False
     matches = []
     for directive, pattern in rules:
         if directive == "crawl-delay":
