@@ -1,13 +1,5 @@
 # Stato di ripresa — People Placement
 
-## 16 dicembre 2026 — PP-49 origine degli hold, diagnosi offline
-
-[Metodo, matrice e graduatoria](pp-49/README.md). Delle 1.553 fonti PP-44 con hold sul datore, 1.551 hanno l'hold corrente introdotto dalla sospensione massiva #146; per Air Liquide e Infobip l'hold fu rimosso e reintrodotto per rate limit wd3 (#175). I motivi esterni possono sovrapporsi: nessuna presunzione di accesso. O My Bag e Nunatak sono casi di rollout separato; Wilhelmina rientra in #146. 19 fonti hanno evidenze storiche selezionate, non 30. Nessuna modifica agli hold, raccolta o scheduler. Prossimo passo: riesaminare evidenze e vincoli prima del backtest PP-44.
-
-## 16 dicembre 2026 — PP-44 diagnosi preliminare, non completata
-
-Branch isolato `pp-44-dormant-recovery`, base `d536cac`. [Diagnosi e limiti](pp-44-diagnosi-preliminare.md): la #146 ha sospeso fonti senza stage aperti attribuiti nei cataloghi, non necessariamente con inventari vuoti; entrambe le fonti PP-42 hanno hold sul datore. Nessuna riattivazione o raccolta. Prossimo passo: ricostruire la serie osservabile, classificare restrizioni, progettare e testare simulazione e costi; PR non ancora pronta.
-
 ## 15 dicembre 2026 — Motore offline di discovery delle fonti (PP-31)
 Pipeline da vacancy EURES/JobTech già ricevute a coda di revisione privata: identità, esclusioni bloccanti, priorità spiegata, riapertura solo con nuove prove. [Architettura](source-discovery-engine.md).
 Storia reale: 136 datori nominati in quattro settimane, 132 entità, 11 da rivedere. In Germania 10 domini nuovi legati a stage HR noti, contro 349 totali.
