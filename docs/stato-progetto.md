@@ -1,5 +1,15 @@
 # Stato di ripresa — People Placement
 
+## 16 dicembre 2026 — PP-47, riproduzione offline avviata
+
+Checkout isolato `audit/pp47-accessibility`, base main `d536cac`. Il confronto offline `scripts/robots_parser_comparison.py` usa fixture RFC 9309 e stampa entrambe le decisioni senza cambiare la policy: su Python 3.9.6 confermate omissioni stdlib per wildcard e gruppi ripetuti; workflow diagnostico predisposto per Python 3.9 e 3.12, esito 3.12 non ancora osservato. Rimangono da realizzare correzione sicura del parser, telemetria passiva completa e classifica fondata su evidenze; nessuna raccolta, rollout o merge. La sola fotografia PP-38 non dimostra recuperi o costi. Prossimo passo: completare e testare tali funzioni, quindi pubblicare PR pronta per revisione.
+
+## 16 dicembre 2026 — PP-38, audit offline parziale
+
+Base main `d536cac`, lavoro su branch isolato `audit/pp38-accessibility-20261216`, nessun merge o rollout. [Matrice, metodo, limiti e priorità](access-bottleneck-pp38.md); script offline e CSV dalla fotografia coverage. 372 fonti con errori classificabili su date diverse: non sono stage persi né una misura esaustiva. Minimo dimostrato 0 stage aggiuntivi; potenziale non quantificabile. PP-35 #252 corregge un crash ancora su main. Fixture Python locale 3.9 rilevano divergenze fra parser robots, comprese potenziali omissioni di divieti; Actions usa 3.12, verifica specifica ancora necessaria. Nessuna richiesta alle fonti, attivazione o modifica policy.
+
+Prossimo passo: acquisire artefatti storici disponibili e riconciliare identità; verificare parser RFC su Python 3.12 e aggiungere telemetria passiva di host e stadio senza URL sensibili; solo poi quantificare alternative ufficiali consentite e deduplicate.
+
 ## 15 dicembre 2026 — Motore offline di discovery delle fonti (PP-31)
 Pipeline da vacancy EURES/JobTech già ricevute a coda di revisione privata: identità, esclusioni bloccanti, priorità spiegata, riapertura solo con nuove prove. [Architettura](source-discovery-engine.md).
 Storia reale: 136 datori nominati in quattro settimane, 132 entità, 11 da rivedere. In Germania 10 domini nuovi legati a stage HR noti, contro 349 totali.

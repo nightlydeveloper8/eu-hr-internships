@@ -1,0 +1,25 @@
+name: PP-47 offline robots comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/pp47-accessibility]
+  pull_request:
+    paths:
+      - scripts/robots_parser_comparison.py
+      - collector/adapters.py
+      - collector/sitemap_jobposting.py
+      - .github/workflows/robots-comparison.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: PYTHONPATH=. python scripts/robots_parser_comparison.py
