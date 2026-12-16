@@ -9,6 +9,7 @@ import json,re,time
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit,urljoin,parse_qs
 from .classify import canonical_url,plain,fold,classify_role,country_codes
+from .eligibility import education_fields
 from .employer_pages import PageParser,decompress_sitemap,walk_json
 from .runtime import CollectionBudgetExceeded,PageCache
 from .ownership import employer_matches,owned_record
@@ -132,6 +133,7 @@ def job_from_json(data,url,source):
     if isinstance(identifier,dict):identifier=identifier.get('value')
     if isinstance(identifier,(str,int)) and str(identifier).strip():record['posting_identifier']=str(identifier).strip()
     if name:record['employer_identity_evidence']='jobposting-hiring-organization'
+    if levels:=education_fields(data):record['education_levels']=levels
     if declared:record['countries']=sorted(set(countries))
     return record
 

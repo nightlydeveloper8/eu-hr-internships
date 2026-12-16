@@ -10,7 +10,8 @@ from urllib.parse import urlsplit,parse_qs
 from .adapters import Client, collect, enrich
 from .intake import extract_intake
 from .vacancy_withdrawal import REVIEWED_ROUTES, apply_withdrawal_checks, withdrawn_detail
-from .classify import COUNTRIES, LANGUAGES, CATEGORIES, canonical_url, classify_role, country_codes, stable_id, workplace_languages, language_summary, advertisement_language, extract_metadata, also_open_to_recent_graduates, explicitly_admits_enrolled_students, italian_student_eligibility, student_eligibility_for_country, classify_spanish_agency_role
+from .classify import COUNTRIES, LANGUAGES, CATEGORIES, canonical_url, classify_role, country_codes, stable_id, workplace_languages, language_summary, advertisement_language, extract_metadata, also_open_to_recent_graduates, explicitly_admits_enrolled_students, classify_spanish_agency_role
+from .eligibility import assess, enforced_scope, published_value, summary as requirement_summary, validate_requirement
 
 ROOT=Path(__file__).resolve().parents[1]
 LOG=logging.getLogger(__name__)
@@ -212,6 +213,7 @@ def validate_catalog(data):
         assert j['internship_confidence']=='confirmed'
         canonical_url(j['url']); canonical_url(j['apply_url'])
         assert 'text' not in j and 'description' not in j
+        if 'student_requirement' in j:validate_requirement(j['student_requirement'])
         if 'verification' in j:
             assert j['verification']['state'] in ('verified','incomplete','blocked','closed')
             assert j['verification']['policy_version']==2
@@ -434,39 +436,17 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     # Bounded audit sample: titles only, no description or contact data.
                     rejected_titles.append(str(record.get('title',''))[:120])
                 continue
-            eligibility=None
-            if live_sitemap_detail or traffit:
-                from .sf_rmk import student_scope
-                countries,eligibility=student_scope(countries,record,role)
-                if not countries:
-                    filter_reasons['student-eligibility-excluded']+=1
-                    ineligible_student_urls.add(allowed_url(record['url'],source))
-                    continue
-            elif countries==['IT']:
-                eligibility=italian_student_eligibility(record['title'],record['text'])
-                if eligibility=='excluded':
-                    filter_reasons['italian-student-eligibility-excluded']+=1
-                    if text_observation.get('kind')!='cache':
-                        ineligible_italian_urls.add(allowed_url(record['url'],source))
-                    continue
-            elif 'NO' in countries:
-                norwegian_eligibility=student_eligibility_for_country('NO',record['title'],record['text'],record.get('employment',''))
-                if norwegian_eligibility=='excluded':
-                    countries.remove('NO')
-                    if not countries:
-                        filter_reasons['student-eligibility-excluded']+=1
-                        ineligible_student_urls.add(allowed_url(record['url'],source))
-                        continue
-                elif countries==['NO']:
-                    eligibility=norwegian_eligibility
-            elif len(countries)==1 and (source.get('agency_slug_country')==countries[0]
-                    or (countries[0]=='FR' and source['adapter']=='employer-sitemap')):
-                eligibility=student_eligibility_for_country(countries[0],record['title'],record['text'],record.get('employment',''))
-                if eligibility=='excluded':
-                    filter_reasons['student-eligibility-excluded']+=1
-                    if text_observation.get('kind')!='cache':
-                        ineligible_student_urls.add(allowed_url(record['url'],source))
-                    continue
+            # Exclusion keeps its reviewed perimeter; the assessment covers every adapter.
+            countries,exclusion,needs_fresh_text=enforced_scope(countries,record,role,source)
+            if exclusion:
+                filter_reasons[exclusion]+=1
+                if not (needs_fresh_text and text_observation.get('kind')=='cache'):
+                    urls=ineligible_italian_urls if exclusion.startswith('italian') else ineligible_student_urls
+                    urls.add(allowed_url(record['url'],source))
+                continue
+            requirement=assess(record['title'],record['text'],countries,record.get('employment',''),record.get('education_levels'))
+            requirement['provenance']=text_observation.get('origin',text_observation['kind'])
+            eligibility=published_value(requirement)
             if source.get('require_enrolled_students') and (
                     role['internship_type'] != 'internship'
                     or not explicitly_admits_enrolled_students(record['text'])):
@@ -574,6 +554,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
             if record.get('employer_subsidiary'):
                 staged[-1]['employer_subsidiary'] = record['employer_subsidiary']
             if eligibility:staged[-1]['student_eligibility']=eligibility
+            staged[-1]['student_requirement']=requirement
             if source.get('staffing_agency') and record.get('agency_client')=='non indicato':
                 staged[-1].update(employer=source['employer'],agency_client='non indicato')
             if role['internship_type']=='internship' and also_open_to_recent_graduates(record['text']):
@@ -598,6 +579,7 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
         if source.get('retry_transient_reads') or source.get('slow_collection_lane'):
             report['detail_attempts']=detail_attempts
         report['verified_closed_urls']=sorted(verified_closed_urls)
+        if staged:report['student_requirements']=requirement_summary(staged)
         if ineligible_italian_urls:report['ineligible_italian_urls']=sorted(ineligible_italian_urls)
         if ineligible_student_urls:report['ineligible_student_urls']=sorted(ineligible_student_urls)
         if bulk_disappearance:report['status']='partial'
@@ -669,6 +651,7 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
             job['student_eligibility']='excluded'
         if len(job['countries'])==1 and canonical_url(job['url']) in ineligible_student_urls:
             job['student_eligibility']='excluded'
+        if job.get('student_eligibility')=='excluded':job.pop('student_requirement',None)
         if canonical_url(job['url']) in explicitly_closed:
             if job.get('source_type')=='eures-search':
                 reason='EURES vacancy lookup returned HTTP 404'
@@ -729,6 +712,8 @@ def finalize(registry,selected,prior,prior_report,parts,stamp,output):
     all_reports=list(report_by_id.values())
     coverage={'generated_at':stamp,'exhaustive':False,'sources':all_reports,'countries':[{'code':c,'name':n,'listings':counts[c],'sources_with_observed_jobs':sum(c in r.get('observed_countries',[]) for r in all_reports if r['status']=='ok'),'discovery_candidates':sum(c in s.get('target_countries',[]) for s in registry if not s.get('enabled'))} for c,n in COUNTRIES.items()],'quality':{'total':len(jobs),'open':sum(j['status']=='open' for j in jobs),'unverified':sum(j['status']=='unverified' for j in jobs),'confirmed_english':sum(any(l['code']=='en' and l['requirement']!='preferred' for l in j['workplace_languages']) for j in jobs if j['status']!='closed'),'sources_succeeded':len(successful),'sources_attempted':len(selected),'sources_partial':len(partial_sources)}}
     coverage['quality']['public_service_duplicates_merged']=public_duplicates
+    coverage['quality']['student_requirements']=dict(requirement_summary(j for j in jobs if j['status']=='open'),
+        field=dict(Counter(j.get('student_eligibility') or 'missing' for j in jobs if j['status']=='open')))
     coverage['quality']['historical_unreviewed_external_records']=sum(bool(j.get('ownership_risk',{}).get('state')=='historical-unreviewed-external-host') for j in jobs)
     coverage['quality'].update(verified_internships=sum(j['status']=='open' and j['internship_type']=='internship' for j in jobs),verified_working_students=sum(j['status']=='open' and j['internship_type']=='working-student' for j in jobs),verified_traineeships=sum(j['status']=='open' and j['internship_type']=='traineeship' for j in jobs))
     # Validate both documents before either is exported; the build copies only a successful run.
