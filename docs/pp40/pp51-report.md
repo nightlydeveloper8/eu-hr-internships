@@ -1,0 +1,13 @@
+# PP-51 — Personio e benchmark offline PP-42/PP-45
+
+Campioni privati: 30 record NL PP-42 e 40 DE PP-45, baseline `d536cac`, as-of 2026-12-16. Nessun accesso live: dati e risultati riga per riga restano fuori dal repository. Le annotazioni Dot sono confronto, non verità indipendente.
+
+Nel campione DE Dot indica sei corrispondenze esatte; quattro coincidono con URL o identità già certi nel resolver. Le altre due sono Vamo `2471392` e Studyflix `1119140`: stesso nome tenant, stesso ID, azienda e vacancy documentate nel catalogo `.de`, e osservazioni Dot sul rispettivo `.com`. Non esiste nei materiali disponibili una prova diretta dell'equivalenza dei due host. Sono pertanto collegamenti **probabili**, non due match certi, e non rappresentano due nuove vacancy accertate. La verifica mancante è una prova archiviata e revisionata della relazione fra i rispettivi host, senza estensione di autorizzazione.
+
+The Nunatak Group `2905920`: azienda e `evidence_url` `.de` presenti nel registro, non nel catalogo; la relazione con l'osservazione `.com` è probabile. Fonte `personio-nunatak-de` disabilitata e `collection_activation_hold=true` sull'azienda. Resta in access review e rivalutazione inattiva, fuori dalle vacancy da verificare. Fonte preparata non significa fonte attiva; la segnalazione non rimuove l'hold.
+
+Confronto DE prima → dopo: match certi 4 → 4; corrispondenze Dot esatte riconosciute come certe o possibili 5 → 6, senza attestare che siano davvero identiche. Le due categorie `new-supported-ats` diventano `possible-duplicate` per Studyflix e Nunatak; Vamo era già possibile duplicato, ora con ID e fonte espliciti. Senza etichette indipendenti non è possibile stimare precisione, falsi positivi o falsi negativi effettivi. Le tre osservazioni cross-host restano da revisionare.
+
+Complessivo 70 record, 70 gruppi: 42 access-review, 3 esclusi, 4 existing-open, 6 historical-closed, 2 new-active-source, 2 new-inactive-source, 5 new-supported-ats, 1 official-source-needed, 5 possible-duplicate. Le sette code non esclusive contengono: 59 vacancy da valutare, 56 inventari, 67 access review, 3 rivalutazioni inattive, 6 chiuse, 3 escluse e 1 prove insufficienti. Cinque record hanno un match catalogo certo: quattro DE e uno NL. I conteggi non attestano nuove opportunità aperte, autorizzazioni o completezza geografica.
+
+PP-46: cinque chiusure NL continuano a rimanere fuori dalla coda vacancy attuali; dieci delle undici dichiarazioni di modulo pubblico NL restano potenzialmente aggiuntive, non verificate indipendentemente. È stata corretta la CI del diario; il benchmark PP-39 rimane da eseguire quando disponibile. Nessun benchmark su PP-42 o PP-45 sostituisce PP-39.

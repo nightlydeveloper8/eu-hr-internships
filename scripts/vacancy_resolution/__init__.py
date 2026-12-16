@@ -10,6 +10,7 @@ from collector.verification import verified_job
 from scripts.discovery_registry import ROOT, ats_identity, canon, host_excluded
 from scripts.source_discovery.identity import Registry, loose_name
 from .dimensions import assess, deduplicate, QUEUES
+from .personio import parse as parse_personio, reconcile as reconcile_personio
 
 FIELDS = ('company','title','city','region','country','discovery_platform','discovery_url','official_vacancy_url','official_careers_url','original_job_id','ats','inventory_url','publication_date','deadline','student_evidence','hr_evidence','application_evidence','classification','access_review_status','source_evidence','checked_at')
 CATEGORIES = ('existing-open','existing-unverified','historical-closed','new-active-source','new-inactive-source','new-supported-ats','new-unsupported-ats','official-source-needed','access-review','excluded','possible-duplicate','insufficient-evidence')
@@ -40,6 +41,7 @@ def official_urls(row):
 def vac_key(url):
     """Only ATS-specific paths containing an extracted ID are vacancy keys."""
     info = ats_identity(url) if url else None
+    if info and info['adapter'] == 'personio-xml' and not parse_personio(url): return None
     return (info['ns'], str(info['vid']).lower()) if info and info.get('vid') else None
 
 def as_date(value):
@@ -49,6 +51,7 @@ def as_date(value):
 class Resolver:
     def __init__(self, sources, companies, jobs, discovery, registry, as_of):
         self.sources = {s['id']: s for s in sources}
+        self.companies = list(companies)
         self.jobs, self.discovery, self.reg, self.as_of = jobs, discovery, registry, as_of
         self.urls, self.ids = {}, {}
         for job in jobs:
@@ -59,7 +62,12 @@ class Resolver:
 
     def resolve(self, row):
         urls = official_urls(row)
-        vacancy = canon(row.get('official_vacancy_url'))
+        raw_vacancy = row.get('official_vacancy_url') or ''
+        personio = reconcile_personio(row, self.companies, self.sources, self.jobs)
+        try: personio_host = '.jobs.personio.' in (urlsplit(raw_vacancy).hostname or '').lower()
+        except ValueError: personio_host = True
+        invalid_personio = personio_host and parse_personio(raw_vacancy) is None
+        vacancy = None if invalid_personio else canon(raw_vacancy)
         channels = {i['ns'] for u in urls if (i := ats_identity(u)) and i['adapter'] != 'own-site'}
         hosts = {host(u) for u in urls} - {''}
         match = self.reg.resolve([row['company']] if row['company'] else [], hosts, channels)
@@ -70,17 +78,21 @@ class Resolver:
         for key, inv in self.discovery.get('inventories', {}).items():
             if canon(inv.get('url')) in urls: known_inv.append(key)
         exact = {}
-        if vacancy:
+        if vacancy and personio['state'] != 'conflicting-original-id':
             for job in self.urls.get(vacancy, []): exact[job['id']] = job
             key = vac_key(vacancy)
             if key:
                 for job in self.ids.get(key, []): exact[job['id']] = job
+        uncertain_exact = []
         # Original IDs are scoped to a confirmed source, never global.
         original = row.get('original_job_id','').strip().lower()
-        if original and source_ids:
+        if original and source_ids and not invalid_personio and personio['state'] != 'conflicting-original-id':
             for job in self.jobs:
                 if job.get('source_id') in source_ids and original in {str(job.get(k) or '').lower() for k in ('external_id','source_posting_id')}:
                     exact[job['id']] = job
+        if personio['state'] in ('ambiguous-tenant-or-company', 'tenant-owner-name-conflict'):
+            uncertain_exact = list(exact)
+            exact.clear()
         likely = []
         if row['company'] and row['title']:
             for job in self.jobs:
@@ -99,6 +111,8 @@ class Resolver:
                 if not same_company or not other_city or len(city) < 3 or not (city in other_city or other_city in city): continue
                 if row['country'] and job.get('country') and row['country'].casefold() != str(job['country']).casefold(): continue
                 if len(wanted & set(title_key(job.get('title')).split())) >= 2: hints.append(job['id'])
+        hints.extend(personio['possible_catalog_ids'])
+        hints.extend(uncertain_exact)
         # Discovery observations are hints only: their IDs are not trusted as catalog identity.
         company_hits = []
         if row['company']:
@@ -120,7 +134,7 @@ class Resolver:
             if job.get('status') == 'closed': category = 'historical-closed'
             elif job.get('status') == 'open' and verified_job(job, self.as_of.isoformat() + 'T23:59:59+00:00'): category = 'existing-open'
             else: category = 'existing-unverified'
-        elif likely or hints or registry_hits or match.get('conflict'):
+        elif likely or hints or registry_hits or match.get('conflict') or personio['company_evidence_matches'] or personio['state'] in ('ambiguous-tenant-or-company', 'tenant-owner-name-conflict', 'conflicting-original-id') or invalid_personio:
             category = 'possible-duplicate'
         elif not row['company'] or not row['title']:
             category = 'insufficient-evidence'
@@ -150,13 +164,20 @@ class Resolver:
         result = {'input': row, 'category': category, 'priority': sum(components.values()), 'score_components': components,
             'identity': match, 'catalog_exact_ids': sorted(exact), 'catalog_possible_ids': sorted((set(likely) | set(hints)) - set(exact)),
             'discovery_vacancy_ids': sorted(registry_hits), 'discovery_company_ids': sorted(company_hits), 'known_inventory_ids': sorted(known_inv),
-            'blocking_evidence': exclusion or source_block, 'verified_by_resolution': False, 'access_granted': False}
+            'blocking_evidence': exclusion or source_block, 'personio_reconciliation': personio, 'verified_by_resolution': False, 'access_granted': False}
         result['dimensions'] = assess(row, result, self.as_of, self.supported)
+        personio['company_registry_state'] = 'possible-known' if personio['company_candidates'] else 'unresolved-not-proof-of-new-company'
+        personio['vacancy_registry_state'] = ('catalog-exact' if result['catalog_exact_ids'] else 'catalog-possible' if personio['possible_catalog_ids'] or uncertain_exact else 'known-company-evidence' if personio['company_evidence_matches'] else 'unresolved')
         if source_ids:
             matched_sources = [self.sources[s] for s in source_ids if s in self.sources]
             states = {bool(source.get('enabled')) for source in matched_sources}
             result['dimensions']['source_state'] = 'mixed-active-inactive' if len(states) > 1 else 'active' if True in states else 'inactive'
             result['dimensions']['source_records'] = [dict(id=source['id'], enabled=source.get('enabled'), status=source.get('status'), access_review=source.get('access_review')) for source in matched_sources]
+        if personio['source_candidates']:
+            result['dimensions']['registered_source_candidates'] = personio['source_candidates']
+            result['dimensions']['registered_source_candidate_state'] = 'hold' if personio['activation_hold'] else 'ambiguous' if personio['registered_source_enabled'] is None else 'active' if personio['registered_source_enabled'] else 'inactive'
+            if personio['activation_hold']:
+                result['dimensions']['queues'] = sorted((set(result['dimensions']['queues']) - {'vacancy-current-verification'}) | {'access-review', 'inactive-reassessment'})
         result['source_category'] = category
         if result['dimensions']['temporal_state'] in ('closed-reported', 'deadline-passed', 'catalog-closed') and category != 'excluded':
             result['category'] = 'historical-closed'
