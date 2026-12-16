@@ -2,7 +2,7 @@
 
 ## 16 dicembre 2026 — PP-47, riproduzione offline avviata
 
-Checkout isolato `audit/pp47-accessibility`, base main `d536cac`. Il confronto offline `scripts/robots_parser_comparison.py` usa fixture RFC 9309 e stampa entrambe le decisioni senza cambiare la policy: su Python 3.9.6 confermate omissioni stdlib per wildcard e gruppi ripetuti; workflow diagnostico predisposto per Python 3.9 e 3.12, esito 3.12 non ancora osservato. Rimangono da realizzare correzione sicura del parser, telemetria passiva completa e classifica fondata su evidenze; nessuna raccolta, rollout o merge. La sola fotografia PP-38 non dimostra recuperi o costi. Prossimo passo: completare e testare tali funzioni, quindi pubblicare PR pronta per revisione.
+Checkout isolato `audit/pp47-accessibility`, base main `d536cac`. Il confronto offline `scripts/robots_parser_comparison.py` usa fixture RFC 9309 e stampa entrambe le decisioni senza cambiare la policy: su Python 3.9.6 confermate omissioni stdlib per wildcard e gruppi ripetuti; su Python 3.12.16 le stesse omissioni sono riprodotte nel [job CI](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/49880516442); job complessivo fallito per indisponibilità di Python 3.9 su Ubuntu 26.04, runner aggiornato a 24.04. Rimangono da realizzare correzione sicura del parser, telemetria passiva completa e classifica fondata su evidenze; nessuna raccolta, rollout o merge. La sola fotografia PP-38 non dimostra recuperi o costi. Prossimo passo: completare e testare tali funzioni, quindi pubblicare PR pronta per revisione.
 
 ## 16 dicembre 2026 — PP-38, audit offline parziale
 
