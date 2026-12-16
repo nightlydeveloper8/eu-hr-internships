@@ -12,7 +12,7 @@ from .applications import ensure_open_document
 from .classify import canonical_url, country_codes, fold, plain
 from .employer_pages import PageParser, decompress_sitemap, slug_title
 from .runtime import CollectionBudgetExceeded
-from .robots_access import robots_response
+from .robots_access import robots_response, RFCPolicy
 from .ownership import employer_matches
 from .sf_rmk import HR, NON_STAGE, STAGE, PostingMarkup, path_match, rmk_date
 from .universal import Document, Inventory, job_from_json
@@ -26,6 +26,10 @@ WORKDAY = re.compile(r'/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?P<site>[^/]+)/job/(?:[^/]+
 EXCLUDED = re.compile(r'\b(?:graduate|apprentice|apprenticeship)\b')
 APPLICATION_ROUTE = re.compile(r'(?:^|/)(?:apply|applybutton|application|preapply|talentcommunity|solliciteren|bewerben|postuler)(?:/|$)', re.I)
 JOB_MAP = re.compile(r'job|vacanc|career|offer|offre|stelle|emploi|empleo|lavoro|position', re.I)
+
+
+class _LegacyRules(list):
+    pass
 
 
 def robots_policy(text):
@@ -50,10 +54,14 @@ def robots_policy(text):
         rule for names, rules in groups if '*' in names for rule in rules]
     delays = [float(value) for kind, value in selected
               if kind == 'crawl-delay' and re.fullmatch(r'\d+(?:\.\d+)?', value)]
-    return selected, maps, max([2., *delays])
+    selected = _LegacyRules(selected)
+    selected.rfc_policy = RFCPolicy(text)
+    return selected, maps, max([2., selected.rfc_policy.crawl_delay(AGENT), *delays])
 
 
 def robots_allows(rules, url):
+    if hasattr(rules, 'rfc_policy') and not rules.rfc_policy.can_fetch(AGENT, url):
+        return False
     parsed = urlsplit(url)
     path = parsed.path or '/'
     if parsed.query:

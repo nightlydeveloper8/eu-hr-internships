@@ -15,13 +15,12 @@ import threading
 import time
 import urllib.error
 import urllib.request
-import urllib.robotparser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from collector.robots_access import CHALLENGE, robots_response  # noqa: E402
+from collector.robots_access import CHALLENGE, robots_response, ConservativeRobotFileParser  # noqa: E402
 
 AGENT = 'PeoplePlacementBot/1.0 (public HR internship discovery; source: README.md)'
 UA_TOKEN = 'PeoplePlacementBot'
@@ -126,7 +125,7 @@ class Fetcher:
                 decision, body = 'stop', ''
             parser = None
             if decision == 'parse':
-                parser = urllib.robotparser.RobotFileParser()
+                parser = ConservativeRobotFileParser()
                 parser.parse(body.splitlines())
             self.robots[origin] = (decision, parser)
         decision, parser = self.robots[origin]

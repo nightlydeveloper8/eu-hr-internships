@@ -6,7 +6,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, quote
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from urllib.robotparser import RobotFileParser
+from .robots_access import ConservativeRobotFileParser as RobotFileParser
 from .classify import plain
 from .robots_access import CHALLENGE as ROBOTS_CHALLENGE, robots_response
 
