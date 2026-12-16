@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T17:17:54.870586+00:00",
+  "generated_at": "2026-12-16T19:51:19.966885+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,10 +20,10 @@
     "configured": 20,
     "attempted_recently": 15,
     "collection_states": {
-      "partial": 9,
+      "discovery-incomplete": 4,
       "unconfigured": 31,
-      "discovery-incomplete": 3,
       "not-recently-checked": 5,
+      "partial": 8,
       "collected": 3
     },
     "qualified_collection_states": {
@@ -174,7 +174,8 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 2
+        "partial": 1,
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "gemeente-houten",
@@ -210,7 +211,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "not-recently-checked": 1
       },
       "company_ids": [
@@ -381,9 +382,9 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 3,
+        "discovery-incomplete": 2,
         "unconfigured": 4,
-        "discovery-incomplete": 1
+        "partial": 2
       },
       "company_ids": [
         "bcn",
@@ -555,15 +556,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:13:59.935262+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-16T19:46:41.140374+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'Explicit workplace country outside scope or missing'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/hr-intern-portugal-36827-pt-br.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/praktikum-hr-management-m-w-d-fokus-recruiting-28915-de-de.html', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -635,7 +636,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:06.559685+00:00",
+      "last_attempt_at": "2026-12-16T19:46:05.331023+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -859,10 +860,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:13.018958+00:00",
-      "public_job_records": 4,
+      "last_attempt_at": "2026-12-16T19:46:02.492678+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-houten",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-ijsselstein",
@@ -930,12 +936,17 @@
       "source_ids": [
         "auto-gemeente-leusden"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:13:52.168157+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-16T19:46:00.604335+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-leusden",
+          "message": "[{'url': 'https://www.velsen.nl/werken-bij-velsen', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.leusden.nl/werkenbijleusden', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.gemeentebanen.nl/vacatures/85621/gemeente-leusden/regisseur-buurtaanpak', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
+        }
+      ]
     },
     {
       "company_id": "gemeente-lopik",
@@ -1288,10 +1299,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:04.697371+00:00",
-      "public_job_records": 28,
+      "last_attempt_at": "2026-12-16T19:45:57.565059+00:00",
+      "public_job_records": 17,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-vijfheerenlanden",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1515,7 +1531,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:13:56.538952+00:00",
+      "last_attempt_at": "2026-12-16T19:45:46.600843+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1557,7 +1573,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:07.589151+00:00",
+      "last_attempt_at": "2026-12-16T19:45:42.155940+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1594,7 +1610,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:07.589151+00:00",
+      "last_attempt_at": "2026-12-16T19:45:42.155940+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1631,7 +1647,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:04.697371+00:00",
+      "last_attempt_at": "2026-12-16T19:45:57.565059+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1671,8 +1687,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:13.018958+00:00",
-      "public_job_records": 11,
+      "last_attempt_at": "2026-12-16T19:46:02.492678+00:00",
+      "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1748,13 +1764,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:05.578363+00:00",
+      "last_attempt_at": "2026-12-16T19:46:53.345105+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1790,7 +1806,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:13:55.781818+00:00",
+      "last_attempt_at": "2026-12-16T19:46:40.193948+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1907,13 +1923,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:11.682166+00:00",
-      "public_job_records": 90,
+      "last_attempt_at": "2026-12-16T19:45:56.515177+00:00",
+      "public_job_records": 80,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-berenschot",
-          "message": "[{'url': 'https://www.berenschot.nl/human-capital/search/vacatures/lid-raad-commissarissen-l-escaut', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/manager-vastgoed-bij-oost-west-wonen', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/vacatures/cooerdinator-assessment-support-berenschot', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://www.berenschot.nl/werken-bij-berenschot/ervaringen/richard-born', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.mooiland.nl/werkenbij', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/645116095', 'error': 'robots.txt disallows https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/645116095'}]"
         }
       ]
     },
@@ -2088,12 +2104,17 @@
       "source_ids": [
         "auto-onvz"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:13.589187+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-16T19:45:51.122077+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-onvz",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "van-den-pol-elektrotechniek",
@@ -2210,7 +2231,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T17:14:13.018958+00:00",
+      "last_attempt_at": "2026-12-16T19:46:02.492678+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
