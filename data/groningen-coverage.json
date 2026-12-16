@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T02:24:56.487182+00:00",
+  "generated_at": "2026-12-16T17:17:54.677860+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -21,12 +21,14 @@
     "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
-      "partial": 4,
+      "collected": 1,
+      "partial": 3,
       "discovery-incomplete": 3
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "partial": 4,
+      "collected": 1,
+      "partial": 3,
       "discovery-incomplete": 2
     },
     "verified_hr_internships": 0,
@@ -65,7 +67,8 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "partial": 3,
+        "collected": 1,
+        "partial": 2,
         "discovery-incomplete": 1
       },
       "company_ids": [
@@ -412,17 +415,12 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:36.205967+00:00",
+      "last_attempt_at": "2026-12-16T17:14:06.559685+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-hanos",
-          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "ikea-ingka-group",
@@ -456,7 +454,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:19.847243+00:00",
+      "last_attempt_at": "2026-12-16T17:13:59.935262+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -498,7 +496,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:20.943414+00:00",
+      "last_attempt_at": "2026-12-16T17:14:07.589151+00:00",
       "public_job_records": 15,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1046,15 +1044,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:38.457177+00:00",
+      "last_attempt_at": "2026-12-16T17:14:13.589187+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1421,10 +1414,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:30.671524+00:00",
+      "last_attempt_at": "2026-12-16T17:13:55.781818+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-mobacc-group",
+          "message": "[{'url': 'https://www.mobacc.com/careers/medewerker-bedrijfsbureau-inkoop-transport', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "gemeente-pekela",

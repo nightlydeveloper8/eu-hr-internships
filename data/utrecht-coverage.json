@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T02:24:56.690408+00:00",
+  "generated_at": "2026-12-16T17:17:54.870586+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -18,19 +18,19 @@
     "municipalities": 26,
     "municipalities_with_qualified_employers": 17,
     "configured": 20,
-    "attempted_recently": 16,
+    "attempted_recently": 15,
     "collection_states": {
-      "partial": 11,
+      "partial": 9,
       "unconfigured": 31,
-      "discovery-incomplete": 2,
-      "not-recently-checked": 4,
+      "discovery-incomplete": 3,
+      "not-recently-checked": 5,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 6,
+      "discovery-incomplete": 2,
       "unconfigured": 10,
-      "discovery-incomplete": 1,
-      "not-recently-checked": 2,
+      "not-recently-checked": 3,
+      "partial": 4,
       "collected": 1
     },
     "verified_hr_internships": 1,
@@ -120,7 +120,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "gemeente-de-bilt"
@@ -229,7 +229,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "discovery-incomplete": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -557,7 +557,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:19.847243+00:00",
+      "last_attempt_at": "2026-12-16T17:13:59.935262+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -633,15 +633,15 @@
       "source_ids": [
         "auto-royal-a-ware"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:36.205967+00:00",
-      "public_job_records": 67,
+      "last_attempt_at": "2026-12-16T17:14:06.559685+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-royal-a-ware",
-          "message": "[{'url': 'https://werkenbijaware.com/vacatures/stage-hr-heerenveen-req2679', 'error': 'Vacancy verification: Current page does not identify the same vacancy'}, {'url': 'https://werkenbijaware.com/vacatures/manager-maintenance-req2157', 'error': 'A-ware reviewed title, workplace, description or application form missing'}, {'url': 'https://werkenbijaware.com/vacatures/operator-rijping-req1420', 'error': 'A-ware workplace country requires review: Woerden'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -783,17 +783,12 @@
       "source_ids": [
         "auto-gemeente-de-bilt"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-14T14:00:25.211152+00:00",
-      "public_job_records": 12,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-de-bilt",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-de-ronde-venen",
@@ -864,15 +859,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:22.209406+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-16T17:14:13.018958+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-houten",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-ijsselstein",
@@ -942,15 +932,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:35.174479+00:00",
+      "last_attempt_at": "2026-12-16T17:13:52.168157+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-leusden",
-          "message": "[{'url': 'https://www.leusden.nl/werkenbijleusden', 'error': '<urlopen error [Errno 101] Network is unreachable>'}, {'url': 'https://www.leusden.nl', 'error': '<urlopen error [Errno 101] Network is unreachable>'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-lopik",
@@ -1303,15 +1288,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:38.335956+00:00",
-      "public_job_records": 29,
+      "last_attempt_at": "2026-12-16T17:14:04.697371+00:00",
+      "public_job_records": 28,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-vijfheerenlanden",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1535,7 +1515,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:24.161841+00:00",
+      "last_attempt_at": "2026-12-16T17:13:56.538952+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1577,7 +1557,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:20.943414+00:00",
+      "last_attempt_at": "2026-12-16T17:14:07.589151+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1614,7 +1594,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:20.943414+00:00",
+      "last_attempt_at": "2026-12-16T17:14:07.589151+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1651,7 +1631,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:38.335956+00:00",
+      "last_attempt_at": "2026-12-16T17:14:04.697371+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "4f1b149f7c7d6bd1b6fe"
@@ -1691,8 +1671,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:22.209406+00:00",
-      "public_job_records": 6,
+      "last_attempt_at": "2026-12-16T17:14:13.018958+00:00",
+      "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1768,7 +1748,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:32.348639+00:00",
+      "last_attempt_at": "2026-12-16T17:14:05.578363+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1810,7 +1790,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:30.671524+00:00",
+      "last_attempt_at": "2026-12-16T17:13:55.781818+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1927,8 +1907,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:40.425066+00:00",
-      "public_job_records": 118,
+      "last_attempt_at": "2026-12-16T17:14:11.682166+00:00",
+      "public_job_records": 90,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -2110,15 +2090,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:38.457177+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-16T17:14:13.589187+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-onvz",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "van-den-pol-elektrotechniek",
@@ -2235,7 +2210,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-16T02:19:22.209406+00:00",
+      "last_attempt_at": "2026-12-16T17:14:13.018958+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
