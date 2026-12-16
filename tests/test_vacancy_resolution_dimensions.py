@@ -28,7 +28,7 @@ class DimensionsTest(ResolutionTest):
   a=self.r.resolve(row); b=self.r.resolve(row | {'source_evidence':'new evidence'})
   c=self.r.resolve(row | {'classification':'closed'})
   groups=deduplicate([a,b,c]); self.assertEqual([len(g['members']) for g in groups],[2,1]); self.assertTrue(all(g['conflict_with_input'] for g in groups))
-  self.assertNotIn('vacancy-current-verification',groups[1]['queues'])
+  self.assertNotIn('vacancy-current-verification',groups[1]['queues']); self.assertNotIn('vacancy-current-verification',groups[0]['queues']); self.assertIn('insufficient-evidence',groups[0]['queues'])
  def test_generic_url_never_deduplicates(self):
   a=self.r.resolve(self.row(company='Foo',title='HR',official_vacancy_url='https://jobs.foo.example/jobs'))
   self.assertEqual(len(deduplicate([a,a])),2)

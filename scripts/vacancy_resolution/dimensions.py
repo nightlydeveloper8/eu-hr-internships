@@ -99,4 +99,9 @@ def deduplicate(items):
         target['members'].append(item)
     for g in groups:
         g['queues'] = sorted({q for x in g['members'] for q in x['dimensions']['queues']})
+    # Conflicting observations for one URL cannot feed an apparently current queue.
+    for siblings in by_url.values():
+        if len(siblings) > 1 and any('closed' in g['queues'] or 'excluded' in g['queues'] for g in siblings):
+            for g in siblings:
+                g['queues'] = sorted((set(g['queues']) - {'vacancy-current-verification'}) | {'insufficient-evidence'})
     return groups
