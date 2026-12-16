@@ -2,7 +2,7 @@
 
 ## 16 dicembre 2026 — PP-40, risoluzione offline vacancy
 
-Branch `feat/pp40-vacancy-resolution` dalla base `d536cac`: coda locale CSV/JSON, identità conservativa e bozze PP-30/PP-16 non autorizzate; [documentazione](vacancy-resolution.md) e [rapporto sintetico](pp40/report.md). Cinque segnalazioni inventate, nessun accesso live o attivazione. Negativi difficili sintetici: 0/4 collegamenti certi errati; campione non rappresentativo. Il CSV PP-39 non è nel checkout: prossimo passo benchmark etichettato quando disponibile, senza presumere esecuzioni automatiche. PR e verifiche effettive sono da leggere su GitHub; nessun merge o rollout.
+Branch `feat/pp40-vacancy-resolution` dalla base `d536cac`: coda locale CSV/JSON, identità conservativa e bozze PP-30/PP-16 non autorizzate; [documentazione](vacancy-resolution.md) e [rapporto sintetico](pp40/report.md). Cinque segnalazioni inventate, nessun accesso live o attivazione. Negativi difficili sintetici: 0/4 collegamenti certi errati; campione non rappresentativo. Il CSV PP-39 non è nel checkout: prossimo passo benchmark etichettato quando disponibile, senza presumere esecuzioni automatiche. [PR #254](https://github.com/nightlydeveloper8/eu-hr-internships/pull/254) aperta per revisione, commit implementazione `aa00cdb`; 88 test offline pertinenti superati. Nessun merge o rollout.
 
 ## 15 dicembre 2026 — Motore offline di discovery delle fonti (PP-31)
 Pipeline da vacancy EURES/JobTech già ricevute a coda di revisione privata: identità, esclusioni bloccanti, priorità spiegata, riapertura solo con nuove prove. [Architettura](source-discovery-engine.md).
