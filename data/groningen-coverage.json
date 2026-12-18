@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T13:04:28.244180+00:00",
+  "generated_at": "2026-12-18T12:46:39.961635+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -18,18 +18,20 @@
     "municipalities": 10,
     "municipalities_with_qualified_employers": 10,
     "configured": 7,
-    "attempted_recently": 7,
+    "attempted_recently": 5,
     "collection_states": {
       "unconfigured": 24,
       "collected": 1,
       "partial": 2,
-      "discovery-incomplete": 4
+      "not-recently-checked": 2,
+      "discovery-incomplete": 2
     },
     "qualified_collection_states": {
       "unconfigured": 21,
       "collected": 1,
       "partial": 2,
-      "discovery-incomplete": 3
+      "not-recently-checked": 2,
+      "discovery-incomplete": 1
     },
     "verified_hr_internships": 0,
     "verified_hr_internships_qualified_employers": 0
@@ -69,7 +71,7 @@
         "unconfigured": 7,
         "collected": 1,
         "partial": 2,
-        "discovery-incomplete": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -213,7 +215,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "discovery-incomplete": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -417,7 +419,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-17T13:00:34.372633+00:00",
+      "last_attempt_at": "2026-12-18T12:42:20.094194+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -454,7 +456,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-17T13:00:34.033343+00:00",
+      "last_attempt_at": "2026-12-18T12:42:19.070468+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -496,7 +498,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-17T13:00:35.207646+00:00",
+      "last_attempt_at": "2026-12-18T12:42:29.456687+00:00",
       "public_job_records": 15,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -619,8 +621,8 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "discovery-incomplete",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-15T20:09:09.912503+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
@@ -970,8 +972,8 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "discovery-incomplete",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-15T20:09:22.710488+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
@@ -1044,7 +1046,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-17T13:00:50.158712+00:00",
+      "last_attempt_at": "2026-12-18T12:42:18.678351+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1419,13 +1421,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-17T13:00:30.303985+00:00",
+      "last_attempt_at": "2026-12-18T12:42:22.606309+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://www.mobacc.com/de/karriere', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
         }
       ]
     },
