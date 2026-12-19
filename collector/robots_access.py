@@ -172,3 +172,7 @@ class ConservativeRobotFileParser:
 
     def crawl_delay(self, useragent):
         return max(self.legacy.crawl_delay(useragent) or 0, self.policy.crawl_delay(useragent)) or None
+
+    def site_maps(self):
+        """Expose declarations only. The caller still checks hosts and access."""
+        return self.legacy.site_maps()
