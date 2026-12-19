@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T12:07:27.122986+00:00",
+  "generated_at": "2026-12-19T23:26:12.120122+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -18,19 +18,19 @@
     "municipalities": 26,
     "municipalities_with_qualified_employers": 17,
     "configured": 20,
-    "attempted_recently": 19,
+    "attempted_recently": 17,
     "collection_states": {
-      "partial": 13,
+      "partial": 12,
       "unconfigured": 31,
-      "not-recently-checked": 1,
-      "discovery-incomplete": 3,
+      "discovery-incomplete": 2,
+      "not-recently-checked": 3,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 5,
+      "discovery-incomplete": 2,
       "unconfigured": 10,
-      "not-recently-checked": 1,
-      "discovery-incomplete": 3,
+      "not-recently-checked": 2,
+      "partial": 5,
       "collected": 1
     },
     "verified_hr_internships": 0,
@@ -138,7 +138,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "partial": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "gemeente-de-ronde-venen",
@@ -174,8 +174,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
-        "discovery-incomplete": 1
+        "partial": 2
       },
       "company_ids": [
         "gemeente-houten",
@@ -211,7 +210,8 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 2
+        "discovery-incomplete": 1,
+        "not-recently-checked": 1
       },
       "company_ids": [
         "afas-software",
@@ -229,7 +229,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "discovery-incomplete": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -554,7 +554,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.156862+00:00",
+      "last_attempt_at": "2026-12-19T23:22:34.820188+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -630,15 +630,15 @@
       "source_ids": [
         "auto-royal-a-ware"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:00.833391+00:00",
-      "public_job_records": 66,
+      "last_attempt_at": "2026-12-19T23:22:45.437309+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-royal-a-ware",
-          "message": "[{'url': 'https://werkenbijaware.com/vacatures/stage-hr-heerenveen-req2679', 'error': 'Vacancy verification: Current page does not identify the same vacancy'}, {'url': 'https://werkenbijaware.com/vacatures/manager-maintenance-req2157', 'error': 'A-ware reviewed title, workplace, description or application form missing'}, {'url': 'https://werkenbijaware.com/vacatures/operator-rijping-req1420', 'error': 'A-ware workplace country requires review: Woerden'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -856,15 +856,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:02.974584+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-19T23:22:32.502698+00:00",
+      "public_job_records": 5,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-houten",
-          "message": "[{'url': 'https://www.werkenbijhouten.nl/vacatures-houten', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-ijsselstein",
@@ -934,13 +929,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:13.221878+00:00",
+      "last_attempt_at": "2026-12-19T23:22:36.797944+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-leusden",
-          "message": "[{'url': 'https://www.gemeentebanen.nl/vacatures?page=36', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.leusden.nl/werkenbijleusden', 'error': '<urlopen error [Errno 101] Network is unreachable>'}, {'url': 'https://www.leusden.nl', 'error': '<urlopen error [Errno 101] Network is unreachable>'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -1300,15 +1295,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.956747+00:00",
-      "public_job_records": 16,
+      "last_attempt_at": "2026-12-19T23:22:39.154511+00:00",
+      "public_job_records": 27,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-vijfheerenlanden",
-          "message": "[{'url': 'https://www.vijfheerenlanden.nl/vacatures-sociaal-domein/sociaal-domein', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1537,7 +1527,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:02.417888+00:00",
+      "last_attempt_at": "2026-12-19T23:22:43.317465+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1579,7 +1569,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.045549+00:00",
+      "last_attempt_at": "2026-12-19T23:22:33.451102+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1616,7 +1606,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.045549+00:00",
+      "last_attempt_at": "2026-12-19T23:22:33.451102+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1653,7 +1643,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.956747+00:00",
+      "last_attempt_at": "2026-12-19T23:22:39.154511+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1691,13 +1681,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:02.974584+00:00",
-      "public_job_records": 12,
+      "last_attempt_at": "2026-12-19T23:22:32.502698+00:00",
+      "public_job_records": 17,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-sopra-steria",
-          "message": "[{'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
+          "message": "[{'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://careers.soprasteria.com/job/stage-transformation-change-ia-people-experience-and-change-idf-h-f-in-courbevoie-france-jid-10535', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
         }
       ]
     },
@@ -1768,13 +1758,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:03.131178+00:00",
+      "last_attempt_at": "2026-12-19T23:22:39.089517+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-domino-s-pizza-netherlands",
-          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-benelux', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/stage-global-sustainability-0', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbijdominos.nl/hoofdkantoor/internship-procurement-europe', 'error': 'Reviewed visible vacancy title/description missing'}]"
         }
       ]
     },
@@ -1810,7 +1800,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:06.542059+00:00",
+      "last_attempt_at": "2026-12-19T23:22:38.862648+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1851,17 +1841,12 @@
       "source_ids": [
         "auto-afas-software"
       ],
-      "state": "discovery-incomplete",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-17T13:00:30.578656+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-afas-software",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "hso",
@@ -1932,13 +1917,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.101085+00:00",
-      "public_job_records": 58,
+      "last_attempt_at": "2026-12-19T23:22:37.281126+00:00",
+      "public_job_records": 90,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-berenschot",
-          "message": "[{'url': 'https://www.berenschot.nl/werken-bij-berenschot/ervaringen/steven-blok', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.mooiland.nl/werkenbij', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/1158808847', 'error': 'robots.txt disallows https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/1158808847'}]"
+          "message": "[{'url': 'https://www.berenschot.nl/human-capital/search/vacatures/lid-raad-commissarissen-l-escaut', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/human-capital/search/vacatures/manager-vastgoed-bij-oost-west-wonen', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.berenschot.nl/vacatures/cooerdinator-assessment-support-berenschot', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -2113,17 +2098,12 @@
       "source_ids": [
         "auto-onvz"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:13.894638+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-19T23:22:37.863798+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-onvz",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "van-den-pol-elektrotechniek",
@@ -2240,7 +2220,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:02.974584+00:00",
+      "last_attempt_at": "2026-12-19T23:22:32.502698+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -2311,17 +2291,12 @@
       "source_ids": [
         "auto-van-walraven"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-17T13:00:34.372633+00:00",
-      "public_job_records": 23,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-van-walraven",
-          "message": "[{'url': 'https://werkenbij.vanwalraven.com', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.vanwalraven.com', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://app.teamtailor.com/companies/of4jPZyuqjY/jobs/5789759/edit/06%20%E2%80%93%2042%2056%2047%2063', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "eemhart",

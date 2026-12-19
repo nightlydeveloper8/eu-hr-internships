@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T12:07:26.921711+00:00",
+  "generated_at": "2026-12-19T23:26:11.875488+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -22,17 +22,15 @@
     "collection_states": {
       "unconfigured": 24,
       "collected": 1,
-      "partial": 2,
+      "partial": 3,
       "not-recently-checked": 2,
-      "discovery-incomplete": 1,
-      "blocked-or-failed": 1
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
       "collected": 1,
-      "partial": 2,
-      "not-recently-checked": 2,
-      "discovery-incomplete": 1
+      "partial": 3,
+      "not-recently-checked": 2
     },
     "verified_hr_internships": 0,
     "verified_hr_internships_qualified_employers": 0
@@ -119,7 +117,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "discovery-incomplete": 1
+        "partial": 1
       },
       "company_ids": [
         "essity-italy",
@@ -195,7 +193,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -420,7 +418,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:00.833391+00:00",
+      "last_attempt_at": "2026-12-19T23:22:45.437309+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -457,7 +455,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.156862+00:00",
+      "last_attempt_at": "2026-12-19T23:22:34.820188+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -499,7 +497,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:01.045549+00:00",
+      "last_attempt_at": "2026-12-19T23:22:33.451102+00:00",
       "public_job_records": 15,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1045,17 +1043,12 @@
       "source_ids": [
         "auto-royal-bodewes"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:13.894638+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-19T23:22:37.863798+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1420,17 +1413,12 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T12:02:06.542059+00:00",
+      "last_attempt_at": "2026-12-19T23:22:38.862648+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",
