@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 19 dicembre 2026 — PP-85, lettura delle sitemap nel crawler universale
+Il rapporto delle 12:07 UTC mostra 172 fonti con errore site_maps, tra cui Berenschot.
+Il parser conservativo espone le dichiarazioni del parser standard. Restano i controlli su host e accesso.
+Due regressioni riprodotte offline e corrette. Superati 1.112 test Python, 68 Node, valutazione, copertura, build e provisioning isolato.
+Nessuna modifica al catalogo o alle attivazioni. Dopo eventuale integrazione misurare errori, richieste, byte e candidature valide.
+
 ## 15 dicembre 2026 — Motore offline di discovery delle fonti (PP-31)
 Pipeline da vacancy EURES/JobTech già ricevute a coda di revisione privata: identità, esclusioni bloccanti, priorità spiegata, riapertura solo con nuove prove. [Architettura](source-discovery-engine.md).
 Storia reale: 136 datori nominati in quattro settimane, 132 entità, 11 da rivedere. In Germania 10 domini nuovi legati a stage HR noti, contro 349 totali.
