@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T12:46:40.068529+00:00",
+  "generated_at": "2026-12-19T12:07:27.026563+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -18,19 +18,19 @@
     "municipalities": 12,
     "municipalities_with_qualified_employers": 12,
     "configured": 13,
-    "attempted_recently": 11,
+    "attempted_recently": 12,
     "collection_states": {
-      "partial": 8,
+      "partial": 7,
       "unconfigured": 27,
-      "not-recently-checked": 2,
-      "collected": 2,
-      "discovery-incomplete": 1
+      "discovery-incomplete": 2,
+      "not-recently-checked": 1,
+      "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 7,
+      "partial": 6,
       "unconfigured": 18,
       "discovery-incomplete": 1,
-      "collected": 1
+      "collected": 2
     },
     "verified_hr_internships": 2,
     "verified_hr_internships_qualified_employers": 1
@@ -70,9 +70,9 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 2,
+        "partial": 1,
         "unconfigured": 5,
-        "collected": 1
+        "collected": 2
       },
       "company_ids": [
         "cosis",
@@ -242,7 +242,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "not-recently-checked": 1,
+        "discovery-incomplete": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -324,7 +324,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:18.509518+00:00",
+      "last_attempt_at": "2026-12-19T12:02:01.101085+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -366,13 +366,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:20.150712+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-19T12:02:08.642304+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-landal",
-          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-marketing-en-communicatie/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
         }
       ]
     },
@@ -420,7 +420,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:20.094194+00:00",
+      "last_attempt_at": "2026-12-19T12:02:00.833391+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -533,13 +533,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:27.608533+00:00",
-      "public_job_records": 8,
+      "last_attempt_at": "2026-12-19T12:02:13.221878+00:00",
+      "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "[{'url': 'https://www.werkenbijassen.nl/redirect/intern', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "message": "[{'url': 'https://www.werkenbijassen.nl/pagina/over-werken-bij-gemeente-assen', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
         }
       ]
     },
@@ -727,13 +727,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:16.862363+00:00",
+      "last_attempt_at": "2026-12-19T12:02:01.956747+00:00",
       "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-meppel",
-          "message": "[{'url': 'https://www.meppel.nl/werken-bij/gemeente-meppel-als-werkgever', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
+          "message": "[{'url': 'https://www.meppel.nl/werken-bij/sollicitatieprocedure', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
         }
       ]
     },
@@ -802,12 +802,17 @@
       "source_ids": [
         "auto-gemeente-noordenveld"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-12T22:08:54.239532+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-19T12:02:02.417888+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-noordenveld",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-tynaarlo",
@@ -1087,7 +1092,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:27.073379+00:00",
+      "last_attempt_at": "2026-12-19T12:02:02.974584+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1416,7 +1421,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:18.509518+00:00",
+      "last_attempt_at": "2026-12-19T12:02:01.101085+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1455,7 +1460,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:27.608533+00:00",
+      "last_attempt_at": "2026-12-19T12:02:13.221878+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1495,19 +1500,14 @@
       "source_ids": [
         "auto-ziengs-schoenen"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:16.816228+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-19T12:02:02.417888+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [
         "95dca55a4e83f8016444"
       ],
-      "errors": [
-        {
-          "source_id": "auto-ziengs-schoenen",
-          "message": "[{'url': 'https://www.werkenbijziengs.nl/vacatures/e-commerce-manager/4244/assen', 'error': 'HTTP Error 502: Bad Gateway'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "bats-uitzendburo",
@@ -1577,7 +1577,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:16.816228+00:00",
+      "last_attempt_at": "2026-12-19T12:02:02.417888+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1897,7 +1897,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:23.431017+00:00",
+      "last_attempt_at": "2026-12-19T12:01:56.511969+00:00",
       "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": []

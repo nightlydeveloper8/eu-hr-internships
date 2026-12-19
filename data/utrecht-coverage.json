@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T12:46:40.168387+00:00",
+  "generated_at": "2026-12-19T12:07:27.122986+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,10 +20,10 @@
     "configured": 20,
     "attempted_recently": 19,
     "collection_states": {
-      "discovery-incomplete": 4,
+      "partial": 13,
       "unconfigured": 31,
-      "partial": 12,
       "not-recently-checked": 1,
+      "discovery-incomplete": 3,
       "collected": 3
     },
     "qualified_collection_states": {
@@ -379,9 +379,8 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
-        "unconfigured": 4,
-        "partial": 3
+        "partial": 4,
+        "unconfigured": 4
       },
       "company_ids": [
         "bcn",
@@ -553,15 +552,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:19.070468+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-19T12:02:01.156862+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/hr-intern-portugal-36827-pt-br.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/praktikum-hr-management-m-w-d-fokus-recruiting-28915-de-de.html', 'error': 'HTTP Error 404: Not Found'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'Explicit workplace country outside scope or missing'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
         }
       ]
     },
@@ -633,7 +632,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:20.094194+00:00",
+      "last_attempt_at": "2026-12-19T12:02:00.833391+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -857,13 +856,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:27.073379+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-19T12:02:02.974584+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-houten",
-          "message": "[{'url': 'https://www.werkenbijhouten.nl/werken-bij-houten', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
+          "message": "[{'url': 'https://www.werkenbijhouten.nl/vacatures-houten', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
         }
       ]
     },
@@ -935,13 +934,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:27.608533+00:00",
+      "last_attempt_at": "2026-12-19T12:02:13.221878+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-leusden",
-          "message": "[{'url': 'https://www.werkenbijhaarlemmermeer.nl/redirect/intern', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.leusden.nl/werkenbijleusden', 'error': '<urlopen error [Errno 101] Network is unreachable>'}, {'url': 'https://www.leusden.nl', 'error': '<urlopen error [Errno 101] Network is unreachable>'}]"
+          "message": "[{'url': 'https://www.gemeentebanen.nl/vacatures?page=36', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.leusden.nl/werkenbijleusden', 'error': '<urlopen error [Errno 101] Network is unreachable>'}, {'url': 'https://www.leusden.nl', 'error': '<urlopen error [Errno 101] Network is unreachable>'}]"
         }
       ]
     },
@@ -1301,13 +1300,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:16.862363+00:00",
-      "public_job_records": 17,
+      "last_attempt_at": "2026-12-19T12:02:01.956747+00:00",
+      "public_job_records": 16,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-vijfheerenlanden",
-          "message": "[{'url': 'https://www.vijfheerenlanden.nl/vacatures-sociaal-domein/omzien-naar-elkaar', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
+          "message": "[{'url': 'https://www.vijfheerenlanden.nl/vacatures-sociaal-domein/sociaal-domein', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
         }
       ]
     },
@@ -1538,7 +1537,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:16.816228+00:00",
+      "last_attempt_at": "2026-12-19T12:02:02.417888+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1580,7 +1579,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:29.456687+00:00",
+      "last_attempt_at": "2026-12-19T12:02:01.045549+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1617,7 +1616,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:29.456687+00:00",
+      "last_attempt_at": "2026-12-19T12:02:01.045549+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1654,7 +1653,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:16.862363+00:00",
+      "last_attempt_at": "2026-12-19T12:02:01.956747+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1692,8 +1691,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:27.073379+00:00",
-      "public_job_records": 17,
+      "last_attempt_at": "2026-12-19T12:02:02.974584+00:00",
+      "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1769,7 +1768,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:28.506464+00:00",
+      "last_attempt_at": "2026-12-19T12:02:03.131178+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1811,7 +1810,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:22.606309+00:00",
+      "last_attempt_at": "2026-12-19T12:02:06.542059+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1933,13 +1932,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:18.509518+00:00",
+      "last_attempt_at": "2026-12-19T12:02:01.101085+00:00",
       "public_job_records": 58,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-berenschot",
-          "message": "[{'url': 'https://www.berenschot.nl/werken-bij-berenschot/ervaringen/hein-vloet', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.mooiland.nl/werkenbij', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/1158808847', 'error': 'robots.txt disallows https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/1158808847'}]"
+          "message": "[{'url': 'https://www.berenschot.nl/werken-bij-berenschot/ervaringen/steven-blok', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://www.mooiland.nl/werkenbij', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}, {'url': 'https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/1158808847', 'error': 'robots.txt disallows https://vimeo.com/reviews/55533da4-4ee7-4706-a43a-0265bb282138/videos/1158808847'}]"
         }
       ]
     },
@@ -2116,7 +2115,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:18.678351+00:00",
+      "last_attempt_at": "2026-12-19T12:02:13.894638+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2241,7 +2240,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-18T12:42:27.073379+00:00",
+      "last_attempt_at": "2026-12-19T12:02:02.974584+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
