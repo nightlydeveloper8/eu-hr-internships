@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-19T23:25:47.952024+00:00",
+  "generated_at": "2026-12-20T12:15:22.452874+00:00",
   "exhaustive": false,
   "summary": {
-    "verified-empty": 17,
-    "not-attempted": 1736,
-    "partial": 132,
-    "discovery-incomplete": 45,
-    "deferred": 75,
-    "collected": 101,
+    "verified-empty": 18,
+    "not-attempted": 1729,
+    "partial": 134,
+    "discovery-incomplete": 38,
+    "deferred": 83,
+    "collected": 104,
     "blocked-or-failed": 13,
     "companies": 2119,
     "configured": 390,
-    "attempted": 308
+    "attempted": 307
   },
   "country_counting": "Candidate country membership; multi-country employers counted once per country. Actual job locations require published evidence.",
   "countries": [
@@ -63,8 +63,9 @@
       "name": "Czechia",
       "companies_identified": 9,
       "states": {
-        "not-attempted": 7,
-        "partial": 2
+        "not-attempted": 6,
+        "partial": 2,
+        "verified-empty": 1
       }
     },
     {
@@ -72,10 +73,9 @@
       "name": "Denmark",
       "companies_identified": 8,
       "states": {
-        "collected": 2,
+        "collected": 3,
         "partial": 1,
         "deferred": 1,
-        "blocked-or-failed": 1,
         "not-attempted": 3
       }
     },
@@ -114,11 +114,11 @@
       "name": "Germany",
       "companies_identified": 276,
       "states": {
-        "not-attempted": 191,
-        "deferred": 15,
+        "not-attempted": 190,
+        "deferred": 16,
         "collected": 40,
-        "partial": 20,
-        "discovery-incomplete": 6,
+        "partial": 21,
+        "discovery-incomplete": 5,
         "verified-empty": 2,
         "blocked-or-failed": 2
       }
@@ -128,7 +128,8 @@
       "name": "Greece",
       "companies_identified": 4,
       "states": {
-        "not-attempted": 4
+        "not-attempted": 2,
+        "blocked-or-failed": 2
       }
     },
     {
@@ -146,8 +147,9 @@
       "name": "Ireland",
       "companies_identified": 6,
       "states": {
-        "not-attempted": 4,
-        "collected": 2
+        "not-attempted": 3,
+        "collected": 2,
+        "partial": 1
       }
     },
     {
@@ -155,11 +157,12 @@
       "name": "Italy",
       "companies_identified": 327,
       "states": {
-        "not-attempted": 303,
+        "not-attempted": 301,
         "collected": 8,
-        "discovery-incomplete": 3,
-        "deferred": 4,
-        "partial": 5,
+        "deferred": 5,
+        "discovery-incomplete": 1,
+        "partial": 7,
+        "blocked-or-failed": 1,
         "verified-empty": 4
       }
     },
@@ -202,13 +205,13 @@
       "name": "Netherlands",
       "companies_identified": 1226,
       "states": {
-        "verified-empty": 6,
+        "verified-empty": 7,
         "partial": 97,
-        "not-attempted": 988,
-        "discovery-incomplete": 35,
-        "deferred": 53,
-        "collected": 37,
-        "blocked-or-failed": 10
+        "not-attempted": 987,
+        "discovery-incomplete": 31,
+        "deferred": 59,
+        "collected": 38,
+        "blocked-or-failed": 7
       }
     },
     {
@@ -218,8 +221,7 @@
       "states": {
         "not-attempted": 99,
         "partial": 4,
-        "collected": 3,
-        "blocked-or-failed": 1,
+        "collected": 4,
         "verified-empty": 2
       }
     },
@@ -228,9 +230,10 @@
       "name": "Portugal",
       "companies_identified": 12,
       "states": {
-        "not-attempted": 8,
+        "not-attempted": 7,
         "partial": 2,
-        "collected": 2
+        "collected": 2,
+        "blocked-or-failed": 1
       }
     },
     {
@@ -264,9 +267,9 @@
       "name": "Spain",
       "companies_identified": 21,
       "states": {
-        "collected": 7,
+        "collected": 8,
         "not-attempted": 10,
-        "partial": 4
+        "partial": 3
       }
     },
     {
@@ -315,7 +318,7 @@
         "held-recruitee-2-cnnct"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -351,7 +354,7 @@
         "auto-50-mobiel"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 0,
       "pages_read": 5,
@@ -511,12 +514,17 @@
         "auto-ab-texel"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 58,
       "matching_hr_positions": 0,
-      "pages_read": 19,
+      "pages_read": 9,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-ab-texel",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -530,11 +538,11 @@
         "auto-ab-vakwerk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 1,
-      "pages_read": 11,
-      "pending_urls": 2298,
+      "pages_read": 9,
+      "pending_urls": 2295,
       "errors": [
         {
           "source_id": "auto-ab-vakwerk",
@@ -661,11 +669,11 @@
         "sitemap-careers-accor-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 17,
       "matching_hr_positions": 17,
-      "pages_read": 32,
-      "pending_urls": 2271,
+      "pages_read": 22,
+      "pending_urls": 2249,
       "errors": [
         {
           "source_id": "auto-accor",
@@ -701,18 +709,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-acquario"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
-      "public_job_records": 4,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 30,
-      "pending_urls": 712,
+      "pages_read": 0,
+      "pending_urls": 0,
       "errors": [],
-      "next_attempt": "next daily run"
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "acquavite-s-p-a",
@@ -777,15 +785,19 @@
         "held-adecco-it-jobposting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
-      "public_job_records": 2,
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
+      "public_job_records": 35,
       "matching_hr_positions": 39,
       "pages_read": 0,
       "pending_urls": 0,
       "errors": [
         {
+          "source_id": "held-adecco-es-jobposting",
+          "error": "[{'url': 'https://www.adecco.com/es-es/ofertas-trabajo/beca-rrhh-pamplona-5-meses-pamplona-iruna-navarra/ca5138e7379a3aa63e7defeeb332e28e', 'error': 'The read operation timed out'}]"
+        },
+        {
           "source_id": "held-adecco-it-jobposting",
-          "error": "[{'url': 'https://www.adecco.com/it-it/cerca-lavoro/hr-recruiter-stage-brescia-brescia/abea63e8-44ed-47e3-b6c4-02a56628657a', 'error': 'HTTP Error 410: Gone'}]"
+          "error": "[{'url': 'https://www.adecco.com/it-it/cerca-lavoro/hr-admin-stage-staff-interno-sesto-fiorentino-firenze/1155dc3d-7028-4af5-b0ef-d24605f83a3f', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.adecco.com/it-it/cerca-lavoro/stage-assistente-risorse-umane-castelfranco-veneto-treviso/8739de41-3597-412a-9c60-e745a5810e30', 'error': 'The read operation timed out'}, {'url': 'https://www.adecco.com/it-it/cerca-lavoro/tirocinio-selezione-del-personale-vittorio-veneto-treviso/b07e2d0d-3d25-435f-89ab-4b168d70ef06', 'error': 'HTTP Error 410: Gone'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -852,12 +864,17 @@
         "auto-adriaan-van-den-heuvel-makelaars-en-adviseurs"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 7,
+      "pages_read": 6,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-adriaan-van-den-heuvel-makelaars-en-adviseurs",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -893,7 +910,7 @@
         "greenhouse-adyen"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 207,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -1231,23 +1248,18 @@
       "candidate_countries": [
         "IT"
       ],
-      "state": "discovery-incomplete",
+      "state": "deferred",
       "source_ids": [
         "auto-akkodis"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 6,
-      "pending_urls": 1996,
-      "errors": [
-        {
-          "source_id": "auto-akkodis",
-          "error": "[{'url': 'https://www.akkodis.com/en-us/careers/jobs/senior-ibm-sterling-oms-developer-dearborn/us_en_6_971649_1652009', 'error': 'The read operation timed out'}, {'url': 'https://www.akkodis.com/en-us/careers/jobs/ndt-level-ii-x-ray-inspector-piedmont/us_en_6_919198_1649212', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.akkodis.com/en-us/careers/jobs/jr-mid-level-sustaining-engineer-newington/us_en_6_914759_1650990', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "akronos-technologies",
@@ -1498,11 +1510,11 @@
         "auto-all-in-group-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
-      "public_job_records": 43,
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
+      "public_job_records": 69,
       "matching_hr_positions": 1,
-      "pages_read": 45,
-      "pending_urls": 27,
+      "pages_read": 31,
+      "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-all-in-group-gmbh",
@@ -1556,7 +1568,7 @@
         "auto-alliade"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 37,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -1592,7 +1604,7 @@
         "sitemap-careers-allianz-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 6,
       "pages_read": 0,
@@ -1730,7 +1742,7 @@
         "auto-altarea"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 1,
       "pages_read": 5,
@@ -1738,7 +1750,7 @@
       "errors": [
         {
           "source_id": "auto-altarea",
-          "error": "[{'url': 'https://jobs.smartrecruiters.com/ALTAREA/744000156361909-stage-charge-de-projets-developpement-rh-f-h', 'error': 'Feed: robots.txt disallows https://api.smartrecruiters.com/v1/companies/ALTAREA/postings?limit=100&offset=0'}, {'url': 'https://jobs.smartrecruiters.com/oneclick-ui/company/%s/publication/%s?dcr_ci=%25s', 'error': 'Feed: robots.txt disallows https://api.smartrecruiters.com/v1/companies/oneclick-ui/postings?limit=100&offset=0'}, {'url': 'https://jobs.smartrecruiters.com/oneclick-ui/company/%s/publication/%s?dcr_ci=%25s', 'error': 'robots.txt disallows https://jobs.smartrecruiters.com/oneclick-ui/company/%s/publication/%s?dcr_ci=%25s'}]"
+          "error": "[{'url': 'https://jobs.smartrecruiters.com/ALTAREA/744000156361909-stage-charge-de-projets-developpement-rh-f-h', 'error': 'Feed: robots.txt disallows https://api.smartrecruiters.com/v1/companies/ALTAREA/postings?limit=100&offset=0'}, {'url': 'https://jobs.smartrecruiters.com/external-referrals/company/ALTAREA/publication/d0eaa652-8d11-443e-a16e-0c7cbcca20d3?dcr_ci=ALTAREA', 'error': 'Feed: robots.txt disallows https://api.smartrecruiters.com/v1/companies/external-referrals/postings?limit=100&offset=0'}, {'url': 'https://jobs.smartrecruiters.com/external-referrals/company/ALTAREA/publication/d0eaa652-8d11-443e-a16e-0c7cbcca20d3?dcr_ci=ALTAREA', 'error': 'HTTP Error 403: Forbidden'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -1930,7 +1942,7 @@
         "held-softgarden-andrena"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 9,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -1949,7 +1961,7 @@
         "auto-anew-flooring"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 6,
@@ -2070,18 +2082,23 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "deferred",
+      "state": "partial",
       "source_ids": [
         "auto-apotheekhoudende-huisartsenpraktijk-comello"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
+      "public_job_records": 17,
       "matching_hr_positions": 0,
-      "pages_read": 0,
-      "pending_urls": 0,
-      "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "pages_read": 35,
+      "pending_urls": 617,
+      "errors": [
+        {
+          "source_id": "auto-apotheekhoudende-huisartsenpraktijk-comello",
+          "error": "[{'url': 'https://www.huisartsberlikum.nl/', 'error': '<urlopen error timed out>'}, {'url': 'https://www.huisartsberlikum.nl', 'error': '<urlopen error timed out>'}, {'url': 'https://www.nationalezorggids.nl/vacatures/beleidsmedewerker-vertrouwenswerk', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ],
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "apotheekhoudende-huisartspraktijk-burdaard",
@@ -2162,10 +2179,10 @@
         "auto-arbodienst-medprevent"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 11,
+      "pages_read": 6,
       "pending_urls": 0,
       "errors": [
         {
@@ -2409,7 +2426,7 @@
         "sitemap-www-asml-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 3,
       "pages_read": 0,
@@ -2450,7 +2467,7 @@
         "held-phenom-asn-bank-friesland"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -2486,15 +2503,15 @@
         "auto-aspiag-service-s-r-l"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 1,
-      "pages_read": 17,
-      "pending_urls": 2096,
+      "pages_read": 21,
+      "pending_urls": 2126,
       "errors": [
         {
           "source_id": "auto-aspiag-service-s-r-l",
-          "error": "[{'url': 'https://despar.intervieweb.it/app.php?opmode=guest&module=CompanyAutocomplete&action=geolocation_get_postal_codes&ajax=1&back=0&CSRFToken=8b36cfb5f7324946&CSRFHash=99166edb05bdaab1cadc0dd8d7afeea8844983a47903db51b2c594ccb39e428f', 'error': 'HTTP Error 422: Unprocessable Entity'}, {'url': 'https://despar.intervieweb.it/app.php?opmode=guest&module=CompanyAutocomplete&ajax=1&action=geolocation_get_postal_codes&CSRFToken=8b36cfb5f7324946&CSRFHash=4abf0d689bcea2a1c73e959972110da0d8f6f2dd53385d20c7748200cb36bd4d', 'error': 'HTTP Error 422: Unprocessable Entity'}, {'url': 'https://despar.intervieweb.it/app.php?opmode=guest&module=CompanyAutocomplete&ajax=1&action=geolocation_get_dynamic_levels&CSRFToken=8b36cfb5f7324946&CSRFHash=a9dbd1cd434119b16e44538a80b726b336135b676d7b80e16a55fd393e86cc80', 'error': 'HTTP Error 422: Unprocessable Entity'}]"
+          "error": "[{'url': 'https://despar.intervieweb.it/app.php?opmode=guest&module=CompanyAutocomplete&action=geolocation_get_postal_codes&ajax=1&back=0&CSRFToken=8b1a0360fa34e833&CSRFHash=1b8197811a7c648c042151457525ed717dcb2f309278c66955c5337b80a7be6f', 'error': 'HTTP Error 422: Unprocessable Entity'}, {'url': 'https://despar.intervieweb.it/app.php?opmode=guest&module=CompanyAutocomplete&ajax=1&action=geolocation_get_postal_codes&CSRFToken=8b1a0360fa34e833&CSRFHash=11faa610e9218c0616b9b0e997d5dae9a9db446adf415e58b1f73377fa6b0ce7', 'error': 'HTTP Error 422: Unprocessable Entity'}, {'url': 'https://despar.intervieweb.it/app.php?opmode=guest&module=CompanyAutocomplete&ajax=1&action=geolocation_get_dynamic_levels&CSRFToken=8b1a0360fa34e833&CSRFHash=bc5b157ce8028f2520b8e4bbfd505fdecd3b7178e9013e0397fd5b639f8daf71', 'error': 'HTTP Error 422: Unprocessable Entity'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -2775,15 +2792,15 @@
         "auto-axs-logistiek"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 41,
       "matching_hr_positions": 4,
-      "pages_read": 40,
-      "pending_urls": 662,
+      "pages_read": 44,
+      "pending_urls": 773,
       "errors": [
         {
           "source_id": "auto-axs-logistiek",
-          "error": "[{'url': 'https://axslogistiek.nl/jobs/23092/stage-recruitment-accountmanagement', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://axslogistiek.nl/jobs/23453/stage-recruitment-en-sales', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://axslogistiek.nl/jobs/16338/stage-recruitment-sales-breda', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
+          "error": "[{'url': 'https://axslogistiek.nl/jobs/24173/hr-stage', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://axslogistiek.nl/jobs/23092/stage-recruitment-accountmanagement', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://axslogistiek.nl/jobs/23453/stage-recruitment-en-sales', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -2966,23 +2983,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "blocked-or-failed",
+      "state": "deferred",
       "source_ids": [
         "auto-bagels-beans"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-bagels-beans",
-          "error": "Public source access blocked; no inventory established; no bypass attempted"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "baggio-s-r-l-trasporti-combinati",
@@ -3031,7 +3043,7 @@
         "auto-bakker-vakkeuken"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 10,
@@ -3123,7 +3135,7 @@
         "auto-balink-glas-en-aluminium"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 0,
       "pages_read": 7,
@@ -3147,15 +3159,15 @@
         "auto-bam-infra-wegen-regio-oost"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 2,
-      "pages_read": 70,
-      "pending_urls": 71,
+      "pages_read": 67,
+      "pending_urls": 253,
       "errors": [
         {
           "source_id": "auto-bam-infra-wegen-regio-oost",
-          "error": "[{'url': 'https://www.bamcareers.com/nl/nl/job/27902/Meewerkstage-HR-Business-Partner', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.bamcareers.com/nl/nl/job/17577/Stage-HR-Stagebureau', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.baminfra.nl/werken-bij', 'error': 'robots.txt disallows https://www.baminfra.nl/werken-bij'}]"
+          "error": "[{'url': 'https://www.bamcareers.com/nl/nl/job/27902/Meewerkstage-HR-Business-Partner', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.bamcareers.com/nl/nl/job/17577/Stage-HR-Stagebureau', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.bamcareers.com/nl/nl/jobcart', 'error': 'robots.txt disallows https://www.bamcareers.com/nl/nl/jobcart'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -3205,7 +3217,7 @@
         "employer-bas-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 1,
       "pages_read": 19,
@@ -3213,7 +3225,7 @@
       "errors": [
         {
           "source_id": "employer-bas-group",
-          "error": "[{'url': 'https://www.werkenbijbas.com/vacature/33110/meewerkstage-hr-4', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijbas.com/werken-bij-bas/expertises/height=%220%22', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijbas.com/vacature/30235/stage-recruitment', 'error': 'HTTP Error 404: Not Found'}]"
+          "error": "[{'url': 'https://www.werkenbijbas.com/vacature/33110/meewerkstage-hr-4', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijbas.com/vacature/30235/stage-recruitment', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenbijbas.com/vacature/30232/hr-business-partner-7', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -3399,7 +3411,7 @@
         "held-homerun-bbeng"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -3526,7 +3538,7 @@
         "held-sitemap-jobposting-jobs-bechtle-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -3534,7 +3546,7 @@
       "errors": [
         {
           "source_id": "held-sitemap-jobposting-jobs-bechtle-com",
-          "error": "[{'url': 'https://jobs.bechtle.com/job/Neckarsulm-Praktikant-Personalentwicklung-%28wmd%29-74172/1376083757/', 'error': 'Redirect outside approved source scope'}, {'url': 'https://jobs.bechtle.com/nl/job/Maastricht-HR-Stagiaire-6211-XX/1373167857/', 'error': 'Redirect outside approved source scope'}]"
+          "error": "[{'url': 'https://jobs.bechtle.com/nl/job/Maastricht-HR-Stagiaire-6211-XX/1373167857/', 'error': 'Redirect outside approved source scope'}, {'url': 'https://jobs.bechtle.com/job/Neckarsulm-Praktikant-Personalentwicklung-%28wmd%29-74172/1376083757/', 'error': 'Redirect outside approved source scope'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -3550,7 +3562,7 @@
         "employer-bd"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -3620,15 +3632,15 @@
         "auto-bentacera"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 41,
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 42,
       "matching_hr_positions": 0,
-      "pages_read": 40,
+      "pages_read": 18,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-bentacera",
-          "error": "[{'url': 'https://www.werkenbijbentacera.nl/vacatures?f=171&o=9', 'error': 'robots.txt disallows https://www.werkenbijbentacera.nl/vacatures?f=171&o=9'}, {'url': 'https://www.werkenbijbentacera.nl/vacatures?f=171&n=20', 'error': 'robots.txt disallows https://www.werkenbijbentacera.nl/vacatures?f=171&n=20'}, {'url': 'https://www.werkenbijbentacera.nl/vacatures?f=146&o=9', 'error': 'robots.txt disallows https://www.werkenbijbentacera.nl/vacatures?f=146&o=9'}]"
+          "error": "[{'url': 'https://www.werkenbijbentacera.nl/vacatures?n=20&o=19', 'error': 'robots.txt disallows https://www.werkenbijbentacera.nl/vacatures?n=20&o=19'}, {'url': 'https://www.werkenbijbentacera.nl/vacatures?f=171&o=9', 'error': 'robots.txt disallows https://www.werkenbijbentacera.nl/vacatures?f=171&o=9'}, {'url': 'https://www.werkenbijbentacera.nl/vacatures?f=171&n=20', 'error': 'robots.txt disallows https://www.werkenbijbentacera.nl/vacatures?f=171&n=20'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -3882,15 +3894,15 @@
         "auto-bibliotheken-noord-fryslan"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 54,
-      "pending_urls": 1523,
+      "pages_read": 28,
+      "pending_urls": 1501,
       "errors": [
         {
           "source_id": "auto-bibliotheken-noord-fryslan",
-          "error": "[{'url': 'https://noorderlink.nl/vacature/85624-adviseur-arbo-vitaliteit-en-veiligheid-gemeente-leeuwarden', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://noorderlink.nl/vacature/84680-junior-po-adviseur-rtv-noord-bedrijvenvereniging-zuidoost', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://noorderlink.nl/vacature/85622-docentcoach-sport-en-recreatie-niveau-2-alfa-college', 'error': 'HTTP Error 410: Gone'}]"
+          "error": "[{'url': 'https://noorderlink.nl/vacature/85324-01632-20261126-6593-recruiter-dienst-uitvoering-onderwijs', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://noorderlink.nl/vacature/85585-01632-20261203-4060-medewerker-relatiemanagement-odc-noord-dienst-uitvoering-onderwijs', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://noorderlink.nl/vacature/85537-01491-20261127-8585-technisch-applicatie-beheerder-rijksoverheid', 'error': 'HTTP Error 410: Gone'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -3923,12 +3935,17 @@
         "auto-biemans-accountants-en-belastingadviseurs"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
-      "pages_read": 19,
+      "pages_read": 7,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-biemans-accountants-en-belastingadviseurs",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -3959,7 +3976,7 @@
         "held-census-sf-rmk-bilfinger"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -4183,7 +4200,7 @@
         "held-sf-rmk-bmw-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 14,
       "matching_hr_positions": 30,
       "pages_read": 3,
@@ -4191,7 +4208,7 @@
       "errors": [
         {
           "source_id": "auto-bmw-group",
-          "error": "[{'url': 'https://www.bmwgroup.jobs/de/en/jobfinder/job-description-copy.200020.html', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
+          "error": "[{'url': 'https://www.bmwgroup.jobs/de/en/jobfinder/job-description-copy.200020.html', 'error': 'Vacancy verification: Time budget exhausted; checkpoint retained'}]"
         },
         {
           "source_id": "held-sf-rmk-bmw-group",
@@ -4211,10 +4228,10 @@
         "auto-bodega-y-tapas-sneek"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 19,
+      "pages_read": 8,
       "pending_urls": 0,
       "errors": [
         {
@@ -4337,12 +4354,17 @@
         "auto-bol-adviseurs"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 32,
       "matching_hr_positions": 0,
-      "pages_read": 26,
+      "pages_read": 7,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-bol-adviseurs",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -4513,11 +4535,11 @@
         "sitemap-jobs-bosch-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 29,
-      "pages_read": 25,
-      "pending_urls": 689,
+      "pages_read": 28,
+      "pending_urls": 652,
       "errors": [
         {
           "source_id": "auto-bosch",
@@ -4559,7 +4581,7 @@
         "held-phenom-boston-consulting-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 12,
       "matching_hr_positions": 9,
       "pages_read": 0,
@@ -4937,7 +4959,7 @@
         "held-census-sf-rmk-brueckner"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -5155,18 +5177,23 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "deferred",
+      "state": "partial",
       "source_ids": [
         "auto-bvng"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
+      "public_job_records": 10,
       "matching_hr_positions": 0,
-      "pages_read": 0,
-      "pending_urls": 0,
-      "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "pages_read": 14,
+      "pending_urls": 2171,
+      "errors": [
+        {
+          "source_id": "auto-bvng",
+          "error": "[{'url': 'https://bvng.nl/vacatures/intern/recruiter', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://bvng.nl/vacatures/beleid-management/management', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://bvng.nl/vacatures/beleid-management/projecten-programmas', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ],
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "bw-h-ontwerpers",
@@ -5485,7 +5512,7 @@
         "personio-xml-carpus-partner-ag"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 11,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -5609,7 +5636,7 @@
         "greenhouse-catawiki"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 22,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -5701,12 +5728,17 @@
         "auto-cbo-meilan"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 0,
-      "pages_read": 6,
+      "pages_read": 5,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-cbo-meilan",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -5824,7 +5856,7 @@
         "auto-center-parcs"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 29,
       "matching_hr_positions": 5,
       "pages_read": 2,
@@ -5865,8 +5897,8 @@
         "auto-centraal-beheer-achmea"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
-      "public_job_records": 48,
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
+      "public_job_records": 63,
       "matching_hr_positions": 2,
       "pages_read": 42,
       "pending_urls": 0,
@@ -5889,15 +5921,15 @@
         "auto-centraal-justitieel-incassobureau-cjib"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 2,
-      "pages_read": 40,
-      "pending_urls": 2353,
+      "pages_read": 31,
+      "pending_urls": 2233,
       "errors": [
         {
           "source_id": "auto-centraal-justitieel-incassobureau-cjib",
-          "error": "[{'url': 'https://www.werkenvoornederland.nl/vacatures/mbo-stage-hrm-32-36-uur-RO-2026-6360', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenvoornederland.nl/vacatures/meewerkstage-communicatie-team-hr-vernieuwing-KLU-2026-3159', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://career2.successfactors.eu/sfcareer/jobreqcareer?jobId=83208&amp%3Bcompany=WenS', 'error': 'robots.txt disallows https://career2.successfactors.eu/sfcareer/jobreqcareer?jobId=83208&amp%3Bcompany=WenS'}]"
+          "error": "[{'url': 'https://www.werkenvoornederland.nl/vacatures/mbo-stage-hrm-32-36-uur-RO-2026-6360', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.werkenvoornederland.nl/vacatures/meewerkstage-communicatie-team-hr-vernieuwing-KLU-2026-3159', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://career2.successfactors.eu/sfcareer/jobreqcareer?jobId=85006&amp%3Bcompany=WenS', 'error': 'robots.txt disallows https://career2.successfactors.eu/sfcareer/jobreqcareer?jobId=85006&amp%3Bcompany=WenS'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -6236,23 +6268,18 @@
       "candidate_countries": [
         "DE"
       ],
-      "state": "discovery-incomplete",
+      "state": "deferred",
       "source_ids": [
         "auto-citema-group-gmbh"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 8,
+      "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-citema-group-gmbh",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "citre-color-s-r-l",
@@ -6333,7 +6360,7 @@
         "auto-cloud86"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 4,
@@ -6903,15 +6930,15 @@
         "auto-countus-groep"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 9,
       "matching_hr_positions": 0,
-      "pages_read": 40,
+      "pages_read": 27,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-countus-groep",
-          "error": "[{'url': 'https://www.werkenbijcountus.nl/vacatures/emmen', 'error': 'HTTP Error 500: Internal Server Error'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -6979,10 +7006,10 @@
         "held-sf-rmk-crif-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 44,
       "matching_hr_positions": 3,
-      "pages_read": 39,
+      "pages_read": 33,
       "pending_urls": 0,
       "errors": [
         {
@@ -7020,7 +7047,7 @@
         "held-softgarden-crown"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -7078,10 +7105,10 @@
         "auto-customs-knowledge"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 7,
+      "pages_read": 6,
       "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
@@ -7177,22 +7204,17 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "source_ids": [
         "auto-daf-trucks"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
-      "public_job_records": 3,
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
+      "public_job_records": 0,
       "matching_hr_positions": 2,
       "pages_read": 70,
-      "pending_urls": 121,
-      "errors": [
-        {
-          "source_id": "auto-daf-trucks",
-          "error": "[{'url': 'https://www.daf.com/en/working-at-daf/disciplines/information-technology-2', 'error': 'HTTP Error 404: Page not found'}]"
-        }
-      ],
+      "pending_urls": 130,
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -7206,15 +7228,15 @@
         "auto-damen"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
-      "pages_read": 6,
+      "pages_read": 5,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-damen",
-          "error": "[{'url': 'https://damen.wd3.myworkdayjobs.com/en-US/Damen_Careers/job/Gorinchem/Internship--Employer-Branding_JR0019010', 'error': 'robots.txt unavailable: 429'}, {'url': 'https://damen.wd3.myworkdayjobs.com/nl-NL/Damen_Careers?jobFamilyGroup=1ab29651b4431023b72e3dd23cc50000', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://damen.wd3.myworkdayjobs.com/Damen_Careers', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -7230,7 +7252,7 @@
         "auto-damen-shiprepair-harlingen"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -7260,7 +7282,7 @@
         "sitemap-careers-danone-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 10,
       "pages_read": 0,
@@ -7301,15 +7323,15 @@
         "auto-dassault-systemes"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 5,
-      "pages_read": 44,
-      "pending_urls": 991,
+      "pages_read": 33,
+      "pending_urls": 1000,
       "errors": [
         {
           "source_id": "auto-dassault-systemes",
-          "error": "[{'url': 'https://www.3ds.com/careers/jobs/stage-communication-marque-employeur-f-h-549331', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.3ds.com/careers/jobs/stage-charge-de-projets-rh-ia-f-h-550136', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.3ds.com/careers/jobs/stage-specialiste-de-la-gestion-des-remunerations-ventes-services-emea-f-h-550162', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}]"
+          "error": "[{'url': 'https://www.3ds.com/careers/jobs/stage-specialiste-de-la-gestion-des-remunerations-ventes-services-emea-f-h-550162', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.3ds.com/careers/jobs/stage-communication-marque-employeur-f-h-549331', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.3ds.com/careers/jobs/stage-charge-de-projets-rh-ia-f-h-550136', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -7563,7 +7585,7 @@
         "auto-de-enk-groen-golf"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 16,
       "matching_hr_positions": 0,
       "pages_read": 3,
@@ -7977,23 +7999,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-defensie"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
-      "public_job_records": 42,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 47,
-      "pending_urls": 105,
-      "errors": [
-        {
-          "source_id": "auto-defensie",
-          "error": "[{'url': 'https://werkenbijdefensie.nl/vacatures/militaire-vacatures/soldaat-orientatie-gevechtsfuncties-havelte-e45022', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "dehns-germany",
@@ -8037,17 +8054,22 @@
       "candidate_countries": [
         "DE"
       ],
-      "state": "not-attempted",
+      "state": "blocked-or-failed",
       "source_ids": [
         "held-census-workday-delo"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T08:44:29.029692+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "held-census-workday-delo",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -8102,7 +8124,7 @@
         "greenhouse-dept"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 229,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -8240,12 +8262,17 @@
         "auto-dgmr"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 18,
       "matching_hr_positions": 0,
-      "pages_read": 4,
+      "pages_read": 3,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-dgmr",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -8276,7 +8303,7 @@
         "recruitee-dienst-dommelvallei"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 27,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -8295,7 +8322,7 @@
         "auto-digidays"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 4,
@@ -8355,7 +8382,7 @@
         "greenhouse-dim"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 21,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -8454,15 +8481,15 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "source_ids": [
         "auto-dmt-environmental-technology"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
-      "public_job_records": 3,
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 5,
+      "pages_read": 0,
       "pending_urls": 0,
       "errors": [
         {
@@ -8565,23 +8592,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-donker-groep"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
-      "public_job_records": 23,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 50,
-      "pending_urls": 58,
-      "errors": [
-        {
-          "source_id": "auto-donker-groep",
-          "error": "[{'url': 'https://werkenbijdonkergroep.com/solliciteren?vacancyId=999163', 'error': 'Access challenge; no bypass attempted'}, {'url': 'https://werkenbijdonkergroep.com/solliciteren?vacancyId=999164', 'error': 'Access challenge; no bypass attempted'}, {'url': 'https://werkenbijdonkergroep.com/solliciteren?vacancyId=999165', 'error': 'Access challenge; no bypass attempted'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "dop-advocaten",
@@ -8691,22 +8713,17 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "blocked-or-failed",
+      "state": "collected",
       "source_ids": [
         "held-census-sf-rmk-oetker"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "held-census-sf-rmk-oetker",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -8826,7 +8843,7 @@
         "personio-xml-drive-consulting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 18,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -8857,23 +8874,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "blocked-or-failed",
+      "state": "deferred",
       "source_ids": [
         "auto-dsm-firmenich"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-dsm-firmenich",
-          "error": "Public source access blocked; no inventory established; no bypass attempted"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "ducati",
@@ -8966,23 +8978,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-dven-accountants-adviesgroep"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
-      "public_job_records": 9,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 12,
+      "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-dven-accountants-adviesgroep",
-          "error": "[{'url': 'https://dven.nl/wp-content/uploads/2026/10/Vacature-fiscalist-aangepast-1.pdf', 'error': 'Rendered read: Page.goto: Download is starting\\nCall log:\\n  - navigating to \"https://dven.nl/wp-content/uploads/2026/10/Vacature-fiscalist-aangepast-1.pdf\", waiting until \"domc'}, {'url': 'https://dven.nl/vacature/ervaren-relatiebeheerder-24-40-uur-surhuisterveen-dewestereen-2-2/twiersma@dven.nl%5C%22', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://dven.nl/vacature/ervaren-relatiebeheerder-24-40-uur-surhuisterveen-dewestereen-2-2/arispens@dven.nl%5C%22', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "dynergie-group",
@@ -8995,15 +9002,15 @@
         "auto-dynergie-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 0,
-      "pages_read": 4,
+      "pages_read": 3,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-dynergie-group",
-          "error": "[{'url': 'https://www.welcometothejungle.com/fr/companies/dynergie', 'error': 'robots.txt unavailable: 403'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -9121,11 +9128,11 @@
         "auto-econvert-water-energy-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 4,
-      "pages_read": 44,
-      "pending_urls": 172,
+      "pages_read": 29,
+      "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
     },
@@ -9140,7 +9147,7 @@
         "recruitee-edco"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 21,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -9380,11 +9387,11 @@
         "auto-elevation-group-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 1,
-      "pages_read": 31,
-      "pending_urls": 19,
+      "pages_read": 70,
+      "pending_urls": 148,
       "errors": [],
       "next_attempt": "next daily run"
     },
@@ -9429,17 +9436,22 @@
         "IE",
         "IT"
       ],
-      "state": "not-attempted",
+      "state": "partial",
       "source_ids": [
         "held-ie-eli-lilly-workday"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T08:44:29.029692+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 2,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "held-ie-eli-lilly-workday",
+          "error": "[{'url': 'https://lilly.wd115.myworkdayjobs.com/CMP/job/US-Indianapolis-IN/Campus---Human-Resources-Undergraduate-Internship_R-111004', 'error': 'Explicit workplace country outside scope or missing'}]"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -9510,7 +9522,7 @@
         "lever-emma-sleep"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 65,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -9631,7 +9643,7 @@
         "personio-xml-enforto-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -9718,7 +9730,7 @@
         "auto-ennatuurlijk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 11,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -9737,10 +9749,10 @@
         "auto-ennov"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 6,
+      "pages_read": 5,
       "pending_urls": 0,
       "errors": [
         {
@@ -10155,15 +10167,15 @@
         "auto-european-investment-bank"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
-      "public_job_records": 33,
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
+      "public_job_records": 48,
       "matching_hr_positions": 1,
-      "pages_read": 43,
-      "pending_urls": 1063,
+      "pages_read": 70,
+      "pending_urls": 1039,
       "errors": [
         {
           "source_id": "auto-european-investment-bank",
-          "error": "[{'url': 'https://en.jobs.lu/ApplyForJob.aspx?Id=291232', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.eib.org/en/about/careers/recruitment-process/core-behavioural-and-managerial-skills?lang=fr', 'error': 'Only public HTTPS job URLs are allowed'}, {'url': 'https://www.eib.org/en/about/careers/recruitment-process/core-behavioural-and-managerial-skills?lang=de', 'error': 'Only public HTTPS job URLs are allowed'}]"
+          "error": "[{'url': 'https://en.jobs.lu/ApplyForJob.aspx?Id=291232', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://erecruitment.eib.org/psc/hr/EIBJOBS/CAREERS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&focus=Applicant&SiteId=1&pk_vid=65ddd856df1cc5b017187222574299f8', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://erecruitment.eib.org/psc/hr/EIBJOBS/CAREERS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&focus=Applicant&SiteId=1&pk_vid=2b2cc90d9ae31ac11722437153980286', 'error': 'robots.txt unavailable: 403'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -10455,15 +10467,15 @@
         "auto-farmakander"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 0,
-      "pages_read": 18,
+      "pages_read": 9,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-farmakander",
-          "error": "[{'url': 'https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Alkmaar/Assistent-Teamleider_R269834', 'error': 'robots.txt unavailable: 429'}, {'url': 'https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Alkmaar/Associate-Operator--Warehouse-Operations_R2614063', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Alkmaar/Teamleider-Productie_R2610385', 'error': 'HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "error": "[{'url': 'https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Alkmaar/Teamleider-Productie_R2610385', 'error': 'HTTP Error 429: Too Many Requests'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -10564,7 +10576,7 @@
         "held-homerun-fers"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -10583,10 +10595,10 @@
         "auto-fev-consulting-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 23,
+      "pages_read": 5,
       "pending_urls": 0,
       "errors": [
         {
@@ -10845,7 +10857,7 @@
         "greenhouse-flow-traders"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 43,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -10859,23 +10871,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "discovery-incomplete",
+      "state": "deferred",
       "source_ids": [
         "auto-flynth-adviseurs-en-accountants"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 32,
-      "pending_urls": 2013,
-      "errors": [
-        {
-          "source_id": "auto-flynth-adviseurs-en-accountants",
-          "error": "[{'url': 'https://www.werkenbijflynth.nl/vacatures?location=leeuwarden&o=9', 'error': 'robots.txt disallows https://www.werkenbijflynth.nl/vacatures?location=leeuwarden&o=9'}, {'url': 'https://www.werkenbijflynth.nl/vacatures?location=leeuwarden&o=19', 'error': 'robots.txt disallows https://www.werkenbijflynth.nl/vacatures?location=leeuwarden&o=19'}, {'url': 'https://www.werkenbijflynth.nl/vacatures?location=leeuwarden&o=29', 'error': 'robots.txt disallows https://www.werkenbijflynth.nl/vacatures?location=leeuwarden&o=29'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "fmi-improvia",
@@ -10939,7 +10946,7 @@
         "recruitee-focus-entertainment"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -11300,7 +11307,7 @@
         "auto-fries-trading"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
       "pages_read": 7,
@@ -11700,7 +11707,7 @@
         "employer-sitemap-gac-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -12319,12 +12326,17 @@
         "auto-ggd-fryslan"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
-      "pages_read": 12,
+      "pages_read": 4,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-ggd-fryslan",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -12338,7 +12350,7 @@
         "held-homerun-gh-o"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -12369,17 +12381,22 @@
       "candidate_countries": [
         "IT"
       ],
-      "state": "not-attempted",
+      "state": "blocked-or-failed",
       "source_ids": [
         "held-gi-group-it-jobposting"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T09:22:44.386464+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 44,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "held-gi-group-it-jobposting",
+          "error": "No matching job URLs; source layout needs review (entries=0, unmatched_uuid=0)"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -12529,12 +12546,17 @@
         "auto-gr-peelgemeenten"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 14,
       "matching_hr_positions": 0,
-      "pages_read": 16,
+      "pages_read": 4,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-gr-peelgemeenten",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -13145,7 +13167,7 @@
         "auto-haitsma-beton"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 140,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -13393,8 +13415,8 @@
         "greenhouse-hellofresh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
-      "public_job_records": 341,
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
+      "public_job_records": 340,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
@@ -13429,15 +13451,15 @@
         "auto-helwa-wafelbakkerij"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
-      "pages_read": 13,
+      "pages_read": 8,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-helwa-wafelbakkerij",
-          "error": "[{'url': 'https://www.helwa-wafels.nl/werken-bij/recruitment@helwa.nl', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.helwa-wafels.nl/', 'error': 'Access challenge; no bypass attempted'}, {'url': 'https://www.helwa-wafels.nl', 'error': 'Access challenge; no bypass attempted'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -13644,12 +13666,17 @@
         "auto-hk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 8,
       "matching_hr_positions": 0,
-      "pages_read": 8,
+      "pages_read": 7,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-hk",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -13697,7 +13724,7 @@
         "auto-hoekstra-transport"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
       "pages_read": 5,
@@ -13857,10 +13884,10 @@
         "auto-horjus-paneel-en-meubel"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 4,
+      "pages_read": 5,
       "pending_urls": 0,
       "errors": [
         {
@@ -14070,7 +14097,7 @@
         "auto-huhtamaki"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -14247,7 +14274,7 @@
         "greenhouse-talentprograms"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 15,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -14283,7 +14310,7 @@
         "auto-hytrans-systems-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
       "pages_read": 6,
@@ -14358,7 +14385,7 @@
         "auto-icit"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 0,
       "pages_read": 3,
@@ -14484,7 +14511,7 @@
         "personio-xml-ifp-consulting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 5,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -14709,7 +14736,7 @@
         "held-census-sf-rmk-ima"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -14776,23 +14803,18 @@
       "candidate_countries": [
         "DE"
       ],
-      "state": "blocked-or-failed",
+      "state": "deferred",
       "source_ids": [
         "auto-infineon-technologies-ag"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 6,
-      "pending_urls": 320,
-      "errors": [
-        {
-          "source_id": "auto-infineon-technologies-ag",
-          "error": "Public source access blocked; no inventory established; no bypass attempted"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "infobip",
@@ -14926,7 +14948,7 @@
         "held-teamtailor-inovarion"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -15064,7 +15086,7 @@
         "auto-interlogement-93"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 3,
@@ -15592,10 +15614,10 @@
         "auto-jde-peet-s"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 5,
       "matching_hr_positions": 4,
-      "pages_read": 16,
+      "pages_read": 17,
       "pending_urls": 0,
       "errors": [
         {
@@ -15858,10 +15880,10 @@
         "auto-junction-creative-digital-agency"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 0,
-      "pages_read": 7,
+      "pages_read": 5,
       "pending_urls": 0,
       "errors": [
         {
@@ -16018,15 +16040,15 @@
         "auto-kenonz"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 2,
-      "pages_read": 10,
+      "pages_read": 11,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-kenonz",
-          "error": "[{'url': 'https://www.kenonz.nl/banen/amsterdam/recruiter-fysieke-leefomgeving-regio-papendrecht/2684/47797649280', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.kenonz.nl/banen/gorredijk/hr-business-partner/2684/46876995712', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.kenonz.nl/banen/gorredijk/hr-stagiair/2684/45061452928', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}]"
+          "error": "[{'url': 'https://www.kenonz.nl/banen/gorredijk/hr-business-partner/2684/46876995712', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.kenonz.nl/banen/amsterdam/recruiter-fysieke-leefomgeving-regio-papendrecht/2684/47797649280', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.kenonz.nl/banen/gorredijk/hr-stagiair/2684/45061452928', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -16059,7 +16081,7 @@
         "held-phenom-kerry"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -16226,22 +16248,17 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "blocked-or-failed",
+      "state": "partial",
       "source_ids": [
         "auto-km-yachtbuilders"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 3,
       "matching_hr_positions": 0,
-      "pages_read": 0,
+      "pages_read": 9,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-km-yachtbuilders",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ],
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -16272,7 +16289,7 @@
         "sitemap-careers-knorr-bremse-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 2,
       "pages_read": 0,
@@ -16359,7 +16376,7 @@
         "auto-koninklijke-utermohlen-nv"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 8,
@@ -16451,12 +16468,17 @@
         "auto-korte-friesland-bv"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
-      "pages_read": 9,
+      "pages_read": 3,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-korte-friesland-bv",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -16487,7 +16509,7 @@
         "held-sf-rmk-kpmg-italia-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -16625,11 +16647,11 @@
         "auto-krones-ag"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
-      "public_job_records": 24,
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
+      "public_job_records": 34,
       "matching_hr_positions": 1,
-      "pages_read": 31,
-      "pending_urls": 157,
+      "pages_read": 50,
+      "pending_urls": 137,
       "errors": [
         {
           "source_id": "auto-krones-ag",
@@ -16729,18 +16751,23 @@
       "candidate_countries": [
         "DE"
       ],
-      "state": "deferred",
+      "state": "partial",
       "source_ids": [
         "auto-kus-e-v"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
+      "public_job_records": 8,
       "matching_hr_positions": 0,
-      "pages_read": 0,
-      "pending_urls": 0,
-      "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "pages_read": 22,
+      "pending_urls": 9,
+      "errors": [
+        {
+          "source_id": "auto-kus-e-v",
+          "error": "[{'url': 'https://kues.de/stellenangebot/mediengestalter-fuer-digital-und-printmedien', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ],
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "kwadrant",
@@ -16770,7 +16797,7 @@
         "auto-kwant-controls"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 4,
@@ -16913,15 +16940,15 @@
         "auto-landal"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
-      "public_job_records": 3,
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
+      "public_job_records": 2,
       "matching_hr_positions": 5,
-      "pages_read": 39,
-      "pending_urls": 960,
+      "pages_read": 22,
+      "pending_urls": 973,
       "errors": [
         {
           "source_id": "auto-landal",
-          "error": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-marketing-en-communicatie/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "error": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -17041,7 +17068,7 @@
         "held-softgarden-lauterbach"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -17208,23 +17235,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-leger-des-heils"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
-      "public_job_records": 67,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 70,
-      "pending_urls": 118,
-      "errors": [
-        {
-          "source_id": "auto-leger-des-heils",
-          "error": "[{'url': 'https://www.legerdesheils.nl/vacatures/vacature/nachtwaker-maatschappelijke-opvang-v19066', 'error': 'HTTP Error 404: status'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "lego",
@@ -17256,15 +17278,15 @@
         "auto-lesaffre"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
-      "public_job_records": 33,
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
+      "public_job_records": 26,
       "matching_hr_positions": 6,
-      "pages_read": 40,
-      "pending_urls": 3019,
+      "pages_read": 36,
+      "pending_urls": 555,
       "errors": [
         {
           "source_id": "auto-lesaffre",
-          "error": "[{'url': 'https://www.lesaffre.com/careers/jobs/stage-6-mois-chargee-de-projet-automatisation-ia-pour-les-rh', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}, {'url': 'https://www.lesaffre.com/careers/jobs/chargee-de-missions-rh-talent-management-stage-6-mois-744000164749469-2', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://www.lesaffre.com/fr/carrieres/emplois/chargee-de-missions-rh-talent-management-stage-6-mois-744000164749469', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
+          "error": "[{'url': 'https://www.lesaffre.com/fr/carrieres/emplois/stage-6-mois-chargee-de-projet-automatisation-ia-pour-les-rh-2', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}, {'url': 'https://www.lesaffre.com/careers/jobs/stage-6-mois-chargee-de-projet-automatisation-ia-pour-les-rh', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}, {'url': 'https://www.lesaffre.com/careers/jobs/chargee-de-missions-rh-talent-management-stage-6-mois-744000164749469-2', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -17297,7 +17319,7 @@
         "employer-sitemap-leyton"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -17354,15 +17376,15 @@
         "auto-liebherr"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
-      "pages_read": 46,
-      "pending_urls": 2008,
+      "pages_read": 37,
+      "pending_urls": 2019,
       "errors": [
         {
           "source_id": "auto-liebherr",
-          "error": "[{'url': 'https://career5.successfactors.eu/career?company=LiMySLive%5Cu0026career_job_req_id%3D85042%5Cu0026career_ns%3Djob_application%5Cu0026lang%3Dde_DE', 'error': 'robots.txt disallows https://career5.successfactors.eu/career?company=LiMySLive%5Cu0026career_job_req_id%3D85042%5Cu0026career_ns%3Djob_application%5Cu0026lang%3Dde_DE'}, {'url': 'https://career5.successfactors.eu/career?career_company=LiMySLive&lang=en_US&company=LiMySLive&loginFlowRequired=true&_s.crb=swfvjcg16ZHtAUyaDqC%2FPkAfzHg%3D', 'error': 'robots.txt disallows https://career5.successfactors.eu/career?career_company=LiMySLive&lang=en_US&company=LiMySLive&loginFlowRequired=true&_s.crb=swfvjcg16ZHtAUyaDqC%2FPkAfzHg%3D'}, {'url': 'https://career5.successfactors.eu/career?career_company=LiMySLive&amp%3Blang=en_US&amp%3Bcompany=LiMySLive&amp%3BloginFlowRequired=true&amp%3B_s.crb=swfvjcg16ZHtAUyaDqC%2FPkAfzHg%3D', 'error': 'robots.txt disallows https://career5.successfactors.eu/career?career_company=LiMySLive&amp%3Blang=en_US&amp%3Bcompany=LiMySLive&amp%3BloginFlowRequired=true&amp%3B_s.crb=swfvjcg16Z'}]"
+          "error": "[{'url': 'https://www.liebherr.com/en-de/careers/job-vacancies-3364212?removed', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -17446,7 +17468,7 @@
         "held-phenom-livanova"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -17618,7 +17640,7 @@
         "auto-ltb-schilders"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 0,
       "pages_read": 9,
@@ -17954,7 +17976,7 @@
         "lever-malt"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 27,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -17990,15 +18012,15 @@
         "auto-manpower"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
-      "public_job_records": 9,
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
+      "public_job_records": 5,
       "matching_hr_positions": 2,
-      "pages_read": 20,
-      "pending_urls": 1606,
+      "pages_read": 15,
+      "pending_urls": 1594,
       "errors": [
         {
           "source_id": "auto-manpower",
-          "error": "[{'url': 'https://www.manpower.nl/nl/vacatures/1657/-senior-recruitment-consultant-manpower', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}]"
+          "error": "[{'url': 'https://www.manpower.nl/nl/vacatures/1657/-senior-recruitment-consultant-manpower', 'error': 'The read operation timed out'}, {'url': 'https://www.manpower.nl/nl/vacatures/239320/projectleider-hoogeveen', 'error': 'The read operation timed out'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -18377,12 +18399,17 @@
         "auto-mediahuis-nederland"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 34,
       "matching_hr_positions": 0,
-      "pages_read": 19,
+      "pages_read": 4,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-mediahuis-nederland",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -18498,7 +18525,7 @@
         "personio-xml-menlo-systems-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -18653,10 +18680,10 @@
         "auto-mf-horeca"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
-      "public_job_records": 16,
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
+      "public_job_records": 15,
       "matching_hr_positions": 0,
-      "pages_read": 53,
+      "pages_read": 8,
       "pending_urls": 0,
       "errors": [
         {
@@ -18745,7 +18772,7 @@
         "personio-xml-micronova-ag"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -19263,15 +19290,15 @@
         "auto-mtu-aero-engines"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 2,
-      "pages_read": 21,
-      "pending_urls": 987,
+      "pages_read": 62,
+      "pending_urls": 884,
       "errors": [
         {
           "source_id": "auto-mtu-aero-engines",
-          "error": "[{'url': 'https://www.mtu.de/careers/online-job-market/s/all/all/all/all/', 'error': 'Rendered read: Locator.click: Timeout 4000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=re.compile(r\"^(?:load more|show more|more jobs|next|next page|see m'}, {'url': 'https://www.mtu.de/de/karriere/jobboerse/stellenanzeige/process-engineer-disassembly-assembly-and-testing-all-genders', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.mtu.de/mtupolska/career/online-job-market/job-posting/it-network-administrator-w/m', 'error': 'HTTP Error 404: Not Found'}]"
+          "error": "[{'url': 'https://www.mtu.de/de/karriere/jobboerse/stellenanzeige/instandhalter-elektronik-fokus-messtechnik-all-genders', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.mtu.de/de/karriere/jobboerse/stellenanzeige/syndikusrechtsanwalt-all-genders', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.mtu.de/de/karriere/jobboerse/stellenanzeige/masterarbeit-frequenzanalyseverfahren-fuer-mehrfrequente-aeroelastische-cfd-simulationen', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -19304,7 +19331,7 @@
         "recruitee-multifix"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 8,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -19323,7 +19350,7 @@
         "employer-multraship"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 15,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -19415,12 +19442,17 @@
         "auto-mynaric-ag"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
-      "public_job_records": 28,
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
+      "public_job_records": 24,
       "matching_hr_positions": 1,
-      "pages_read": 18,
-      "pending_urls": 0,
-      "errors": [],
+      "pages_read": 5,
+      "pending_urls": 6,
+      "errors": [
+        {
+          "source_id": "auto-mynaric-ag",
+          "error": "[{'url': 'https://mynaric.com/careers/overview', 'error': 'The read operation timed out'}, {'url': 'https://mynaric.com', 'error': 'The read operation timed out'}, {'url': 'https://mynaric.com/careers/corporate-functions', 'error': 'The read operation timed out'}]"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -19434,7 +19466,7 @@
         "auto-n-xt-accountants-en-adviseurs"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
       "pages_read": 8,
@@ -19642,23 +19674,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-neways-leeuwarden"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
-      "public_job_records": 15,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 29,
-      "pending_urls": 291,
-      "errors": [
-        {
-          "source_id": "auto-neways-leeuwarden",
-          "error": "[{'url': 'https://careers.newayselectronics.com/de/job/executive-office-assistant-mitarbeiter-geschaftsleitungssekretariat-m-w-d-2780115', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "newtone",
@@ -19671,15 +19698,15 @@
         "auto-newtone"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
-      "public_job_records": 62,
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
+      "public_job_records": 27,
       "matching_hr_positions": 1,
-      "pages_read": 39,
-      "pending_urls": 0,
+      "pages_read": 44,
+      "pending_urls": 177,
       "errors": [
         {
           "source_id": "auto-newtone",
-          "error": "[{'url': 'https://www.werkenbijnewtone.nl/vacatures/payroll-specialist-intern-eindhoven-4628526101-5042441101/solliciteer', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "error": "[{'url': 'https://www.werkenbijnewtone.nl/vacatures/payroll-specialist-intern-eindhoven-4628526101-5042441101/solliciteer', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -19797,10 +19824,10 @@
         "auto-nimble-institute-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 4,
+      "pages_read": 3,
       "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
@@ -19828,18 +19855,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "deferred",
+      "state": "partial",
       "source_ids": [
         "auto-noardling-b-v"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
+      "public_job_records": 10,
       "matching_hr_positions": 0,
-      "pages_read": 0,
+      "pages_read": 25,
       "pending_urls": 0,
       "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "nokia",
@@ -19864,18 +19891,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "deferred",
+      "state": "partial",
       "source_ids": [
         "auto-noorderbreedte"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
+      "public_job_records": 8,
       "matching_hr_positions": 0,
-      "pages_read": 0,
-      "pending_urls": 0,
+      "pages_read": 13,
+      "pending_urls": 86,
       "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "noorderinzicht",
@@ -20075,7 +20102,7 @@
         "auto-nxtgen"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
       "pages_read": 5,
@@ -20390,15 +20417,15 @@
         "auto-oosterwolde-plastic-industrie-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 1,
-      "pages_read": 24,
+      "pages_read": 23,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-oosterwolde-plastic-industrie-b-v",
-          "error": "[{'url': 'https://werkenbijopackgroup.nl/vacatures?f=298&o=10', 'error': 'robots.txt disallows https://werkenbijopackgroup.nl/vacatures?f=298&o=10'}, {'url': 'https://werkenbijopackgroup.nl/vacatures?o=0&n=10&of=11281542&of=11281364&hl=0&hh=40&ln=4826780', 'error': 'robots.txt disallows https://werkenbijopackgroup.nl/vacatures?o=0&n=10&of=11281542&of=11281364&hl=0&hh=40&ln=4826780'}, {'url': 'https://werkenbijopackgroup.nl/vacatures?n=20&o=20', 'error': 'robots.txt disallows https://werkenbijopackgroup.nl/vacatures?n=20&o=20'}]"
+          "error": "[{'url': 'https://werkenbijopackgroup.nl/vacatures?f=298&n=20', 'error': 'robots.txt disallows https://werkenbijopackgroup.nl/vacatures?f=298&n=20'}, {'url': 'https://werkenbijopackgroup.nl/vacatures?o=0&n=10&of=11281542&of=11281364&hl=0&hh=40&ln=4826780', 'error': 'robots.txt disallows https://werkenbijopackgroup.nl/vacatures?o=0&n=10&of=11281542&of=11281364&hl=0&hh=40&ln=4826780'}, {'url': 'https://werkenbijopackgroup.nl/vacatures?n=20&o=20', 'error': 'robots.txt disallows https://werkenbijopackgroup.nl/vacatures?n=20&o=20'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -20516,7 +20543,7 @@
         "auto-opnieuw"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 8,
@@ -20965,11 +20992,11 @@
         "auto-patyna"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
-      "public_job_records": 46,
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
+      "public_job_records": 40,
       "matching_hr_positions": 0,
-      "pages_read": 45,
-      "pending_urls": 40,
+      "pages_read": 42,
+      "pending_urls": 7,
       "errors": [],
       "next_attempt": "next daily run"
     },
@@ -21225,11 +21252,11 @@
         "auto-philip-morris-international"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
-      "public_job_records": 50,
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
+      "public_job_records": 43,
       "matching_hr_positions": 2,
-      "pages_read": 64,
-      "pending_urls": 203,
+      "pages_read": 70,
+      "pending_urls": 274,
       "errors": [
         {
           "source_id": "auto-philip-morris-international",
@@ -21250,15 +21277,15 @@
         "employer-philips"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 1,
-      "pages_read": 23,
+      "pages_read": 21,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "employer-philips",
-          "error": "[{'url': 'https://www.careers.philips.com/global/en/job/594564/Internship-HR', 'error': 'robots.txt returned an access challenge'}, {'url': 'https://www.careers.philips.com', 'error': 'robots.txt returned an access challenge'}, {'url': 'https://www.careers.philips.com/global/en', 'error': 'robots.txt returned an access challenge'}]"
+          "error": "Public source access blocked; no inventory established; no bypass attempted"
         }
       ],
       "next_attempt": "next daily run"
@@ -21378,7 +21405,7 @@
         "lever-pigment"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 120,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -21499,10 +21526,10 @@
         "auto-pizzeria-ristorante-la-gondola"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 15,
+      "pages_read": 7,
       "pending_urls": 0,
       "errors": [
         {
@@ -21625,12 +21652,17 @@
         "auto-polem-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 7,
+      "pages_read": 5,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-polem-b-v",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -21746,12 +21778,17 @@
         "auto-post-cleaning-schoonmaak"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
-      "pages_read": 6,
+      "pages_read": 5,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-post-cleaning-schoonmaak",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -21816,11 +21853,11 @@
         "auto-pranger-rosier-installaties"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
-      "public_job_records": 64,
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
+      "public_job_records": 78,
       "matching_hr_positions": 0,
-      "pages_read": 70,
-      "pending_urls": 30,
+      "pages_read": 20,
+      "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-pranger-rosier-installaties",
@@ -21893,7 +21930,7 @@
         "held-homerun-probo"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -21946,12 +21983,17 @@
         "auto-prodrive-technologies"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
-      "public_job_records": 61,
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
+      "public_job_records": 62,
       "matching_hr_positions": 0,
-      "pages_read": 70,
+      "pages_read": 9,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-prodrive-technologies",
+          "error": "[{'url': 'https://careers.prodrive-technologies.com/nl/nl/vacatures?page=1', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.prodrive-technologies.com/nl/nl/vacatures?page=2', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.prodrive-technologies.com/nl/nl/vacatures?page=3', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -22033,7 +22075,7 @@
         "recruitee-protiviti-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -22086,11 +22128,11 @@
         "auto-prowurk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
-      "pages_read": 31,
-      "pending_urls": 895,
+      "pages_read": 27,
+      "pending_urls": 902,
       "errors": [],
       "next_attempt": "next daily run"
     },
@@ -22105,7 +22147,7 @@
         "recruitee-psv"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 11,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -22193,7 +22235,7 @@
         "personio-xml-qaware"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 5,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -22249,7 +22291,7 @@
         "personio-xml-qplix-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 29,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -22285,10 +22327,10 @@
         "auto-quantum-systems-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 2,
+      "pages_read": 4,
       "pending_urls": 0,
       "errors": [
         {
@@ -22343,7 +22385,7 @@
         "personio-xml-qwitto-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -22374,15 +22416,15 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "blocked-or-failed",
+      "state": "partial",
       "source_ids": [
         "auto-randstad-groep-nederland",
         "held-randstad-nl-jobposting",
         "held-tempo-team-nl-jobposting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
+      "public_job_records": 19,
       "matching_hr_positions": 24,
       "pages_read": 0,
       "pending_urls": 0,
@@ -22390,6 +22432,10 @@
         {
           "source_id": "auto-randstad-groep-nederland",
           "error": "No permitted same-host sitemap"
+        },
+        {
+          "source_id": "held-tempo-team-nl-jobposting",
+          "error": "[{'url': 'https://www.tempo-team.nl/vacatures/754445/hr-stage-tempo-team', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.tempo-team.nl/vacatures/757520/stagiair%28e%29-recruitment', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.tempo-team.nl/vacatures/758552/stagiair%28e%29-hr-tempo-team', 'error': 'HTTP Error 410: Gone'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -22406,15 +22452,15 @@
         "held-randstad-it-jobposting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
-      "public_job_records": 1,
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
+      "public_job_records": 19,
       "matching_hr_positions": 21,
-      "pages_read": 16,
-      "pending_urls": 2371,
+      "pages_read": 14,
+      "pending_urls": 2418,
       "errors": [
         {
           "source_id": "auto-randstad-italia-spa",
-          "error": "[{'url': 'https://www.randstad.it/offerte-lavoro/stage-hr-recruiter-fmnb_borgosesia_d8643823-a417-477e-b8b6-928dd50cc39a', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.randstad.it/offerte-lavoro/hr-generalist-in-stage-mfnb_oggiono_e9e7501e-4d66-46e1-b9a9-47ac9abf0cfe', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://odm-agenzielavoro.it/reclami', 'error': 'robots.txt unavailable: 403'}]"
+          "error": "[{'url': 'https://www.randstad.it/offerte-lavoro/stage-hr-recruiter-fmnb_borgosesia_d8643823-a417-477e-b8b6-928dd50cc39a', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://www.randstad.it/offerte-lavoro/impiegato-amministrativo-hr-a-ravenna-fmnb_ravenna_644fcda2-4b81-435c-a320-d1db9ad7797f', 'error': 'HTTP Error 410: Gone'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -22650,22 +22696,17 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "source_ids": [
         "auto-recruitmenthuis"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 0,
-      "pages_read": 18,
+      "pages_read": 5,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-recruitmenthuis",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ],
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -22802,7 +22843,7 @@
         "held-teamtailor-renaissance-fusion"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -23141,23 +23182,18 @@
       "candidate_countries": [
         "DE"
       ],
-      "state": "discovery-incomplete",
+      "state": "deferred",
       "source_ids": [
         "auto-rheinmetall-ag"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 42,
-      "pending_urls": 2237,
-      "errors": [
-        {
-          "source_id": "auto-rheinmetall-ag",
-          "error": "[{'url': 'https://www.rheinmetall.com/it/job/meister_heizungs___lueftungs_und_klimatechnik__m_w_d_/1040411', 'error': 'robots.txt disallows https://www.rheinmetall.com/it/job/meister_heizungs___lueftungs_und_klimatechnik__m_w_d_/1040411'}, {'url': 'https://www.rheinmetall.com/fr/job/meister_heizungs___lueftungs_und_klimatechnik__m_w_d_/1040411', 'error': 'robots.txt disallows https://www.rheinmetall.com/fr/job/meister_heizungs___lueftungs_und_klimatechnik__m_w_d_/1040411'}, {'url': 'https://www.rheinmetall.com/hu/job/meister_heizungs___lueftungs_und_klimatechnik__m_w_d_/1040411', 'error': 'robots.txt disallows https://www.rheinmetall.com/hu/job/meister_heizungs___lueftungs_und_klimatechnik__m_w_d_/1040411'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "rialto-inn-s-r-l",
@@ -23323,15 +23359,15 @@
         "auto-rituals"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
-      "public_job_records": 4,
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 4,
-      "pages_read": 12,
-      "pending_urls": 64,
+      "pages_read": 0,
+      "pending_urls": 11,
       "errors": [
         {
           "source_id": "auto-rituals",
-          "error": "[{'url': 'https://careers.rituals.com/de-DE/jobs/pflichtpraktikum-hr-operations-m-w-d/R31225', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}, {'url': 'https://careers.rituals.com/en-NL/jobs/stage-hr-operations-benelux/R31612', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}, {'url': 'https://careers.rituals.com/en-NL/jobs/internship-talent-acquisition-and-employer-branding/R31332', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -23382,7 +23418,7 @@
         "sitemap-careers-roche-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 3,
       "pages_read": 0,
@@ -23440,11 +23476,11 @@
         "auto-roland-berger"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 2,
-      "pages_read": 70,
-      "pending_urls": 690,
+      "pages_read": 26,
+      "pending_urls": 648,
       "errors": [
         {
           "source_id": "auto-roland-berger",
@@ -23561,20 +23597,20 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "source_ids": [
         "auto-royal-a-ware"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 66,
       "matching_hr_positions": 1,
-      "pages_read": 1,
+      "pages_read": 0,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-royal-a-ware",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "error": "[{'url': 'https://werkenbijaware.com/vacatures/stage-hr-heerenveen-req2679', 'error': 'Vacancy verification: Current page does not identify the same vacancy'}, {'url': 'https://werkenbijaware.com/vacatures/manager-maintenance-req2157', 'error': 'A-ware reviewed title, workplace, description or application form missing'}, {'url': 'https://werkenbijaware.com/vacatures/operator-rijping-req1420', 'error': 'A-ware workplace country requires review: Woerden'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -23692,10 +23728,10 @@
         "auto-royal-vriesco-a-house-of-happiness"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 0,
-      "pages_read": 13,
+      "pages_read": 12,
       "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
@@ -23983,10 +24019,10 @@
         "auto-salomon"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 4,
-      "pages_read": 4,
+      "pages_read": 7,
       "pending_urls": 0,
       "errors": [
         {
@@ -24093,7 +24129,7 @@
         "sitemap-jobs-sap-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 5,
       "matching_hr_positions": 4,
       "pages_read": 0,
@@ -24151,10 +24187,10 @@
         "auto-scab"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 11,
+      "pages_read": 7,
       "pending_urls": 0,
       "errors": [
         {
@@ -24255,20 +24291,20 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "discovery-incomplete",
+      "state": "blocked-or-failed",
       "source_ids": [
         "auto-schoonmaakbedrijf-landman-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 17,
+      "pages_read": 0,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-schoonmaakbedrijf-landman-b-v",
-          "error": "[{'url': 'https://landmanschoonmaak.nl/vacatures/glazenwasser?export-pdf=3275', 'error': 'Rendered read: Page.goto: Download is starting\\nCall log:\\n  - navigating to \"https://landmanschoonmaak.nl/vacatures/glazenwasser?export-pdf=3275\", waiting until \"domcontentload'}, {'url': 'https://landmanschoonmaak.nl/vacatures/gevelreiniger?export-pdf=3274', 'error': 'Rendered read: Page.goto: Download is starting\\nCall log:\\n  - navigating to \"https://landmanschoonmaak.nl/vacatures/gevelreiniger?export-pdf=3274\", waiting until \"domcontentloa'}, {'url': 'https://landmanschoonmaak.nl/vacatures/servicemonteurriolering?export-pdf=3234', 'error': 'Rendered read: Page.goto: Download is starting\\nCall log:\\n  - navigating to \"https://landmanschoonmaak.nl/vacatures/servicemonteurriolering?export-pdf=3234\", waiting until \"dom'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -24318,7 +24354,7 @@
         "auto-scoreplay"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 2,
@@ -24441,18 +24477,23 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "deferred",
+      "state": "partial",
       "source_ids": [
         "auto-securitas"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
+      "public_job_records": 5,
       "matching_hr_positions": 0,
-      "pages_read": 0,
+      "pages_read": 32,
       "pending_urls": 0,
-      "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "errors": [
+        {
+          "source_id": "auto-securitas",
+          "error": "[{'url': 'https://www.werkenbijsecuritas.nl/vacatures?n=40&o=40', 'error': 'robots.txt disallows https://www.werkenbijsecuritas.nl/vacatures?n=40&o=40'}, {'url': 'https://www.werkenbijsecuritas.nl/vacatures?n=40&o=80', 'error': 'robots.txt disallows https://www.werkenbijsecuritas.nl/vacatures?n=40&o=80'}, {'url': 'https://www.werkenbijsecuritas.nl/vacatures?n=40&o=120', 'error': 'robots.txt disallows https://www.werkenbijsecuritas.nl/vacatures?n=40&o=120'}]"
+        }
+      ],
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "seemar-s-r-l",
@@ -24494,18 +24535,23 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "deferred",
+      "state": "blocked-or-failed",
       "source_ids": [
         "auto-sekuer-notarissen"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "errors": [
+        {
+          "source_id": "auto-sekuer-notarissen",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "selekt-meat-b-v",
@@ -24729,11 +24775,11 @@
         "auto-sia"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 2,
-      "pages_read": 26,
-      "pending_urls": 1532,
+      "pages_read": 16,
+      "pending_urls": 1601,
       "errors": [
         {
           "source_id": "auto-sia",
@@ -24789,7 +24835,7 @@
         "auto-sijperda-verhuur"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 16,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -24808,7 +24854,7 @@
         "held-softgarden-siltronic"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 30,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -24827,12 +24873,17 @@
         "auto-silver-atena-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 30,
       "matching_hr_positions": 0,
-      "pages_read": 46,
+      "pages_read": 11,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-silver-atena-gmbh",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -24977,23 +25028,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "discovery-incomplete",
+      "state": "deferred",
       "source_ids": [
         "auto-smartwares-group"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 24,
+      "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-smartwares-group",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "smcp",
@@ -25006,7 +25052,7 @@
         "auto-smcp"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 3,
@@ -25170,7 +25216,7 @@
         "recruitee-social-deal-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 34,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -25410,7 +25456,7 @@
         "employer-sitemap-spark-cleantech"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 15,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -25458,23 +25504,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "discovery-incomplete",
+      "state": "deferred",
       "source_ids": [
         "auto-spie-nederland"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "attempted": false,
+      "checked_at": null,
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 16,
-      "pending_urls": 563,
-      "errors": [
-        {
-          "source_id": "auto-spie-nederland",
-          "error": "[{'url': 'https://www.werkenbijspie.nl/vacatures/engineering/cybersecurity-engineer-sliedrecht', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ],
-      "next_attempt": "next daily run"
+      "pages_read": 0,
+      "pending_urls": 0,
+      "errors": [],
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "spimed-ai",
@@ -25487,12 +25528,17 @@
         "auto-spimed-ai"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
-      "pages_read": 7,
+      "pages_read": 6,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-spimed-ai",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -25848,12 +25894,17 @@
         "auto-startel-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 0,
-      "pages_read": 6,
+      "pages_read": 5,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-startel-b-v",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -26020,7 +26071,7 @@
         "held-homerun-stichting-move"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -26691,7 +26742,7 @@
         "held-teamtailor-teamviewer-germany-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 120,
       "matching_hr_positions": 0,
       "pages_read": 2,
@@ -26744,15 +26795,15 @@
         "auto-technicum"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
-      "public_job_records": 63,
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
+      "public_job_records": 86,
       "matching_hr_positions": 4,
-      "pages_read": 36,
-      "pending_urls": 218,
+      "pages_read": 56,
+      "pending_urls": 208,
       "errors": [
         {
           "source_id": "auto-technicum",
-          "error": "[{'url': 'https://technicum.nl/vacature/stagiair-recruitment-(v4045303)', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}, {'url': 'https://technicum.nl/vacature/recruitment-sales-stagiaire-technicum-rotterdam-(v4024436)', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}]"
+          "error": "[{'url': 'https://technicum.nl/vacature/recruitment-sales-stagiaire-technicum-rotterdam-(v4024436)', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}, {'url': 'https://technicum.nl/vacature/stagiair-recruitment-(v4045303)', 'error': 'Vacancy verification: No available vacancy-specific application entry established'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -26921,7 +26972,7 @@
         "held-census-sf-rmk-tennant"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -26957,7 +27008,7 @@
         "held-census-sf-rmk-tetrapak"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -26993,7 +27044,7 @@
         "sitemap-careers-thalesgroup-com"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 4,
       "pages_read": 0,
@@ -27310,7 +27361,7 @@
         "auto-timmerfabriek-de-jong-woudsend"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 0,
       "pages_read": 3,
@@ -27419,7 +27470,7 @@
         "personio-xml-tng-technology-consulting-gmbh"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 16,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -27494,12 +27545,17 @@
         "auto-topwindows"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
-      "pages_read": 5,
+      "pages_read": 4,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-topwindows",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -27600,12 +27656,17 @@
         "auto-travyk-online-marketing-bureau"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 10,
+      "pages_read": 7,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-travyk-online-marketing-bureau",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -27636,7 +27697,7 @@
         "auto-tres"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 5,
@@ -27898,7 +27959,7 @@
         "employer-tyche-bank"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -28008,8 +28069,8 @@
         "employer-unilever"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
-      "public_job_records": 325,
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
+      "public_job_records": 321,
       "matching_hr_positions": 2,
       "pages_read": 0,
       "pending_urls": 0,
@@ -28151,10 +28212,10 @@
         "auto-urban-care-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 0,
-      "pages_read": 9,
+      "pages_read": 3,
       "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
@@ -28170,7 +28231,7 @@
         "personio-xml-usd-ag"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 8,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -28257,7 +28318,7 @@
         "held-teamtailor-vako-kozijntechniek"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -28327,7 +28388,7 @@
         "auto-van-campen-dijkstra"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 0,
       "pages_read": 3,
@@ -28487,12 +28548,17 @@
         "auto-van-der-weerd-installatietechniek"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 5,
       "matching_hr_positions": 0,
-      "pages_read": 5,
+      "pages_read": 3,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-van-der-weerd-installatietechniek",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -28625,10 +28691,10 @@
         "auto-van-oers"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
-      "pages_read": 46,
+      "pages_read": 6,
       "pending_urls": 0,
       "errors": [
         {
@@ -28666,11 +28732,11 @@
         "auto-van-wijnen"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 2,
-      "pages_read": 23,
-      "pending_urls": 415,
+      "pages_read": 18,
+      "pending_urls": 420,
       "errors": [
         {
           "source_id": "auto-van-wijnen",
@@ -28724,11 +28790,11 @@
         "auto-vandoren"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
-      "public_job_records": 14,
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
+      "public_job_records": 13,
       "matching_hr_positions": 1,
-      "pages_read": 27,
-      "pending_urls": 39,
+      "pages_read": 31,
+      "pending_urls": 40,
       "errors": [
         {
           "source_id": "auto-vandoren",
@@ -28765,7 +28831,7 @@
         "employer-var-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 73,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -28852,10 +28918,10 @@
         "auto-vdbkeuring"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 5,
+      "pages_read": 4,
       "pending_urls": 0,
       "errors": [
         {
@@ -29015,7 +29081,7 @@
         "lever-veepee"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 64,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -29102,7 +29168,7 @@
         "recruitee-veldsink-groep"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 80,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -29325,11 +29391,11 @@
         "auto-verhoeven-international"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
-      "public_job_records": 3,
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
+      "public_job_records": 4,
       "matching_hr_positions": 0,
       "pages_read": 6,
-      "pending_urls": 18,
+      "pending_urls": 21,
       "errors": [],
       "next_attempt": "next daily run"
     },
@@ -29545,22 +29611,17 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "blocked-or-failed",
+      "state": "partial",
       "source_ids": [
         "auto-visser-bv"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 0,
-      "pages_read": 0,
+      "pages_read": 12,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-visser-bv",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ],
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -29693,7 +29754,7 @@
         "employer-sitemap-vlisco-netherlands-b-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 5,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -29810,18 +29871,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-voort"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
-      "public_job_records": 1,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 17,
-      "pending_urls": 2384,
+      "pages_read": 0,
+      "pending_urls": 0,
       "errors": [],
-      "next_attempt": "next daily run"
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "vorm4",
@@ -29834,17 +29895,12 @@
         "auto-vorm4"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
-      "public_job_records": 2,
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
+      "public_job_records": 3,
       "matching_hr_positions": 0,
       "pages_read": 3,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "auto-vorm4",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ],
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -30283,12 +30339,17 @@
         "auto-wesselman"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 40,
       "matching_hr_positions": 0,
-      "pages_read": 43,
+      "pages_read": 17,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-wesselman",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -30423,11 +30484,11 @@
         "auto-wierenga-de-graaf"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
-      "public_job_records": 45,
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
+      "public_job_records": 63,
       "matching_hr_positions": 0,
-      "pages_read": 53,
-      "pending_urls": 18,
+      "pages_read": 26,
+      "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-wierenga-de-graaf",
@@ -30857,7 +30918,7 @@
         "held-softgarden-xl2"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -31029,15 +31090,15 @@
         "auto-yobbers"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
-      "public_job_records": 14,
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
+      "public_job_records": 41,
       "matching_hr_positions": 2,
-      "pages_read": 24,
-      "pending_urls": 903,
+      "pages_read": 15,
+      "pending_urls": 845,
       "errors": [
         {
           "source_id": "auto-yobbers",
-          "error": "[{'url': 'https://www.yobbers.com/de/jobs-ausland/working-in-spain-valencia-yobbers-intern-recruitment', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://www.yobbers.com/en/vacancies-abroad/working-in-spain-valencia-recruitment-internship-yobbers-dutch-german', 'error': 'Vacancy verification: robots.txt disallows https://www.yobbers.com/en/vacancies-abroad/working-in-spain-valencia-recruitment-internship-yobbers-dutch-german/application'}]"
+          "error": "[{'url': 'https://www.yobbers.com/en/vacancies-abroad/working-in-spain-valencia-recruitment-internship-yobbers-dutch-german', 'error': 'Vacancy verification: robots.txt disallows https://www.yobbers.com/en/vacancies-abroad/working-in-spain-valencia-recruitment-internship-yobbers-dutch-german/application'}, {'url': 'https://www.yobbers.com/de/jobs-ausland/working-in-spain-valencia-yobbers-intern-recruitment', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -31119,12 +31180,12 @@
         "CZ",
         "NL"
       ],
-      "state": "not-attempted",
+      "state": "verified-empty",
       "source_ids": [
         "held-workday-zebra"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T08:44:29.029692+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -31160,7 +31221,7 @@
         "auto-zefir"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 3,
@@ -31315,18 +31376,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "deferred",
+      "state": "partial",
       "source_ids": [
         "auto-zijlstra-bouw-b-v"
       ],
-      "attempted": false,
-      "checked_at": null,
-      "public_job_records": 0,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 0,
-      "pages_read": 0,
-      "pending_urls": 0,
+      "pages_read": 30,
+      "pending_urls": 655,
       "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "zimmermann-partner-patentanwalte-mbb",
@@ -31419,18 +31480,23 @@
       "candidate_countries": [
         "DE"
       ],
-      "state": "deferred",
+      "state": "discovery-incomplete",
       "source_ids": [
         "auto-zuken-gmbh"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 0,
-      "pending_urls": 0,
-      "errors": [],
-      "next_attempt": "next scheduled rotation day"
+      "pages_read": 5,
+      "pending_urls": 39,
+      "errors": [
+        {
+          "source_id": "auto-zuken-gmbh",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
+      "next_attempt": "next daily run"
     },
     {
       "company_id": "zus-zorg",
@@ -31511,7 +31577,7 @@
         "auto-hanos"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 2,
       "pages_read": 1,
@@ -31530,7 +31596,7 @@
         "auto-ikea-ingka-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -31554,7 +31620,7 @@
         "auto-fotofabriek"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 15,
       "matching_hr_positions": 1,
       "pages_read": 2,
@@ -31803,12 +31869,17 @@
         "auto-royal-bodewes"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 0,
       "pages_read": 6,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-royal-bodewes",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -31941,10 +32012,10 @@
         "auto-mobacc-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 11,
+      "pages_read": 7,
       "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
@@ -32011,15 +32082,15 @@
         "auto-gemeente-assen"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
-      "public_job_records": 8,
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
+      "public_job_records": 7,
       "matching_hr_positions": 0,
       "pages_read": 5,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "error": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -32103,7 +32174,7 @@
         "auto-gemeente-meppel"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 8,
       "matching_hr_positions": 0,
       "pages_read": 11,
@@ -32134,18 +32205,18 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "deferred",
       "source_ids": [
         "auto-gemeente-noordenveld"
       ],
-      "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
-      "public_job_records": 64,
+      "attempted": false,
+      "checked_at": null,
+      "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 70,
-      "pending_urls": 17,
+      "pages_read": 0,
+      "pending_urls": 0,
       "errors": [],
-      "next_attempt": "next daily run"
+      "next_attempt": "next scheduled rotation day"
     },
     {
       "company_id": "gemeente-tynaarlo",
@@ -32277,7 +32348,7 @@
         "auto-unigarant"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -32417,7 +32488,7 @@
         "auto-skk-kozijnwacht"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -32436,7 +32507,7 @@
         "auto-nncz"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -32460,7 +32531,7 @@
         "auto-ziengs-schoenen"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -32496,7 +32567,7 @@
         "auto-scania"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -32658,12 +32729,17 @@
         "auto-gemeente-houten"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
-      "public_job_records": 5,
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
+      "public_job_records": 4,
       "matching_hr_positions": 0,
-      "pages_read": 14,
+      "pages_read": 11,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-gemeente-houten",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -32694,17 +32770,12 @@
         "auto-gemeente-leusden"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
-      "pages_read": 32,
-      "pending_urls": 2487,
-      "errors": [
-        {
-          "source_id": "auto-gemeente-leusden",
-          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ],
+      "pages_read": 49,
+      "pending_urls": 2580,
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -32873,10 +32944,10 @@
         "auto-gemeente-vijfheerenlanden"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 27,
       "matching_hr_positions": 0,
-      "pages_read": 17,
+      "pages_read": 5,
       "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
@@ -32979,7 +33050,7 @@
         "auto-defabrique-holding"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -33003,7 +33074,7 @@
         "auto-koninklijke-remia-c-v"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 13,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -33022,7 +33093,7 @@
         "auto-trunkrs"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -33041,7 +33112,7 @@
         "auto-as-watson-benelux"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 4,
       "pages_read": 1,
@@ -33060,15 +33131,15 @@
         "auto-sopra-steria"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
-      "public_job_records": 17,
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
+      "public_job_records": 12,
       "matching_hr_positions": 3,
-      "pages_read": 20,
-      "pending_urls": 1270,
+      "pages_read": 17,
+      "pending_urls": 1257,
       "errors": [
         {
           "source_id": "auto-sopra-steria",
-          "error": "[{'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://careers.soprasteria.com/job/stage-transformation-change-ia-people-experience-and-change-idf-h-f-in-courbevoie-france-jid-10535', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
+          "error": "[{'url': 'https://careers.soprasteria.com/job/stage-transformation-change-ia-people-experience-and-change-idf-h-f-in-courbevoie-france-jid-10535', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -33101,7 +33172,7 @@
         "auto-domino-s-pizza-netherlands"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -33125,7 +33196,7 @@
         "auto-hb-rts"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 2,
       "pages_read": 1,
@@ -33185,11 +33256,11 @@
         "auto-berenschot"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
-      "public_job_records": 90,
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
+      "public_job_records": 114,
       "matching_hr_positions": 1,
-      "pages_read": 58,
-      "pending_urls": 80,
+      "pages_read": 52,
+      "pending_urls": 0,
       "errors": [
         {
           "source_id": "auto-berenschot",
@@ -33277,10 +33348,10 @@
         "auto-onvz"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 0,
-      "pages_read": 11,
+      "pages_read": 8,
       "pending_urls": 0,
       "errors": [],
       "next_attempt": "next daily run"
@@ -33330,7 +33401,7 @@
         "held-homerun-kontakt-der-kontinenten"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -33453,7 +33524,7 @@
         "auto-gemeente-almere"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 8,
@@ -33477,12 +33548,17 @@
         "auto-provincie-flevoland"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 0,
-      "pages_read": 5,
+      "pages_read": 3,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-provincie-flevoland",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -33547,12 +33623,17 @@
         "auto-meerpaal"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 0,
-      "pages_read": 7,
+      "pages_read": 3,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "auto-meerpaal",
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -33583,7 +33664,7 @@
         "auto-hlb-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 2,
@@ -33823,7 +33904,7 @@
         "held-census-recruitee-intergas"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 11,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -33837,20 +33918,20 @@
       "candidate_countries": [
         "NL"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "source_ids": [
         "auto-webo"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
-      "public_job_records": 1,
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
+      "public_job_records": 0,
       "matching_hr_positions": 1,
-      "pages_read": 52,
-      "pending_urls": 462,
+      "pages_read": 41,
+      "pending_urls": 708,
       "errors": [
         {
           "source_id": "auto-webo",
-          "error": "[{'url': 'https://www.webo.nl/vacatures/stage-hrm', 'error': 'HTTP Error 404: Not Found'}]"
+          "error": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ],
       "next_attempt": "next daily run"
@@ -33866,7 +33947,7 @@
         "recruitee-sas-look-up-space"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -33885,7 +33966,7 @@
         "recruitee-monsterscore"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 9,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -33904,7 +33985,7 @@
         "recruitee-ibexa"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -33923,7 +34004,7 @@
         "recruitee-gerard-bertrand"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 29,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -33942,7 +34023,7 @@
         "recruitee-skytree"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -33961,7 +34042,7 @@
         "index-bsh-es"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 17,
       "matching_hr_positions": 3,
       "pages_read": 1,
@@ -33980,7 +34061,7 @@
         "recruitee-hotel-twentyseven"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 24,
       "matching_hr_positions": 2,
       "pages_read": 1,
@@ -33999,7 +34080,7 @@
         "recruitee-bundl"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34018,7 +34099,7 @@
         "recruitee-franklin-institute"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 16,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34037,7 +34118,7 @@
         "recruitee-ampelmann-nl"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -34056,7 +34137,7 @@
         "recruitee-batch-vigo-groep"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 102,
       "matching_hr_positions": 4,
       "pages_read": 1,
@@ -34075,7 +34156,7 @@
         "recruitee-batch-chr-haute-senne"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 23,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34094,7 +34175,7 @@
         "recruitee-batch-abrio"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 9,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34130,7 +34211,7 @@
         "recruitee-peripass-be"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 18,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34149,8 +34230,8 @@
         "greenhouse-fanatics-collectibles-gb"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
-      "public_job_records": 200,
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
+      "public_job_records": 198,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
@@ -34168,7 +34249,7 @@
         "recruitee-aquablu-nl"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:41.324219+00:00",
+      "checked_at": "2026-12-20T12:11:19.595337+00:00",
       "public_job_records": 13,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34187,7 +34268,7 @@
         "recruitee-zeromotorcycles-nl"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34206,7 +34287,7 @@
         "recruitee-werkenbijyouvia-nl"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34225,7 +34306,7 @@
         "recruitee-mercedes-benz-io-pt"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 7,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34244,7 +34325,7 @@
         "personio-ten23-health-ch"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 17,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34263,7 +34344,7 @@
         "personio-watson-farley-williams-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 13,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34282,7 +34363,7 @@
         "personio-studyflix-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 18,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34301,7 +34382,7 @@
         "personio-bloomwell-group-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
       "public_job_records": 12,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34320,7 +34401,7 @@
         "personio-vamo-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 13,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34339,7 +34420,7 @@
         "personio-reformer-club-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34358,7 +34439,7 @@
         "personio-wilken-software-group-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 42,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34377,7 +34458,7 @@
         "personio-avantgarde-de"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 91,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34396,7 +34477,7 @@
         "recruitee-amac-nl"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.031741+00:00",
+      "checked_at": "2026-12-20T12:11:19.285623+00:00",
       "public_job_records": 41,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -34410,20 +34491,20 @@
       "candidate_countries": [
         "IT"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "source_ids": [
         "held-synergie-it-jobposting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.281126+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:15.258025+00:00",
+      "public_job_records": 16,
       "matching_hr_positions": 22,
       "pages_read": 0,
       "pending_urls": 0,
       "errors": [
         {
           "source_id": "held-synergie-it-jobposting",
-          "error": "[{'url': 'https://www.synergie-italia.it/candidato/offerte-di-lavoro/hr-consultant-stage-368935', 'error': 'HTTP Error 404: Not Found'}]"
+          "error": "[{'url': 'https://www.synergie-italia.it/candidato/offerte-di-lavoro/hr-consultant-stage-365992', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.synergie-italia.it/candidato/offerte-di-lavoro/hr-consultant-stage-368115', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.synergie-italia.it/candidato/offerte-di-lavoro/hr-staff-interno-tirocinio-365977', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ],
       "next_attempt": "next daily run"
@@ -34434,22 +34515,17 @@
       "candidate_countries": [
         "ES"
       ],
-      "state": "partial",
+      "state": "collected",
       "source_ids": [
         "held-grupo-ras-es-jobposting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 10,
       "matching_hr_positions": 10,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "held-grupo-ras-es-jobposting",
-          "error": "[{'url': 'https://empleo.gruporas.es/jobs/7648923-becari-a-recruiting', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://empleo.gruporas.es/jobs/7680406-becari-a-de-rrhh', 'error': 'HTTP Error 410: Gone'}, {'url': 'https://empleo.gruporas.es/jobs/7827155-becario-a-de-rrhh', 'error': 'HTTP Error 410: Gone'}]"
-        }
-      ],
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -34463,8 +34539,8 @@
         "held-youngcapital-nl-jobposting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
       "pending_urls": 0,
@@ -34499,8 +34575,8 @@
         "held-randstad-pl-jobposting"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 10,
       "matching_hr_positions": 11,
       "pages_read": 0,
       "pending_urls": 0,
@@ -34518,7 +34594,7 @@
         "held-sf-rmk-festo-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 2,
       "pages_read": 0,
@@ -34537,7 +34613,7 @@
         "held-sf-rmk-provinzial-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 5,
       "pages_read": 0,
@@ -34556,7 +34632,7 @@
         "held-sf-rmk-france-televisions-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34571,22 +34647,17 @@
         "DK",
         "PL"
       ],
-      "state": "blocked-or-failed",
+      "state": "collected",
       "source_ids": [
         "held-sf-rmk-danish-crown-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 0,
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [
-        {
-          "source_id": "held-sf-rmk-danish-crown-rmk",
-          "error": "<urlopen error timed out>"
-        }
-      ],
+      "errors": [],
       "next_attempt": "next daily run"
     },
     {
@@ -34600,7 +34671,7 @@
         "held-sf-rmk-jti-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -34619,7 +34690,7 @@
         "held-sf-rmk-rwe-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:37.863798+00:00",
+      "checked_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -34638,7 +34709,7 @@
         "held-sf-rmk-schaeffler-rmk"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 9,
       "pages_read": 0,
@@ -34662,7 +34733,7 @@
         "ats-hr-20261130-aampere-personio"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 13,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -34686,7 +34757,7 @@
         "ats-hr-20261130-audi-business-innovation-personio"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -34820,17 +34891,22 @@
       "candidate_countries": [
         "PT"
       ],
-      "state": "not-attempted",
+      "state": "blocked-or-failed",
       "source_ids": [
         "held-workday-hitachi"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T08:44:29.029692+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "held-workday-hitachi",
+          "error": "Workday cluster rate-limited earlier in this run"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -34900,7 +34976,7 @@
         "held-employer-ing"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:43.317465+00:00",
+      "checked_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 5,
       "matching_hr_positions": 6,
       "pages_read": 0,
@@ -35035,17 +35111,22 @@
       "candidate_countries": [
         "GR"
       ],
-      "state": "not-attempted",
+      "state": "blocked-or-failed",
       "source_ids": [
         "held-workday-iqvia"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T08:44:29.029692+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "held-workday-iqvia",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -35054,17 +35135,22 @@
       "candidate_countries": [
         "GR"
       ],
-      "state": "not-attempted",
+      "state": "blocked-or-failed",
       "source_ids": [
         "held-workday-pfizer"
       ],
-      "attempted": false,
-      "checked_at": null,
+      "attempted": true,
+      "checked_at": "2026-12-20T08:44:29.029692+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
       "pending_urls": 0,
-      "errors": [],
+      "errors": [
+        {
+          "source_id": "held-workday-pfizer",
+          "error": "Workday cluster rate-limited earlier in this run"
+        }
+      ],
       "next_attempt": "next daily run"
     },
     {
@@ -35248,7 +35334,7 @@
         "held-staffpoint-fi"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -35267,7 +35353,7 @@
         "held-uniflex-se"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.502698+00:00",
+      "checked_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 184,
       "matching_hr_positions": 0,
       "pages_read": 2,
@@ -35729,7 +35815,7 @@
         "held-phenom-ecolab"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:45.437309+00:00",
+      "checked_at": "2026-12-20T12:11:16.074564+00:00",
       "public_job_records": 2,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -36326,7 +36412,7 @@
         "held-phenom-cisco"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -37178,7 +37264,7 @@
         "cee-teamtailor-onwelo"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:38.862648+00:00",
+      "checked_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 36,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -37197,7 +37283,7 @@
         "held-phenom-orange"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.089517+00:00",
+      "checked_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 4,
       "matching_hr_positions": 4,
       "pages_read": 0,
@@ -37658,7 +37744,7 @@
         "held-proven-refashion"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:32.857580+00:00",
+      "checked_at": "2026-12-20T12:11:19.294938+00:00",
       "public_job_records": 0,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -37677,7 +37763,7 @@
         "held-proven-denys"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.221020+00:00",
+      "checked_at": "2026-12-20T12:11:15.230628+00:00",
       "public_job_records": 20,
       "matching_hr_positions": 0,
       "pages_read": 1,
@@ -37701,7 +37787,7 @@
         "held-proven-diakonie-stetten"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:39.154511+00:00",
+      "checked_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -37720,7 +37806,7 @@
         "held-proven-wvv"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 2,
       "pages_read": 0,
@@ -37744,7 +37830,7 @@
         "held-proven-ron-gastrobar-groep"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 27,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -37763,7 +37849,7 @@
         "held-proven-the-quality-group"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:31.964301+00:00",
+      "checked_at": "2026-12-20T12:11:12.638608+00:00",
       "public_job_records": 85,
       "matching_hr_positions": 0,
       "pages_read": 0,
@@ -37782,7 +37868,7 @@
         "held-proven-perceptric-ai"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 3,
       "matching_hr_positions": 1,
       "pages_read": 1,
@@ -37806,7 +37892,7 @@
         "held-proven-floreal-holidays"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:36.797944+00:00",
+      "checked_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -37830,7 +37916,7 @@
         "held-proven-seiro"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:34.820188+00:00",
+      "checked_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 1,
       "matching_hr_positions": 1,
       "pages_read": 0,
@@ -37849,7 +37935,7 @@
         "held-greenhouse-engelhart"
       ],
       "attempted": true,
-      "checked_at": "2026-12-19T23:22:33.451102+00:00",
+      "checked_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 6,
       "matching_hr_positions": 0,
       "pages_read": 0,

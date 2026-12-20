@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T23:26:12.120122+00:00",
+  "generated_at": "2026-12-20T12:15:43.211886+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,17 +20,17 @@
     "configured": 20,
     "attempted_recently": 17,
     "collection_states": {
-      "partial": 12,
+      "partial": 13,
       "unconfigured": 31,
-      "discovery-incomplete": 2,
       "not-recently-checked": 3,
+      "discovery-incomplete": 1,
       "collected": 3
     },
     "qualified_collection_states": {
-      "discovery-incomplete": 2,
+      "partial": 6,
       "unconfigured": 10,
       "not-recently-checked": 2,
-      "partial": 5,
+      "discovery-incomplete": 1,
       "collected": 1
     },
     "verified_hr_internships": 0,
@@ -229,7 +229,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -554,7 +554,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:34.820188+00:00",
+      "last_attempt_at": "2026-12-20T12:11:13.814497+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -630,15 +630,15 @@
       "source_ids": [
         "auto-royal-a-ware"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:45.437309+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-20T12:11:16.074564+00:00",
+      "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-royal-a-ware",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://werkenbijaware.com/vacatures/stage-hr-heerenveen-req2679', 'error': 'Vacancy verification: Current page does not identify the same vacancy'}, {'url': 'https://werkenbijaware.com/vacatures/manager-maintenance-req2157', 'error': 'A-ware reviewed title, workplace, description or application form missing'}, {'url': 'https://werkenbijaware.com/vacatures/operator-rijping-req1420', 'error': 'A-ware workplace country requires review: Woerden'}]"
         }
       ]
     },
@@ -856,10 +856,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:32.502698+00:00",
-      "public_job_records": 5,
+      "last_attempt_at": "2026-12-20T12:11:14.982908+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-houten",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-ijsselstein",
@@ -929,15 +934,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:36.797944+00:00",
+      "last_attempt_at": "2026-12-20T12:11:15.300175+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-leusden",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-lopik",
@@ -1295,7 +1295,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:39.154511+00:00",
+      "last_attempt_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 27,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1527,7 +1527,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:43.317465+00:00",
+      "last_attempt_at": "2026-12-20T12:11:28.831180+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1569,7 +1569,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:33.451102+00:00",
+      "last_attempt_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1606,7 +1606,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:33.451102+00:00",
+      "last_attempt_at": "2026-12-20T12:11:18.557312+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1643,7 +1643,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:39.154511+00:00",
+      "last_attempt_at": "2026-12-20T12:11:16.336620+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1681,13 +1681,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:32.502698+00:00",
-      "public_job_records": 17,
+      "last_attempt_at": "2026-12-20T12:11:14.982908+00:00",
+      "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-sopra-steria",
-          "message": "[{'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://careers.soprasteria.com/job/stage-transformation-change-ia-people-experience-and-change-idf-h-f-in-courbevoie-france-jid-10535', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
+          "message": "[{'url': 'https://careers.soprasteria.com/job/stage-transformation-change-ia-people-experience-and-change-idf-h-f-in-courbevoie-france-jid-10535', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}, {'url': 'https://careers.soprasteria.com/job/stage-charge-e-de-recrutement-it-aix-en-provence-in-aix-en-provence-france-jid-10737', 'error': 'Vacancy verification: Application link lacks a matching vacancy identifier'}]"
         }
       ]
     },
@@ -1758,7 +1758,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:39.089517+00:00",
+      "last_attempt_at": "2026-12-20T12:11:17.018756+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1800,7 +1800,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:38.862648+00:00",
+      "last_attempt_at": "2026-12-20T12:11:12.707497+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1917,8 +1917,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:37.281126+00:00",
-      "public_job_records": 90,
+      "last_attempt_at": "2026-12-20T12:11:15.258025+00:00",
+      "public_job_records": 114,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -2100,7 +2100,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:37.863798+00:00",
+      "last_attempt_at": "2026-12-20T12:11:23.361001+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -2220,7 +2220,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-19T23:22:32.502698+00:00",
+      "last_attempt_at": "2026-12-20T12:11:14.982908+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
