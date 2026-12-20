@@ -31,3 +31,8 @@ jobs:
       - run: python scripts/evaluate.py
       - run: python scripts/company_coverage.py
       - run: python scripts/build.py
+      - name: PPI — controllo offline delle proposte
+        run: |
+          python scripts/ppi_intake.py > "$RUNNER_TEMP/ppi.json"
+          python scripts/candidate_verification.py --offline --list "$RUNNER_TEMP/ppi.json" --output "$RUNNER_TEMP/ppi-review"
+          cat "$RUNNER_TEMP/ppi-review/summary.md" >> "$GITHUB_STEP_SUMMARY"
