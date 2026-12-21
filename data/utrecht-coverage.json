@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T12:15:43.211886+00:00",
+  "generated_at": "2026-12-21T15:17:03.272675+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -18,19 +18,19 @@
     "municipalities": 26,
     "municipalities_with_qualified_employers": 17,
     "configured": 20,
-    "attempted_recently": 17,
+    "attempted_recently": 16,
     "collection_states": {
-      "partial": 13,
+      "partial": 12,
       "unconfigured": 31,
-      "not-recently-checked": 3,
       "discovery-incomplete": 1,
+      "not-recently-checked": 4,
       "collected": 3
     },
     "qualified_collection_states": {
       "partial": 6,
       "unconfigured": 10,
-      "not-recently-checked": 2,
       "discovery-incomplete": 1,
+      "not-recently-checked": 2,
       "collected": 1
     },
     "verified_hr_internships": 0,
@@ -120,7 +120,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "not-recently-checked": 1
+        "partial": 1
       },
       "company_ids": [
         "gemeente-de-bilt"
@@ -286,7 +286,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "gemeente-woerden"
@@ -360,7 +360,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -475,7 +475,7 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "collected": 1
       },
       "company_ids": [
@@ -554,7 +554,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:13.814497+00:00",
+      "last_attempt_at": "2026-12-21T15:11:34.599874+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -632,8 +632,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:16.074564+00:00",
-      "public_job_records": 66,
+      "last_attempt_at": "2026-12-21T15:11:31.396209+00:00",
+      "public_job_records": 65,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -780,10 +780,10 @@
       "source_ids": [
         "auto-gemeente-de-bilt"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-14T14:00:25.211152+00:00",
-      "public_job_records": 0,
+      "state": "partial",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-21T15:11:32.960907+00:00",
+      "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -856,13 +856,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:14.982908+00:00",
+      "last_attempt_at": "2026-12-21T15:11:41.616011+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-houten",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://www.werkenbijhouten.nl/vacatures/bbl-leerling-telefonisch-informatie-centrum', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -934,7 +934,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:15.300175+00:00",
+      "last_attempt_at": "2026-12-21T15:11:38.262106+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1181,17 +1181,12 @@
       "source_ids": [
         "auto-gemeente-stichtse-vecht"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-18T12:42:21.916302+00:00",
-      "public_job_records": 20,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-stichtse-vecht",
-          "message": "[{'url': 'https://www.werkenbijstichtsevecht.nl/solliciteren/vacaturepagina?tx_opengemeentenrecruitment%5Bjob%5D=249&cHash=53519802f08c7c644e222a9a9c4600f8', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-utrechtse-heuvelrug",
@@ -1295,8 +1290,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:16.336620+00:00",
-      "public_job_records": 27,
+      "last_attempt_at": "2026-12-21T15:11:48.568603+00:00",
+      "public_job_records": 26,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1376,17 +1371,12 @@
       "source_ids": [
         "auto-gemeente-woerden"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-18T12:42:27.608533+00:00",
-      "public_job_records": 21,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-woerden",
-          "message": "[{'url': 'https://werkenbij.woerden.nl/solliciteren/vacaturepagina?tx_opengemeentenrecruitment%5Bjob%5D=394172&cHash=181b2b5df27864c3226e793b6a5e44cd', 'error': \"'ConservativeRobotFileParser' object has no attribute 'site_maps'\"}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-woudenberg",
@@ -1527,13 +1517,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:28.831180+00:00",
+      "last_attempt_at": "2026-12-21T15:11:37.668409+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-defabrique-holding",
-          "message": "[{'url': 'https://www.defabriqueholding.nl/vacatures/stage-hrm-defabrique-holding', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.defabriqueholding.nl/vacatures/frontoffice-medewerker-parque-west', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://www.defabriqueholding.nl/vacatures/assistent-horecamanager-parque-west', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://www.defabriqueholding.nl/vacatures/stage-hrm-defabrique-holding', 'error': 'Vacancy verification: Application page does not identify the same vacancy'}, {'url': 'https://www.defabriqueholding.nl/vacatures/floormanager-parque-west', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://www.defabriqueholding.nl/vacatures/frontoffice-medewerker-parque-west', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1569,7 +1559,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:18.557312+00:00",
+      "last_attempt_at": "2026-12-21T15:11:33.128329+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1606,7 +1596,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:18.557312+00:00",
+      "last_attempt_at": "2026-12-21T15:11:33.128329+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1643,7 +1633,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:16.336620+00:00",
+      "last_attempt_at": "2026-12-21T15:11:48.568603+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1681,8 +1671,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:14.982908+00:00",
-      "public_job_records": 12,
+      "last_attempt_at": "2026-12-21T15:11:41.616011+00:00",
+      "public_job_records": 19,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1758,7 +1748,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:17.018756+00:00",
+      "last_attempt_at": "2026-12-21T15:11:32.960907+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1800,7 +1790,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:12.707497+00:00",
+      "last_attempt_at": "2026-12-21T15:11:37.326279+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1917,7 +1907,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:15.258025+00:00",
+      "last_attempt_at": "2026-12-21T15:11:35.052736+00:00",
       "public_job_records": 114,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2100,7 +2090,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:23.361001+00:00",
+      "last_attempt_at": "2026-12-21T15:11:35.261250+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -2220,7 +2210,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-20T12:11:14.982908+00:00",
+      "last_attempt_at": "2026-12-21T15:11:41.616011+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
