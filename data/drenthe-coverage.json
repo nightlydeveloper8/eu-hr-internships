@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T15:17:03.178726+00:00",
+  "generated_at": "2026-12-22T14:05:16.881778+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,21 +20,19 @@
     "configured": 13,
     "attempted_recently": 12,
     "collection_states": {
-      "partial": 6,
-      "discovery-incomplete": 2,
+      "partial": 9,
       "unconfigured": 27,
-      "blocked-or-failed": 1,
       "not-recently-checked": 1,
-      "collected": 3
+      "discovery-incomplete": 2,
+      "collected": 1
     },
     "qualified_collection_states": {
-      "partial": 5,
-      "discovery-incomplete": 2,
+      "partial": 8,
       "unconfigured": 18,
-      "collected": 2
+      "discovery-incomplete": 1
     },
-    "verified_hr_internships": 2,
-    "verified_hr_internships_qualified_employers": 1
+    "verified_hr_internships": 1,
+    "verified_hr_internships_qualified_employers": 0
   },
   "municipalities": [
     {
@@ -48,7 +46,7 @@
       "size_unknown": 0,
       "below_threshold": 0,
       "collection_states": {
-        "discovery-incomplete": 1,
+        "partial": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -59,10 +57,9 @@
     },
     {
       "verified_hr_internship_ids": [
-        "0d026302ba6f8aedd558",
-        "95dca55a4e83f8016444"
+        "0d026302ba6f8aedd558"
       ],
-      "verified_hr_internships": 2,
+      "verified_hr_internships": 1,
       "code": "GM0106",
       "name": "Assen",
       "settlements": 7,
@@ -71,9 +68,9 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "partial": 2,
         "unconfigured": 5,
-        "collected": 2
+        "collected": 1
       },
       "company_ids": [
         "cosis",
@@ -116,9 +113,8 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
-        "unconfigured": 3,
-        "collected": 1
+        "partial": 2,
+        "unconfigured": 3
       },
       "company_ids": [
         "center-parcs",
@@ -180,8 +176,7 @@
       "collection_states": {
         "partial": 2,
         "unconfigured": 3,
-        "not-recently-checked": 1,
-        "discovery-incomplete": 1
+        "discovery-incomplete": 2
       },
       "company_ids": [
         "doc-kaas-b-v",
@@ -204,8 +199,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "blocked-or-failed": 1,
-        "partial": 1,
+        "partial": 2,
         "unconfigured": 1
       },
       "company_ids": [
@@ -244,7 +238,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "unconfigured": 2
       },
       "company_ids": [
@@ -326,7 +320,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:35.052736+00:00",
+      "last_attempt_at": "2026-12-22T13:59:55.547902+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -361,15 +355,15 @@
       "source_ids": [
         "auto-landal"
       ],
-      "state": "discovery-incomplete",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:54.314648+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-22T13:59:57.634109+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-landal",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
         }
       ]
     },
@@ -417,8 +411,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:31.396209+00:00",
-      "public_job_records": 65,
+      "last_attempt_at": "2026-12-22T13:59:52.659489+00:00",
+      "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -530,13 +524,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:38.262106+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-22T13:59:53.461216+00:00",
+      "public_job_records": 7,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -722,17 +716,12 @@
       "source_ids": [
         "auto-gemeente-meppel"
       ],
-      "state": "blocked-or-failed",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:48.568603+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-22T13:59:53.204036+00:00",
+      "public_job_records": 9,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-meppel",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-midden-drenthe",
@@ -799,10 +788,10 @@
       "source_ids": [
         "auto-gemeente-noordenveld"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-19T23:22:43.317465+00:00",
-      "public_job_records": 64,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1084,7 +1073,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:41.616011+00:00",
+      "last_attempt_at": "2026-12-22T13:59:58.631241+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1304,12 +1293,17 @@
       "source_ids": [
         "auto-doc-kaas-b-v"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-15T20:09:36.507071+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-22T13:59:54.384189+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-doc-kaas-b-v",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "forbo-novilon",
@@ -1413,7 +1407,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:35.052736+00:00",
+      "last_attempt_at": "2026-12-22T13:59:55.547902+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1452,13 +1446,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:38.262106+00:00",
+      "last_attempt_at": "2026-12-22T13:59:53.461216+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-nncz",
-          "message": "[{'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verpleegkundige-schots-19-11-26', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-schots-19-11-26', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-9-10-2026-vledder', 'error': 'Visible vacancy workplace requires review'}]"
+          "message": "[{'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verpleegkundige-schots-19-11-26', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verzorgende-ig-schots-19-11-26', 'error': 'Visible vacancy workplace requires review'}, {'url': 'https://werkenbij.nncz.nl/algemene-vacaturebeschrijving/verpleegkundige', 'error': 'Visible vacancy workplace requires review'}]"
         }
       ]
     },
@@ -1492,14 +1486,17 @@
       "source_ids": [
         "auto-ziengs-schoenen"
       ],
-      "state": "collected",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:37.668409+00:00",
+      "last_attempt_at": "2026-12-22T14:00:02.170991+00:00",
       "public_job_records": 3,
-      "verified_hr_internship_ids": [
-        "95dca55a4e83f8016444"
-      ],
-      "errors": []
+      "verified_hr_internship_ids": [],
+      "errors": [
+        {
+          "source_id": "auto-ziengs-schoenen",
+          "message": "[{'url': 'https://www.werkenbijziengs.nl/vacatures/hr-stagiaire-scapino-ziengs', 'error': 'Vacancy verification: Formie applicant fields, requisition or submit unavailable'}]"
+        }
+      ]
     },
     {
       "company_id": "bats-uitzendburo",
@@ -1569,8 +1566,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:37.668409+00:00",
-      "public_job_records": 10,
+      "last_attempt_at": "2026-12-22T14:00:02.170991+00:00",
+      "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1887,17 +1884,16 @@
       "source_ids": [
         "held-census-recruitee-intergas"
       ],
-      "state": "collected",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:44.795412+00:00",
+      "last_attempt_at": "2026-12-22T13:59:56.134509+00:00",
       "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": []
     }
   ],
   "verified_hr_internship_ids": [
-    "0d026302ba6f8aedd558",
-    "95dca55a4e83f8016444"
+    "0d026302ba6f8aedd558"
   ],
   "research_opportunities": [
     {

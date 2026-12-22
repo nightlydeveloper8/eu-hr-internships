@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T15:17:03.078622+00:00",
+  "generated_at": "2026-12-22T14:05:16.761411+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -18,19 +18,19 @@
     "municipalities": 10,
     "municipalities_with_qualified_employers": 10,
     "configured": 7,
-    "attempted_recently": 5,
+    "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
       "collected": 1,
       "partial": 3,
-      "not-recently-checked": 2,
-      "discovery-incomplete": 1
+      "discovery-incomplete": 2,
+      "blocked-or-failed": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
       "collected": 1,
       "partial": 3,
-      "not-recently-checked": 2
+      "discovery-incomplete": 2
     },
     "verified_hr_internships": 0,
     "verified_hr_internships_qualified_employers": 0
@@ -70,7 +70,7 @@
         "unconfigured": 7,
         "collected": 1,
         "partial": 2,
-        "not-recently-checked": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -193,7 +193,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "discovery-incomplete": 1
+        "blocked-or-failed": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -214,7 +214,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "not-recently-checked": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -418,7 +418,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:31.396209+00:00",
+      "last_attempt_at": "2026-12-22T13:59:52.659489+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -455,13 +455,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:34.599874+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2026-12-22T14:00:00.037454+00:00",
+      "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-ikea-ingka-group",
-          "message": "[{'url': 'https://jobs.ikea.com/en/job/groningen/teamleader-sales-keukenverkoop/24107/99171135488', 'error': 'No supported JobPosting structured data; no page-text guessing'}, {'url': 'https://jobs.ikea.com/en/job/groningen/traineeship/24107/97141074352', 'error': 'No supported JobPosting structured data; no page-text guessing'}]"
+          "message": "[{'url': 'https://jobs.ikea.com/en/job/groningen/hr-stagiair-e-rcmp-ikea/24107/102759645920', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.ikea.com', 'error': 'HTTP Error 403: Forbidden'}, {'url': 'https://ikea.avature.net/nl_NL/External/JobDetail?jobId=383492&source=Talent+Brew+Career+Page', 'error': 'robots.txt disallows https://ikea.avature.net/nl_NL/External/JobDetail?jobId=383492&source=Talent+Brew+Career+Page'}]"
         }
       ]
     },
@@ -497,8 +497,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:33.128329+00:00",
-      "public_job_records": 15,
+      "last_attempt_at": "2026-12-22T13:59:54.384189+00:00",
+      "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -620,9 +620,9 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-15T20:09:09.912503+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-22T13:59:56.134509+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -971,12 +971,17 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-15T20:09:22.710488+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-22T13:59:55.547902+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-de-zijlen",
+          "message": "[{'url': 'https://dezijlen.nl/werken-bij/vacatures/medewerker-nachtdienst-appingedam', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "stichting-vredewold",
@@ -1045,15 +1050,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:35.261250+00:00",
+      "last_attempt_at": "2026-12-22T13:59:55.635406+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1418,12 +1418,17 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "discovery-incomplete",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-21T15:11:37.326279+00:00",
+      "last_attempt_at": "2026-12-22T14:00:07.171871+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-mobacc-group",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-pekela",
