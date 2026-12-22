@@ -9,6 +9,10 @@ schema.org JobPosting. That never claims a working application form.
 A removed or expired page is left out, so the normal absence rule closes it
 (three daily observations, 48 hours). An unreadable page makes the run partial
 and disables absence-based closure for that day.
+
+A row with ``notice_title`` is a notice only: the employer's terms reserve its
+texts, so the catalogue shows our own title, plain facts and the official link,
+never the original title or a sentence from the posting.
 """
 import json
 import re
@@ -27,7 +31,8 @@ from .verification import expired
 WATCHLIST = Path(__file__).resolve().parents[1] / 'data/watched-vacancies.json'
 MAX_AGE = timedelta(days=180)
 REQUIRED = {'url', 'employer', 'title', 'country', 'added_on', 'access_note'}
-OPTIONAL = {'city'}
+OPTIONAL = {'city', 'notice_title'}
+EXCERPT_KEYS = ('evidence', 'english_sufficiency_evidence')
 
 
 def load_watchlist(path=WATCHLIST):
@@ -86,11 +91,32 @@ def watched_record(source, row, body, now):
                      published_at=published, valid_through=deadline, language=post.get('inLanguage'),
                      work_mode='remote' if post.get('jobLocationType') == 'TELECOMMUTE' else None)
     record.update(employer=row['employer'], inventory_evidence='watched-official-page')
+    if row.get('notice_title'):
+        record.update(title=row['notice_title'], notice_only=True)
     if isinstance(identifier, (str, int)) and str(identifier).strip():
         record['posting_identifier'] = str(identifier).strip()
     if levels := education_fields(post):
         record['education_levels'] = levels
     return record
+
+
+def without_excerpts(value):
+    """Drop every quoted sentence and keep the classified facts."""
+    if isinstance(value, dict):
+        return {k: None if k in EXCERPT_KEYS[1:] else without_excerpts(v)
+                for k, v in value.items() if k != 'evidence'}
+    return [without_excerpts(v) for v in value] if isinstance(value, list) else value
+
+
+def as_notice(job):
+    """Publish a notice-only vacancy without any text of the posting."""
+    job = without_excerpts(job)
+    requirements = job.get('language_requirements')
+    if requirements:
+        requirements['unnamed_language_evidence'] = []
+    # Workplace languages must carry their quoted evidence, so a notice has none.
+    job.update(workplace_languages=[], language_confidence='unspecified', enrollment=None, notice_only=True)
+    return job
 
 
 def collect_records(source, client, rows=None, now=None):

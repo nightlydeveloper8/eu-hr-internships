@@ -17,7 +17,7 @@ People Placement is a static, registration-free EU HR internship directory. Pyth
 
 ## Individually approved vacancies
 
-`watched-vacancy` reads only the exact official URLs in `data/watched-vacancies.json`, each with its own access note. It discovers nothing: one robots.txt read per host and one GET per page. A page is a current listing only while it returns one matching, unexpired JobPosting at the same address; this never claims a working application form. Removed pages close through the normal absence rule, and an unreadable page disables absence closure for that run. Remove rows whose vacancy has ended.
+`watched-vacancy` reads only the exact official URLs in `data/watched-vacancies.json`, each with its own access note. It discovers nothing: one robots.txt read per host and one GET per page. A page is a current listing only while it returns one matching, unexpired JobPosting at the same address; this never claims a working application form. Removed pages close through the normal absence rule, and an unreadable page disables absence closure for that run. Remove rows whose vacancy has ended. A row with `notice_title` is a notice only, for employers whose terms reserve their texts: the catalogue then holds our own title, plain facts and the official link, without quoted sentences.
 
 ## Data boundaries
 

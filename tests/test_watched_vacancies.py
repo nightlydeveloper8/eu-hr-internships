@@ -7,7 +7,8 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from collector.adapters import collect
-from collector.pipeline import process_source, reconcile
+from collector.classify import COUNTRIES
+from collector.pipeline import process_source, reconcile, validate_catalog
 from collector.runtime import BudgetClient
 from collector.watched_vacancies import collect_records, day, load_watchlist
 
@@ -101,6 +102,17 @@ class WatchedVacancyTests(unittest.TestCase):
             part = self.process(404, page(), rows=rows)
             jobs = reconcile(jobs, part['jobs'], set(part['closure_eligible']), stamp)
         self.assertEqual(sorted(j['status'] for j in jobs), ['closed', 'open'])
+
+    def test_notice_uses_our_title_and_no_sentence_of_the_posting(self):
+        text = ('Du bist eingeschriebene Studentin im Bereich Personal. Englisch und Deutsch sind '
+                'erforderlich. Fluent English is required. Start: Februar 2027. Dauer: 6 Monate.')
+        rows = [row(notice_title='HR internship (6 months)')]
+        job, = self.process(page('Stage HR - vertraulicher Titel', description=text), rows=rows)['jobs']
+        self.assertEqual((job['title'], job['status'], job['notice_only']), ('HR internship (6 months)', 'open', True))
+        published = json.dumps(job, ensure_ascii=False)
+        for words in ('vertraulicher', 'eingeschriebene', 'Fluent English', 'erforderlich', 'Februar'):
+            self.assertNotIn(words, published)
+        validate_catalog({'schema_version': 1, 'countries': COUNTRIES, 'jobs': [job]})
 
     def test_compact_dates(self):
         self.assertEqual([day('20261201'), day('2026-12-01T08:00:00Z'), day(None)],

@@ -572,6 +572,9 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 staged[-1].update(inventory_evidence=record.get('inventory_evidence'),public_api_listed_at=stamp)
                 if record.get('external_application_url'):staged[-1]['external_application_url']=record['external_application_url']
             if closed:staged[-1].update(status='closed',closure_reason='Official recruiting page explicitly disables applications')
+            if record.get('notice_only'):
+                from .watched_vacancies import as_notice
+                staged[-1]=as_notice(staged[-1])
         if agency_sitemap:cache.save_state({'agency_sitemap':snapshot})
         if withdrawal_checks is not None:
             report['vacancy_withdrawal_checks'] = withdrawal_checks
