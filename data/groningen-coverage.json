@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:05:16.761411+00:00",
+  "generated_at": "2026-12-22T17:16:18.483103+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -23,8 +23,7 @@
       "unconfigured": 24,
       "collected": 1,
       "partial": 3,
-      "discovery-incomplete": 2,
-      "blocked-or-failed": 1
+      "discovery-incomplete": 3
     },
     "qualified_collection_states": {
       "unconfigured": 21,
@@ -193,7 +192,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -418,7 +417,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:52.659489+00:00",
+      "last_attempt_at": "2026-12-22T17:12:40.270369+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -455,13 +454,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T14:00:00.037454+00:00",
-      "public_job_records": 29,
+      "last_attempt_at": "2026-12-22T17:12:35.587624+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-ikea-ingka-group",
-          "message": "[{'url': 'https://jobs.ikea.com/en/job/groningen/hr-stagiair-e-rcmp-ikea/24107/102759645920', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.ikea.com', 'error': 'HTTP Error 403: Forbidden'}, {'url': 'https://ikea.avature.net/nl_NL/External/JobDetail?jobId=383492&source=Talent+Brew+Career+Page', 'error': 'robots.txt disallows https://ikea.avature.net/nl_NL/External/JobDetail?jobId=383492&source=Talent+Brew+Career+Page'}]"
+          "message": "Large inventory reduction; new valid matches accepted, absence-based closure disabled pending review"
         }
       ]
     },
@@ -497,7 +496,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:54.384189+00:00",
+      "last_attempt_at": "2026-12-22T17:12:35.248140+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -622,10 +621,15 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:56.134509+00:00",
+      "last_attempt_at": "2026-12-22T17:12:50.688224+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-belsimpel-gomibo-group",
+          "message": "[{'url': 'https://werkenbijbelsimpel.nl/vacatures', 'error': 'Remote end closed connection without response'}, {'url': 'https://werkenbijbelsimpel.nl/vacatures?tax=type%3Aparttime%2Cwerkstudent', 'error': 'Remote end closed connection without response'}, {'url': 'https://werkenbijbelsimpel.nl/vacatures?tax=department%3Afinance-and-control', 'error': 'Remote end closed connection without response'}]"
+        }
+      ]
     },
     {
       "company_id": "veiligheidsregio-groningen",
@@ -973,15 +977,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:55.547902+00:00",
+      "last_attempt_at": "2026-12-22T17:12:37.390969+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-de-zijlen",
-          "message": "[{'url': 'https://dezijlen.nl/werken-bij/vacatures/medewerker-nachtdienst-appingedam', 'error': 'HTTP Error 404: Not Found'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "stichting-vredewold",
@@ -1050,10 +1049,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:55.635406+00:00",
+      "last_attempt_at": "2026-12-22T17:12:31.998816+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-royal-bodewes",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "royal-avebe",
@@ -1418,17 +1422,12 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T14:00:07.171871+00:00",
+      "last_attempt_at": "2026-12-22T17:12:38.728912+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",

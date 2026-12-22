@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:05:17.108743+00:00",
+  "generated_at": "2026-12-22T17:16:18.815398+00:00",
   "province": "Flevoland",
   "region_code": "NL23",
   "exhaustive": false,
@@ -22,7 +22,8 @@
     "collection_states": {
       "unconfigured": 15,
       "discovery-incomplete": 1,
-      "partial": 3
+      "partial": 2,
+      "blocked-or-failed": 1
     },
     "qualified_collection_states": {},
     "verified_hr_internships": 0,
@@ -59,8 +60,9 @@
       "size_unknown": 3,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 2,
-        "unconfigured": 1
+        "partial": 1,
+        "unconfigured": 1,
+        "blocked-or-failed": 1
       },
       "company_ids": [
         "gemeente-dronten",
@@ -216,7 +218,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:51.671765+00:00",
+      "last_attempt_at": "2026-12-22T17:12:39.235827+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -258,10 +260,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:53.461216+00:00",
+      "last_attempt_at": "2026-12-22T17:12:46.931958+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-provincie-flevoland",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "marfo",
@@ -400,10 +407,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:52.659489+00:00",
+      "last_attempt_at": "2026-12-22T17:12:40.270369+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-meerpaal",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-dronten",
@@ -470,12 +482,17 @@
       "source_ids": [
         "auto-hlb-group"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T13:59:53.461216+00:00",
-      "public_job_records": 1,
+      "last_attempt_at": "2026-12-22T17:12:46.931958+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-hlb-group",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "smt-netherlands",
