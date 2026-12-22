@@ -9,7 +9,8 @@ from collector.classify import LOCAL_STUDENT_RULES, explicitly_admits_enrolled_s
 from .history import days_between, direct
 from .overlap import places
 
-DETAIL_FAMILIES = ('sf-rmk', 'sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor')
+DETAIL_FAMILIES = ('sf-rmk', 'sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor',
+                   'watched-vacancy')
 UNIVERSITY = re.compile(r'\b(?:hbo|wo|universit\w*|hochschul\w*|fachhochschul\w*|bachelor\w*|master\w*|studium|studierende\w*|laurea\w*|grado universitario|ecole|immatrikul\w*)\b')
 VOCATIONAL = re.compile(r'\bmbo\b')
 

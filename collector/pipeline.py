@@ -480,6 +480,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     verification.update(state='verified',reason='official-homerun-active-listing-page')
                 else:
                     verification.update(reason='Feed publication date missing or in the future')
+            elif verify and source['adapter']=='watched-vacancy':
+                # The adapter returns a record only after reading the live official page.
+                verified=stamp; link_status='verified'
+                verification.update(state='verified',reason='official-page-live-jobposting')
             elif verify and live_sitemap_detail:
                 from .verification import expired, blocked_error
                 published=record.get('published_at')
@@ -736,7 +740,7 @@ def run(source_ids=None,verify=True,output=ROOT/'data'):
     parts=[]
     for source in selected:
         source_client=client
-        if source['adapter'] in ('traffit','softgarden','homerun','teamtailor'):
+        if source['adapter'] in ('traffit','softgarden','homerun','teamtailor','watched-vacancy'):
             from .runtime import BudgetClient
             source_client=BudgetClient(seconds=source['collection_seconds'],max_requests=source['max_requests'],
                                        delay=source['collection_delay'])

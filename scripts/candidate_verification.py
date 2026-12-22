@@ -25,7 +25,8 @@ from collector.runtime import BudgetClient, CollectionBudgetExceeded  # noqa: E4
 
 LIST_PATH = ROOT / 'docs/staging/candidate-verification.json'
 # Adapters whose disabled sources the collector already reads in staging.
-STAGING_ADAPTERS = ('sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor', 'recruitee')
+STAGING_ADAPTERS = ('sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor', 'recruitee',
+                    'watched-vacancy')
 CAPS = dict(max_requests=12, max_seconds=180, max_bytes=5_000_000)
 REVIEW_FIELDS = ('permission_basis', 'review_notes', 'reviewed_on')
 HOST = re.compile(r'^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$')

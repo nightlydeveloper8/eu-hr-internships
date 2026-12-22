@@ -15,7 +15,8 @@ from .classify import (LOCAL_STUDENT_RULES, fold, italian_student_eligibility, p
 
 VERSION = 1
 EXCERPT = 180
-DETAIL_ADAPTERS = ('sf-rmk', 'sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor')
+DETAIL_ADAPTERS = ('sf-rmk', 'sitemap-jobposting', 'workday', 'traffit', 'softgarden', 'homerun', 'teamtailor',
+                   'watched-vacancy')
 
 # Real postings glue bullets to the previous word ("Vorteil- Begeisterung").
 # "hbo- of wo-opleiding" and "HBO- opleiding" are not bullets.

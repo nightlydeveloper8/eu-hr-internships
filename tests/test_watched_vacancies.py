@@ -1,0 +1,122 @@
+import io
+import json
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from collector.adapters import collect
+from collector.pipeline import process_source, reconcile
+from collector.runtime import BudgetClient
+from collector.watched_vacancies import collect_records, day, load_watchlist
+
+ROOT = Path(__file__).resolve().parents[1]
+STAMP = '2026-12-22T14:00:00+00:00'
+NOW = datetime(2026, 12, 22, 14, tzinfo=timezone.utc)
+SOURCE = dict(id='doc-watched-vacancies', employer='Official vacancy pages', adapter='watched-vacancy',
+              enabled=True, allowed_hosts=[], access_review='allowed', target_countries=['NL'])
+TEXT = ('Wij zoeken een HBO-student voor een meewerkstage van vijf maanden op de afdeling HR. '
+        'Je volgt een opleiding HRM en werkt mee aan werving en selectie.')
+
+
+def row(url='https://jobs.acme.example/stage-hr/', **extra):
+    return dict(url=url, employer='Acme', title='Stage HR', country='NL', city='Zwolle',
+                added_on='2026-12-22', access_note='reviewed', **extra)
+
+
+def page(title='Stage HR', posted='2026-12-01', extra='', **fields):
+    post = {'@type': 'JobPosting', 'title': title, 'description': TEXT, 'datePosted': posted,
+            'employmentType': 'INTERN', **fields}
+    return (f'<html><body>{extra}<h1>{title}</h1><script type="application/ld+json">'
+            f'{json.dumps(post)}</script></body></html>').encode()
+
+
+class RecordedClient(BudgetClient):
+    def __init__(self, *pages, final=None, challenge=False):
+        super().__init__(seconds=45, max_requests=80, delay=2)
+        self.pages, self.final, self.response_challenge, self.urls = list(pages), final, challenge, []
+
+    def request(self, url, **kwargs):
+        assert kwargs.get('robots', True)
+        self.urls.append(url)
+        answer = self.pages.pop(0)
+        if isinstance(answer, int):
+            raise HTTPError(url, answer, '', {}, io.BytesIO(b''))
+        if isinstance(answer, Exception):
+            raise answer
+        return answer, 200, self.final or url
+
+
+def read(*pages, rows=None, **options):
+    client = RecordedClient(*pages, **options)
+    return collect_records(SOURCE, client, rows=rows or [row()], now=NOW)
+
+
+class WatchedVacancyTests(unittest.TestCase):
+    def process(self, *pages, rows=None):
+        rows = rows or [row()]
+        with patch('collector.watched_vacancies.load_watchlist', return_value=rows):
+            return process_source(SOURCE, RecordedClient(*pages), STAMP)
+
+    def test_live_page_is_a_current_listing_without_application_claim(self):
+        part = self.process(page())
+        job, = part['jobs']
+        self.assertEqual((job['status'], job['employer'], job['city'], job['countries']),
+                         ('open', 'Acme', 'Zwolle', ['NL']))
+        self.assertEqual(job['verification']['reason'], 'official-page-live-jobposting')
+        self.assertNotIn('application_verification', job)
+        self.assertEqual(part['closure_eligible'], [SOURCE['id']])
+
+    def test_removed_or_expired_pages_are_ended_not_failures(self):
+        for answer in (404, 410, page(validThrough='2026-12-21')):
+            result = read(answer)
+            self.assertEqual((list(result), result.stats['status'], len(result.stats['ended_vacancies'])),
+                             ([], 'ok', 1))
+
+    def test_unclear_pages_are_never_published(self):
+        good = row('https://other.example/hr')
+        cases = [page('Accountant'), b'<html><h1>Stage HR</h1></html>', page(posted='2026-03-01'),
+                 page(posted=None), page(posted='2027-01-05'), page(validThrough='soon'), 403, 429, 500,
+                 ValueError('robots.txt disallows'), page(description='')]
+        for answer in cases:
+            result = read(answer, page(), rows=[row(), good])
+            self.assertEqual([r['url'] for r in result], [good['url']])
+            self.assertEqual((result.stats['status'], result.stats['closure_complete']), ('partial', False))
+
+    def test_moved_page_or_challenge_header_stops(self):
+        for options in (dict(final='https://jobs.acme.example/'), dict(challenge=True)):
+            with self.assertRaises(ValueError):
+                read(page(), **options)
+
+    def test_passive_script_does_not_hide_a_complete_posting(self):
+        self.assertEqual(len(read(page(extra='<script src="/cdn-cgi/challenge-platform/x.js"></script>'))), 1)
+
+    def test_unread_page_never_closes_but_three_absent_days_do(self):
+        rows = [row(), row('https://other.example/hr')]
+        jobs = self.process(page(), page(), rows=rows)['jobs']
+        blocked = self.process(403, page(), rows=rows)
+        self.assertEqual(blocked['closure_eligible'], [])
+        for stamp in ('2026-12-23T14:00:00+00:00', '2026-12-24T14:00:00+00:00', '2026-12-25T14:00:00+00:00'):
+            part = self.process(404, page(), rows=rows)
+            jobs = reconcile(jobs, part['jobs'], set(part['closure_eligible']), stamp)
+        self.assertEqual(sorted(j['status'] for j in jobs), ['closed', 'open'])
+
+    def test_compact_dates(self):
+        self.assertEqual([day('20261201'), day('2026-12-01T08:00:00Z'), day(None)],
+                         ['2026-12-01', '2026-12-01', None])
+
+    def test_registry_is_held_and_covers_the_list(self):
+        rows = load_watchlist()
+        source = next(s for s in json.loads((ROOT / 'data/sources.json').read_text(encoding='utf-8'))
+                      if s['id'] == SOURCE['id'])
+        # One robots.txt and one page per vacancy, with room for robots redirects.
+        self.assertGreaterEqual(source['max_requests'], 2 * len(rows) + 10)
+        if source.get('collection_activation_hold'):
+            self.assertFalse(source['enabled'])
+            with self.assertRaisesRegex(ValueError, 'activation hold'):
+                collect(source, None)
+
+
+if __name__ == '__main__':
+    unittest.main()
