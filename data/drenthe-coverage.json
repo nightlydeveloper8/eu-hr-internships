@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T09:00:43.547433+00:00",
+  "generated_at": "2026-12-23T13:50:44.674466+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,18 +20,17 @@
     "configured": 13,
     "attempted_recently": 12,
     "collection_states": {
-      "partial": 6,
+      "partial": 8,
       "unconfigured": 27,
-      "blocked-or-failed": 1,
       "not-recently-checked": 1,
       "discovery-incomplete": 2,
-      "collected": 3
+      "collected": 2
     },
     "qualified_collection_states": {
-      "partial": 6,
+      "partial": 7,
       "unconfigured": 18,
       "discovery-incomplete": 1,
-      "collected": 2
+      "collected": 1
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 0
@@ -70,9 +69,9 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "partial": 2,
         "unconfigured": 5,
-        "collected": 2
+        "collected": 1
       },
       "company_ids": [
         "cosis",
@@ -202,8 +201,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "blocked-or-failed": 1,
-        "partial": 1,
+        "partial": 2,
         "unconfigured": 1
       },
       "company_ids": [
@@ -324,7 +322,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:04.548848+00:00",
+      "last_attempt_at": "2026-12-23T13:46:37.986884+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -361,13 +359,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:07.279760+00:00",
+      "last_attempt_at": "2026-12-23T13:46:35.934470+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-landal",
-          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -415,7 +413,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:08.676525+00:00",
+      "last_attempt_at": "2026-12-23T13:46:38.764798+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -528,13 +526,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:02.261228+00:00",
-      "public_job_records": 8,
+      "last_attempt_at": "2026-12-23T13:46:41.764507+00:00",
+      "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
         }
       ]
     },
@@ -720,10 +718,10 @@
       "source_ids": [
         "auto-gemeente-meppel"
       ],
-      "state": "blocked-or-failed",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:10.501248+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-23T13:46:43.033740+00:00",
+      "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1082,7 +1080,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:09.328019+00:00",
+      "last_attempt_at": "2026-12-23T13:46:44.421722+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1416,7 +1414,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:04.548848+00:00",
+      "last_attempt_at": "2026-12-23T13:46:37.986884+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1455,7 +1453,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:02.261228+00:00",
+      "last_attempt_at": "2026-12-23T13:46:41.764507+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1495,12 +1493,17 @@
       "source_ids": [
         "auto-ziengs-schoenen"
       ],
-      "state": "collected",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:12.864100+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-23T13:46:34.893702+00:00",
+      "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-ziengs-schoenen",
+          "message": "[{'url': 'https://www.werkenbijziengs.nl/vacatures/hr-stagiaire-scapino-ziengs', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "bats-uitzendburo",
@@ -1570,7 +1573,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:12.864100+00:00",
+      "last_attempt_at": "2026-12-23T13:46:34.893702+00:00",
       "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1890,7 +1893,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-23T08:56:17.953367+00:00",
+      "last_attempt_at": "2026-12-23T13:46:41.589127+00:00",
       "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": []
