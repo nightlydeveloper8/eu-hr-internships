@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:16:18.600649+00:00",
+  "generated_at": "2026-12-23T09:00:43.547433+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,8 +20,9 @@
     "configured": 13,
     "attempted_recently": 12,
     "collection_states": {
-      "partial": 7,
+      "partial": 6,
       "unconfigured": 27,
+      "blocked-or-failed": 1,
       "not-recently-checked": 1,
       "discovery-incomplete": 2,
       "collected": 3
@@ -201,7 +202,8 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 2,
+        "blocked-or-failed": 1,
+        "partial": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -322,7 +324,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:37.390969+00:00",
+      "last_attempt_at": "2026-12-23T08:56:04.548848+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -359,13 +361,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:34.325343+00:00",
+      "last_attempt_at": "2026-12-23T08:56:07.279760+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-landal",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-recruitment/JR104047', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}, {'url': 'https://jobs.landal.com/nl-nl/vacatures/stage-hr-employer-branding/JR104107', 'error': 'Vacancy verification: HTTP Error 429: Host rate-limited earlier in this collection process'}]"
         }
       ]
     },
@@ -413,7 +415,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:40.270369+00:00",
+      "last_attempt_at": "2026-12-23T08:56:08.676525+00:00",
       "public_job_records": 66,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -526,13 +528,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:46.931958+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-23T08:56:02.261228+00:00",
+      "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -718,12 +720,17 @@
       "source_ids": [
         "auto-gemeente-meppel"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:39.637939+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-23T08:56:10.501248+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-meppel",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-midden-drenthe",
@@ -1075,7 +1082,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:42.756869+00:00",
+      "last_attempt_at": "2026-12-23T08:56:09.328019+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1409,7 +1416,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:37.390969+00:00",
+      "last_attempt_at": "2026-12-23T08:56:04.548848+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1448,7 +1455,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:46.931958+00:00",
+      "last_attempt_at": "2026-12-23T08:56:02.261228+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1490,7 +1497,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:33.488100+00:00",
+      "last_attempt_at": "2026-12-23T08:56:12.864100+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1563,7 +1570,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:33.488100+00:00",
+      "last_attempt_at": "2026-12-23T08:56:12.864100+00:00",
       "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1883,7 +1890,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-22T17:12:50.688224+00:00",
+      "last_attempt_at": "2026-12-23T08:56:17.953367+00:00",
       "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": []
