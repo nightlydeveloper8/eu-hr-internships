@@ -15,6 +15,10 @@ People Placement is a static, registration-free EU HR internship directory. Pyth
 9. Desktop/mobile browser QA verifies filtering, search, saved jobs, unknown fields and employer links.
 10. Public hosting must permit anonymous visitors. Cloudflare Pages is the portable target; any alternative published preview is documented separately.
 
+## Individually approved vacancies
+
+`watched-vacancy` reads only the exact official URLs in `data/watched-vacancies.json`, each with its own access note. It discovers nothing: one robots.txt read per host and one GET per page. A page is a current listing only while it returns one matching, unexpired JobPosting at the same address; this never claims a working application form. Removed pages close through the normal absence rule, and an unreadable page disables absence closure for that run. Remove rows whose vacancy has ended. A row with `notice_title` is a notice only, for employers whose terms reserve their texts: the catalogue then holds our own title, plain facts and the official link, without quoted sentences.
+
 ## Data boundaries
 
 Full descriptions are processed for deterministic classification. A private, ignored technical cache holds normalized public records for reuse for up to 48 hours; GitHub cache retention is separately managed by GitHub. Cache contents are never copied into the public dataset or site. Public metadata includes at most brief language, duration and enrollment evidence. Raw descriptions and personal recruiter details are not exported. No commercial aggregator supplies catalog records. Official public employment-service job banks are a documented exception when their terms, data licence and robots.txt were reviewed and allow reuse (see `docs/fonti-pubbliche.md`); their records link to the official advertisement and never carry contact details. Coverage is measured by integrated sources and observed job countries, never assumed from employer size or headquarters.

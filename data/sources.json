@@ -60060,5 +60060,44 @@
     "permission_basis": "Public employer ATS feed, detail and matching application form. Exact hosts and runtime robots. No authentication or submission.",
     "review_notes": "Recruitee public XML https://docs.recruitee.com/reference/authentication-1 and https://recruitee.com/terms per existing provider review. No additional terms restricting public GET identified on employer board. HBO or WO students.",
     "status": "reviewed-disabled"
+  },
+  {
+    "id": "doc-watched-vacancies",
+    "employer": "Official vacancy pages",
+    "adapter": "watched-vacancy",
+    "enabled": true,
+    "career_url": "https://people-placement-eu.pages.dev/",
+    "allowed_hosts": [
+      "apply.lufthansagroup.careers",
+      "bdrthermea.wd103.myworkdayjobs.com",
+      "careers.bydeurope.com",
+      "careers.verisure.com",
+      "donaldson.wd115.myworkdayjobs.com",
+      "euser.recruitee.com",
+      "jobs.lidl.de",
+      "jobs.sprintsandsneakers.com",
+      "normecfcnl.recruitee.com",
+      "skyteam.jobs.personio.de",
+      "vandervalkbeveren.recruitee.com",
+      "werkenbij.odido.nl",
+      "werkenbijctac.nl",
+      "werkenbijderechtspraak.nl",
+      "werkenbijdock.nl",
+      "werkenbijzinkunie.nl",
+      "www.werkenbijambiq.nl"
+    ],
+    "target_countries": [
+      "BE",
+      "DE",
+      "NL",
+      "NO"
+    ],
+    "access_review": "allowed",
+    "collection_seconds": 300,
+    "collection_delay": 2,
+    "max_requests": 170,
+    "reviewed_on": "2026-12-22",
+    "status": "reviewed-active",
+    "review_notes": "Exact official vacancy URLs approved one by one in data/watched-vacancies.json, each with its own access note. Hosts are taken from that list. Maintainer approved merge and activation on 2026-12-23."
   }
 ]

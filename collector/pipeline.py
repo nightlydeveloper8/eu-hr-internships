@@ -480,6 +480,10 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                     verification.update(state='verified',reason='official-homerun-active-listing-page')
                 else:
                     verification.update(reason='Feed publication date missing or in the future')
+            elif verify and source['adapter']=='watched-vacancy':
+                # The adapter returns a record only after reading the live official page.
+                verified=stamp; link_status='verified'
+                verification.update(state='verified',reason='official-page-live-jobposting')
             elif verify and live_sitemap_detail:
                 from .verification import expired, blocked_error
                 published=record.get('published_at')
@@ -568,6 +572,9 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 staged[-1].update(inventory_evidence=record.get('inventory_evidence'),public_api_listed_at=stamp)
                 if record.get('external_application_url'):staged[-1]['external_application_url']=record['external_application_url']
             if closed:staged[-1].update(status='closed',closure_reason='Official recruiting page explicitly disables applications')
+            if record.get('notice_only'):
+                from .watched_vacancies import as_notice
+                staged[-1]=as_notice(staged[-1])
         if agency_sitemap:cache.save_state({'agency_sitemap':snapshot})
         if withdrawal_checks is not None:
             report['vacancy_withdrawal_checks'] = withdrawal_checks
@@ -736,7 +743,7 @@ def run(source_ids=None,verify=True,output=ROOT/'data'):
     parts=[]
     for source in selected:
         source_client=client
-        if source['adapter'] in ('traffit','softgarden','homerun','teamtailor'):
+        if source['adapter'] in ('traffit','softgarden','homerun','teamtailor','watched-vacancy'):
             from .runtime import BudgetClient
             source_client=BudgetClient(seconds=source['collection_seconds'],max_requests=source['max_requests'],
                                        delay=source['collection_delay'])
