@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 2026-12-23 — Offerte proposte da PPI
+
+Aggiunte a `data/watched-vacancies.json`: Groupe LR Technologies, Gruppo Peppe, mute-labs, Verisure, Verisure, Sprints & Sneakers, Coca-Cola Europacific Partners, Verisure, Verisure.
+Ogni pagina letta da PPI: robots.txt favorevole, annuncio attivo, stage HR. Nessuna attivazione.
+HEMA tolta al merge: la sera del 23 dicembre la pagina risponde «Niet gevonden». Merge autorizzato dal maintainer il 23 dicembre 2026.
+
 ## 22 dicembre 2026 — Offerte singole approvate da PPI
 
 Nuovo adattatore `watched-vacancy`: legge solo gli indirizzi ufficiali elencati in `data/watched-vacancies.json`, senza scoperta di nuove pagine.
