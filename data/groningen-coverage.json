@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T13:54:58.265883+00:00",
+  "generated_at": "2026-12-25T13:49:26.807642+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -18,16 +18,19 @@
     "municipalities": 10,
     "municipalities_with_qualified_employers": 10,
     "configured": 7,
-    "attempted_recently": 7,
+    "attempted_recently": 5,
     "collection_states": {
       "unconfigured": 24,
-      "partial": 4,
-      "discovery-incomplete": 3
+      "collected": 1,
+      "partial": 3,
+      "not-recently-checked": 2,
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
-      "partial": 4,
-      "discovery-incomplete": 2
+      "collected": 1,
+      "partial": 3,
+      "not-recently-checked": 2
     },
     "verified_hr_internships": 0,
     "verified_hr_internships_qualified_employers": 0
@@ -65,8 +68,9 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 7,
-        "partial": 3,
-        "discovery-incomplete": 1
+        "collected": 1,
+        "partial": 2,
+        "not-recently-checked": 1
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -210,7 +214,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "discovery-incomplete": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -412,17 +416,12 @@
       "source_ids": [
         "auto-hanos"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-24T13:51:09.284675+00:00",
+      "last_attempt_at": "2026-12-25T13:45:09.793656+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-hanos",
-          "message": "[{'url': 'https://www.werkenbijhanos.nl/vacatures/hr-stagiair-groningen-2801404', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/vacatures/meewerkstage-hr-eindhoven-2727929', 'error': 'robots.txt unavailable: 403'}, {'url': 'https://www.werkenbijhanos.nl/werkgebieden/HR', 'error': 'robots.txt unavailable: 403'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "ikea-ingka-group",
@@ -456,7 +455,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-24T13:51:01.781646+00:00",
+      "last_attempt_at": "2026-12-25T13:45:17.051230+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -498,7 +497,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-24T13:50:53.246068+00:00",
+      "last_attempt_at": "2026-12-25T13:45:12.461211+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -621,17 +620,12 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "discovery-incomplete",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-22T17:12:50.688224+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-belsimpel-gomibo-group",
-          "message": "[{'url': 'https://werkenbijbelsimpel.nl/vacatures', 'error': 'Remote end closed connection without response'}, {'url': 'https://werkenbijbelsimpel.nl/vacatures?tax=type%3Aparttime%2Cwerkstudent', 'error': 'Remote end closed connection without response'}, {'url': 'https://werkenbijbelsimpel.nl/vacatures?tax=department%3Afinance-and-control', 'error': 'Remote end closed connection without response'}]"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "veiligheidsregio-groningen",
@@ -977,8 +971,8 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "discovery-incomplete",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-22T17:12:37.390969+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
@@ -1051,15 +1045,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-24T13:50:56.645568+00:00",
+      "last_attempt_at": "2026-12-25T13:45:14.482685+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1426,15 +1415,10 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-24T13:50:56.007647+00:00",
+      "last_attempt_at": "2026-12-25T13:45:12.449777+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",
