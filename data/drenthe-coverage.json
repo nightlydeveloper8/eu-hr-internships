@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T13:05:08.139384+00:00",
+  "generated_at": "2026-12-27T13:16:21.055909+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,17 +20,18 @@
     "configured": 13,
     "attempted_recently": 12,
     "collection_states": {
-      "partial": 7,
-      "discovery-incomplete": 2,
-      "unconfigured": 27,
-      "not-recently-checked": 1,
-      "collected": 3
-    },
-    "qualified_collection_states": {
       "partial": 5,
       "discovery-incomplete": 2,
+      "unconfigured": 27,
+      "blocked-or-failed": 1,
+      "not-recently-checked": 1,
+      "collected": 4
+    },
+    "qualified_collection_states": {
+      "partial": 4,
+      "discovery-incomplete": 2,
       "unconfigured": 18,
-      "collected": 2
+      "collected": 3
     },
     "verified_hr_internships": 1,
     "verified_hr_internships_qualified_employers": 0
@@ -114,8 +115,9 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 2,
-        "unconfigured": 3
+        "partial": 1,
+        "unconfigured": 3,
+        "collected": 1
       },
       "company_ids": [
         "center-parcs",
@@ -201,7 +203,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "blocked-or-failed": 1,
         "collected": 1,
         "unconfigured": 1
       },
@@ -323,7 +325,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:55.661223+00:00",
+      "last_attempt_at": "2026-12-27T13:12:27.218515+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -360,7 +362,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:01:03.972203+00:00",
+      "last_attempt_at": "2026-12-27T13:12:32.238577+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -414,7 +416,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:56.189426+00:00",
+      "last_attempt_at": "2026-12-27T13:12:26.420935+00:00",
       "public_job_records": 61,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -527,13 +529,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:57.563102+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-27T13:12:31.751353+00:00",
+      "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -719,12 +721,17 @@
       "source_ids": [
         "auto-gemeente-meppel"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:53.844044+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2026-12-27T13:12:34.728466+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-meppel",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-midden-drenthe",
@@ -1076,7 +1083,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:56.342824+00:00",
+      "last_attempt_at": "2026-12-27T13:12:33.223216+00:00",
       "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1405,7 +1412,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:55.661223+00:00",
+      "last_attempt_at": "2026-12-27T13:12:27.218515+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1444,7 +1451,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:57.563102+00:00",
+      "last_attempt_at": "2026-12-27T13:12:31.751353+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1486,7 +1493,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:56.146723+00:00",
+      "last_attempt_at": "2026-12-27T13:12:31.385677+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1559,7 +1566,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:56.146723+00:00",
+      "last_attempt_at": "2026-12-27T13:12:31.385677+00:00",
       "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1872,9 +1879,9 @@
       "source_ids": [
         "held-census-recruitee-intergas"
       ],
-      "state": "partial",
+      "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-26T13:00:56.601038+00:00",
+      "last_attempt_at": "2026-12-27T13:12:27.312052+00:00",
       "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": []
