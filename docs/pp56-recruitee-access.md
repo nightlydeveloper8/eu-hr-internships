@@ -1,0 +1,35 @@
+# PP-56 — Qualificazione di accesso Recruitee, 16 dicembre 2026
+
+Base `ce18def`; #255 e #256 integrate prima della revisione. Ambito: Bufab Flos, Cefetra Group, Amarosa. Nessuna richiesta a XML, inventari, schede vacancy o moduli; nessuno staging live. Output [bozze PP-16](staging/pp56-recruitee-candidates.json): tutte `pilot_authorized: false`, `access_review: unreviewed`, fonti disabilitate; non modifica registri, hold o produzione. I link di input PP-42 sono segnalazioni, non prove di vacancy disponibile.
+
+## Documentazione comune e condizioni ancora aperte
+
+Tellent descrive il [formato XML](https://support.recruitee.com/en/articles/8213076-faq-api) `https://{tenant}.recruitee.com/api/feeds/offers.xml`: i tre indirizzi nel manifesto sono derivati da questo modello e **non sono stati interrogati**, quindi esistenza, accessibilità effettiva, contenuto, completezza e compatibilità di ciascuna risposta restano da accertare in un futuro staging. La [documentazione di autenticazione](https://docs.recruitee.com/reference/authentication-1) esclude il feed XML dal token della Careers API; non conferisce per questo una licenza di riutilizzo.
+
+I [termini generali Tellent §2.9](https://recruitee.com/terms) descrivono il career site come pubblico. I [termini API 2022 §1.1 e §2.6.5](https://2688240.fs1.hubspotusercontent-eu1.net/hubfs/2688240/Legal%20Department/Recruitee%20API%20Terms.pdf) riguardano integrazioni offerte a terzi e vietano estrazione/esportazione massiva dal SaaS nel loro ambito; la loro applicabilità a questo XML e a People Placement non è dimostrata. Anche la [FAQ Tellent](https://support.recruitee.com/en/articles/1066225-keep-your-jobs-off-job-boards-you-didnt-choose) descrive accessibilità di siti pubblici senza conferire una licenza di ripubblicazione. Non affermare né permesso né divieto generale oltre l'ambito documentato. Serve valutare termini applicabili al tenant, riuso, eventuale natura massiva e scopo della raccolta prima di `access_review: allowed`.
+
+Il controllo PP-30 ha una allowlist fissa di sei host diversi, e il suo report non concede `access_review` automaticamente. [#252](https://github.com/nightlydeveloper8/eu-hr-internships/pull/252) corregge il rendering del report ed è stata integrata nel commit `c3ceded`; ciò non estende la allowlist. Non è stato eseguito PP-30 sui tenant. PP-16 accetta solo sorgenti disabilitate senza hold, previa autorizzazione esplicita, revisione accesso/termini e ownership, host e budget; queste bozze si fermano a `not-authorized`. L'ownership del career site non implica automaticamente il diritto di estrazione e ripubblicazione.
+
+Il massimale PP-16 per ciascuna fonte è **12 GET logiche, 5.000.000 byte e 180 s** cumulativi tra robots, XML, dettagli e moduli (il lettore può leggere un byte oltre il residuo per rilevare e scartare l'eccedenza). Tre fonti: al massimo 36 GET, 15.000.000 byte accettati e 540 s sommati, oltre overhead; non è una stima del costo effettivo. Il client Recruitee PP-50 blocca tutti i redirect, compresi quelli di robots. I limiti futuri non concedono autorizzazione.
+
+## Robots misurati
+
+Il 16/12 tre GET dirette `robots.txt` con PeoplePlacementBot: Bufab 200/94 byte/0,111 s; Cefetra 200/88 byte/0,107 s; Amarosa 200/92 byte/0,123 s. Nessun redirect. Ogni file dichiara `User-Agent: *`, `Disallow: /v/` e nessun crawl-delay. Sul corpo acquisito, `ConservativeRobotFileParser` della #256 e la regola visibile confermano consenso a `/api/feeds/offers.xml`, ai rispettivi percorsi vacancy PP-42 e a tali percorsi con `/c/new`; `/v/` è vietato. Questo è solo il risultato robots, non evidenza che pagina/form/feed esistano, siano sullo stesso ID o siano ammessi dai termini. Rileggere robots a runtime. Nessun diritto di accesso dedotto dal solo robots.
+
+## Decisioni
+
+### Bufab Flos — B: evidenza aggiuntiva
+
+Identità: [Bufab Flos B.V.](https://www.bufabflos.com/organisatie/stage-vacatures/), Eindhoven. La pagina aziendale collega direttamente `werkenbijbufabflos.recruitee.com`, prova del collegamento ufficiale al tenant; hostname esatto nel manifesto. Il [disclaimer aziendale](https://www.bufabflos.com/disclaimer/) limita il materiale del proprio sito all'uso personale e richiede consenso scritto per riproduzione e pubblicazione. Non è dimostrato che tali clausole si estendano automaticamente al tenant separato: non usare contenuti corporate nel catalogo; valutare se si applicano ai contenuti pubblicati sul career site e l'eventuale riuso. Non è stato trovato un hold nei registri per nome/host; ciò non dimostra l'assenza di alias non censiti. Mancano riesame termini del tenant, decisione di applicabilità/riuso e approvazione PP-16.
+
+### Cefetra Group — B: evidenza aggiuntiva
+
+Identità: [Cefetra Group B.V.](https://www.cefetra.com/terms-of-use/). La [pagina careers di Cefetra Rotterdam](https://www.cefetra-rotterdam.com/vacancies/) collega `career.cefetra.com` come sito careers del gruppo, ma non abbiamo una prova diretta dal sito aziendale a `cefetragroup.recruitee.com`; l'hostname PP-42 è una pista, non ownership dimostrata. I [termini di Cefetra Group](https://www.cefetra.com/terms-of-use/) e [Cefetra Rotterdam](https://www.cefetra-rotterdam.com/terms-of-use/) riservano diritti, permettono estratti personali e limitano uso commerciale senza licenza per i rispettivi siti; la loro estensione al tenant Recruitee separato non è stata dimostrata. La [policy d'uso](https://www.cefetra.com/acceptable-use-policy/) limita anche la riproduzione contraria ai termini. Non trovato hold per nome/host nei registri, non è esclusa una corrispondenza tramite alias. Servono collegamento ufficiale al tenant, termini applicabili e decisione sul riuso.
+
+### Amarosa — B: evidenza aggiuntiva
+
+Identità: [Amarosa](https://amarosa.nl/contact/), organizzazione di assistenza a Wassenaar; la stessa pagina rinvia esplicitamente a `werkenbijamarosa.recruitee.com` per le vacancy, prova del collegamento ufficiale. Host esatto nel manifesto. Non sono stati individuati termini aziendali specifici per accesso automatizzato o riutilizzo delle vacancy; questa ricerca limitata non prova che non esistano. Non trovato hold per nome/host nei registri, non è esclusa una corrispondenza tramite alias. Serve esaminare i termini pubblicati sul tenant e stabilire la base di riuso e l'accesso secondo PP-30/PP-16.
+
+## Costi e limiti della revisione
+
+Misurati direttamente **3 GET, 274 byte, 0,341 s HTTP sommati**, con due secondi di pausa fra i tenant. Le ricerche web e la lettura delle pagine documentali attraverso lo strumento web non espongono conteggi GET, byte o tempi: non sono compresi e il costo totale della ricerca non è misurabile. Alcune ricerche di termini hanno restituito snippet indicizzati delle homepage con vacancy; non sono richieste mirate ai feed né prove live del collector, e non sono usate per la qualificazione. Nessun invio, nessuna credenziale, nessun bypass. Prima di ogni pilota il maintainer deve decidere la qualificazione documentale residua, gli host PP-30, la revisione dei termini e l'autorizzazione PP-16; non modificare gli hold per ottenere l'ammissione.
