@@ -160,5 +160,56 @@
       "migration": true,
       "verified_run": 45962159287
     }
+  },
+  "2026-W53": {
+    "held-sitemap-jobposting-www-careers-zurich-com": {
+      "before": {
+        "id": "held-sitemap-jobposting-www-careers-zurich-com",
+        "adapter": "sitemap-jobposting",
+        "employer": "Zurich Insurance Group",
+        "career_url": "https://www.careers.zurich.com",
+        "allowed_hosts": [
+          "www.careers.zurich.com"
+        ],
+        "enabled": false,
+        "collection_activation_hold": true,
+        "access_review": "allowed",
+        "permission_basis": "Revisione esterna dei termini del 24 novembre 2026 confermata dal maintainer. Solo robots, sitemap e annunci pubblici consentiti.",
+        "reviewed_on": "2026-11-24",
+        "review_notes": "Percorso pubblico ammesso dal maintainer. Robots e crawl delay verificati a ogni raccolta.",
+        "collection_seconds": 120,
+        "collection_delay": 2,
+        "max_requests": 90,
+        "replaces_source_ids": [],
+        "collection_lot": "CORPORATE-SITEMAP-TERMS",
+        "status": "migration-review-required",
+        "reviewed_rmk_dates": true
+      },
+      "after": {
+        "id": "held-sitemap-jobposting-www-careers-zurich-com",
+        "adapter": "sitemap-jobposting",
+        "employer": "Zurich Insurance Group",
+        "career_url": "https://www.careers.zurich.com",
+        "allowed_hosts": [
+          "www.careers.zurich.com"
+        ],
+        "enabled": true,
+        "collection_activation_hold": false,
+        "access_review": "allowed",
+        "permission_basis": "Revisione esterna dei termini del 24 novembre 2026 confermata dal maintainer. Solo robots, sitemap e annunci pubblici consentiti.",
+        "reviewed_on": "2026-11-24",
+        "review_notes": "Percorso pubblico ammesso dal maintainer. Robots e crawl delay verificati a ogni raccolta.",
+        "collection_seconds": 120,
+        "collection_delay": 2,
+        "max_requests": 90,
+        "replaces_source_ids": [],
+        "collection_lot": "CORPORATE-SITEMAP-TERMS",
+        "status": "reviewed-active",
+        "reviewed_rmk_dates": true
+      },
+      "host": "www.careers.zurich.com",
+      "at": "2026-12-28T08:54:32.535012+00:00",
+      "migration": false
+    }
   }
 }
