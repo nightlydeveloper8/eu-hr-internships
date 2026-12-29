@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T11:11:08.577871+00:00",
+  "generated_at": "2026-12-29T15:04:03.934920+00:00",
   "province": "Flevoland",
   "region_code": "NL23",
   "exhaustive": false,
@@ -22,8 +22,7 @@
     "collection_states": {
       "unconfigured": 15,
       "discovery-incomplete": 1,
-      "partial": 2,
-      "blocked-or-failed": 1
+      "partial": 3
     },
     "qualified_collection_states": {},
     "verified_hr_internships": 0,
@@ -60,9 +59,8 @@
       "size_unknown": 3,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
-        "unconfigured": 1,
-        "blocked-or-failed": 1
+        "partial": 2,
+        "unconfigured": 1
       },
       "company_ids": [
         "gemeente-dronten",
@@ -218,7 +216,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-29T11:06:37.559282+00:00",
+      "last_attempt_at": "2026-12-29T15:00:28.421941+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -260,8 +258,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-29T11:06:52.594940+00:00",
-      "public_job_records": 6,
+      "last_attempt_at": "2026-12-29T15:00:34.717224+00:00",
+      "public_job_records": 10,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -402,10 +400,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-29T11:06:35.871481+00:00",
+      "last_attempt_at": "2026-12-29T15:00:33.925536+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-meerpaal",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-dronten",
@@ -472,17 +475,12 @@
       "source_ids": [
         "auto-hlb-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-29T11:06:52.594940+00:00",
-      "public_job_records": 0,
+      "last_attempt_at": "2026-12-29T15:00:34.717224+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-hlb-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "smt-netherlands",
