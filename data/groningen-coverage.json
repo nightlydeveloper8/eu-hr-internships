@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T13:16:20.884729+00:00",
+  "generated_at": "2026-12-29T11:11:08.181222+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -18,19 +18,19 @@
     "municipalities": 10,
     "municipalities_with_qualified_employers": 10,
     "configured": 7,
-    "attempted_recently": 5,
+    "attempted_recently": 7,
     "collection_states": {
       "unconfigured": 24,
       "collected": 1,
       "partial": 3,
-      "not-recently-checked": 2,
+      "discovery-incomplete": 2,
       "blocked-or-failed": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
       "collected": 1,
       "partial": 3,
-      "not-recently-checked": 2
+      "discovery-incomplete": 2
     },
     "verified_hr_internships": 0,
     "verified_hr_internships_qualified_employers": 0
@@ -70,7 +70,7 @@
         "unconfigured": 7,
         "collected": 1,
         "partial": 2,
-        "not-recently-checked": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "belsimpel-gomibo-group",
@@ -214,7 +214,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 2,
-        "not-recently-checked": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "de-zijlen",
@@ -418,8 +418,8 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:26.420935+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-29T11:06:35.871481+00:00",
+      "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -455,8 +455,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:31.756713+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-29T11:06:39.603459+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -497,7 +497,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:44.095661+00:00",
+      "last_attempt_at": "2026-12-29T11:06:41.004427+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -620,12 +620,17 @@
       "source_ids": [
         "auto-belsimpel-gomibo-group"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-22T17:12:50.688224+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-29T11:07:52.608511+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-belsimpel-gomibo-group",
+          "message": "[{'url': 'https://werkenbijbelsimpel.nl/vacatures', 'error': 'Remote end closed connection without response'}]"
+        }
+      ]
     },
     {
       "company_id": "veiligheidsregio-groningen",
@@ -971,9 +976,9 @@
       "source_ids": [
         "auto-de-zijlen"
       ],
-      "state": "not-recently-checked",
-      "attempted_recently": false,
-      "last_attempt_at": "2026-12-22T17:12:37.390969+00:00",
+      "state": "discovery-incomplete",
+      "attempted_recently": true,
+      "last_attempt_at": "2026-12-29T11:06:51.861533+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1045,15 +1050,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:26.491431+00:00",
+      "last_attempt_at": "2026-12-29T11:06:39.941882+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-royal-bodewes",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "royal-avebe",
@@ -1420,7 +1420,7 @@
       ],
       "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:39.444664+00:00",
+      "last_attempt_at": "2026-12-29T11:06:43.681267+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [

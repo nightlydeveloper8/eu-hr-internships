@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T13:16:21.217595+00:00",
+  "generated_at": "2026-12-29T11:11:08.448352+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -18,18 +18,18 @@
     "municipalities": 26,
     "municipalities_with_qualified_employers": 17,
     "configured": 20,
-    "attempted_recently": 17,
+    "attempted_recently": 15,
     "collection_states": {
       "discovery-incomplete": 2,
       "unconfigured": 31,
-      "partial": 12,
-      "not-recently-checked": 3,
+      "partial": 10,
+      "not-recently-checked": 5,
       "collected": 3
     },
     "qualified_collection_states": {
-      "partial": 6,
+      "partial": 5,
       "unconfigured": 10,
-      "not-recently-checked": 2,
+      "not-recently-checked": 3,
       "discovery-incomplete": 1,
       "collected": 1
     },
@@ -286,7 +286,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1
+        "not-recently-checked": 1
       },
       "company_ids": [
         "gemeente-woerden"
@@ -360,7 +360,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "unconfigured": 1
       },
       "company_ids": [
@@ -476,7 +476,7 @@
       "size_unknown": 2,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "not-recently-checked": 1,
         "collected": 1
       },
       "company_ids": [
@@ -555,7 +555,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:31.756713+00:00",
+      "last_attempt_at": "2026-12-29T11:06:39.603459+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -633,7 +633,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:26.420935+00:00",
+      "last_attempt_at": "2026-12-29T11:06:35.871481+00:00",
       "public_job_records": 61,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -857,15 +857,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:33.223216+00:00",
+      "last_attempt_at": "2026-12-29T11:06:47.339090+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-houten",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-ijsselstein",
@@ -935,13 +930,13 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:31.751353+00:00",
+      "last_attempt_at": "2026-12-29T11:06:52.594940+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-leusden",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+          "message": "[{'url': 'https://www.leusden.nl/werkenbijleusden', 'error': '<urlopen error [Errno 101] Network is unreachable>'}, {'url': 'https://www.leusden.nl', 'error': '<urlopen error [Errno 101] Network is unreachable>'}]"
         }
       ]
     },
@@ -1187,10 +1182,10 @@
       "source_ids": [
         "auto-gemeente-stichtse-vecht"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-25T13:45:12.371946+00:00",
-      "public_job_records": 21,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1296,15 +1291,10 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:34.728466+00:00",
-      "public_job_records": 29,
+      "last_attempt_at": "2026-12-29T11:06:38.638310+00:00",
+      "public_job_records": 26,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-gemeente-vijfheerenlanden",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1382,10 +1372,10 @@
       "source_ids": [
         "auto-gemeente-woerden"
       ],
-      "state": "partial",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-25T13:45:15.109359+00:00",
-      "public_job_records": 22,
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -1528,7 +1518,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:31.385677+00:00",
+      "last_attempt_at": "2026-12-29T11:06:52.937951+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1570,7 +1560,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:44.095661+00:00",
+      "last_attempt_at": "2026-12-29T11:06:41.004427+00:00",
       "public_job_records": 13,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1607,7 +1597,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:44.095661+00:00",
+      "last_attempt_at": "2026-12-29T11:06:41.004427+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1644,7 +1634,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:34.728466+00:00",
+      "last_attempt_at": "2026-12-29T11:06:38.638310+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1682,8 +1672,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:33.223216+00:00",
-      "public_job_records": 18,
+      "last_attempt_at": "2026-12-29T11:06:47.339090+00:00",
+      "public_job_records": 16,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1759,7 +1749,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:31.770606+00:00",
+      "last_attempt_at": "2026-12-29T11:06:43.060998+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1801,7 +1791,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:39.444664+00:00",
+      "last_attempt_at": "2026-12-29T11:06:43.681267+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1918,8 +1908,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:27.218515+00:00",
-      "public_job_records": 116,
+      "last_attempt_at": "2026-12-29T11:06:51.861533+00:00",
+      "public_job_records": 85,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -2101,8 +2091,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:26.491431+00:00",
-      "public_job_records": 2,
+      "last_attempt_at": "2026-12-29T11:06:39.941882+00:00",
+      "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
     },
@@ -2221,7 +2211,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-27T13:12:33.223216+00:00",
+      "last_attempt_at": "2026-12-29T11:06:47.339090+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
