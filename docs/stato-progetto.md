@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 29 dicembre 2026 — PP-145–152, blocco Zurich e audit offline
+Run 52337474194, test Zurich fallito dopo attivazione W53. Replay ancorato al registro. Diagnosi fase sitemap e recupero limitato agli incidenti EURES dopo due snapshot sani. Discovery riusa la settimana aperta più recente.
+Main 5eeb927 del 28, dati 27/12. 560 open, 24 URL candidatura verificati registrati. 129 aziende parziali, 93 con NL tra i paesi candidati. 1.594 fonti disabilitate per cicli vuoti, sei con record storici.
+scripts/placement_audit.py su sette file PPI del 20–29 dicembre, 156 URL NL distinti, 22 in catalogo, tre solo monitorati, 131 senza corrispondenza URL. Nessuna prova live o modifica al catalogo.
+Dopo integrazione verificare publish e deploy, 27 record Bosch e 44 Gi Group, poi i 13 URL SmartRecruiters. Nessun ampliamento autorizzato.
+
 ## 2026-12-23 — Offerte proposte da PPI
 
 Aggiunte a `data/watched-vacancies.json`: Groupe LR Technologies, Gruppo Peppe, mute-labs, Verisure, Verisure, Sprints & Sneakers, Coca-Cola Europacific Partners, Verisure, Verisure.

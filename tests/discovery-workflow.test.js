@@ -69,4 +69,17 @@ test('a failed push still creates one weekly issue and labels proposals honestly
   assert.equal(issues.length, 1);
   assert.equal(issues[0].title, 'Scoperta fonti – settimana 48');
   assert.match(issues[0].body, /Imbuto[\s\S]+Attivazioni o rientri proposti[\s\S]+Salvataggio non riuscito/);
+
+  github.rest.issues.update = async change => Object.assign(issues[0], change);
+  const send = async week => {
+    fs.writeFileSync(path.join(dir, 'discovery/reports.json'), JSON.stringify({
+      [week]: {activation:'', funnel:'New ' + week, hold:''}
+    }));
+    await updateIssue({github, context});
+  };
+  await send('2027-W01');
+  await send('2026-W49');
+  assert.equal(issues.length, 1);
+  assert.match(issues[0].body, /New 2027-W01/);
+  assert.doesNotMatch(issues[0].body, /Girteka/);
 });

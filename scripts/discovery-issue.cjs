@@ -16,9 +16,13 @@ module.exports = async function updateDiscoveryIssue({github, context}) {
     const existing = await github.paginate(github.rest.issues.listForRepo, {
       ...context.repo, state: 'all', creator: 'github-actions[bot]', per_page: 100
     });
-    const issue = existing.find(item => item.body?.startsWith(marker));
+    const weeks = existing.filter(item => !item.pull_request && item.state !== 'closed' &&
+      /^<!-- discovery:\d{4}-W\d{2} -->/.test(item.body || ''));
+    const current = weeks.sort((a,b) => b.body.slice(15,23).localeCompare(a.body.slice(15,23)))[0];
+    const issue = weeks.find(item => item.body.startsWith(marker));
+    if (!issue && current && current.body.split(' -->')[0] > marker.split(' -->')[0]) continue;
     if (issue && report.ran === false && issue.body?.includes('### Stage aggiunti per paese')) continue;
-    if (!issue && report.hold === undefined && !report.activation.includes(' — Rientro:')) continue;
+    if (!issue && report.hold === undefined && !report.activation?.includes(' — Rientro:')) continue;
     function section(name, value, limit) {
       if (value === undefined) {
         return issue?.body?.split(`<!-- ${name}:start -->\n`)[1]
@@ -43,9 +47,15 @@ module.exports = async function updateDiscoveryIssue({github, context}) {
       `<!-- hold:start -->\n${section('hold', report.hold === undefined ? undefined : '### Fonti in attesa di decisione' + report.hold + scan, 41000)}\n<!-- hold:end -->`,
       `<!-- collection:start -->\n${section('collection', report.collection === undefined ? undefined : '### Stage aggiunti per paese' + report.collection, 5000)}\n<!-- collection:end -->`,
     ].join('\n\n');
-    if (!issue) await github.rest.issues.create({...context.repo, title, body});
-    else if (issue.body !== body) {
-      await github.rest.issues.update({...context.repo, issue_number: issue.number, body});
+    if (!issue && current) {
+      // Never carry old section values into a new ISO week. Keep the previous run link.
+      const link = current.body.match(/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/\d+/)?.[0];
+      const archive = link ? '\\n\\n[Run della settimana precedente](' + link + ')' : '';
+      await github.rest.issues.update({...context.repo, issue_number: current.number, title, body: body + archive});
+    } else if (!issue) await github.rest.issues.create({...context.repo, title, body});
+    else if (issue.body.split('\\n\\n[Run della settimana precedente]')[0] !== body) {
+      const archive = issue.body.match(/\\n\\n\\[Run della settimana precedente\\]\\(https:.*\\)$/)?.[0] || '';
+      await github.rest.issues.update({...context.repo, issue_number: issue.number, body: body + archive});
     }
   }
 };
