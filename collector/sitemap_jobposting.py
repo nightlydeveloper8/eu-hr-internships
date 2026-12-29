@@ -353,7 +353,7 @@ def collect_records(source, client):
             records.setdefault(key, dict(source_id=source['id'], external_id=key, title=title,
                                          employer=source['employer'], url=url, apply_url=url, needs_page=True))
     if not maps_parsed and errors:
-        raise ValueError(errors[-1]['error'])
+        raise ValueError('Sitemap discovery: ' + errors[-1]['error'])
     scan.discovering = False
     client.sitemap_jobposting_scan = scan
     return Inventory(records.values(), dict(sitemap_candidates=len(records),
