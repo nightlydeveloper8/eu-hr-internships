@@ -13,8 +13,15 @@ class ZurichReplayTest(unittest.TestCase):
         url = host + '/job/Den-Haag-HR-Stagiair-%28Recruitment-&-HR-Operations%29/1379181457/'
         source = next(item for item in read(ROOT / 'data/sources.json', [])
                       if item['id'] == 'held-sitemap-jobposting-www-careers-zurich-com')
-        self.assertFalse(source['enabled'])
-        self.assertTrue(source['collection_activation_hold'])
+        activations = read(ROOT / 'data/discovery-activations.json', {})
+        change = activations['2026-W53'][source['id']]
+        self.assertEqual(change['host'], 'www.careers.zurich.com')
+        self.assertEqual(source['allowed_hosts'], [change['host']])
+        self.assertEqual(source['access_review'], 'allowed')
+        self.assertTrue(source['reviewed_rmk_dates'])
+        expected = change['after'] if source['enabled'] else change['before']
+        self.assertEqual(source, expected)
+        self.assertIs(source['collection_activation_hold'], not source['enabled'])
         body = (Path(__file__).parent / 'fixtures/replay-live-failures/zurich-microdata.html').read_bytes()
         def collect(page, stamp):
             client = FixtureClient({host + '/robots.txt': b'User-agent: *\n',
