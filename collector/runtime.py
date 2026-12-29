@@ -286,6 +286,9 @@ class BudgetClient(Client):
                 with _LOCK:_RATE_LIMITED_HOSTS.add(limited_host)
             raise
         self.http_statuses[result[1]] += 1
+        observer = getattr(self, 'route_observer', None)
+        if observer is not None:
+            observer.observe(method, url, result)
         return result
 
 class PageCache:

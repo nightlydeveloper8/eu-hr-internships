@@ -353,6 +353,11 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
             request_limit = min(request_limit, WORKDAY_REQUEST_LIMIT)
         client = BudgetClient(seconds=source_seconds, max_requests=request_limit,
                               delay=source.get('collection_delay',.5), workday_queue=workday_queue)
+        routes = None
+        if source['adapter'] in ('watched-vacancy','sf-rmk','employer-sitemap','sitemap-jobposting'):
+            from .route_signals import RouteObserver
+            routes = RouteObserver(source['id'], jobs)
+            client.route_observer = routes
         client.reuse_last_get=bool(source.get('slow_collection_lane'))
         if source.get('retry_transient_reads'):
             client.retry_hosts=frozenset(source['allowed_hosts'])
@@ -366,6 +371,8 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
                 primary_error=part['report'].get('error');part=process_source(fallback,client,stamp,verify=True,cache=PageCache(source['id']))
                 part['report'].update(primary_adapter=source['adapter'],primary_error=primary_error)
         report=part['report']
+        if routes and routes.targets:
+            report['route_candidates'] = dict(targets=len(routes.targets), observations=routes.results)
         if source['id'] in rotated and (previous.get(source['id'], {}).get('rotation_promoted') or any(j.get('internship_type') == 'internship' for j in part['jobs'])):
             report['rotation_promoted'] = True
         report.update(duration_seconds=round(time.monotonic()-started,2),requests=client.requests,bytes_read=client.bytes,shard=shard)
