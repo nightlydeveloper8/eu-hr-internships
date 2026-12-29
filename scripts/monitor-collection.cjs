@@ -61,8 +61,29 @@ function euresCoverage(coverage) {
   return {summary, lines: alert ? [summary, `Open IDs overdue by the 36h rule: ${metric.overdue_open}.`] : []};
 }
 
-async function upsertAlert(github, context, title, lines, action) {
-  if (!lines.length) return;
+// Recover only the two EURES-specific incidents. Other regressions need their own evidence.
+function recoveryEvidence(previous, current, now = Date.now()) {
+  const stamps = [];
+  for (const coverage of [previous, current]) {
+    const report = coverage?.sources?.find(r => r.id === 'public-eu-eures');
+    const m = report?.recheck_coverage;
+    const checked = Date.parse(report?.checked_at);
+    const published = Date.parse(coverage?.generated_at);
+    if (!(checked <= published && published <= now && published - checked <= 36 * HOUR) ||
+        report.status !== 'ok' || !(report.collected > 0) || !m ||
+        !Number.isInteger(m.known) || m.known <= 0 || m.rechecked_48h !== m.known ||
+        m.never_rechecked !== 0 || m.overdue_open !== 0 ||
+        !Number.isFinite(m.oldest_hours) || m.oldest_hours < 0 || m.oldest_hours > 48 ||
+        !(m.minimum_daily_capacity > 0 && m.estimated_daily_capacity >= m.minimum_daily_capacity)) return null;
+    stamps.push(checked);
+  }
+  return stamps[0] < stamps[1] && now - stamps[1] <= 36 * HOUR &&
+    stamps[1] - stamps[0] <= 48 * HOUR ? stamps : null;
+}
+
+async function upsertAlert(github, context, title, lines, action, evidence = null) {
+  const recovery = !lines.length;
+  if (recovery && !evidence) return;
   const repo = context.repo;
   const run = `https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
   const body = [...lines, `[Workflow run](${run})`, `First action: ${action}`].join('\n');
@@ -70,6 +91,18 @@ async function upsertAlert(github, context, title, lines, action) {
     ...repo, state: 'open', creator: 'github-actions[bot]', per_page: 100
   });
   const existing = issues.find(issue => !issue.pull_request && issue.title === title);
+  if (recovery) {
+    if (!existing || !(Date.parse(existing.updated_at) < evidence[0])) return;
+    const incident = existing.body.split('[Workflow run]')[0].trim();
+    const covered = title === '[monitor] EURES recheck coverage' && incident.startsWith('EURES: ');
+    const failed = title === '[monitor] Collection regressions' &&
+      incident === 'EURES collection failed (result count unavailable).';
+    if (!covered && !failed) return;
+    await github.rest.issues.update({...repo, issue_number: existing.number, state: 'closed',
+      body: existing.body + '\\n\\nRecovered in two EURES snapshots: ' +
+        evidence.map(t => new Date(t).toISOString()).join(', ') + '. [Run](' + run + ')'});
+    return;
+  }
   if (existing) {
     await github.rest.issues.update({...repo, issue_number: existing.number, body});
   } else {
@@ -77,4 +110,4 @@ async function upsertAlert(github, context, title, lines, action) {
   }
 }
 
-module.exports = {freshnessLine, collectionLines, euresCoverage, upsertAlert};
+module.exports = {recoveryEvidence, freshnessLine, collectionLines, euresCoverage, upsertAlert};
