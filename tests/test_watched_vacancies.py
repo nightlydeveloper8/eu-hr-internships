@@ -118,6 +118,38 @@ class WatchedVacancyTests(unittest.TestCase):
         self.assertEqual([day('20261201'), day('2026-12-01T08:00:00Z'), day(None)],
                          ['2026-12-01', '2026-12-01', None])
 
+    def test_inline_application_opt_in_one_get(self):
+        url = 'https://jobs.acme.example/vacancy/57247/'
+        form = ('<form method="post" action="/vacancy/57247/apply">'
+                '<input type="hidden" name="job_id" value="57247">'
+                '<input name="name"><input type="email" name="email">'
+                '<input type="file" name="cv"><button type="submit">Apply</button></form>')
+
+        def run(html, enabled=True, **changes):
+            source = dict(SOURCE, inline_application_check=enabled)
+            client = RecordedClient(page(extra=html, identifier={'value':'57247'}, validThrough='2027-01-31'))
+            with patch('collector.watched_vacancies.load_watchlist', return_value=[row(url, **changes)]):
+                job, = process_source(source, client, STAMP)['jobs']
+            self.assertEqual(client.urls, [url])
+            self.assertEqual(job['status'], 'open')
+            self.assertEqual(job['valid_through'], '2027-01-31')
+            return job.get('application_verification')
+
+        self.assertIsNone(run(form, False))
+        self.assertIsNone(run(form, notice_title='HR internship'))
+        for bad in (form*2, form.replace('</form>', ''), '<dialog>'+form+'</dialog>',
+                    form.replace('<button type="submit">Apply</button>', '<a class="o_website_form_send">Apply</a>'), form.replace('57247','57248'), form.replace('value="57247"', 'value="00"'),
+                    form.replace('<button', '<button disabled'), form.replace('name="cv"', 'name="newsletter"'),
+                    form.replace('post','get'), form.replace('/vacancy/', 'https://other.example/vacancy/'),
+                    '<div hidden>'+form+'</div>', '<base href="/">>'+form, form+'captcha',
+                    form.replace('<button','<button formaction="/other"')):
+            with self.subTest(html=bad):
+                self.assertIsNone(run(bad))
+        result = run(form)
+        self.assertEqual(result['url'], url.rstrip('/'))
+        self.assertEqual(result['checked_at'], STAMP)
+        self.assertEqual(result['method'], 'same-vacancy-applicant-form')
+
     def test_registry_is_held_and_covers_the_list(self):
         rows = load_watchlist()
         source = next(s for s in json.loads((ROOT / 'data/sources.json').read_text(encoding='utf-8'))

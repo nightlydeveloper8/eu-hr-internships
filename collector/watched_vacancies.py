@@ -4,7 +4,7 @@
 who maintain the catalogue. Nothing is discovered here: per host one robots.txt
 read, then one GET per listed page. A page counts as a current listing only
 while it answers 200 at the same address with one matching, unexpired
-schema.org JobPosting. That never claims a working application form.
+schema.org JobPosting. A listing alone never proves an application form.
 
 A removed or expired page is left out, so the normal absence rule closes it
 (three daily observations, 48 hours). An unreadable page makes the run partial
@@ -91,6 +91,12 @@ def watched_record(source, row, body, now):
                      published_at=published, valid_through=deadline, language=post.get('inLanguage'),
                      work_mode='remote' if post.get('jobLocationType') == 'TELECOMMUTE' else None)
     record.update(employer=row['employer'], inventory_evidence='watched-official-page')
+    if source.get('inline_application_check') is True:
+        from .watched_inline import confirmed
+        try:
+            record['inline_form_confirmed'] = confirmed(row, doc, post, body)
+        except (ValueError, TypeError, AttributeError, AssertionError, RecursionError):
+            record['inline_form_confirmed'] = False
     if row.get('notice_title'):
         record.update(title=row['notice_title'], notice_only=True)
     if isinstance(identifier, (str, int)) and str(identifier).strip():

@@ -484,6 +484,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 # The adapter returns a record only after reading the live official page.
                 verified=stamp; link_status='verified'
                 verification.update(state='verified',reason='official-page-live-jobposting')
+                if source.get('inline_application_check') is True and record.get('inline_form_confirmed') is True and apply == url:
+                    application = dict(url=url, method='same-vacancy-applicant-form', valid_through=deadline)
             elif verify and live_sitemap_detail:
                 from .verification import expired, blocked_error
                 published=record.get('published_at')
