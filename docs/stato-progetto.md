@@ -1,5 +1,12 @@
 # Stato di ripresa — People Placement
 
+## 2026-12-30 — PP-183–185 · Selezione offerte PPI ([#266](https://github.com/nightlydeveloper8/eu-hr-internships/pull/266))
+
+Su 63 proposte, aggiunte 39 pagine di stage HR compatibili con studi universitari alle 27 già monitorate. Escluse 24 per livello non dimostrato (15), testo insufficiente (3), profilo misto (3) o condizioni non lette (3).
+Nessun nuovo limite o workflow. 66 pagine richiedono una soglia minima di 142 richieste nel test del registro, entro le 170 previste. Nove test mirati e 69 Node superati. I 19 test Python non superati in locale falliscono anche sulla base 81a01be.
+PR b6ffddf, [validazione](https://github.com/nightlydeveloper8/eu-hr-internships/actions/runs/52726274911). Aggiornato e riletto feedback privato v2 con 2.287 URL.
+Attendere la raccolta ordinaria per la verifica delle pagine. La candidatura diretta richiede una prova distinta.
+
 ## 29 dicembre 2026 — PP-145–152, blocco Zurich e audit offline
 Run 52337474194, test Zurich fallito dopo attivazione W53. Replay ancorato al registro. Diagnosi fase sitemap e recupero limitato agli incidenti EURES dopo due snapshot sani. Discovery riusa la settimana aperta più recente.
 Main 5eeb927 del 28, dati 27/12. 560 open, 24 URL candidatura verificati registrati. 129 aziende parziali, 93 con NL tra i paesi candidati. 1.594 fonti disabilitate per cicli vuoti, sei con record storici.
