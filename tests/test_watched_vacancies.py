@@ -150,6 +150,41 @@ class WatchedVacancyTests(unittest.TestCase):
         self.assertEqual(result['checked_at'], STAMP)
         self.assertEqual(result['method'], 'same-vacancy-applicant-form')
 
+    def test_inline_three_ats_require_independent_evidence(self):
+        for url, action, jid, name, cv in [
+            ('https://acme.teamtailor.com/jobs/12345-stage-hr', '/jobs/12345-stage-hr/applications',
+             'job_application[job_id]', 'job_application[first_name]', 'job_application[resume]'),
+            ('https://acme.softgarden.io/job/12345/Stage-HR/?jobDbPVId=98765&l=de',
+             '/job/12345/Stage-HR/apply', 'jobId', 'firstName', 'cv'),
+            ('https://acme.jobs.personio.com/job/12345', '/job/12345/apply', 'position_id', 'first_name', 'documents.cv'),
+            ('https://acme.jobs.personio.de/job/12345?language=nl', '/job/12345/application', 'job_id', 'name', 'cv')
+        ]:
+            email = 'job_application[email]' if 'teamtailor' in url else 'email'
+            form = (f'<form action="{action}" method="post"><input name="{name}">'
+                    f'<input type="hidden" name="{jid}" value="12345"><input type="email" name="{email}">'
+                    f'<input type="file" name="{cv}"><button type="submit">Apply</button></form>')
+
+            def run(html, identifier='12345', target=url, canonical=url.split('?')[0]):
+                client = RecordedClient(page(extra=html, identifier={'value':identifier}, url=canonical))
+                with patch('collector.watched_vacancies.load_watchlist', return_value=[row(target)]):
+                    job, = process_source(dict(SOURCE, inline_application_check=True), client, STAMP)['jobs']
+                self.assertEqual(client.urls, [target])
+                self.assertEqual(job['status'], 'open')
+                return job.get('application_verification')
+
+            with self.subTest(url=url):
+                self.assertEqual(run(form)['method'], 'same-vacancy-applicant-form')
+                self.assertIsNone(run(form, identifier='98765'))
+                self.assertIsNone(run(form, canonical=url.replace('acme.', 'other.')))
+                self.assertIsNone(run(form, target=url + ('&' if '?' in url else '?') + 'job_id=12345'))
+                for bad in [form.replace('value="12345"', 'value="98765"'),
+                            form.replace(action, action.replace('12345','123456')),
+                            form.replace(action, 'https://other.example' + action),
+                            form.replace('<button', '<button disabled'),
+                            form.replace('</form>', '<input name="position_id" value="123"></form>'),
+                            f'<a href="{action}">Apply</a>', f'<turbo-frame src="{action}/new"></turbo-frame>']:
+                    self.assertIsNone(run(bad))
+
     def test_registry_is_held_and_covers_the_list(self):
         rows = load_watchlist()
         source = next(s for s in json.loads((ROOT / 'data/sources.json').read_text(encoding='utf-8'))
