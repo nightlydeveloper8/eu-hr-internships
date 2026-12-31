@@ -288,7 +288,8 @@ class BudgetClient(Client):
         self.http_statuses[result[1]] += 1
         observer = getattr(self, 'route_observer', None)
         if observer is not None:
-            observer.observe(method, url, result)
+            observation = (b'', 403, url) if getattr(self, 'response_challenge', False) else result
+            observer.observe(method, url, observation)
         return result
 
 class PageCache:
