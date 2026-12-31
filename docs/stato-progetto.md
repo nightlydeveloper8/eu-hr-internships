@@ -1,5 +1,10 @@
 # Stato di ripresa — People Placement
 
+## 2026-12-31 — PP-190 · Sette proposte PPI
+
+Sette pagine per il monitoraggio, da 66 a 73 senza rimozioni. Controlli PPI sulle offerte HR con percorso universitario indicato. Per Lucardi e Rexel ignorare le scadenze anomale del 9999 e 2126, usare le date di pubblicazione del 23 e 28 dicembre 2026.
+Il test richiede 156 richieste su 170 disponibili. Nessuna prova di modulo diretto. Prima del merge applicare il filtro delle scadenze anomale al raccoglitore.
+
 ## 2026-12-31 — PP-188/189/191/192 · Controlli candidature PPI
 Verifica facoltativa dei moduli incorporati senza GET aggiuntivi. I moduli su pagina separata richiedono un link osservato identico a quello approvato, sullo stesso host, e prove concordi di titolo e ID. Dopo gli annunci, al massimo tre tentativi entro il budget residuo. Nessun invio o nuovo host.
 Le scadenze oltre cinque anni di calendario vengono ignorate e serve una data di pubblicazione recente. 14 test mirati superati. Nessuna nuova prova live. Registro e catalogo invariati.
