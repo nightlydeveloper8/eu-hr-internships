@@ -1,5 +1,9 @@
 # Stato di ripresa — People Placement
 
+## 29 dicembre 2026 — Segnali di candidatura PP-164/165/172/173
+Base 81a01be, 277 annunci aziendali senza prova diretta, 116 con idoneità confermata. Osservazione passiva degli URL esatti già in catalogo durante i GET ordinari. Solo ID e categorie nel report, nessuna modifica della verifica o dei permessi.
+Test offline su moduli e link ATS. Nessun accesso live. Dopo eventuale integrazione misurare copertura e costi delle osservazioni prima di autorizzare verifiche ulteriori.
+
 ## 2026-12-31 — PP-190 · Sette proposte PPI
 
 Sette pagine per il monitoraggio, da 66 a 73 senza rimozioni. Controlli PPI sulle offerte HR con percorso universitario indicato. Per Lucardi e Rexel ignorare le scadenze anomale del 9999 e 2126, usare le date di pubblicazione del 23 e 28 dicembre 2026.
