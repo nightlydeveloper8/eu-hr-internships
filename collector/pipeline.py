@@ -331,6 +331,8 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
     report={'id':source['id'],'employer':source['employer'],'adapter':source['adapter'],'checked_at':stamp}
     try:
         ownership_source=source
+        if not verify and source['adapter']=='watched-vacancy':
+            source=dict(source, reviewed_application_pages={})
         records=collect(source,client,staging=True) if staging else collect(source,client)
         inventory_stats=dict(getattr(records,'stats',{}))
         internal_telemetry=inventory_stats.pop('_internal_eures_telemetry',None)
@@ -484,6 +486,11 @@ def process_source(source,client,stamp,prev_count=0,verify=True,cache=None,*,sta
                 # The adapter returns a record only after reading the live official page.
                 verified=stamp; link_status='verified'
                 verification.update(state='verified',reason='official-page-live-jobposting')
+                if source.get('inline_application_check') is True and record.get('inline_form_confirmed') is True and apply == url:
+                    application = dict(url=url, method='same-vacancy-applicant-form', valid_through=deadline)
+                elif record.get('linked_form_confirmed') and record['linked_form_confirmed'] in source.get('reviewed_application_pages',{}).values():
+                    apply = allowed_url(record['linked_form_confirmed'], source)
+                    application = dict(url=apply, method='linked-same-vacancy-applicant-form', valid_through=deadline)
             elif verify and live_sitemap_detail:
                 from .verification import expired, blocked_error
                 published=record.get('published_at')

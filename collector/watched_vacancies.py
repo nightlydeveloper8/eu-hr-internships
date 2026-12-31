@@ -2,9 +2,9 @@
 
 ``data/watched-vacancies.json`` lists exact employer URLs found by the people
 who maintain the catalogue. Nothing is discovered here: per host one robots.txt
-read, then one GET per listed page. A page counts as a current listing only
+read, then one GET per listed page. Explicitly reviewed form links may use spare budget afterwards. A page counts as a current listing only
 while it answers 200 at the same address with one matching, unexpired
-schema.org JobPosting. That never claims a working application form.
+schema.org JobPosting. A listing alone never proves an application form.
 
 A removed or expired page is left out, so the normal absence rule closes it
 (three daily observations, 48 hours). An unreadable page makes the run partial
@@ -73,6 +73,8 @@ def watched_record(source, row, body, now):
         raise ValueError('Expected one JobPosting with the approved title')
     post = posts[0]
     published, deadline = (day(v) for v in jobposting_dates(post, source))
+    if deadline and int(deadline[:4]) > now.year + 5:
+        deadline = None
     if deadline and expired(deadline, now.isoformat()):
         return None
     if published and published > now.date().isoformat():
@@ -91,6 +93,18 @@ def watched_record(source, row, body, now):
                      published_at=published, valid_through=deadline, language=post.get('inLanguage'),
                      work_mode='remote' if post.get('jobLocationType') == 'TELECOMMUTE' else None)
     record.update(employer=row['employer'], inventory_evidence='watched-official-page')
+    if source.get('inline_application_check') is True:
+        from .watched_inline import confirmed
+        try:
+            record['inline_form_confirmed'] = confirmed(row, doc, post, body)
+        except (ValueError, TypeError, AttributeError, AssertionError, RecursionError):
+            record['inline_form_confirmed'] = False
+    if source.get('reviewed_application_pages') and not record.get('inline_form_confirmed'):
+        from .watched_linked import observed, INVALID
+        try:
+            record['_observed_target'] = observed(source, row, doc, post, body)
+        except INVALID:
+            pass
     if row.get('notice_title'):
         record.update(title=row['notice_title'], notice_only=True)
     if isinstance(identifier, (str, int)) and str(identifier).strip():
@@ -150,6 +164,9 @@ def collect_records(source, client, rows=None, now=None):
                     unread.append(dict(url=row['url'], error=f'HTTP {exc.code}'))
             except (OSError, ValueError, TypeError, CollectionBudgetExceeded) as exc:
                 unread.append(dict(url=row['url'], error=str(exc)[:180]))
+        if source.get('reviewed_application_pages'):
+            from .watched_linked import verify_remaining
+            verify_remaining(records, client)
     finally:
         client.redirect_scope_allowed = previous_scope
         client.preserve_request_url = preserve
