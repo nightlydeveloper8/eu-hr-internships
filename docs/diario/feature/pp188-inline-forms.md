@@ -1,5 +1,4 @@
-## 2026-12-30 — PP-188/189 · Moduli nella pagina ufficiale PPI
-
-Controllo opt-in sul solo HTML già letto. Richiede ID concorde fra percorso, JobPosting e modulo, titolo esatto, campi e invio attivi. Nessun invio, GET o byte aggiuntivo.
-Undici test mirati superati. Formati riconosciuti da 5 a 21 URL su 39, incluse 7 Teamtailor, 7 softgarden e 4 Personio. Nessuna verifica live aggiuntiva. Base fed5d1d invariata, 550 aperti e 23 candidature dirette nella fotografia del 29 dicembre.
-Nessuna attivazione. Valutare il pilota solo dopo la revisione e la disponibilità di prove reali.
+## 2026-12-31 — PP-188/189/191/192 · Controlli candidature PPI
+Verifica facoltativa dei moduli incorporati senza GET aggiuntivi. I moduli su pagina separata richiedono un link osservato identico a quello approvato, sullo stesso host, e prove concordi di titolo e ID. Dopo gli annunci, al massimo tre tentativi entro il budget residuo. Nessun invio o nuovo host.
+Le scadenze oltre cinque anni di calendario vengono ignorate e serve una data di pubblicazione recente. 14 test mirati superati. Nessuna nuova prova live. Registro e catalogo invariati.
+Prima del rollout verificare le pagine consentite. Al 31 dicembre, 22 URL compatibili su 317 offerte da esaminare. Nessuna attivazione.

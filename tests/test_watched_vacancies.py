@@ -185,6 +185,61 @@ class WatchedVacancyTests(unittest.TestCase):
                             f'<a href="{action}">Apply</a>', f'<turbo-frame src="{action}/new"></turbo-frame>']:
                     self.assertIsNone(run(bad))
 
+    def test_pseudo_deadlines_do_not_extend_old_listings(self):
+        for end in ('9999-12-31','2126-12-28'):
+            self.assertIsNone(self.process(page(validThrough=end))['jobs'][0]['valid_through'])
+            with self.assertRaises(ValueError):
+                read(page(validThrough=end,posted='2024-01-01'))
+
+    def test_observed_link_requires_exact_approval_and_live_form(self):
+        for url, child in [('https://demo.teamtailor.com/jobs/12345-hr','/applications/new'),
+                           ('https://demo.jobs.personio.de/job/12345','/apply'),
+                           ('https://demo.softgarden.io/job/12345/HR','/apply')]:
+            target=url+child
+            form=(f'<h1>Stage HR</h1><form method="post" action="{target}">'
+                  '<input type="hidden" name="job_id" value="12345"><input name="name">'
+                  '<input name="email" type="email"><input type="file" name="cv">'
+                  '<button type="submit">Apply</button></form>').encode()
+
+            def run(answer, href=target, approved=target, exhausted=False):
+                client=RecordedClient(page(extra=f'<a href="{href}">Apply</a>',identifier='12345'),answer)
+                if exhausted:
+                    client.max_requests=0
+                src=dict(SOURCE,reviewed_application_pages={url:approved} if approved else {})
+                with patch('collector.watched_vacancies.load_watchlist',return_value=[row(url)]):
+                    job,=process_source(src,client,STAMP)['jobs']
+                self.assertEqual(job['status'],'open')
+                return job.get('application_verification'),client.urls
+
+            proof,visits=run(form)
+            self.assertEqual(visits,[url,target])
+            self.assertEqual(proof['url'],target)
+            self.assertEqual(proof['method'],'linked-same-vacancy-applicant-form')
+            for args in [dict(approved=None),dict(href=url+'/other'),dict(exhausted=True),
+                         dict(href='https://other.example/apply',approved='https://other.example/apply')]:
+                self.assertEqual(run(form,**args),(None,[url]))
+            for bad in (form+b'Applications are closed',403,404,429,ValueError('robots.txt disallows'),form.replace(b'12345',b'12346'),
+                        form.replace(b'Stage HR',b'Other role'),form.replace(b'<button',b'<button disabled'),
+                        b'<h1>Stage HR</h1>'):
+                self.assertEqual(run(bad),(None,[url,target]))
+
+    def test_linked_budget_and_order(self):
+        urls=[f'https://{tenant}.jobs.personio.de/job/{12345+i}'
+              for i,tenant in enumerate(['a','a','b','c','d'])]
+        rows=[row(url) for url in urls]
+        src=dict(SOURCE,reviewed_application_pages={u:u+'/apply' for u in urls})
+        pages=[page(extra=f'<a href="{u}/apply">Apply</a>',identifier=str(12345+i))
+               for i,u in enumerate(urls)]
+        client=RecordedClient(*pages,404,403,429)
+        inventory=collect_records(src,client,rows=rows,now=NOW)
+        self.assertEqual(client.urls,urls+[urls[i]+'/apply' for i in (0,2,3)])
+        self.assertEqual(len(inventory),5)
+        self.assertTrue(all('_observed_target' not in r for r in inventory))
+        client=RecordedClient(*pages)
+        with patch('collector.watched_vacancies.load_watchlist',return_value=rows):
+            process_source(src,client,STAMP,verify=False)
+        self.assertEqual(client.urls,urls)
+
     def test_registry_is_held_and_covers_the_list(self):
         rows = load_watchlist()
         source = next(s for s in json.loads((ROOT / 'data/sources.json').read_text(encoding='utf-8'))

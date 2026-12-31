@@ -101,6 +101,10 @@ def confirmed(row, doc, post, body):
     ident = str(value.get('value') if isinstance(value, dict) else value)
     if ident != number:
         return False
+    return form_proof(url, platform, number, body)
+
+
+def form_proof(url, platform, number, body):
     if re.search(rb'<base\b|\bform(?:action|method)\s*=|\sform\s*=|<[^>]*\binert\b|captcha|type\s*=\s*["\x27]?password', body, re.I):
         return False
     parser = InlineForms(body, strict=True)
@@ -118,4 +122,4 @@ def confirmed(row, doc, post, body):
     children = {'teamtailor': ('/applications',), 'personio': ('/apply','/application')}.get(platform, ('/apply',))
     if not same_page(url, attrs['action'], children):
         return False
-    return applicant_fields(form, platform, ident)
+    return applicant_fields(form, platform, number)
