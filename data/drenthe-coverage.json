@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T15:01:26.521125+00:00",
+  "generated_at": "2027-01-01T16:08:39.719272+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -20,9 +20,10 @@
     "configured": 13,
     "attempted_recently": 11,
     "collection_states": {
-      "partial": 5,
+      "partial": 4,
       "discovery-incomplete": 2,
       "unconfigured": 27,
+      "blocked-or-failed": 1,
       "not-recently-checked": 2,
       "collected": 4
     },
@@ -202,7 +203,7 @@
       "size_unknown": 1,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 1,
+        "blocked-or-failed": 1,
         "collected": 1,
         "unconfigured": 1
       },
@@ -324,7 +325,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:43.141304+00:00",
+      "last_attempt_at": "2027-01-01T16:04:45.998024+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -361,7 +362,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:41.296945+00:00",
+      "last_attempt_at": "2027-01-01T16:04:57.291016+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -415,7 +416,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:47.274545+00:00",
+      "last_attempt_at": "2027-01-01T16:04:47.810923+00:00",
       "public_job_records": 60,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -528,8 +529,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:52.550110+00:00",
-      "public_job_records": 8,
+      "last_attempt_at": "2027-01-01T16:04:41.745250+00:00",
+      "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -720,12 +721,17 @@
       "source_ids": [
         "auto-gemeente-meppel"
       ],
-      "state": "partial",
+      "state": "blocked-or-failed",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:49.523260+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2027-01-01T16:04:51.653497+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-meppel",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-midden-drenthe",
@@ -1077,7 +1083,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:49.148074+00:00",
+      "last_attempt_at": "2027-01-01T16:04:47.928439+00:00",
       "public_job_records": 15,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1411,7 +1417,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:43.141304+00:00",
+      "last_attempt_at": "2027-01-01T16:04:45.998024+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1450,7 +1456,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:52.550110+00:00",
+      "last_attempt_at": "2027-01-01T16:04:41.745250+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1492,7 +1498,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:47.935622+00:00",
+      "last_attempt_at": "2027-01-01T16:04:56.419544+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1565,7 +1571,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:47.935622+00:00",
+      "last_attempt_at": "2027-01-01T16:04:56.419544+00:00",
       "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1880,7 +1886,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:43.389402+00:00",
+      "last_attempt_at": "2027-01-01T16:04:44.820417+00:00",
       "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": []

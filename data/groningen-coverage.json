@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T15:01:26.355418+00:00",
+  "generated_at": "2027-01-01T16:08:39.555506+00:00",
   "province": "Groningen",
   "region_code": "NL11",
   "exhaustive": false,
@@ -24,7 +24,7 @@
       "collected": 1,
       "partial": 3,
       "not-recently-checked": 2,
-      "blocked-or-failed": 1
+      "discovery-incomplete": 1
     },
     "qualified_collection_states": {
       "unconfigured": 21,
@@ -193,7 +193,7 @@
       "below_threshold": 0,
       "collection_states": {
         "unconfigured": 3,
-        "blocked-or-failed": 1
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "mobacc-group",
@@ -418,7 +418,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:47.274545+00:00",
+      "last_attempt_at": "2027-01-01T16:04:47.810923+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -455,7 +455,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:46.915670+00:00",
+      "last_attempt_at": "2027-01-01T16:04:48.483253+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -497,7 +497,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:55.435133+00:00",
+      "last_attempt_at": "2027-01-01T16:04:44.203226+00:00",
       "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1045,7 +1045,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:52.068411+00:00",
+      "last_attempt_at": "2027-01-01T16:04:48.642317+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1418,17 +1418,12 @@
       "source_ids": [
         "auto-mobacc-group"
       ],
-      "state": "blocked-or-failed",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T14:56:48.030724+00:00",
+      "last_attempt_at": "2027-01-01T16:04:46.921523+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-mobacc-group",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "gemeente-pekela",
