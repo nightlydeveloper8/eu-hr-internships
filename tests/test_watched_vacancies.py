@@ -254,3 +254,30 @@ class WatchedVacancyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class InlineSeven(unittest.TestCase):
+    def test_seven_and_no_neighbors(self):
+        from collector.watched_inline import PILOT, enabled
+        self.assertEqual(len(PILOT),7)
+        for url in PILOT:
+            self.assertTrue(enabled(SOURCE,url))
+            self.assertFalse(enabled(SOURCE,url+'-other'))
+            self.assertFalse(enabled(dict(SOURCE,inline_application_check=False),url))
+            self.assertFalse(enabled(dict(SOURCE,id='other'),url))
+
+    def test_scope_and_identity(self):
+        from collector.watched_inline import PILOT
+        for url in PILOT:
+            ident='46286926144' if 'vinci.com' in url else '15283'
+            form=('<form method="post" action="'+url.split('?')[0]+'">'
+                  '<input type="hidden" name="job_id" value="'+ident+'">'
+                  '<input name="name"><input type="email" name="email">'
+                  '<input type="file" name="cv"><button type="submit">Apply</button></form>')
+            for target,body,expected in [(url,form,True),(url,form.replace(ident+'"\u003e<input name="name"', '9999"><input name="name"'),False),
+                                         (url+'-other',form,False),(url,form+'captcha',False)]:
+                with self.subTest(url=url,expected=expected):
+                    client=RecordedClient(page(extra=body,url=target,identifier={'value':ident}))
+                    with patch('collector.watched_vacancies.load_watchlist',return_value=[row(url)]):
+                        job,=process_source(SOURCE,client,STAMP)['jobs']
+                    self.assertEqual(client.urls,[url])
+                    self.assertEqual(bool(job.get('application_verification')),expected)
