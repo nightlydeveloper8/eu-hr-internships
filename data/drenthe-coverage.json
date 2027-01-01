@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T14:35:28.047286+00:00",
+  "generated_at": "2027-01-01T15:01:26.521125+00:00",
   "province": "Drenthe",
   "region_code": "NL13",
   "exhaustive": false,
@@ -18,12 +18,12 @@
     "municipalities": 12,
     "municipalities_with_qualified_employers": 12,
     "configured": 13,
-    "attempted_recently": 12,
+    "attempted_recently": 11,
     "collection_states": {
       "partial": 5,
-      "discovery-incomplete": 3,
+      "discovery-incomplete": 2,
       "unconfigured": 27,
-      "not-recently-checked": 1,
+      "not-recently-checked": 2,
       "collected": 4
     },
     "qualified_collection_states": {
@@ -178,7 +178,8 @@
       "collection_states": {
         "partial": 2,
         "unconfigured": 3,
-        "discovery-incomplete": 2
+        "not-recently-checked": 1,
+        "discovery-incomplete": 1
       },
       "company_ids": [
         "doc-kaas-b-v",
@@ -323,7 +324,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:30:59.206715+00:00",
+      "last_attempt_at": "2027-01-01T14:56:43.141304+00:00",
       "public_job_records": 29,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -360,7 +361,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:31:00.562363+00:00",
+      "last_attempt_at": "2027-01-01T14:56:41.296945+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -414,8 +415,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:31:00.635862+00:00",
-      "public_job_records": 59,
+      "last_attempt_at": "2027-01-01T14:56:47.274545+00:00",
+      "public_job_records": 60,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -527,13 +528,13 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:30:59.447418+00:00",
-      "public_job_records": 9,
+      "last_attempt_at": "2027-01-01T14:56:52.550110+00:00",
+      "public_job_records": 8,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "auto-gemeente-assen",
-          "message": "[{'url': 'https://www.assen.nl', 'error': 'robots.txt unavailable: 403'}]"
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
         }
       ]
     },
@@ -721,7 +722,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:31:05.070239+00:00",
+      "last_attempt_at": "2027-01-01T14:56:49.523260+00:00",
       "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1076,10 +1077,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:31:08.505802+00:00",
-      "public_job_records": 11,
+      "last_attempt_at": "2027-01-01T14:56:49.148074+00:00",
+      "public_job_records": 15,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-unigarant",
+          "message": "[{'url': 'https://www.unigarant.nl/vacature/schadebehandelaar-woon', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.unigarant.nl/vacature/schadebehandelaar-materieel-4', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://www.unigarant.nl/vacature/junior-productinrichting-pi-specialist', 'error': 'HTTP Error 404: Not Found'}]"
+        }
+      ]
     },
     {
       "company_id": "wilhelmina-ziekenhuis-assen",
@@ -1296,17 +1302,12 @@
       "source_ids": [
         "auto-doc-kaas-b-v"
       ],
-      "state": "discovery-incomplete",
-      "attempted_recently": true,
+      "state": "not-recently-checked",
+      "attempted_recently": false,
       "last_attempt_at": "2026-12-29T15:00:33.281035+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
-      "errors": [
-        {
-          "source_id": "auto-doc-kaas-b-v",
-          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
-        }
-      ]
+      "errors": []
     },
     {
       "company_id": "forbo-novilon",
@@ -1410,7 +1411,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:30:59.206715+00:00",
+      "last_attempt_at": "2027-01-01T14:56:43.141304+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [
         "0d026302ba6f8aedd558"
@@ -1449,7 +1450,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:30:59.447418+00:00",
+      "last_attempt_at": "2027-01-01T14:56:52.550110+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1491,7 +1492,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:31:14.720092+00:00",
+      "last_attempt_at": "2027-01-01T14:56:47.935622+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1564,7 +1565,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:31:14.720092+00:00",
+      "last_attempt_at": "2027-01-01T14:56:47.935622+00:00",
       "public_job_records": 9,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1879,7 +1880,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2026-12-31T14:31:03.154210+00:00",
+      "last_attempt_at": "2027-01-01T14:56:43.389402+00:00",
       "public_job_records": 11,
       "verified_hr_internship_ids": [],
       "errors": []
