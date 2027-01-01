@@ -96,6 +96,8 @@ class RouteObserver:
         self.results = {}
 
     def observe(self, method, url, response):
+        if method == 'GET' and getattr(self, 'sitemap_proofs', None) is not None:
+            self.sitemap_proofs.observe(url, response)
         if method != 'GET' or url not in self.targets:
             return
         raw, status, final = response
