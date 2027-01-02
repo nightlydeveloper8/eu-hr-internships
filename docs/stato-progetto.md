@@ -1,5 +1,11 @@
 # Stato di ripresa — People Placement
 
+## 2027-01-01 — Offerte proposte da PPI
+
+Aggiunte a `data/watched-vacancies.json`: OCA Global, Lucardi, JPD Personeelsdiensten, Munckhof, VDK Groep, HR Flux, One Works, Eurecat, Carla.
+Ogni pagina letta da PPI: robots.txt favorevole, annuncio attivo, stage HR. Nessuna attivazione.
+2 gennaio 2027 · Rimossi dal solo monitoraggio Rechtbank Noord-Nederland e Ctac, terminate in nove raccolte consecutive. Lista 73 → 80, tetto invariato di 170 richieste. Verificare le nove nuove offerte nella prossima raccolta ordinaria.
+
 ## 2026-12-31 — PP-196 · Verifica passiva dei moduli da sitemap
 
 Estesa la verifica a employer-sitemap e sitemap-jobposting sulle risposte ordinarie. Richiesti controllo corrente policy v2, identità concorde e modulo utilizzabile. Una pagina separata conta soltanto se già letta nello stesso ciclo. Nessuna nuova richiesta.
