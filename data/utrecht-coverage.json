@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T16:08:39.879643+00:00",
+  "generated_at": "2027-01-02T13:45:24.590701+00:00",
   "province": "Utrecht",
   "region_code": "NL35",
   "exhaustive": false,
@@ -20,10 +20,10 @@
     "configured": 20,
     "attempted_recently": 19,
     "collection_states": {
-      "partial": 14,
+      "discovery-incomplete": 3,
       "unconfigured": 31,
+      "partial": 13,
       "not-recently-checked": 1,
-      "discovery-incomplete": 2,
       "collected": 3
     },
     "qualified_collection_states": {
@@ -378,8 +378,9 @@
       "size_unknown": 6,
       "below_threshold": 0,
       "collection_states": {
-        "partial": 4,
-        "unconfigured": 4
+        "discovery-incomplete": 1,
+        "unconfigured": 4,
+        "partial": 3
       },
       "company_ids": [
         "bcn",
@@ -551,15 +552,15 @@
       "source_ids": [
         "sitemap-careers-danone-com"
       ],
-      "state": "partial",
+      "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:48.483253+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2027-01-02T13:41:25.935928+00:00",
+      "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
         {
           "source_id": "sitemap-careers-danone-com",
-          "message": "[{'url': 'https://careers.danone.com/en-global/jobs/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'Explicit workplace country outside scope or missing'}, {'url': 'https://careers.danone.com/en-global/jobs/intern-hr-29435-en-us.html', 'error': 'Explicit workplace country outside scope or missing'}]"
+          "message": "[{'url': 'https://careers.danone.com/en-global/stagiaire-pfe-ressources-humaines-h-f-34453-fr-fr.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/hr-intern-portugal-36827-pt-br.html', 'error': 'HTTP Error 404: Not Found'}, {'url': 'https://careers.danone.com/en-global/praktikum-hr-management-m-w-d-fokus-recruiting-28915-de-de.html', 'error': 'HTTP Error 404: Not Found'}]"
         }
       ]
     },
@@ -631,7 +632,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:47.810923+00:00",
+      "last_attempt_at": "2027-01-02T13:41:28.306361+00:00",
       "public_job_records": 60,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -855,8 +856,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:47.928439+00:00",
-      "public_job_records": 3,
+      "last_attempt_at": "2027-01-02T13:41:29.291508+00:00",
+      "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -933,7 +934,7 @@
       ],
       "state": "discovery-incomplete",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:41.745250+00:00",
+      "last_attempt_at": "2027-01-02T13:41:31.591531+00:00",
       "public_job_records": 0,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1299,10 +1300,15 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:51.653497+00:00",
+      "last_attempt_at": "2027-01-02T13:41:23.329191+00:00",
       "public_job_records": 26,
       "verified_hr_internship_ids": [],
-      "errors": []
+      "errors": [
+        {
+          "source_id": "auto-gemeente-vijfheerenlanden",
+          "message": "No verified job inventory or explicit empty vacancy list found; discovery continues automatically"
+        }
+      ]
     },
     {
       "company_id": "gemeente-wijk-bij-duurstede",
@@ -1531,7 +1537,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:56.419544+00:00",
+      "last_attempt_at": "2027-01-02T13:41:33.176112+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1573,7 +1579,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:44.203226+00:00",
+      "last_attempt_at": "2027-01-02T13:41:20.966185+00:00",
       "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1610,7 +1616,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:44.203226+00:00",
+      "last_attempt_at": "2027-01-02T13:41:20.966185+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1647,7 +1653,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:51.653497+00:00",
+      "last_attempt_at": "2027-01-02T13:41:23.329191+00:00",
       "public_job_records": 2,
       "verified_hr_internship_ids": [],
       "errors": []
@@ -1685,8 +1691,8 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:47.928439+00:00",
-      "public_job_records": 18,
+      "last_attempt_at": "2027-01-02T13:41:29.291508+00:00",
+      "public_job_records": 12,
       "verified_hr_internship_ids": [],
       "errors": [
         {
@@ -1762,7 +1768,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:48.459308+00:00",
+      "last_attempt_at": "2027-01-02T13:41:25.866330+00:00",
       "public_job_records": 4,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1804,7 +1810,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:46.921523+00:00",
+      "last_attempt_at": "2027-01-02T13:41:24.786380+00:00",
       "public_job_records": 1,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -1926,7 +1932,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:45.998024+00:00",
+      "last_attempt_at": "2027-01-02T13:41:32.164401+00:00",
       "public_job_records": 118,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2109,7 +2115,7 @@
       ],
       "state": "partial",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:48.642317+00:00",
+      "last_attempt_at": "2027-01-02T13:41:36.220557+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": [
@@ -2234,7 +2240,7 @@
       ],
       "state": "collected",
       "attempted_recently": true,
-      "last_attempt_at": "2027-01-01T16:04:47.928439+00:00",
+      "last_attempt_at": "2027-01-02T13:41:29.291508+00:00",
       "public_job_records": 3,
       "verified_hr_internship_ids": [],
       "errors": []
