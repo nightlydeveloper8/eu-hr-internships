@@ -314,6 +314,8 @@ def collect_shard(shard=0,shards=8,workers=6,output=None,source_ids=None,seconds
     def work(source):
         source=dict(reviewed_source(source,identity_reviews),known_job_urls=known.get(source['id'],[]),
                     known_job_titles=known_titles.get(source['id'],{}))
+        if source['adapter'] == 'watched-vacancy':
+            source['resume_watch'] = previous.get(source['id'], {}).get('resume_watch')
         if source['adapter'] == 'employer-sitemap' and not source.get('slow_collection_lane'):
             source['listing_proofs'] = listing_proofs.get(source['id'], {})
             source['published_check'] = previous.get(source['id'], {}).get('checked_at')
@@ -555,6 +557,8 @@ def merge(inputs,shards=8,output=ROOT/'data',run_id=None,slow_state=None,eures_s
     for report in coverage.get('sources', []):
         if report['id'] in rotated:
             report['rotation_deferred'] = report['id'] in deferred_ids
+    from .watch_capacity import update
+    update(output, coverage, prior_report)
     write(output/'coverage.json', coverage)
     eures_ids = {source['id'] for source in eures}
     if eures_ids:

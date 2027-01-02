@@ -141,6 +141,9 @@ def collect_records(source, client, rows=None, now=None):
     rows = load_watchlist() if rows is None else rows
     now = now or datetime.now(timezone.utc)
     records, ended, unread = [], [], []
+    resume = None
+    start = next((i for i, row in enumerate(rows) if row['url']==source.get('resume_watch')),0)
+    rows = rows[start:] + rows[:start]
     previous_scope = getattr(client, 'redirect_scope_allowed', None)
     preserve = client.preserve_request_url
     client.preserve_request_url = True
@@ -162,7 +165,10 @@ def collect_records(source, client, rows=None, now=None):
                     ended.append(row['url'])
                 else:
                     unread.append(dict(url=row['url'], error=f'HTTP {exc.code}'))
-            except (OSError, ValueError, TypeError, CollectionBudgetExceeded) as exc:
+            except CollectionBudgetExceeded as exc:
+                resume = resume or row['url']
+                unread.append(dict(url=row['url'], error=str(exc)))
+            except (OSError, ValueError, TypeError) as exc:
                 unread.append(dict(url=row['url'], error=str(exc)[:180]))
         if source.get('reviewed_application_pages'):
             from .watched_linked import verify_remaining
@@ -175,4 +181,4 @@ def collect_records(source, client, rows=None, now=None):
     return Inventory(records, dict(
         status='partial' if unread else 'ok', complete=not unread, closure_complete=not unread,
         allowed_hosts=sorted({urlsplit(row['url']).hostname for row in rows}),
-        feed_records=len(rows), ended_vacancies=ended, unread_vacancies=unread))
+        feed_records=len(rows), resume_watch=resume, ended_vacancies=ended, unread_vacancies=unread))
