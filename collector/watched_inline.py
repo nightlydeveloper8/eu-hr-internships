@@ -82,11 +82,38 @@ def applicant_fields(form, platform, ident):
             and bool(fields & {('file','cv'), ('file','resume'), ('file','documents.cv')}))
 
 
+# PP-198: exact watched pages only. No tenant-wide activation.
+PILOT = frozenset((
+    'https://werkenbijzinkunie.nl/o/stage-hr-2',
+    'https://werkenbijdock.nl/o/stagiaire-human-resource-management',
+    'https://normecfcnl.recruitee.com/o/hbo-afstudeerstage-hr-optimalisatie-van-de-beoordelingscyclus?lang=nl',
+    'https://euser.recruitee.com/o/hr-meewerk-stage-5',
+    'https://jobs.sprintsandsneakers.com/o/recruitment-marketeer-stage',
+    'https://vandervalkbeveren.recruitee.com/o/hr-stage',
+    'https://jobs.vinci.com/fr/emploi/auvergne-rhone-alpes/charge-e-de-developpement-rh-stagiaire-f-h/1440/46286926144',
+))
+
+
+def enabled(source, url):
+    if 'inline_application_check' in source:
+        return source['inline_application_check'] is True
+    return source.get('id') == 'doc-watched-vacancies' and url in PILOT
+
+
 def confirmed(row, doc, post, body):
     if row.get('notice_title') or len(list(doc.jobposts())) != 1:
         return False
     url = row['url']
     route = posting_url(url)
+    if not route and url in PILOT and urlsplit(url).path.startswith('/o/'):
+        # A slug alone gives no posting ID. Require an explicit matching URL
+        # plus an independent job ID shared by JobPosting and the applicant form.
+        value = post.get('identifier')
+        ident = value.get('value') if isinstance(value, dict) else value
+        if (not same_page(url, post.get('url')) or not isinstance(ident, (str,int))
+                or not re.fullmatch(r'[1-9][0-9]{3,17}',str(ident))):
+            return False
+        route = ('recruitee', str(ident))
     if not route:
         return False
     platform, number = route

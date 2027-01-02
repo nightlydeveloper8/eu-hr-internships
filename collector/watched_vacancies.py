@@ -93,7 +93,8 @@ def watched_record(source, row, body, now):
                      published_at=published, valid_through=deadline, language=post.get('inLanguage'),
                      work_mode='remote' if post.get('jobLocationType') == 'TELECOMMUTE' else None)
     record.update(employer=row['employer'], inventory_evidence='watched-official-page')
-    if source.get('inline_application_check') is True:
+    from .watched_inline import enabled as inline_enabled
+    if inline_enabled(source, row['url']):
         from .watched_inline import confirmed
         try:
             record['inline_form_confirmed'] = confirmed(row, doc, post, body)
