@@ -43,7 +43,7 @@ def review(rows, report, previous, jobs):
 def update(folder, coverage, previous):
     path = folder/'watched-vacancies.json'
     def source(data):
-        return next((r for r in data['sources'] if r['id']=='doc-watched-vacancies'), {})
+        return next((r for r in data.get('sources', []) if r['id']=='doc-watched-vacancies'), {})
     report = source(coverage)
     if report.get('status') not in ('ok','partial') or not path.exists():
         return
